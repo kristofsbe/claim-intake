@@ -107,8 +107,9 @@ const main = async () => {
       .getByText(/waiting for a manager's second approval/i)
       .first()
       .waitFor({ timeout: 20_000 })
-    await sleep(1500)
-    await page.getByRole("button", { name: "Approve", exact: true }).click()
+    // Hanne has no buttons now; the hint says a manager must give the second approval.
+    await page.locator(".action-hint").getByText(/needs a warranty manager/i).waitFor({ timeout: 20_000 })
+    await page.locator(".action-hint").scrollIntoViewIfNeeded()
     await sleep(1800)
     await page.screenshot({ path: join(mediaDir, "four-eyes.png") })
     await page.getByLabel("Acting as").selectOption("mathieu")
