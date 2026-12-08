@@ -4,6 +4,8 @@
  * doesn't know about: who may decide, four-eyes, one decision per wait),
  * corrections and re-validation.
  */
+
+import { execFile } from "node:child_process"
 import {
   ActionNotAllowed,
   type ClaimDetail,
@@ -12,14 +14,12 @@ import {
   type ClaimState,
   type ClaimSummary,
   type DecideRequest,
-  defaultPolicy,
   displayName,
   type Extraction,
   fieldPaths,
   getFieldValue,
   InvalidUpload,
   type ReviewAction,
-  requiresSecondApproval,
   roleOf,
   setFieldValue,
   type UploadResult,
@@ -29,7 +29,7 @@ import { Context, Effect, Layer, Option, type Tracer } from "effect"
 import { SqlClient } from "effect/sql"
 import { DurableDeferred, WorkflowEngine } from "effect/workflow"
 import { AppConfig } from "../config/AppConfig.ts"
-import { isSupportedMediaType } from "../document/Prepare.ts"
+import { isSupportedMediaType, MAX_PAGES, parsePdfInfoPages } from "../document/Prepare.ts"
 import { Storage } from "../storage/Storage.ts"
 import { ClaimWorkflow, decisionDeferred } from "../workflow/ClaimWorkflow.ts"
 import { ClaimRepo, pgTime } from "./ClaimRepo.ts"
@@ -56,6 +56,16 @@ export const sniffMediaType = (bytes: Uint8Array): string | undefined => {
 }
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
+/** Page count via `pdfinfo` on stdin; `null` when it can't tell (the workflow checks again). */
+const pdfPageCount = (bytes: Uint8Array) =>
+  Effect.callback<number | null>((resume) => {
+    const child = execFile("pdfinfo", ["-"], { timeout: 10_000 }, (error, stdout) =>
+      resume(Effect.succeed(error ? null : parsePdfInfoPages(stdout)))
+    )
+    child.stdin?.on("error", () => undefined)
+    child.stdin?.end(Buffer.from(bytes))
+  })
 
 export class ClaimService extends Context.Service<
   ClaimService,
@@ -109,6 +119,14 @@ export class ClaimService extends Context.Service<
         const mediaType = sniffMediaType(file.bytes)
         if (mediaType === undefined || !isSupportedMediaType(mediaType)) {
           return yield* new InvalidUpload({ message: "Unsupported file type; send a PDF, JPG or PNG." })
+        }
+        if (mediaType === "application/pdf") {
+          const pages = yield* pdfPageCount(file.bytes)
+          if (pages !== null && pages > MAX_PAGES) {
+            return yield* new InvalidUpload({
+              message: `The PDF has ${pages} pages; at most ${MAX_PAGES} are accepted.`
+            })
+          }
         }
         const stored = yield* storage
           .put(file.bytes, mediaType)
@@ -221,22 +239,14 @@ export class ClaimService extends Context.Service<
         // Deliver to the workflow before changing what the UI shows: if the
         // process dies here, `recover` delivers the recorded decision again.
         yield* complete(id, wait, { action: req.action, actor: req.actor, reason: reason || null })
-        const final =
-          req.action === "reject" ||
-          (req.action === "approve" &&
-            (row.state === "waiting_second_approval" ||
-              !requiresSecondApproval(
-                (row.extraction as Extraction | null)?.values.totalAmount ?? null,
-                defaultPolicy
-              )))
-        // The workflow sets the next state itself; until then the claim is
-        // finalising (final decisions) or moving to its next wait.
-        yield* repo.patch(id, {
-          ...(final ? { state: "finalising" as const } : {}),
-          pending_wait: null,
-          next_deadline: null,
-          next_deadline_kind: null
-        })
+        // The workflow takes it from here and sets the next state itself
+        // (second approval, waiting for information, or closed). Mark the
+        // decision as being processed, but only if the workflow hasn't
+        // already opened its next wait: never clear a newer wait.
+        yield* sql`
+          UPDATE claims SET state = 'finalising', pending_wait = NULL, next_deadline = NULL,
+            next_deadline_kind = NULL, updated_at = now()
+          WHERE id = ${id} AND pending_wait = ${wait}`.pipe(Effect.orDie)
         return yield* get(id)
       })
 
