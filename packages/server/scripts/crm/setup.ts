@@ -246,6 +246,7 @@ const setupDataverse = Effect.gen(function* () {
   }
 
   yield* step("Columns on incident")
+  let schemaChanged = false
   for (const c of COLUMNS) {
     if (
       yield* exists(
@@ -281,6 +282,7 @@ const setupDataverse = Effect.gen(function* () {
           }
     yield* post("/EntityDefinitions(LogicalName='incident')/Attributes", body, inSolution)
     yield* Console.log(`  ${c.logicalName} created`)
+    schemaChanged = true
   }
 
   yield* step(`Alternate key ${ALTERNATE_KEY}`)
@@ -288,6 +290,7 @@ const setupDataverse = Effect.gen(function* () {
     `/EntityDefinitions(LogicalName='incident')/Keys?$select=LogicalName,EntityKeyIndexStatus&$filter=LogicalName eq '${ALTERNATE_KEY}'`
   ).pipe(Effect.map((rows) => rows[0]?.EntityKeyIndexStatus ?? null))
   if ((yield* keyStatus) === null) {
+    schemaChanged = true
     yield* post(
       "/EntityDefinitions(LogicalName='incident')/Keys",
       { SchemaName: ALTERNATE_KEY, KeyAttributes: ["cal_claimid"], DisplayName: label("Claim ID key", lang) },
@@ -304,10 +307,13 @@ const setupDataverse = Effect.gen(function* () {
   }
   if (status !== "Active") return yield* Effect.die(new Error(`Alternate key index is ${status}`))
 
-  yield* post("/PublishXml", {
-    ParameterXml: "<importexportxml><entities><entity>incident</entity></entities></importexportxml>"
-  })
-  yield* Console.log("  published incident")
+  // Only after a change: publishing collides with another demo's publish running in the same environment.
+  if (schemaChanged) {
+    yield* post("/PublishXml", {
+      ParameterXml: "<importexportxml><entities><entity>incident</entity></entities></importexportxml>"
+    })
+    yield* Console.log("  published incident")
+  }
 
   yield* step(`Account "${DATAVERSE_INTAKE_ACCOUNT}"`)
   const accounts = yield* list(`/accounts?$select=accountid&$filter=name eq '${quote(DATAVERSE_INTAKE_ACCOUNT)}'`)
