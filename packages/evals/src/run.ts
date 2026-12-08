@@ -26,7 +26,8 @@ import {
   evaluateRules,
   getFieldValue as getValue,
   isClaimDocument,
-  strategyLabels
+  strategyLabels,
+  type WarrantyClaim
 } from "@claim-intake/domain"
 import { buildEvidence } from "@claim-intake/server/claims/Pipeline"
 import { AppConfig, repoRoot } from "@claim-intake/server/config/AppConfig"
@@ -89,6 +90,13 @@ export const preparedAndOcr = (doc: DatasetDocument) =>
     return { prepared, ocr }
   })
 
+const roundBox = (b: BBox): BBox => ({
+  x: Math.round(b.x * 10_000) / 10_000,
+  y: Math.round(b.y * 10_000) / 10_000,
+  width: Math.round(b.width * 10_000) / 10_000,
+  height: Math.round(b.height * 10_000) / 10_000
+})
+
 export const toOriginalFor = (prepared: PreparedDocument) => (page: number, box: BBox) => {
   const p = prepared.pages.find((x) => x.page === page)
   return p ? mapBoxToOriginal(p.transform, box) : box
@@ -103,6 +111,10 @@ interface DocOutcome {
   readonly costUsd: number
   readonly latencyMs: number
   readonly error: string | null
+  /** Extracted values and their located boxes (original page coordinates), for error analysis. */
+  readonly values?: WarrantyClaim | null
+  readonly boxes?: Record<string, { page: number; box: BBox } | null>
+  readonly rules?: ReadonlyArray<{ rule: string; status: string }>
 }
 
 export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke", maxCostUsd: number) =>
@@ -207,7 +219,22 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
             decision.outcome !== "auto_approve" &&
             decision.outcome === t.expectedDecision
         }
-        return { predictedType, decision: decision.outcome, cost: spent, latency }
+        const toOriginal = toOriginalFor(prepared)
+        const boxes = Object.fromEntries(
+          Object.entries(sources).map(([path, src]) => [
+            path,
+            src === null ? null : { page: src.page, box: roundBox(toOriginal(src.page, src.box)) }
+          ])
+        )
+        return {
+          predictedType,
+          decision: decision.outcome,
+          cost: spent,
+          latency,
+          values,
+          boxes,
+          rules: rules.map((r) => ({ rule: r.rule, status: r.status }))
+        }
       }).pipe(
         Effect.catch((e: { readonly _tag: string; readonly message?: string }) => {
           // A failed claim document counts as missed fields and rules.
@@ -233,7 +260,8 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         actualDecision: result.decision,
         costUsd: result.cost,
         latencyMs: result.latency,
-        error: "error" in result ? (result.error as string) : null
+        error: "error" in result ? (result.error as string) : null,
+        ...("values" in result ? { values: result.values, boxes: result.boxes, rules: result.rules } : {})
       })
       yield* Console.log(
         `${t.id.padEnd(28)} ${t.documentType.padEnd(16)} → ${result.predictedType.padEnd(16)} expected ${expectedDecision.padEnd(15)} got ${result.decision.padEnd(15)} $${result.cost.toFixed(4)}${"error" in result ? `  ${result.error}` : ""}`

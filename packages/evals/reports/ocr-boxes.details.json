@@ -1,0 +1,7630 @@
+{
+  "runAt": "2026-12-08T09:08:56.125Z",
+  "documents": {
+    "doc-001": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.215,
+            "width": 0.2371,
+            "height": 0.009
+          },
+          "iou": 0.9075,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.215,
+            "width": 0.2371,
+            "height": 0.009
+          },
+          "iou": 0.9075,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8787,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.2527,
+            "width": 0.2626,
+            "height": 0.0115
+          },
+          "iou": 0.9186,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8683,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2527,
+            "width": 0.0732,
+            "height": 0.009
+          },
+          "iou": 0.8871,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.3266,
+            "width": 0.2444,
+            "height": 0.0115
+          },
+          "iou": 0.9161,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1434,
+            "height": 0.0086
+          },
+          "iou": 0.8522,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0617,
+            "height": 0.0107
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6963,
+            "y": 0.401,
+            "width": 0.0907,
+            "height": 0.0086
+          },
+          "iou": 0.8388,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.475,
+            "width": 0.0907,
+            "height": 0.0086
+          },
+          "iou": 0.8224,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.4754,
+            "width": 0.0272,
+            "height": 0.0081
+          },
+          "iou": 0.8307,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.5126,
+            "width": 0.6854,
+            "height": 0.0115
+          },
+          "iou": 0.9223,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6233,
+            "width": 0.0907,
+            "height": 0.0081
+          },
+          "iou": 0.8873,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6229,
+            "width": 0.095,
+            "height": 0.0086
+          },
+          "iou": 0.8542,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8645,
+            "y": 0.6233,
+            "width": 0.0563,
+            "height": 0.0098
+          },
+          "iou": 0.8557,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6618,
+            "y": 0.6973,
+            "width": 0.02,
+            "height": 0.0081
+          },
+          "iou": 0.7725,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.723,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8282,
+            "y": 0.7473,
+            "width": 0.0932,
+            "height": 0.0103
+          },
+          "iou": 0.8621,
+          "hit": true
+        }
+      }
+    },
+    "doc-002": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.215,
+            "width": 0.17,
+            "height": 0.0115
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.215,
+            "width": 0.17,
+            "height": 0.0115
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.1174,
+            "height": 0.0086
+          },
+          "iou": 0.8743,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.2527,
+            "width": 0.2783,
+            "height": 0.0115
+          },
+          "iou": 0.9168,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8683,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6963,
+            "y": 0.2527,
+            "width": 0.1258,
+            "height": 0.009
+          },
+          "iou": 0.897,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.3266,
+            "width": 0.3224,
+            "height": 0.0107
+          },
+          "iou": 0.9156,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1422,
+            "height": 0.0086
+          },
+          "iou": 0.8453,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0617,
+            "height": 0.0107
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.4006,
+            "width": 0.0907,
+            "height": 0.0107
+          },
+          "iou": 0.8965,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.4746,
+            "width": 0.0913,
+            "height": 0.0107
+          },
+          "iou": 0.8886,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.475,
+            "width": 0.0266,
+            "height": 0.0086
+          },
+          "iou": 0.7787,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.5126,
+            "width": 0.7423,
+            "height": 0.0115
+          },
+          "iou": 0.8613,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6233,
+            "width": 0.0853,
+            "height": 0.0081
+          },
+          "iou": 0.8945,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2589,
+            "y": 0.6225,
+            "width": 0.124,
+            "height": 0.009
+          },
+          "iou": 0.8185,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8639,
+            "y": 0.6233,
+            "width": 0.0575,
+            "height": 0.0098
+          },
+          "iou": 0.8741,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6745,
+            "y": 0.6973,
+            "width": 0.0073,
+            "height": 0.0068
+          },
+          "iou": 0.6143,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.723,
+            "width": 0.0684,
+            "height": 0.0098
+          },
+          "iou": 0.8912,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8088,
+            "y": 0.7478,
+            "width": 0.1119,
+            "height": 0.0081
+          },
+          "iou": 0.8849,
+          "hit": true
+        }
+      }
+    },
+    "doc-003": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.2027,
+            "height": 0.009
+          },
+          "iou": 0.9041,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.2027,
+            "height": 0.009
+          },
+          "iou": 0.9041,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8787,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.2527,
+            "width": 0.2299,
+            "height": 0.0115
+          },
+          "iou": 0.9179,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8787,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2527,
+            "width": 0.1125,
+            "height": 0.0115
+          },
+          "iou": 0.9085,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.3266,
+            "width": 0.2269,
+            "height": 0.0115
+          },
+          "iou": 0.9158,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1434,
+            "height": 0.0086
+          },
+          "iou": 0.8522,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0714,
+            "height": 0.0107
+          },
+          "iou": 0.8946,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.4006,
+            "width": 0.0901,
+            "height": 0.0107
+          },
+          "iou": 0.8905,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.4746,
+            "width": 0.0907,
+            "height": 0.0107
+          },
+          "iou": 0.8827,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.475,
+            "width": 0.0272,
+            "height": 0.0086
+          },
+          "iou": 0.764,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.5126,
+            "width": 0.7858,
+            "height": 0.0115
+          },
+          "iou": 0.9223,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6233,
+            "width": 0.1113,
+            "height": 0.0081
+          },
+          "iou": 0.895,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6229,
+            "width": 0.1918,
+            "height": 0.0107
+          },
+          "iou": 0.8417,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8433,
+            "y": 0.6233,
+            "width": 0.0774,
+            "height": 0.0098
+          },
+          "iou": 0.8697,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6788,
+            "y": 0.6973,
+            "width": 0.0067,
+            "height": 0.0068
+          },
+          "iou": 0.6435,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8427,
+            "y": 0.723,
+            "width": 0.0786,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8088,
+            "y": 0.7478,
+            "width": 0.1113,
+            "height": 0.0081
+          },
+          "iou": 0.8801,
+          "hit": true
+        }
+      }
+    },
+    "doc-004": {
+      "method": "tesseract",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2791,
+            "y": 0.0797,
+            "width": 0.1647,
+            "height": 0.0284
+          },
+          "iou": 0.9322,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2084,
+            "y": 0.2166,
+            "width": 0.163,
+            "height": 0.0175
+          },
+          "iou": 0.9552,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2084,
+            "y": 0.2166,
+            "width": 0.163,
+            "height": 0.0175
+          },
+          "iou": 0.9552,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.7008,
+            "y": 0.2456,
+            "width": 0.0955,
+            "height": 0.0136
+          },
+          "iou": 0.9591,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2011,
+            "y": 0.2466,
+            "width": 0.1816,
+            "height": 0.0235
+          },
+          "iou": 0.8883,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.5336,
+            "y": 0.2677,
+            "width": 0.0816,
+            "height": 0.0124
+          },
+          "iou": 0.9251,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2777,
+            "width": 0.0755,
+            "height": 0.012
+          },
+          "iou": 0.956,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1954,
+            "y": 0.3116,
+            "width": 0.2137,
+            "height": 0.0209
+          },
+          "iou": 0.9288,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1843,
+            "y": 0.3731,
+            "width": 0.1208,
+            "height": 0.0209
+          },
+          "iou": 0.6821,
+          "hit": true
+        },
+        "model": {
+          "page": null,
+          "box": null,
+          "iou": 0,
+          "hit": false
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6868,
+            "y": 0.4041,
+            "width": 0.0744,
+            "height": 0.0124
+          },
+          "iou": 0.8905,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1781,
+            "y": 0.4381,
+            "width": 0.0762,
+            "height": 0.0188
+          },
+          "iou": 0.6413,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.5143,
+            "y": 0.4589,
+            "width": 0.0237,
+            "height": 0.0094
+          },
+          "iou": 0.8293,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.173,
+            "y": 0.4731,
+            "width": 0.6099,
+            "height": 0.0457
+          },
+          "iou": 0.9886,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1597,
+            "y": 0.5695,
+            "width": 0.078,
+            "height": 0.018
+          },
+          "iou": 0.6817,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3086,
+            "y": 0.5781,
+            "width": 0.0936,
+            "height": 0.0189
+          },
+          "iou": 0.8644,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.7984,
+            "y": 0.6074,
+            "width": 0.0564,
+            "height": 0.0122
+          },
+          "iou": 0.8589,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6475,
+            "y": 0.6663,
+            "width": 0.0044,
+            "height": 0.0074
+          },
+          "iou": 0.4716,
+          "hit": false
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.7914,
+            "y": 0.6982,
+            "width": 0.0576,
+            "height": 0.0123
+          },
+          "iou": 0.9237,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.7685,
+            "y": 0.72,
+            "width": 0.0781,
+            "height": 0.0135
+          },
+          "iou": 0.8918,
+          "hit": true
+        }
+      }
+    },
+    "doc-005": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.1791,
+            "height": 0.009
+          },
+          "iou": 0.9042,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.1791,
+            "height": 0.009
+          },
+          "iou": 0.9042,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8698,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.2527,
+            "width": 0.2595,
+            "height": 0.0115
+          },
+          "iou": 0.9167,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8787,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6963,
+            "y": 0.2535,
+            "width": 0.0605,
+            "height": 0.0081
+          },
+          "iou": 0.8755,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.3266,
+            "width": 0.2722,
+            "height": 0.0115
+          },
+          "iou": 0.9175,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1422,
+            "height": 0.0086
+          },
+          "iou": 0.8453,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0617,
+            "height": 0.0107
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.401,
+            "width": 0.0907,
+            "height": 0.0086
+          },
+          "iou": 0.8388,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.475,
+            "width": 0.0907,
+            "height": 0.0086
+          },
+          "iou": 0.8224,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.475,
+            "width": 0.0272,
+            "height": 0.0086
+          },
+          "iou": 0.7954,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.5126,
+            "width": 0.7949,
+            "height": 0.0115
+          },
+          "iou": 0.9227,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6233,
+            "width": 0.1004,
+            "height": 0.0081
+          },
+          "iou": 0.8971,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6229,
+            "width": 0.1525,
+            "height": 0.0107
+          },
+          "iou": 0.8501,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.6233,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8675,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6751,
+            "y": 0.6969,
+            "width": 0.0067,
+            "height": 0.0073
+          },
+          "iou": 0.6225,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.723,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8282,
+            "y": 0.7473,
+            "width": 0.0926,
+            "height": 0.0103
+          },
+          "iou": 0.8679,
+          "hit": true
+        }
+      }
+    },
+    "doc-006": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.2133,
+            "width": 0.1948,
+            "height": 0.0107
+          },
+          "iou": 0.8441,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.2133,
+            "width": 0.1948,
+            "height": 0.0107
+          },
+          "iou": 0.8441,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8698,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.2527,
+            "width": 0.2238,
+            "height": 0.0115
+          },
+          "iou": 0.9136,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8787,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.2527,
+            "width": 0.1252,
+            "height": 0.009
+          },
+          "iou": 0.9016,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.3266,
+            "width": 0.4368,
+            "height": 0.0115
+          },
+          "iou": 0.9221,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1434,
+            "height": 0.0086
+          },
+          "iou": 0.8522,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0617,
+            "height": 0.0107
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6963,
+            "y": 0.4006,
+            "width": 0.0913,
+            "height": 0.0107
+          },
+          "iou": 0.9024,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.5126,
+            "width": 0.0913,
+            "height": 0.0107
+          },
+          "iou": 0.9043,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.513,
+            "width": 0.0272,
+            "height": 0.0086
+          },
+          "iou": 0.8434,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.5498,
+            "width": 0.7919,
+            "height": 0.0278
+          },
+          "iou": 0.9371,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6605,
+            "width": 0.1053,
+            "height": 0.0081
+          },
+          "iou": 0.8629,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6597,
+            "width": 0.2184,
+            "height": 0.009
+          },
+          "iou": 0.8271,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.6605,
+            "width": 0.0672,
+            "height": 0.0098
+          },
+          "iou": 0.8641,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6751,
+            "y": 0.7345,
+            "width": 0.0067,
+            "height": 0.0073
+          },
+          "iou": 0.6274,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.7602,
+            "width": 0.0684,
+            "height": 0.0098
+          },
+          "iou": 0.8912,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8088,
+            "y": 0.7854,
+            "width": 0.1125,
+            "height": 0.0081
+          },
+          "iou": 0.8948,
+          "hit": true
+        }
+      }
+    },
+    "doc-007": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.2138,
+            "width": 0.1754,
+            "height": 0.0137
+          },
+          "iou": 0.9158,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.2138,
+            "width": 0.1754,
+            "height": 0.0137
+          },
+          "iou": 0.9158,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6957,
+            "y": 0.2138,
+            "width": 0.1234,
+            "height": 0.0103
+          },
+          "iou": 0.8979,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.2505,
+            "width": 0.2674,
+            "height": 0.0145
+          },
+          "iou": 0.9065,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2514,
+            "width": 0.1101,
+            "height": 0.0103
+          },
+          "iou": 0.7999,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.2505,
+            "width": 0.1071,
+            "height": 0.0111
+          },
+          "iou": 0.8701,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.0774,
+            "y": 0.3245,
+            "width": 0.3593,
+            "height": 0.0145
+          },
+          "iou": 0.8763,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.4002,
+            "width": 0.1567,
+            "height": 0.0103
+          },
+          "iou": 0.8537,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.4002,
+            "width": 0.0895,
+            "height": 0.0115
+          },
+          "iou": 0.876,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6969,
+            "y": 0.3993,
+            "width": 0.0938,
+            "height": 0.012
+          },
+          "iou": 0.866,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.4733,
+            "width": 0.0944,
+            "height": 0.012
+          },
+          "iou": 0.8716,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.4741,
+            "width": 0.0315,
+            "height": 0.0103
+          },
+          "iou": 0.8622,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.078,
+            "y": 0.5113,
+            "width": 0.8149,
+            "height": 0.0316
+          },
+          "iou": 0.9701,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6216,
+            "width": 0.1143,
+            "height": 0.0098
+          },
+          "iou": 0.8976,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6208,
+            "width": 0.2015,
+            "height": 0.0107
+          },
+          "iou": 0.9189,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8578,
+            "y": 0.6216,
+            "width": 0.0635,
+            "height": 0.0098
+          },
+          "iou": 0.875,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.677,
+            "y": 0.6977,
+            "width": 0.0079,
+            "height": 0.0081
+          },
+          "iou": 0.6467,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8596,
+            "y": 0.7221,
+            "width": 0.0617,
+            "height": 0.0103
+          },
+          "iou": 0.7749,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8119,
+            "y": 0.7478,
+            "width": 0.1119,
+            "height": 0.0098
+          },
+          "iou": 0.8552,
+          "hit": true
+        }
+      }
+    },
+    "doc-008": {
+      "method": "tesseract",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.0875,
+            "y": 0.6502,
+            "width": 0.0234,
+            "height": 0.1766
+          },
+          "iou": 0.9146,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2368,
+            "y": 0.7315,
+            "width": 0.0171,
+            "height": 0.1516
+          },
+          "iou": 0.6685,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2368,
+            "y": 0.7315,
+            "width": 0.0171,
+            "height": 0.1516
+          },
+          "iou": 0.6685,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2292,
+            "y": 0.2464,
+            "width": 0.01,
+            "height": 0.103
+          },
+          "iou": 0.9234,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2691,
+            "y": 0.662,
+            "width": 0.018,
+            "height": 0.2181
+          },
+          "iou": 0.855,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.2666,
+            "y": 0.4386,
+            "width": 0.0097,
+            "height": 0.0867
+          },
+          "iou": 0.9148,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2636,
+            "y": 0.2856,
+            "width": 0.0092,
+            "height": 0.0625
+          },
+          "iou": 0.9018,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.3372,
+            "y": 0.673,
+            "width": 0.0146,
+            "height": 0.2059
+          },
+          "iou": 0.9504,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4035,
+            "y": 0.7521,
+            "width": 0.0175,
+            "height": 0.1275
+          },
+          "iou": 0.5845,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.398,
+            "y": 0.4656,
+            "width": 0.0162,
+            "height": 0.0574
+          },
+          "iou": 0.6339,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.3963,
+            "y": 0.2633,
+            "width": 0.0095,
+            "height": 0.0795
+          },
+          "iou": 0.8541,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.4736,
+            "y": 0.7958,
+            "width": 0.01,
+            "height": 0.0801
+          },
+          "iou": 0.8669,
+          "hit": true
+        },
+        "errorCode": {
+          "page": null,
+          "box": null,
+          "iou": 0,
+          "hit": false
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.4988,
+            "y": 0.3122,
+            "width": 0.022,
+            "height": 0.5631
+          },
+          "iou": 0.9855,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6073,
+            "y": 0.8065,
+            "width": 0.0155,
+            "height": 0.0664
+          },
+          "iou": 0.6063,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.6045,
+            "y": 0.5462,
+            "width": 0.0113,
+            "height": 0.1695
+          },
+          "iou": 0.911,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.5966,
+            "y": 0.1364,
+            "width": 0.01,
+            "height": 0.0595
+          },
+          "iou": 0.8153,
+          "hit": true
+        },
+        "labourHours": {
+          "page": null,
+          "box": null,
+          "iou": 0,
+          "hit": false
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.6887,
+            "y": 0.1312,
+            "width": 0.0109,
+            "height": 0.0602
+          },
+          "iou": 0.9386,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.7122,
+            "y": 0.1304,
+            "width": 0.0109,
+            "height": 0.0825
+          },
+          "iou": 0.8606,
+          "hit": true
+        }
+      }
+    },
+    "doc-009": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1452,
+            "y": 0.047,
+            "width": 0.2057,
+            "height": 0.0227
+          },
+          "iou": 0.9188,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.2142,
+            "height": 0.009
+          },
+          "iou": 0.9053,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.215,
+            "width": 0.2142,
+            "height": 0.009
+          },
+          "iou": 0.9053,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2155,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8698,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.2527,
+            "width": 0.2226,
+            "height": 0.0115
+          },
+          "iou": 0.9189,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.2531,
+            "width": 0.0992,
+            "height": 0.0086
+          },
+          "iou": 0.8735,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.6975,
+            "y": 0.2535,
+            "width": 0.1162,
+            "height": 0.0081
+          },
+          "iou": 0.8942,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.3266,
+            "width": 0.2468,
+            "height": 0.0115
+          },
+          "iou": 0.9159,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.401,
+            "width": 0.1446,
+            "height": 0.0086
+          },
+          "iou": 0.845,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.401,
+            "width": 0.0617,
+            "height": 0.0107
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6963,
+            "y": 0.401,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.8334,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.475,
+            "width": 0.0907,
+            "height": 0.0086
+          },
+          "iou": 0.8224,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.4912,
+            "y": 0.475,
+            "width": 0.0272,
+            "height": 0.0086
+          },
+          "iou": 0.7954,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0792,
+            "y": 0.5126,
+            "width": 0.7949,
+            "height": 0.0115
+          },
+          "iou": 0.9227,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.0786,
+            "y": 0.6238,
+            "width": 0.092,
+            "height": 0.0077
+          },
+          "iou": 0.8404,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2595,
+            "y": 0.6229,
+            "width": 0.1107,
+            "height": 0.0107
+          },
+          "iou": 0.8368,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.6233,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8675,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6618,
+            "y": 0.6973,
+            "width": 0.02,
+            "height": 0.0081
+          },
+          "iou": 0.7725,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.723,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8282,
+            "y": 0.7473,
+            "width": 0.0926,
+            "height": 0.0103
+          },
+          "iou": 0.8565,
+          "hit": true
+        }
+      }
+    },
+    "doc-010": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1416,
+            "y": 0.1821,
+            "width": 0.1821,
+            "height": 0.009
+          },
+          "iou": 0.9007,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1416,
+            "y": 0.1821,
+            "width": 0.1821,
+            "height": 0.009
+          },
+          "iou": 0.9007,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.64,
+            "y": 0.1826,
+            "width": 0.1186,
+            "height": 0.0086
+          },
+          "iou": 0.9004,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2232,
+            "y": 0.2082,
+            "width": 0.1028,
+            "height": 0.009
+          },
+          "iou": 0.9009,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6576,
+            "y": 0.2086,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.9201,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1343,
+            "y": 0.2339,
+            "width": 0.2142,
+            "height": 0.0115
+          },
+          "iou": 0.9201,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.144,
+            "y": 0.3121,
+            "width": 0.2438,
+            "height": 0.0111
+          },
+          "iou": 0.8845,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1391,
+            "y": 0.3664,
+            "width": 0.0992,
+            "height": 0.0086
+          },
+          "iou": 0.8908,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6038,
+            "y": 0.3664,
+            "width": 0.1506,
+            "height": 0.0086
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2069,
+            "y": 0.3916,
+            "width": 0.092,
+            "height": 0.0107
+          },
+          "iou": 0.9087,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.199,
+            "y": 0.4451,
+            "width": 0.0907,
+            "height": 0.0107
+          },
+          "iou": 0.8983,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.6086,
+            "y": 0.4455,
+            "width": 0.026,
+            "height": 0.0086
+          },
+          "iou": 0.8465,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0835,
+            "y": 0.4904,
+            "width": 0.7931,
+            "height": 0.0133
+          },
+          "iou": 0.8733,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1192,
+            "y": 0.5913,
+            "width": 0.0659,
+            "height": 0.0081
+          },
+          "iou": 0.873,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3103,
+            "y": 0.5887,
+            "width": 0.1567,
+            "height": 0.0133
+          },
+          "iou": 0.864,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8603,
+            "y": 0.5913,
+            "width": 0.0581,
+            "height": 0.0098
+          },
+          "iou": 0.8746,
+          "hit": true
+        },
+        "parts.1.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1192,
+            "y": 0.6169,
+            "width": 0.0792,
+            "height": 0.0081
+          },
+          "iou": 0.8822,
+          "hit": true
+        },
+        "parts.1.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3097,
+            "y": 0.6174,
+            "width": 0.0732,
+            "height": 0.0103
+          },
+          "iou": 0.858,
+          "hit": true
+        },
+        "parts.1.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8512,
+            "y": 0.6169,
+            "width": 0.0672,
+            "height": 0.0098
+          },
+          "iou": 0.8754,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.882,
+            "y": 0.6734,
+            "width": 0.023,
+            "height": 0.0094
+          },
+          "iou": 0.8026,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8058,
+            "y": 0.6969,
+            "width": 0.1119,
+            "height": 0.0081
+          },
+          "iou": 0.8287,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8506,
+            "y": 0.7212,
+            "width": 0.0684,
+            "height": 0.0098
+          },
+          "iou": 0.8912,
+          "hit": true
+        }
+      }
+    },
+    "doc-011": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1307,
+            "y": 0.1821,
+            "width": 0.2111,
+            "height": 0.0115
+          },
+          "iou": 0.9125,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1307,
+            "y": 0.1821,
+            "width": 0.2111,
+            "height": 0.0115
+          },
+          "iou": 0.9125,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.677,
+            "y": 0.1826,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.8959,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.193,
+            "y": 0.2082,
+            "width": 0.1041,
+            "height": 0.009
+          },
+          "iou": 0.9007,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6473,
+            "y": 0.2086,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.9314,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1343,
+            "y": 0.2339,
+            "width": 0.2257,
+            "height": 0.0115
+          },
+          "iou": 0.921,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1301,
+            "y": 0.3125,
+            "width": 0.1984,
+            "height": 0.0115
+          },
+          "iou": 0.8968,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1313,
+            "y": 0.3664,
+            "width": 0.1331,
+            "height": 0.0086
+          },
+          "iou": 0.8962,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6189,
+            "y": 0.3664,
+            "width": 0.1452,
+            "height": 0.0086
+          },
+          "iou": 0.9023,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1966,
+            "y": 0.392,
+            "width": 0.092,
+            "height": 0.0086
+          },
+          "iou": 0.8498,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1821,
+            "y": 0.4455,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.9232,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.5935,
+            "y": 0.4459,
+            "width": 0.026,
+            "height": 0.0081
+          },
+          "iou": 0.8184,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0823,
+            "y": 0.4921,
+            "width": 0.5221,
+            "height": 0.0115
+          },
+          "iou": 0.8526,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1192,
+            "y": 0.5913,
+            "width": 0.0792,
+            "height": 0.0081
+          },
+          "iou": 0.8717,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3103,
+            "y": 0.5909,
+            "width": 0.0581,
+            "height": 0.0107
+          },
+          "iou": 0.8231,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8512,
+            "y": 0.5913,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.859,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.882,
+            "y": 0.6734,
+            "width": 0.023,
+            "height": 0.0094
+          },
+          "iou": 0.8026,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8246,
+            "y": 0.6965,
+            "width": 0.0932,
+            "height": 0.0103
+          },
+          "iou": 0.8736,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8506,
+            "y": 0.7212,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        }
+      }
+    },
+    "doc-012": {
+      "method": "tesseract",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.167,
+            "y": 0.1009,
+            "width": 0.239,
+            "height": 0.0319
+          },
+          "iou": 0.8668,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1665,
+            "y": 0.2124,
+            "width": 0.1745,
+            "height": 0.0227
+          },
+          "iou": 0.7141,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1665,
+            "y": 0.2124,
+            "width": 0.1745,
+            "height": 0.0227
+          },
+          "iou": 0.7141,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.5942,
+            "y": 0.1952,
+            "width": 0.0973,
+            "height": 0.0129
+          },
+          "iou": 0.9429,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2061,
+            "y": 0.239,
+            "width": 0.0932,
+            "height": 0.014
+          },
+          "iou": 0.8953,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.566,
+            "y": 0.2197,
+            "width": 0.0828,
+            "height": 0.0122
+          },
+          "iou": 0.9706,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1596,
+            "y": 0.257,
+            "width": 0.1875,
+            "height": 0.0212
+          },
+          "iou": 0.9705,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1742,
+            "y": 0.3251,
+            "width": 0.187,
+            "height": 0.0216
+          },
+          "iou": 0.8914,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1675,
+            "y": 0.3767,
+            "width": 0.0816,
+            "height": 0.0117
+          },
+          "iou": 0.8896,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.5685,
+            "y": 0.3534,
+            "width": 0.1238,
+            "height": 0.0138
+          },
+          "iou": 0.9092,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.222,
+            "y": 0.3969,
+            "width": 0.075,
+            "height": 0.0123
+          },
+          "iou": 0.8345,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2009,
+            "y": 0.4445,
+            "width": 0.0768,
+            "height": 0.0124
+          },
+          "iou": 0.8684,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.5567,
+            "y": 0.4284,
+            "width": 0.0231,
+            "height": 0.0094
+          },
+          "iou": 0.8838,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1328,
+            "y": 0.4738,
+            "width": 0.3907,
+            "height": 0.0295
+          },
+          "iou": 0.9417,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1679,
+            "y": 0.577,
+            "width": 0.0664,
+            "height": 0.0106
+          },
+          "iou": 0.8929,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3272,
+            "y": 0.5661,
+            "width": 0.1371,
+            "height": 0.0153
+          },
+          "iou": 0.8267,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.7825,
+            "y": 0.5461,
+            "width": 0.055,
+            "height": 0.01
+          },
+          "iou": 0.88,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.8266,
+            "y": 0.6211,
+            "width": 0.01,
+            "height": 0.0079
+          },
+          "iou": 0.8542,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.752,
+            "y": 0.6425,
+            "width": 0.0966,
+            "height": 0.0125
+          },
+          "iou": 0.9254,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.7823,
+            "y": 0.6644,
+            "width": 0.0696,
+            "height": 0.012
+          },
+          "iou": 0.8808,
+          "hit": true
+        }
+      }
+    },
+    "doc-013": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1404,
+            "y": 0.1821,
+            "width": 0.1954,
+            "height": 0.0115
+          },
+          "iou": 0.9144,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1404,
+            "y": 0.1821,
+            "width": 0.1954,
+            "height": 0.0115
+          },
+          "iou": 0.9144,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.64,
+            "y": 0.1826,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.222,
+            "y": 0.2082,
+            "width": 0.1065,
+            "height": 0.009
+          },
+          "iou": 0.9003,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6576,
+            "y": 0.2086,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.9201,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1331,
+            "y": 0.2339,
+            "width": 0.2002,
+            "height": 0.0115
+          },
+          "iou": 0.9195,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.144,
+            "y": 0.3125,
+            "width": 0.2777,
+            "height": 0.0115
+          },
+          "iou": 0.8988,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1391,
+            "y": 0.3664,
+            "width": 0.0992,
+            "height": 0.0086
+          },
+          "iou": 0.9017,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6038,
+            "y": 0.3664,
+            "width": 0.1458,
+            "height": 0.0086
+          },
+          "iou": 0.906,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2075,
+            "y": 0.392,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.8337,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1984,
+            "y": 0.4455,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.9232,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.6086,
+            "y": 0.4455,
+            "width": 0.026,
+            "height": 0.0086
+          },
+          "iou": 0.8846,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0823,
+            "y": 0.4921,
+            "width": 0.5802,
+            "height": 0.0115
+          },
+          "iou": 0.8531,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1192,
+            "y": 0.5917,
+            "width": 0.0829,
+            "height": 0.0077
+          },
+          "iou": 0.8355,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3103,
+            "y": 0.5909,
+            "width": 0.0792,
+            "height": 0.0107
+          },
+          "iou": 0.8423,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8512,
+            "y": 0.5913,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.859,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.8978,
+            "y": 0.6729,
+            "width": 0.0073,
+            "height": 0.0081
+          },
+          "iou": 0.6031,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8246,
+            "y": 0.6965,
+            "width": 0.0938,
+            "height": 0.0103
+          },
+          "iou": 0.8677,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8506,
+            "y": 0.7212,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8833,
+          "hit": true
+        }
+      }
+    },
+    "doc-014": {
+      "method": "tesseract",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2428,
+            "y": 0.0809,
+            "width": 0.2486,
+            "height": 0.0338
+          },
+          "iou": 0.781,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.228,
+            "y": 0.1938,
+            "width": 0.1444,
+            "height": 0.0151
+          },
+          "iou": 0.9398,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.228,
+            "y": 0.1938,
+            "width": 0.1444,
+            "height": 0.0151
+          },
+          "iou": 0.9398,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.646,
+            "y": 0.2087,
+            "width": 0.1002,
+            "height": 0.0114
+          },
+          "iou": 0.93,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2949,
+            "y": 0.2187,
+            "width": 0.1068,
+            "height": 0.0121
+          },
+          "iou": 0.9395,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6597,
+            "y": 0.2318,
+            "width": 0.0851,
+            "height": 0.0109
+          },
+          "iou": 0.9531,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2197,
+            "y": 0.2383,
+            "width": 0.235,
+            "height": 0.0183
+          },
+          "iou": 0.946,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.222,
+            "y": 0.307,
+            "width": 0.2253,
+            "height": 0.0171
+          },
+          "iou": 0.8972,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2148,
+            "y": 0.3537,
+            "width": 0.1141,
+            "height": 0.0119
+          },
+          "iou": 0.8767,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6085,
+            "y": 0.3678,
+            "width": 0.1249,
+            "height": 0.0123
+          },
+          "iou": 0.9208,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2712,
+            "y": 0.3791,
+            "width": 0.0785,
+            "height": 0.012
+          },
+          "iou": 0.9012,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2603,
+            "y": 0.4257,
+            "width": 0.0791,
+            "height": 0.012
+          },
+          "iou": 0.9008,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.6094,
+            "y": 0.4378,
+            "width": 0.0235,
+            "height": 0.0092
+          },
+          "iou": 0.8456,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1578,
+            "y": 0.4625,
+            "width": 0.6808,
+            "height": 0.0364
+          },
+          "iou": 0.9676,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1824,
+            "y": 0.555,
+            "width": 0.0579,
+            "height": 0.0095
+          },
+          "iou": 0.9075,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3471,
+            "y": 0.5603,
+            "width": 0.1359,
+            "height": 0.0149
+          },
+          "iou": 0.7893,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8213,
+            "y": 0.5772,
+            "width": 0.0495,
+            "height": 0.0105
+          },
+          "iou": 0.817,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.8503,
+            "y": 0.6535,
+            "width": 0.0099,
+            "height": 0.0083
+          },
+          "iou": 0.8078,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.7704,
+            "y": 0.6728,
+            "width": 0.0983,
+            "height": 0.0113
+          },
+          "iou": 0.9332,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8081,
+            "y": 0.6963,
+            "width": 0.0604,
+            "height": 0.0114
+          },
+          "iou": 0.904,
+          "hit": true
+        }
+      }
+    },
+    "doc-015": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1301,
+            "y": 0.1821,
+            "width": 0.2371,
+            "height": 0.009
+          },
+          "iou": 0.9075,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1301,
+            "y": 0.1821,
+            "width": 0.2371,
+            "height": 0.009
+          },
+          "iou": 0.9075,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.677,
+            "y": 0.1826,
+            "width": 0.118,
+            "height": 0.0086
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.193,
+            "y": 0.2082,
+            "width": 0.0738,
+            "height": 0.009
+          },
+          "iou": 0.8944,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6473,
+            "y": 0.2086,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.9201,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1343,
+            "y": 0.2339,
+            "width": 0.2632,
+            "height": 0.0115
+          },
+          "iou": 0.9207,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1301,
+            "y": 0.3125,
+            "width": 0.2886,
+            "height": 0.0115
+          },
+          "iou": 0.9015,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1313,
+            "y": 0.3664,
+            "width": 0.1331,
+            "height": 0.0086
+          },
+          "iou": 0.8962,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6189,
+            "y": 0.3664,
+            "width": 0.1458,
+            "height": 0.0086
+          },
+          "iou": 0.906,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1972,
+            "y": 0.392,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.8445,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1821,
+            "y": 0.4455,
+            "width": 0.0913,
+            "height": 0.0086
+          },
+          "iou": 0.9232,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.5935,
+            "y": 0.4459,
+            "width": 0.026,
+            "height": 0.0081
+          },
+          "iou": 0.8184,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0823,
+            "y": 0.4921,
+            "width": 0.5221,
+            "height": 0.0115
+          },
+          "iou": 0.8526,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1192,
+            "y": 0.1501,
+            "width": 0.0895,
+            "height": 0.0081
+          },
+          "iou": 0.8874,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3097,
+            "y": 0.1496,
+            "width": 0.2051,
+            "height": 0.0086
+          },
+          "iou": 0.8607,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8512,
+            "y": 0.1501,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8675,
+          "hit": true
+        },
+        "parts.1.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1192,
+            "y": 0.1753,
+            "width": 0.0792,
+            "height": 0.0081
+          },
+          "iou": 0.8517,
+          "hit": true
+        },
+        "parts.1.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3103,
+            "y": 0.1749,
+            "width": 0.0581,
+            "height": 0.0107
+          },
+          "iou": 0.8231,
+          "hit": true
+        },
+        "parts.1.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8512,
+            "y": 0.1753,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8429,
+          "hit": true
+        },
+        "parts.2.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1192,
+            "y": 0.2009,
+            "width": 0.0684,
+            "height": 0.0081
+          },
+          "iou": 0.8833,
+          "hit": true
+        },
+        "parts.2.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3103,
+            "y": 0.2005,
+            "width": 0.1162,
+            "height": 0.0107
+          },
+          "iou": 0.8497,
+          "hit": true
+        },
+        "parts.2.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8512,
+            "y": 0.2009,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8675,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 2,
+          "box": {
+            "x": 0.8978,
+            "y": 0.2835,
+            "width": 0.0073,
+            "height": 0.0077
+          },
+          "iou": 0.7109,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.8246,
+            "y": 0.3057,
+            "width": 0.0926,
+            "height": 0.0103
+          },
+          "iou": 0.8679,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 2,
+          "box": {
+            "x": 0.8355,
+            "y": 0.3301,
+            "width": 0.0829,
+            "height": 0.0098
+          },
+          "iou": 0.8555,
+          "hit": true
+        }
+      }
+    },
+    "doc-016": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.141,
+            "y": 0.1774,
+            "width": 0.2263,
+            "height": 0.0137
+          },
+          "iou": 0.9525,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.141,
+            "y": 0.1774,
+            "width": 0.2263,
+            "height": 0.0137
+          },
+          "iou": 0.9525,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6382,
+            "y": 0.1808,
+            "width": 0.1301,
+            "height": 0.0103
+          },
+          "iou": 0.8518,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2226,
+            "y": 0.2061,
+            "width": 0.1404,
+            "height": 0.0111
+          },
+          "iou": 0.9548,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6576,
+            "y": 0.2069,
+            "width": 0.1186,
+            "height": 0.0103
+          },
+          "iou": 0.8687,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1337,
+            "y": 0.2317,
+            "width": 0.2438,
+            "height": 0.0145
+          },
+          "iou": 0.9291,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1422,
+            "y": 0.3104,
+            "width": 0.3466,
+            "height": 0.0145
+          },
+          "iou": 0.8927,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1391,
+            "y": 0.3647,
+            "width": 0.1246,
+            "height": 0.0098
+          },
+          "iou": 0.8778,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6038,
+            "y": 0.3647,
+            "width": 0.1773,
+            "height": 0.0103
+          },
+          "iou": 0.8506,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2075,
+            "y": 0.3895,
+            "width": 0.0974,
+            "height": 0.012
+          },
+          "iou": 0.888,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.199,
+            "y": 0.4429,
+            "width": 0.0944,
+            "height": 0.012
+          },
+          "iou": 0.8604,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.608,
+            "y": 0.4438,
+            "width": 0.0309,
+            "height": 0.0103
+          },
+          "iou": 0.8688,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0829,
+            "y": 0.4891,
+            "width": 0.7629,
+            "height": 0.0154
+          },
+          "iou": 0.9068,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1198,
+            "y": 0.5896,
+            "width": 0.0817,
+            "height": 0.0094
+          },
+          "iou": 0.8512,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3109,
+            "y": 0.5887,
+            "width": 0.2081,
+            "height": 0.0107
+          },
+          "iou": 0.9129,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.5896,
+            "width": 0.0665,
+            "height": 0.012
+          },
+          "iou": 0.8816,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.8881,
+            "y": 0.6721,
+            "width": 0.0194,
+            "height": 0.012
+          },
+          "iou": 0.7967,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.7992,
+            "y": 0.6982,
+            "width": 0.118,
+            "height": 0.0098
+          },
+          "iou": 0.8888,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8463,
+            "y": 0.7238,
+            "width": 0.0738,
+            "height": 0.0124
+          },
+          "iou": 0.8042,
+          "hit": true
+        }
+      }
+    },
+    "doc-017": {
+      "method": "pdf_text",
+      "fields": {
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.0496,
+            "width": 0.2976,
+            "height": 0.0244
+          },
+          "iou": 0.8328,
+          "hit": true
+        },
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1518,
+            "y": 0.1826,
+            "width": 0.1476,
+            "height": 0.0111
+          },
+          "iou": 0.9136,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1518,
+            "y": 0.1826,
+            "width": 0.1476,
+            "height": 0.0111
+          },
+          "iou": 0.9136,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.6703,
+            "y": 0.1826,
+            "width": 0.1186,
+            "height": 0.0086
+          },
+          "iou": 0.9097,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1894,
+            "y": 0.2082,
+            "width": 0.0938,
+            "height": 0.009
+          },
+          "iou": 0.8971,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.6334,
+            "y": 0.2086,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.9201,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1295,
+            "y": 0.2339,
+            "width": 0.2444,
+            "height": 0.0115
+          },
+          "iou": 0.9208,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1434,
+            "y": 0.3125,
+            "width": 0.2704,
+            "height": 0.0115
+          },
+          "iou": 0.8546,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1313,
+            "y": 0.3664,
+            "width": 0.0992,
+            "height": 0.0086
+          },
+          "iou": 0.9017,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6213,
+            "y": 0.3664,
+            "width": 0.1428,
+            "height": 0.0086
+          },
+          "iou": 0.9027,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.196,
+            "y": 0.3916,
+            "width": 0.0913,
+            "height": 0.0107
+          },
+          "iou": 0.8907,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1682,
+            "y": 0.4451,
+            "width": 0.0913,
+            "height": 0.0107
+          },
+          "iou": 0.9043,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.5995,
+            "y": 0.4455,
+            "width": 0.0254,
+            "height": 0.0086
+          },
+          "iou": 0.8642,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.0823,
+            "y": 0.4921,
+            "width": 0.8004,
+            "height": 0.0278
+          },
+          "iou": 0.9344,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1192,
+            "y": 0.5917,
+            "width": 0.0659,
+            "height": 0.0077
+          },
+          "iou": 0.8371,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3103,
+            "y": 0.5909,
+            "width": 0.1113,
+            "height": 0.0086
+          },
+          "iou": 0.8471,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8548,
+            "y": 0.5913,
+            "width": 0.0629,
+            "height": 0.0081
+          },
+          "iou": 0.8488,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.882,
+            "y": 0.6734,
+            "width": 0.023,
+            "height": 0.0077
+          },
+          "iou": 0.7879,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8058,
+            "y": 0.6969,
+            "width": 0.1119,
+            "height": 0.0081
+          },
+          "iou": 0.8114,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.7212,
+            "width": 0.0641,
+            "height": 0.0086
+          },
+          "iou": 0.9215,
+          "hit": true
+        }
+      }
+    },
+    "doc-018": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.1633,
+            "width": 0.2027,
+            "height": 0.0086
+          },
+          "iou": 0.861,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.1633,
+            "width": 0.2027,
+            "height": 0.0086
+          },
+          "iou": 0.861,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.118,
+            "height": 0.0081
+          },
+          "iou": 0.8351,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.2163,
+            "width": 0.0932,
+            "height": 0.0077
+          },
+          "iou": 0.8403,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2486,
+            "y": 0.2416,
+            "width": 0.222,
+            "height": 0.0107
+          },
+          "iou": 0.8485,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4882,
+            "y": 0.242,
+            "width": 0.0992,
+            "height": 0.0081
+          },
+          "iou": 0.8389,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3206,
+            "width": 0.2311,
+            "height": 0.0107
+          },
+          "iou": 0.8498,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3724,
+            "width": 0.0841,
+            "height": 0.0086
+          },
+          "iou": 0.8563,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3997,
+            "width": 0.0629,
+            "height": 0.0081
+          },
+          "iou": 0.8755,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4254,
+            "width": 0.1446,
+            "height": 0.0081
+          },
+          "iou": 0.878,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4523,
+            "width": 0.0895,
+            "height": 0.0081
+          },
+          "iou": 0.8755,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5036,
+            "width": 0.0907,
+            "height": 0.0081
+          },
+          "iou": 0.809,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.531,
+            "width": 0.0181,
+            "height": 0.0077
+          },
+          "iou": 0.7775,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5549,
+            "width": 0.5015,
+            "height": 0.0111
+          },
+          "iou": 0.887,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1168,
+            "y": 0.6597,
+            "width": 0.0865,
+            "height": 0.0081
+          },
+          "iou": 0.8093,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3067,
+            "y": 0.6593,
+            "width": 0.095,
+            "height": 0.0086
+          },
+          "iou": 0.8542,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.6597,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.7998,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6292,
+            "y": 0.7379,
+            "width": 0.02,
+            "height": 0.0086
+          },
+          "iou": 0.7189,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8603,
+            "y": 0.7614,
+            "width": 0.0617,
+            "height": 0.0094
+          },
+          "iou": 0.8768,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8379,
+            "y": 0.7845,
+            "width": 0.0835,
+            "height": 0.0098
+          },
+          "iou": 0.8963,
+          "hit": true
+        }
+      }
+    },
+    "doc-019": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.1833,
+            "height": 0.0086
+          },
+          "iou": 0.8635,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.1833,
+            "height": 0.0086
+          },
+          "iou": 0.8635,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.118,
+            "height": 0.0081
+          },
+          "iou": 0.8267,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2155,
+            "width": 0.1022,
+            "height": 0.0086
+          },
+          "iou": 0.853,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2416,
+            "width": 0.2136,
+            "height": 0.0107
+          },
+          "iou": 0.8496,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4803,
+            "y": 0.242,
+            "width": 0.0992,
+            "height": 0.0081
+          },
+          "iou": 0.8289,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3206,
+            "width": 0.3769,
+            "height": 0.0103
+          },
+          "iou": 0.8205,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3724,
+            "width": 0.0841,
+            "height": 0.0086
+          },
+          "iou": 0.8563,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3997,
+            "width": 0.0629,
+            "height": 0.0081
+          },
+          "iou": 0.8755,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4254,
+            "width": 0.1446,
+            "height": 0.0081
+          },
+          "iou": 0.878,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4519,
+            "width": 0.0901,
+            "height": 0.0103
+          },
+          "iou": 0.8566,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5032,
+            "width": 0.0907,
+            "height": 0.0103
+          },
+          "iou": 0.8624,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5306,
+            "width": 0.0175,
+            "height": 0.0081
+          },
+          "iou": 0.7934,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5545,
+            "width": 0.5312,
+            "height": 0.0111
+          },
+          "iou": 0.8292,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1168,
+            "y": 0.6597,
+            "width": 0.0962,
+            "height": 0.0081
+          },
+          "iou": 0.8076,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3067,
+            "y": 0.6593,
+            "width": 0.1295,
+            "height": 0.0107
+          },
+          "iou": 0.8469,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8536,
+            "y": 0.6597,
+            "width": 0.0678,
+            "height": 0.0098
+          },
+          "iou": 0.8138,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6419,
+            "y": 0.7379,
+            "width": 0.0079,
+            "height": 0.0073
+          },
+          "iou": 0.6559,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8603,
+            "y": 0.7614,
+            "width": 0.0611,
+            "height": 0.0094
+          },
+          "iou": 0.8684,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8203,
+            "y": 0.785,
+            "width": 0.101,
+            "height": 0.0077
+          },
+          "iou": 0.8483,
+          "hit": true
+        }
+      }
+    },
+    "doc-020": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.2033,
+            "height": 0.0086
+          },
+          "iou": 0.8636,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.2033,
+            "height": 0.0086
+          },
+          "iou": 0.8636,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.118,
+            "height": 0.0081
+          },
+          "iou": 0.8351,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2155,
+            "width": 0.1125,
+            "height": 0.0111
+          },
+          "iou": 0.8749,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2416,
+            "width": 0.2299,
+            "height": 0.0107
+          },
+          "iou": 0.8499,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4967,
+            "y": 0.242,
+            "width": 0.0992,
+            "height": 0.0081
+          },
+          "iou": 0.8389,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.3206,
+            "width": 0.3146,
+            "height": 0.0107
+          },
+          "iou": 0.8492,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3724,
+            "width": 0.0774,
+            "height": 0.0086
+          },
+          "iou": 0.8511,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3997,
+            "width": 0.0617,
+            "height": 0.0098
+          },
+          "iou": 0.901,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4254,
+            "width": 0.144,
+            "height": 0.0081
+          },
+          "iou": 0.8744,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4519,
+            "width": 0.0895,
+            "height": 0.0103
+          },
+          "iou": 0.8509,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5032,
+            "width": 0.0901,
+            "height": 0.0103
+          },
+          "iou": 0.8566,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.531,
+            "width": 0.0272,
+            "height": 0.0077
+          },
+          "iou": 0.8113,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5549,
+            "width": 0.6171,
+            "height": 0.0111
+          },
+          "iou": 0.8891,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1168,
+            "y": 0.6597,
+            "width": 0.0907,
+            "height": 0.0081
+          },
+          "iou": 0.8033,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3067,
+            "y": 0.6593,
+            "width": 0.0853,
+            "height": 0.0086
+          },
+          "iou": 0.8561,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8681,
+            "y": 0.6597,
+            "width": 0.0526,
+            "height": 0.0081
+          },
+          "iou": 0.7677,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6455,
+            "y": 0.7379,
+            "width": 0.0079,
+            "height": 0.0073
+          },
+          "iou": 0.6559,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8639,
+            "y": 0.7614,
+            "width": 0.0581,
+            "height": 0.0077
+          },
+          "iou": 0.867,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8215,
+            "y": 0.785,
+            "width": 0.1004,
+            "height": 0.0077
+          },
+          "iou": 0.8435,
+          "hit": true
+        }
+      }
+    },
+    "doc-021": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1603,
+            "width": 0.2027,
+            "height": 0.0103
+          },
+          "iou": 0.8784,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1603,
+            "width": 0.2027,
+            "height": 0.0103
+          },
+          "iou": 0.8784,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2486,
+            "y": 0.1877,
+            "width": 0.1125,
+            "height": 0.0098
+          },
+          "iou": 0.9028,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2142,
+            "width": 0.0684,
+            "height": 0.0098
+          },
+          "iou": 0.8912,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2486,
+            "y": 0.2394,
+            "width": 0.2753,
+            "height": 0.0137
+          },
+          "iou": 0.8934,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.5408,
+            "y": 0.2403,
+            "width": 0.1016,
+            "height": 0.0098
+          },
+          "iou": 0.8933,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3185,
+            "width": 0.2795,
+            "height": 0.0128
+          },
+          "iou": 0.8913,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3711,
+            "width": 0.0823,
+            "height": 0.0107
+          },
+          "iou": 0.8977,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3989,
+            "width": 0.069,
+            "height": 0.0115
+          },
+          "iou": 0.8297,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4515,
+            "width": 0.0968,
+            "height": 0.0098
+          },
+          "iou": 0.8257,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5041,
+            "width": 0.0913,
+            "height": 0.0098
+          },
+          "iou": 0.8208,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.531,
+            "width": 0.0315,
+            "height": 0.0094
+          },
+          "iou": 0.7845,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2486,
+            "y": 0.5545,
+            "width": 0.6322,
+            "height": 0.0321
+          },
+          "iou": 0.9541,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1168,
+            "y": 0.6605,
+            "width": 0.0962,
+            "height": 0.0098
+          },
+          "iou": 0.8889,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3061,
+            "y": 0.6601,
+            "width": 0.0986,
+            "height": 0.0103
+          },
+          "iou": 0.8778,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8615,
+            "y": 0.6605,
+            "width": 0.0599,
+            "height": 0.012
+          },
+          "iou": 0.8518,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6467,
+            "y": 0.7388,
+            "width": 0.0036,
+            "height": 0.009
+          },
+          "iou": 0.4874,
+          "hit": false
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8633,
+            "y": 0.7644,
+            "width": 0.0587,
+            "height": 0.012
+          },
+          "iou": 0.8516,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8318,
+            "y": 0.7888,
+            "width": 0.092,
+            "height": 0.0107
+          },
+          "iou": 0.8358,
+          "hit": true
+        }
+      }
+    },
+    "doc-022": {
+      "method": "tesseract",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2542,
+            "y": 0.1761,
+            "width": 0.1622,
+            "height": 0.0108
+          },
+          "iou": 0.8902,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2542,
+            "y": 0.1761,
+            "width": 0.1622,
+            "height": 0.0108
+          },
+          "iou": 0.8902,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2549,
+            "y": 0.2018,
+            "width": 0.1127,
+            "height": 0.01
+          },
+          "iou": 0.8563,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2557,
+            "y": 0.2283,
+            "width": 0.0673,
+            "height": 0.0093
+          },
+          "iou": 0.8639,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2564,
+            "y": 0.2506,
+            "width": 0.2379,
+            "height": 0.0141
+          },
+          "iou": 0.895,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.5091,
+            "y": 0.2493,
+            "width": 0.0951,
+            "height": 0.0097
+          },
+          "iou": 0.9274,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2574,
+            "y": 0.3274,
+            "width": 0.2197,
+            "height": 0.0129
+          },
+          "iou": 0.8842,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2601,
+            "y": 0.3789,
+            "width": 0.08,
+            "height": 0.01
+          },
+          "iou": 0.9198,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2608,
+            "y": 0.4054,
+            "width": 0.0583,
+            "height": 0.0092
+          },
+          "iou": 0.9238,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2616,
+            "y": 0.4292,
+            "width": 0.1368,
+            "height": 0.0104
+          },
+          "iou": 0.896,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2617,
+            "y": 0.4557,
+            "width": 0.0867,
+            "height": 0.0096
+          },
+          "iou": 0.9373,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2632,
+            "y": 0.506,
+            "width": 0.0861,
+            "height": 0.0096
+          },
+          "iou": 0.9273,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2645,
+            "y": 0.5328,
+            "width": 0.0172,
+            "height": 0.0086
+          },
+          "iou": 0.9058,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2646,
+            "y": 0.5496,
+            "width": 0.4718,
+            "height": 0.0181
+          },
+          "iou": 0.9388,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1424,
+            "y": 0.6579,
+            "width": 0.0824,
+            "height": 0.0096
+          },
+          "iou": 0.8155,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3219,
+            "y": 0.6533,
+            "width": 0.0899,
+            "height": 0.0158
+          },
+          "iou": 0.6767,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8381,
+            "y": 0.6481,
+            "width": 0.0637,
+            "height": 0.0101
+          },
+          "iou": 0.8,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6282,
+            "y": 0.7272,
+            "width": 0.0196,
+            "height": 0.009
+          },
+          "iou": 0.7438,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8464,
+            "y": 0.746,
+            "width": 0.0595,
+            "height": 0.0101
+          },
+          "iou": 0.865,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8259,
+            "y": 0.7687,
+            "width": 0.0801,
+            "height": 0.0104
+          },
+          "iou": 0.8813,
+          "hit": true
+        }
+      }
+    },
+    "doc-023": {
+      "method": "tesseract",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2488,
+            "y": 0.2004,
+            "width": 0.1472,
+            "height": 0.0246
+          },
+          "iou": 0.9415,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2488,
+            "y": 0.2004,
+            "width": 0.1472,
+            "height": 0.0246
+          },
+          "iou": 0.9415,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2515,
+            "y": 0.2276,
+            "width": 0.0952,
+            "height": 0.0168
+          },
+          "iou": 0.9182,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2555,
+            "y": 0.2486,
+            "width": 0.1078,
+            "height": 0.0174
+          },
+          "iou": 0.8824,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2579,
+            "y": 0.2594,
+            "width": 0.227,
+            "height": 0.0315
+          },
+          "iou": 0.9552,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.496,
+            "y": 0.2514,
+            "width": 0.0874,
+            "height": 0.0162
+          },
+          "iou": 0.9164,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2672,
+            "y": 0.3239,
+            "width": 0.2564,
+            "height": 0.0319
+          },
+          "iou": 0.9206,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.273,
+            "y": 0.3798,
+            "width": 0.1189,
+            "height": 0.0216
+          },
+          "iou": 0.9076,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2764,
+            "y": 0.403,
+            "width": 0.1185,
+            "height": 0.0189
+          },
+          "iou": 0.9442,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.279,
+            "y": 0.4245,
+            "width": 0.1207,
+            "height": 0.0196
+          },
+          "iou": 0.8676,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2823,
+            "y": 0.4517,
+            "width": 0.0699,
+            "height": 0.0157
+          },
+          "iou": 0.8673,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2884,
+            "y": 0.4969,
+            "width": 0.072,
+            "height": 0.0153
+          },
+          "iou": 0.8326,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2918,
+            "y": 0.5243,
+            "width": 0.0253,
+            "height": 0.0107
+          },
+          "iou": 0.8434,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2945,
+            "y": 0.5045,
+            "width": 0.5154,
+            "height": 0.0678
+          },
+          "iou": 0.8967,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2028,
+            "y": 0.644,
+            "width": 0.0655,
+            "height": 0.0137
+          },
+          "iou": 0.8692,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3526,
+            "y": 0.6223,
+            "width": 0.1651,
+            "height": 0.0229
+          },
+          "iou": 0.9173,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.784,
+            "y": 0.5944,
+            "width": 0.0545,
+            "height": 0.0149
+          },
+          "iou": 0.8834,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6264,
+            "y": 0.6833,
+            "width": 0.0083,
+            "height": 0.0087
+          },
+          "iou": 0.7254,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": null,
+          "box": null,
+          "iou": 0,
+          "hit": false
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.7765,
+            "y": 0.7098,
+            "width": 0.0825,
+            "height": 0.0157
+          },
+          "iou": 0.9514,
+          "hit": true
+        }
+      }
+    },
+    "doc-024": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1637,
+            "width": 0.1464,
+            "height": 0.0103
+          },
+          "iou": 0.8652,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1637,
+            "width": 0.1464,
+            "height": 0.0103
+          },
+          "iou": 0.8652,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.118,
+            "height": 0.0081
+          },
+          "iou": 0.8351,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2155,
+            "width": 0.0938,
+            "height": 0.0086
+          },
+          "iou": 0.8544,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2416,
+            "width": 0.2438,
+            "height": 0.0111
+          },
+          "iou": 0.8845,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.5106,
+            "y": 0.242,
+            "width": 0.0992,
+            "height": 0.0081
+          },
+          "iou": 0.8289,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.3206,
+            "width": 0.3339,
+            "height": 0.0107
+          },
+          "iou": 0.8509,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3724,
+            "width": 0.0774,
+            "height": 0.0086
+          },
+          "iou": 0.8511,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3997,
+            "width": 0.0714,
+            "height": 0.0098
+          },
+          "iou": 0.8985,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4254,
+            "width": 0.1434,
+            "height": 0.0081
+          },
+          "iou": 0.8708,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.4519,
+            "width": 0.0901,
+            "height": 0.0103
+          },
+          "iou": 0.8566,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5032,
+            "width": 0.0907,
+            "height": 0.0103
+          },
+          "iou": 0.8624,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5306,
+            "width": 0.0272,
+            "height": 0.0081
+          },
+          "iou": 0.8207,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5549,
+            "width": 0.654,
+            "height": 0.0231
+          },
+          "iou": 0.8555,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1168,
+            "y": 0.6601,
+            "width": 0.0768,
+            "height": 0.0077
+          },
+          "iou": 0.836,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3067,
+            "y": 0.6593,
+            "width": 0.1936,
+            "height": 0.0107
+          },
+          "iou": 0.8497,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8584,
+            "y": 0.6597,
+            "width": 0.0623,
+            "height": 0.0081
+          },
+          "iou": 0.7716,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6461,
+            "y": 0.7375,
+            "width": 0.0067,
+            "height": 0.0077
+          },
+          "iou": 0.539,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8639,
+            "y": 0.7614,
+            "width": 0.0581,
+            "height": 0.0077
+          },
+          "iou": 0.867,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8215,
+            "y": 0.785,
+            "width": 0.0998,
+            "height": 0.0077
+          },
+          "iou": 0.8386,
+          "hit": true
+        }
+      }
+    },
+    "doc-025": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.2148,
+            "height": 0.0086
+          },
+          "iou": 0.8647,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1633,
+            "width": 0.2148,
+            "height": 0.0086
+          },
+          "iou": 0.8647,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.118,
+            "height": 0.0081
+          },
+          "iou": 0.8267,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2163,
+            "width": 0.1162,
+            "height": 0.0077
+          },
+          "iou": 0.8471,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2416,
+            "width": 0.222,
+            "height": 0.0107
+          },
+          "iou": 0.8485,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4894,
+            "y": 0.242,
+            "width": 0.0986,
+            "height": 0.0081
+          },
+          "iou": 0.8339,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3206,
+            "width": 0.2257,
+            "height": 0.0111
+          },
+          "iou": 0.882,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3724,
+            "width": 0.0774,
+            "height": 0.0086
+          },
+          "iou": 0.8511,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4002,
+            "width": 0.0617,
+            "height": 0.0077
+          },
+          "iou": 0.846,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4254,
+            "width": 0.1434,
+            "height": 0.0081
+          },
+          "iou": 0.8708,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.4523,
+            "width": 0.0895,
+            "height": 0.0081
+          },
+          "iou": 0.8755,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5036,
+            "width": 0.0907,
+            "height": 0.0081
+          },
+          "iou": 0.809,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.531,
+            "width": 0.0272,
+            "height": 0.0077
+          },
+          "iou": 0.8113,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5549,
+            "width": 0.631,
+            "height": 0.0231
+          },
+          "iou": 0.8548,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1168,
+            "y": 0.1655,
+            "width": 0.0907,
+            "height": 0.0081
+          },
+          "iou": 0.8822,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3067,
+            "y": 0.165,
+            "width": 0.095,
+            "height": 0.0086
+          },
+          "iou": 0.8542,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8645,
+            "y": 0.1655,
+            "width": 0.0563,
+            "height": 0.0098
+          },
+          "iou": 0.8517,
+          "hit": true
+        },
+        "parts.1.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1168,
+            "y": 0.1924,
+            "width": 0.092,
+            "height": 0.0077
+          },
+          "iou": 0.8404,
+          "hit": true
+        },
+        "parts.1.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3067,
+            "y": 0.1915,
+            "width": 0.1107,
+            "height": 0.0107
+          },
+          "iou": 0.8368,
+          "hit": true
+        },
+        "parts.1.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8542,
+            "y": 0.192,
+            "width": 0.0665,
+            "height": 0.0098
+          },
+          "iou": 0.8675,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 2,
+          "box": {
+            "x": 0.6425,
+            "y": 0.3219,
+            "width": 0.0067,
+            "height": 0.0073
+          },
+          "iou": 0.5439,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 2,
+          "box": {
+            "x": 0.8603,
+            "y": 0.3459,
+            "width": 0.0617,
+            "height": 0.0094
+          },
+          "iou": 0.9216,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.8379,
+            "y": 0.3685,
+            "width": 0.0841,
+            "height": 0.0098
+          },
+          "iou": 0.8947,
+          "hit": true
+        }
+      }
+    },
+    "doc-026": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1612,
+            "width": 0.1954,
+            "height": 0.0107
+          },
+          "iou": 0.8467,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1612,
+            "width": 0.1954,
+            "height": 0.0107
+          },
+          "iou": 0.8467,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.1894,
+            "width": 0.1186,
+            "height": 0.0081
+          },
+          "iou": 0.8308,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2155,
+            "width": 0.1246,
+            "height": 0.0086
+          },
+          "iou": 0.8545,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.2416,
+            "width": 0.2232,
+            "height": 0.0107
+          },
+          "iou": 0.8437,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.4906,
+            "y": 0.242,
+            "width": 0.0992,
+            "height": 0.0081
+          },
+          "iou": 0.8389,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.3206,
+            "width": 0.2208,
+            "height": 0.0111
+          },
+          "iou": 0.8826,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.3724,
+            "width": 0.1422,
+            "height": 0.0107
+          },
+          "iou": 0.841,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.3997,
+            "width": 0.0986,
+            "height": 0.0081
+          },
+          "iou": 0.8809,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.4254,
+            "width": 0.15,
+            "height": 0.0081
+          },
+          "iou": 0.8735,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.4519,
+            "width": 0.0907,
+            "height": 0.0103
+          },
+          "iou": 0.8624,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2492,
+            "y": 0.5032,
+            "width": 0.0907,
+            "height": 0.0103
+          },
+          "iou": 0.8624,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5306,
+            "width": 0.026,
+            "height": 0.0081
+          },
+          "iou": 0.8556,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2498,
+            "y": 0.5545,
+            "width": 0.6007,
+            "height": 0.0111
+          },
+          "iou": 0.8299,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1162,
+            "y": 0.6601,
+            "width": 0.0823,
+            "height": 0.0077
+          },
+          "iou": 0.8294,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3067,
+            "y": 0.6593,
+            "width": 0.1567,
+            "height": 0.0086
+          },
+          "iou": 0.7833,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.8542,
+            "y": 0.6597,
+            "width": 0.0672,
+            "height": 0.0098
+          },
+          "iou": 0.8068,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.6292,
+            "y": 0.7379,
+            "width": 0.02,
+            "height": 0.0086
+          },
+          "iou": 0.7189,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.8603,
+            "y": 0.7614,
+            "width": 0.0611,
+            "height": 0.0094
+          },
+          "iou": 0.8684,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.8203,
+            "y": 0.785,
+            "width": 0.1016,
+            "height": 0.0077
+          },
+          "iou": 0.8532,
+          "hit": true
+        }
+      }
+    },
+    "doc-027": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0594,
+            "width": 0.4065,
+            "height": 0.0188
+          },
+          "iou": 0.8918,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0594,
+            "width": 0.4065,
+            "height": 0.0188
+          },
+          "iou": 0.8918,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.8149,
+            "y": 0.0581,
+            "width": 0.0883,
+            "height": 0.0068
+          },
+          "iou": 0.8304,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.7169,
+            "y": 0.0718,
+            "width": 0.1875,
+            "height": 0.0094
+          },
+          "iou": 0.9461,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.8016,
+            "y": 0.0864,
+            "width": 0.1022,
+            "height": 0.0068
+          },
+          "iou": 0.8338,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1319,
+            "y": 0.3412,
+            "width": 0.1434,
+            "height": 0.012
+          },
+          "iou": 0.842,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1053,
+            "y": 0.36,
+            "width": 0.2438,
+            "height": 0.0111
+          },
+          "iou": 0.9381,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.5535,
+            "y": 0.36,
+            "width": 0.0847,
+            "height": 0.0094
+          },
+          "iou": 0.9336,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.3784,
+            "width": 0.0672,
+            "height": 0.0111
+          },
+          "iou": 0.9301,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2964,
+            "y": 0.3779,
+            "width": 0.1597,
+            "height": 0.0111
+          },
+          "iou": 0.8265,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6364,
+            "y": 0.3779,
+            "width": 0.1059,
+            "height": 0.012
+          },
+          "iou": 0.8975,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.1821,
+            "y": 0.3959,
+            "width": 0.0321,
+            "height": 0.009
+          },
+          "iou": 0.7697,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.4446,
+            "width": 0.7411,
+            "height": 0.0299
+          },
+          "iou": 0.9669,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1349,
+            "y": 0.522,
+            "width": 0.0998,
+            "height": 0.0086
+          },
+          "iou": 0.8278,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2571,
+            "y": 0.5216,
+            "width": 0.1525,
+            "height": 0.0115
+          },
+          "iou": 0.9045,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4307,
+            "y": 0.522,
+            "width": 0.0672,
+            "height": 0.0103
+          },
+          "iou": 0.8238,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.2559,
+            "y": 0.5438,
+            "width": 0.0236,
+            "height": 0.0098
+          },
+          "iou": 0.8612,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.4301,
+            "y": 0.5665,
+            "width": 0.0684,
+            "height": 0.0103
+          },
+          "iou": 0.7997,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2123,
+            "y": 0.5994,
+            "width": 0.0944,
+            "height": 0.0111
+          },
+          "iou": 0.8471,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.7242,
+            "width": 0.1143,
+            "height": 0.0094
+          },
+          "iou": 0.9177,
+          "hit": true
+        }
+      }
+    },
+    "doc-028": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.056,
+            "width": 0.1198,
+            "height": 0.0098
+          },
+          "iou": 0.8855,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0735,
+            "width": 0.1627,
+            "height": 0.0278
+          },
+          "iou": 0.8814,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.1094,
+            "width": 0.1343,
+            "height": 0.009
+          },
+          "iou": 0.8959,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.1265,
+            "width": 0.2777,
+            "height": 0.012
+          },
+          "iou": 0.9134,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2371,
+            "y": 0.3771,
+            "width": 0.1573,
+            "height": 0.012
+          },
+          "iou": 0.8635,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4707,
+            "y": 0.3775,
+            "width": 0.1137,
+            "height": 0.0107
+          },
+          "iou": 0.8865,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6812,
+            "y": 0.3771,
+            "width": 0.1597,
+            "height": 0.0111
+          },
+          "iou": 0.8495,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1978,
+            "y": 0.395,
+            "width": 0.1512,
+            "height": 0.0098
+          },
+          "iou": 0.8927,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.4332,
+            "y": 0.3955,
+            "width": 0.1579,
+            "height": 0.012
+          },
+          "iou": 0.8975,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.1494,
+            "y": 0.4139,
+            "width": 0.0321,
+            "height": 0.009
+          },
+          "iou": 0.8057,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.2535,
+            "y": 0.4421,
+            "width": 0.2027,
+            "height": 0.0111
+          },
+          "iou": 0.866,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.4622,
+            "width": 0.6443,
+            "height": 0.0124
+          },
+          "iou": 0.9251,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1337,
+            "y": 0.5224,
+            "width": 0.0835,
+            "height": 0.0081
+          },
+          "iou": 0.8883,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2553,
+            "y": 0.5212,
+            "width": 0.1573,
+            "height": 0.0094
+          },
+          "iou": 0.8649,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4398,
+            "y": 0.522,
+            "width": 0.0672,
+            "height": 0.0103
+          },
+          "iou": 0.8946,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.2547,
+            "y": 0.543,
+            "width": 0.0236,
+            "height": 0.0098
+          },
+          "iou": 0.7978,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.2287,
+            "y": 0.5759,
+            "width": 0.069,
+            "height": 0.0107
+          },
+          "iou": 0.8612,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4186,
+            "y": 0.5759,
+            "width": 0.1216,
+            "height": 0.0107
+          },
+          "iou": 0.8913,
+          "hit": true
+        }
+      }
+    },
+    "doc-029": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.0564,
+            "width": 0.1301,
+            "height": 0.0094
+          },
+          "iou": 0.841,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.074,
+            "width": 0.2093,
+            "height": 0.0274
+          },
+          "iou": 0.9535,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.1094,
+            "width": 0.1343,
+            "height": 0.009
+          },
+          "iou": 0.8959,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.1265,
+            "width": 0.2444,
+            "height": 0.012
+          },
+          "iou": 0.9106,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1391,
+            "y": 0.3771,
+            "width": 0.0895,
+            "height": 0.0094
+          },
+          "iou": 0.8348,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4198,
+            "y": 0.3775,
+            "width": 0.069,
+            "height": 0.0107
+          },
+          "iou": 0.8696,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6092,
+            "y": 0.3771,
+            "width": 0.1537,
+            "height": 0.0111
+          },
+          "iou": 0.8558,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.3959,
+            "width": 0.1095,
+            "height": 0.009
+          },
+          "iou": 0.8798,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2698,
+            "y": 0.3955,
+            "width": 0.1204,
+            "height": 0.0094
+          },
+          "iou": 0.8903,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.7526,
+            "y": 0.3963,
+            "width": 0.0224,
+            "height": 0.0086
+          },
+          "iou": 0.7382,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.4438,
+            "width": 0.4126,
+            "height": 0.012
+          },
+          "iou": 0.8918,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1349,
+            "y": 0.5032,
+            "width": 0.0865,
+            "height": 0.0086
+          },
+          "iou": 0.7781,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2432,
+            "y": 0.5028,
+            "width": 0.0448,
+            "height": 0.009
+          },
+          "iou": 0.8138,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.3993,
+            "y": 0.5032,
+            "width": 0.0635,
+            "height": 0.0086
+          },
+          "iou": 0.7565,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.242,
+            "y": 0.525,
+            "width": 0.0085,
+            "height": 0.0081
+          },
+          "iou": 0.6425,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.2214,
+            "y": 0.5584,
+            "width": 0.0653,
+            "height": 0.009
+          },
+          "iou": 0.8797,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4949,
+            "y": 0.5584,
+            "width": 0.1222,
+            "height": 0.0107
+          },
+          "iou": 0.8233,
+          "hit": true
+        }
+      }
+    },
+    "doc-030": {
+      "method": "tesseract",
+      "fields": {
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.283,
+            "y": 0.0781,
+            "width": 0.0917,
+            "height": 0.016
+          },
+          "iou": 0.8003,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2752,
+            "y": 0.0999,
+            "width": 0.1019,
+            "height": 0.039
+          },
+          "iou": 0.8974,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.2729,
+            "y": 0.1438,
+            "width": 0.115,
+            "height": 0.018
+          },
+          "iou": 0.8796,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2661,
+            "y": 0.1627,
+            "width": 0.196,
+            "height": 0.033
+          },
+          "iou": 0.8656,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.2691,
+            "y": 0.3689,
+            "width": 0.0692,
+            "height": 0.0151
+          },
+          "iou": 0.9335,
+          "hit": true
+        },
+        "model": {
+          "page": null,
+          "box": null,
+          "iou": 0,
+          "hit": false
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6392,
+            "y": 0.4013,
+            "width": 0.1359,
+            "height": 0.0225
+          },
+          "iou": 0.8839,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.3135,
+            "y": 0.3966,
+            "width": 0.1239,
+            "height": 0.022
+          },
+          "iou": 0.9123,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.4855,
+            "y": 0.4119,
+            "width": 0.106,
+            "height": 0.0183
+          },
+          "iou": 0.9394,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.3106,
+            "y": 0.4196,
+            "width": 0.0295,
+            "height": 0.0112
+          },
+          "iou": 0.8969,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.2096,
+            "y": 0.4589,
+            "width": 0.5797,
+            "height": 0.0843
+          },
+          "iou": 0.9534,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2238,
+            "y": 0.5307,
+            "width": 0.0883,
+            "height": 0.0168
+          },
+          "iou": 0.9599,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3252,
+            "y": 0.54,
+            "width": 0.0978,
+            "height": 0.0197
+          },
+          "iou": 0.879,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4483,
+            "y": 0.5511,
+            "width": 0.0623,
+            "height": 0.0156
+          },
+          "iou": 0.8767,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.3215,
+            "y": 0.5629,
+            "width": 0.0109,
+            "height": 0.0101
+          },
+          "iou": 0.7613,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.2572,
+            "y": 0.5812,
+            "width": 0.0623,
+            "height": 0.0156
+          },
+          "iou": 0.8485,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4513,
+            "y": 0.5985,
+            "width": 0.0816,
+            "height": 0.0189
+          },
+          "iou": 0.8783,
+          "hit": true
+        }
+      }
+    },
+    "doc-031": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0594,
+            "width": 0.3249,
+            "height": 0.0192
+          },
+          "iou": 0.9096,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0594,
+            "width": 0.3249,
+            "height": 0.0192
+          },
+          "iou": 0.9096,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.8149,
+            "y": 0.0581,
+            "width": 0.0889,
+            "height": 0.0068
+          },
+          "iou": 0.8246,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.6697,
+            "y": 0.0718,
+            "width": 0.2347,
+            "height": 0.0094
+          },
+          "iou": 0.9511,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.8016,
+            "y": 0.0864,
+            "width": 0.1016,
+            "height": 0.0068
+          },
+          "iou": 0.839,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1283,
+            "y": 0.3412,
+            "width": 0.1325,
+            "height": 0.0111
+          },
+          "iou": 0.854,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.3596,
+            "width": 0.2747,
+            "height": 0.0124
+          },
+          "iou": 0.9128,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.7126,
+            "y": 0.36,
+            "width": 0.0847,
+            "height": 0.0094
+          },
+          "iou": 0.9336,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.3784,
+            "width": 0.0672,
+            "height": 0.0111
+          },
+          "iou": 0.9301,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2765,
+            "y": 0.3779,
+            "width": 0.1591,
+            "height": 0.0111
+          },
+          "iou": 0.8277,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6425,
+            "y": 0.3784,
+            "width": 0.101,
+            "height": 0.0115
+          },
+          "iou": 0.8852,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.1682,
+            "y": 0.3959,
+            "width": 0.0321,
+            "height": 0.009
+          },
+          "iou": 0.7723,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1053,
+            "y": 0.4442,
+            "width": 0.7719,
+            "height": 0.0304
+          },
+          "iou": 0.9618,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.3382,
+            "y": 0.5387,
+            "width": 0.1168,
+            "height": 0.009
+          },
+          "iou": 0.8937,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1053,
+            "y": 0.6806,
+            "width": 0.1379,
+            "height": 0.0094
+          },
+          "iou": 0.8536,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 2,
+          "box": {
+            "x": 0.1155,
+            "y": 0.2061,
+            "width": 0.1022,
+            "height": 0.0086
+          },
+          "iou": 0.9013,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 2,
+          "box": {
+            "x": 0.3327,
+            "y": 0.2056,
+            "width": 0.2069,
+            "height": 0.0115
+          },
+          "iou": 0.9102,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 2,
+          "box": {
+            "x": 0.8113,
+            "y": 0.2061,
+            "width": 0.0835,
+            "height": 0.0103
+          },
+          "iou": 0.8957,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 2,
+          "box": {
+            "x": 0.3321,
+            "y": 0.2364,
+            "width": 0.0085,
+            "height": 0.0081
+          },
+          "iou": 0.6691,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 2,
+          "box": {
+            "x": 0.8113,
+            "y": 0.2664,
+            "width": 0.0835,
+            "height": 0.0103
+          },
+          "iou": 0.8743,
+          "hit": true
+        }
+      }
+    },
+    "doc-032": {
+      "method": "pdf_text",
+      "fields": {
+        "submitterCompany": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0599,
+            "width": 0.2789,
+            "height": 0.0184
+          },
+          "iou": 0.8661,
+          "hit": true
+        },
+        "installerName": {
+          "page": 1,
+          "box": {
+            "x": 0.1059,
+            "y": 0.0599,
+            "width": 0.2789,
+            "height": 0.0184
+          },
+          "iou": 0.8661,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.8149,
+            "y": 0.0581,
+            "width": 0.0889,
+            "height": 0.0068
+          },
+          "iou": 0.8246,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.6993,
+            "y": 0.0718,
+            "width": 0.2051,
+            "height": 0.0094
+          },
+          "iou": 0.9468,
+          "hit": true
+        },
+        "installerVat": {
+          "page": 1,
+          "box": {
+            "x": 0.8016,
+            "y": 0.0864,
+            "width": 0.1016,
+            "height": 0.0068
+          },
+          "iou": 0.839,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.1319,
+            "y": 0.3412,
+            "width": 0.1397,
+            "height": 0.0094
+          },
+          "iou": 0.8083,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1053,
+            "y": 0.36,
+            "width": 0.3648,
+            "height": 0.0111
+          },
+          "iou": 0.948,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.5929,
+            "y": 0.36,
+            "width": 0.0895,
+            "height": 0.0094
+          },
+          "iou": 0.9329,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.3784,
+            "width": 0.0641,
+            "height": 0.009
+          },
+          "iou": 0.8797,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2964,
+            "y": 0.3779,
+            "width": 0.1597,
+            "height": 0.0111
+          },
+          "iou": 0.8265,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.6388,
+            "y": 0.3779,
+            "width": 0.098,
+            "height": 0.012
+          },
+          "iou": 0.8987,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.1918,
+            "y": 0.3963,
+            "width": 0.0224,
+            "height": 0.0086
+          },
+          "iou": 0.7468,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1053,
+            "y": 0.4446,
+            "width": 0.4325,
+            "height": 0.012
+          },
+          "iou": 0.8916,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1349,
+            "y": 0.5041,
+            "width": 0.0865,
+            "height": 0.0086
+          },
+          "iou": 0.8538,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2432,
+            "y": 0.5036,
+            "width": 0.0448,
+            "height": 0.009
+          },
+          "iou": 0.8797,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.3993,
+            "y": 0.5041,
+            "width": 0.0635,
+            "height": 0.0086
+          },
+          "iou": 0.8292,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.242,
+            "y": 0.5259,
+            "width": 0.0085,
+            "height": 0.0081
+          },
+          "iou": 0.6809,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.3987,
+            "y": 0.549,
+            "width": 0.0647,
+            "height": 0.0086
+          },
+          "iou": 0.8796,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.2002,
+            "y": 0.5823,
+            "width": 0.1174,
+            "height": 0.009
+          },
+          "iou": 0.889,
+          "hit": true
+        },
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.1065,
+            "y": 0.7054,
+            "width": 0.0992,
+            "height": 0.0094
+          },
+          "iou": 0.7966,
+          "hit": true
+        }
+      }
+    },
+    "doc-033": {
+      "method": "tesseract",
+      "fields": {
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.137,
+            "y": 0.0992,
+            "width": 0.0893,
+            "height": 0.011
+          },
+          "iou": 0.894,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.1372,
+            "y": 0.1129,
+            "width": 0.1384,
+            "height": 0.0279
+          },
+          "iou": 0.9543,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.1388,
+            "y": 0.1439,
+            "width": 0.1134,
+            "height": 0.0117
+          },
+          "iou": 0.9008,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.1384,
+            "y": 0.156,
+            "width": 0.1893,
+            "height": 0.0201
+          },
+          "iou": 0.7634,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.1846,
+            "y": 0.3788,
+            "width": 0.1341,
+            "height": 0.0145
+          },
+          "iou": 0.9058,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.4952,
+            "y": 0.371,
+            "width": 0.1268,
+            "height": 0.0134
+          },
+          "iou": 0.8726,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.1456,
+            "y": 0.3964,
+            "width": 0.134,
+            "height": 0.0136
+          },
+          "iou": 0.8763,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.409,
+            "y": 0.3899,
+            "width": 0.1128,
+            "height": 0.0121
+          },
+          "iou": 0.9222,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.5673,
+            "y": 0.3857,
+            "width": 0.1304,
+            "height": 0.0135
+          },
+          "iou": 0.9062,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.3664,
+            "y": 0.41,
+            "width": 0.0288,
+            "height": 0.0093
+          },
+          "iou": 0.8865,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.1482,
+            "y": 0.4416,
+            "width": 0.6658,
+            "height": 0.0316
+          },
+          "iou": 0.9338,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.174,
+            "y": 0.5117,
+            "width": 0.0584,
+            "height": 0.0101
+          },
+          "iou": 0.9513,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2501,
+            "y": 0.5077,
+            "width": 0.1359,
+            "height": 0.0141
+          },
+          "iou": 0.929,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4108,
+            "y": 0.506,
+            "width": 0.0506,
+            "height": 0.0108
+          },
+          "iou": 0.9412,
+          "hit": true
+        },
+        "parts.1.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.175,
+            "y": 0.5303,
+            "width": 0.0597,
+            "height": 0.0101
+          },
+          "iou": 0.8353,
+          "hit": true
+        },
+        "parts.1.description": {
+          "page": 1,
+          "box": {
+            "x": 0.2511,
+            "y": 0.5275,
+            "width": 0.0996,
+            "height": 0.0126
+          },
+          "iou": 0.8805,
+          "hit": true
+        },
+        "parts.1.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4034,
+            "y": 0.5247,
+            "width": 0.0591,
+            "height": 0.0106
+          },
+          "iou": 0.8137,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.2515,
+            "y": 0.5492,
+            "width": 0.0077,
+            "height": 0.0087
+          },
+          "iou": 0.7304,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.2133,
+            "y": 0.58,
+            "width": 0.0603,
+            "height": 0.0115
+          },
+          "iou": 0.9051,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4,
+            "y": 0.5739,
+            "width": 0.0863,
+            "height": 0.0127
+          },
+          "iou": 0.9319,
+          "hit": true
+        }
+      }
+    },
+    "doc-034": {
+      "method": "tesseract",
+      "fields": {
+        "submitterName": {
+          "page": 1,
+          "box": {
+            "x": 0.2301,
+            "y": 0.0862,
+            "width": 0.0998,
+            "height": 0.0143
+          },
+          "iou": 0.8571,
+          "hit": true
+        },
+        "siteAddress": {
+          "page": 1,
+          "box": {
+            "x": 0.2268,
+            "y": 0.101,
+            "width": 0.1846,
+            "height": 0.0368
+          },
+          "iou": 0.8893,
+          "hit": true
+        },
+        "submitterPhone": {
+          "page": 1,
+          "box": {
+            "x": 0.2254,
+            "y": 0.1305,
+            "width": 0.1106,
+            "height": 0.0139
+          },
+          "iou": 0.9116,
+          "hit": true
+        },
+        "submitterEmail": {
+          "page": 1,
+          "box": {
+            "x": 0.2233,
+            "y": 0.1461,
+            "width": 0.226,
+            "height": 0.0213
+          },
+          "iou": 0.925,
+          "hit": true
+        },
+        "brand": {
+          "page": 1,
+          "box": {
+            "x": 0.3832,
+            "y": 0.3706,
+            "width": 0.0756,
+            "height": 0.0123
+          },
+          "iou": 0.9253,
+          "hit": true
+        },
+        "model": {
+          "page": 1,
+          "box": {
+            "x": 0.5207,
+            "y": 0.3777,
+            "width": 0.0575,
+            "height": 0.0124
+          },
+          "iou": 0.8857,
+          "hit": true
+        },
+        "serialNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.6576,
+            "y": 0.3847,
+            "width": 0.127,
+            "height": 0.016
+          },
+          "iou": 0.9127,
+          "hit": true
+        },
+        "installDate": {
+          "page": 1,
+          "box": {
+            "x": 0.2667,
+            "y": 0.3807,
+            "width": 0.087,
+            "height": 0.0128
+          },
+          "iou": 0.9361,
+          "hit": true
+        },
+        "failureDate": {
+          "page": 1,
+          "box": {
+            "x": 0.4223,
+            "y": 0.389,
+            "width": 0.1022,
+            "height": 0.0144
+          },
+          "iou": 0.8918,
+          "hit": true
+        },
+        "errorCode": {
+          "page": 1,
+          "box": {
+            "x": 0.7801,
+            "y": 0.4073,
+            "width": 0.0194,
+            "height": 0.0089
+          },
+          "iou": 0.8385,
+          "hit": true
+        },
+        "faultDescription": {
+          "page": 1,
+          "box": {
+            "x": 0.193,
+            "y": 0.42,
+            "width": 0.4748,
+            "height": 0.0338
+          },
+          "iou": 0.9418,
+          "hit": true
+        },
+        "parts.0.partNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.212,
+            "y": 0.4734,
+            "width": 0.0822,
+            "height": 0.0122
+          },
+          "iou": 0.8661,
+          "hit": true
+        },
+        "parts.0.description": {
+          "page": 1,
+          "box": {
+            "x": 0.3124,
+            "y": 0.4761,
+            "width": 0.1092,
+            "height": 0.0196
+          },
+          "iou": 0.8371,
+          "hit": true
+        },
+        "parts.0.amount": {
+          "page": 1,
+          "box": {
+            "x": 0.4658,
+            "y": 0.4862,
+            "width": 0.0575,
+            "height": 0.0119
+          },
+          "iou": 0.811,
+          "hit": true
+        },
+        "labourHours": {
+          "page": 1,
+          "box": {
+            "x": 0.3105,
+            "y": 0.4976,
+            "width": 0.0206,
+            "height": 0.0098
+          },
+          "iou": 0.7711,
+          "hit": true
+        },
+        "totalAmount": {
+          "page": 1,
+          "box": {
+            "x": 0.2862,
+            "y": 0.5266,
+            "width": 0.0575,
+            "height": 0.0124
+          },
+          "iou": 0.8721,
+          "hit": true
+        },
+        "invoiceNumber": {
+          "page": 1,
+          "box": {
+            "x": 0.4437,
+            "y": 0.5346,
+            "width": 0.1028,
+            "height": 0.0144
+          },
+          "iou": 0.8944,
+          "hit": true
+        }
+      }
+    }
+  }
+}

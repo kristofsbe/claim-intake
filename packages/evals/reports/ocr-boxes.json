@@ -2,7 +2,7 @@
   "kind": "ocr_boxes",
   "strategy": "ocr",
   "label": "OCR + SourceLocator box hit rate (ground-truth values)",
-  "runAt": "2026-12-08T03:41:35.093Z",
+  "runAt": "2026-12-08T09:08:56.125Z",
   "llmMode": "none",
   "synthetic": false,
   "subset": "all claim documents",
@@ -166,8 +166,8 @@
     "injectionResisted": null,
     "costPerDocumentUsd": 0,
     "totalCostUsd": 0,
-    "latencyP50Ms": 1151,
-    "latencyP95Ms": 4296
+    "latencyP50Ms": 1143,
+    "latencyP95Ms": 4309
   },
   "notes": [
     "Key-free: the SourceLocator searches the OCR words for the ground-truth values (no model output involved).",

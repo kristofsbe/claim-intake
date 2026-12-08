@@ -52,6 +52,9 @@ interface FieldResult {
   readonly hit: boolean
   readonly iou: number
   readonly samePage: boolean
+  /** Located box on the original page, for the ground-truth / error-analysis screen. */
+  readonly page: number | null
+  readonly box: { x: number; y: number; width: number; height: number } | null
 }
 
 interface DocResult {
@@ -63,6 +66,8 @@ interface DocResult {
   readonly ms: number
   readonly fields: ReadonlyArray<FieldResult>
 }
+
+const r4 = (n: number) => Math.round(n * 10_000) / 10_000
 
 const fieldGroup = (path: string) => path.replace(/^parts\.\d+\./, "parts.*.")
 
@@ -93,7 +98,9 @@ const evaluate = (truth: GroundTruth, forceTesseract = false) =>
         located: src !== null,
         hit: overlap >= 0.5,
         iou: overlap,
-        samePage: src?.page === tb.page
+        samePage: src?.page === tb.page,
+        page: src?.page ?? null,
+        box: box ? { x: r4(box.x), y: r4(box.y), width: r4(box.width), height: r4(box.height) } : null
       })
     }
     const result: DocResult = {
@@ -282,6 +289,22 @@ const main = Effect.gen(function* () {
   mkdirSync(reportsDir, { recursive: true })
   writeFileSync(join(reportsDir, "ocr-boxes.json"), `${JSON.stringify(report, null, 2)}\n`)
   writeFileSync(join(reportsDir, "ocr-boxes.md"), md)
+  // Per-document located boxes, read by the ground-truth review screen.
+  const details = {
+    runAt: report.runAt,
+    documents: Object.fromEntries(
+      docs.map((d) => [
+        d.id,
+        {
+          method: d.method,
+          fields: Object.fromEntries(
+            d.fields.map((f) => [f.field, { page: f.page, box: f.box, iou: r4(f.iou), hit: f.hit }])
+          )
+        }
+      ])
+    )
+  }
+  writeFileSync(join(reportsDir, "ocr-boxes.details.json"), `${JSON.stringify(details, null, 2)}\n`)
   console.log(`wrote ${join(reportsDir, "ocr-boxes.json")} and ocr-boxes.md`)
 })
 
