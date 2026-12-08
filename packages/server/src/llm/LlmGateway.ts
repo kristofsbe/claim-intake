@@ -300,7 +300,18 @@ export class LlmGateway extends Context.Service<
           let usage: LlmUsage
           let latencyMs: number
           let model = req.model
-          if (mode === "live" || mode === "record") {
+          // Record mode reuses what is already recorded (unless RERECORD=1), so
+          // an interrupted `pnpm record` resumes and nothing is paid for twice.
+          const existing =
+            mode === "record" && process.env.RERECORD !== "1"
+              ? yield* readEntry(recordedPath(config.cassetteDir, req))
+              : Option.none()
+          if (Option.isSome(existing)) {
+            output = existing.value.output
+            usage = existing.value.usage
+            latencyMs = existing.value.latencyMs
+            model = existing.value.model
+          } else if (mode === "live" || mode === "record") {
             const live = yield* callLive(req)
             output = live.output
             usage = live.usage
