@@ -249,3 +249,16 @@ export const fieldGroups: ReadonlyArray<{ readonly title: string; readonly field
   { title: "Installer", fields: ["installerName", "installerVat"] },
   { title: "Parts and amounts", fields: ["labourHours", "totalAmount", "invoiceNumber"] }
 ]
+
+const partKeyLabels: Record<keyof PartLine, string> = {
+  partNumber: "part number",
+  description: "description",
+  amount: "amount"
+}
+
+/** Human label for any field path, including part lines ("Part 2 amount"). */
+export const fieldLabel = (path: string): string => {
+  const m = /^parts\.(\d+)\.(partNumber|description|amount)$/.exec(path)
+  if (m) return `Part ${Number(m[1]) + 1} ${partKeyLabels[m[2] as keyof PartLine]}`
+  return (fieldLabels as Record<string, string>)[path] ?? path
+}
