@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calora_Claim_Id__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>claim-intake: the claim id; upsert key, so a workflow replay never creates a second case.</description>
+    <externalId>true</externalId>
+    <label>Calora Claim Id</label>
+    <length>64</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

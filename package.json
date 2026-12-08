@@ -22,6 +22,8 @@
     "eval": "node --env-file-if-exists=.env packages/evals/src/run.ts",
     "eval:all": "node --env-file-if-exists=.env packages/evals/src/all.ts",
     "eval:ocr": "node packages/evals/src/ocr-boxes.ts",
+    "crm:setup": "node packages/server/scripts/crm/setup.ts",
+    "crm:verify": "node packages/server/scripts/crm/verify.ts",
     "media": "node packages/web/e2e/media.ts"
   },
   "devDependencies": {
