@@ -1,6 +1,6 @@
 # OCR box report
 
-Run 2026-12-08T02:57:26.697Z · 34 claim documents · 680 ground-truth boxes · no LLM
+Run 2026-12-08T03:41:35.093Z · 34 claim documents · 680 ground-truth boxes · no LLM
 
 Prepare (render, orientation, deskew, contrast) → OCR (PDF text layer or tesseract nld+fra+eng) → SourceLocator with the **ground-truth values** → boxes mapped back to the original page → hit when IoU ≥ 0.5 with the ground-truth box.
 
@@ -60,7 +60,7 @@ Clean documents are PDFs with a text layer, so their boxes come from `pdftotext`
 | typed | 99.3% | 584 |
 | handwritten | 96.9% | 96 |
 
-Latency per document (prepare + OCR + locate): p50 1165 ms, p95 4286 ms.
+Latency per document (prepare + OCR + locate): p50 1151 ms, p95 4296 ms.
 
 ## Misses
 

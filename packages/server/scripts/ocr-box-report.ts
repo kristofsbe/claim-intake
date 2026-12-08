@@ -120,7 +120,8 @@ const evaluate = (truth: GroundTruth, forceTesseract = false) =>
 
 const rate = (xs: ReadonlyArray<FieldResult>) => (xs.length === 0 ? null : xs.filter((x) => x.hit).length / xs.length)
 const pct = (r: number | null) => (r === null ? "–" : `${(r * 100).toFixed(1)}%`)
-const round = (r: number | null) => (r === null ? null : Math.round(r * 10000) / 10000)
+// Six digits: enough that 168/174 stays 96.55…% and displays as 96.6%.
+const round = (r: number | null) => (r === null ? null : Math.round(r * 1_000_000) / 1_000_000)
 
 const main = Effect.gen(function* () {
   const metaPath = join(docsDir, "meta.json")

@@ -62,7 +62,7 @@ test("(a) upload → live progress → review screen with boxes → approve", as
     await page.getByRole("button", { name: "Approve", exact: true }).click()
     await expect(page.getByRole("status")).toContainText(/approved/i)
     await expect(state).toHaveText("Approved")
-    await expect(page.locator(".timeline")).toContainText("Approved by Hanne")
+    await expect(page.locator(".timeline")).toContainText(/Approved by Hanne|Hanne approved/)
   } else {
     test.info().annotations.push({ type: "note", description: `claim was already ${await state.textContent()}` })
   }

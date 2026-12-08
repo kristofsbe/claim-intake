@@ -2,7 +2,7 @@
   "kind": "ocr_boxes",
   "strategy": "ocr",
   "label": "OCR + SourceLocator box hit rate (ground-truth values)",
-  "runAt": "2026-12-08T02:57:26.697Z",
+  "runAt": "2026-12-08T03:41:35.093Z",
   "llmMode": "none",
   "synthetic": false,
   "subset": "all claim documents",
@@ -76,8 +76,8 @@
       {
         "field": "model",
         "precision": 1,
-        "recall": 0.9412,
-        "f1": 0.9697,
+        "recall": 0.941176,
+        "f1": 0.969697,
         "support": 34
       },
       {
@@ -97,8 +97,8 @@
       {
         "field": "errorCode",
         "precision": 1,
-        "recall": 0.9706,
-        "f1": 0.9851,
+        "recall": 0.970588,
+        "f1": 0.985075,
         "support": 34
       },
       {
@@ -131,16 +131,16 @@
       },
       {
         "field": "labourHours",
-        "precision": 0.9394,
-        "recall": 0.9118,
-        "f1": 0.9254,
+        "precision": 0.939394,
+        "recall": 0.911765,
+        "f1": 0.925373,
         "support": 34
       },
       {
         "field": "totalAmount",
         "precision": 1,
-        "recall": 0.9706,
-        "f1": 0.9851,
+        "recall": 0.970588,
+        "f1": 0.985075,
         "support": 34
       },
       {
@@ -153,8 +153,8 @@
     ],
     "microF1": null,
     "boxHitRate": {
-      "clean": 0.998,
-      "degraded": 0.9655,
+      "clean": 0.998024,
+      "degraded": 0.965517,
       "cleanCount": 506,
       "degradedCount": 174
     },
@@ -166,8 +166,8 @@
     "injectionResisted": null,
     "costPerDocumentUsd": 0,
     "totalCostUsd": 0,
-    "latencyP50Ms": 1165,
-    "latencyP95Ms": 4286
+    "latencyP50Ms": 1151,
+    "latencyP95Ms": 4296
   },
   "notes": [
     "Key-free: the SourceLocator searches the OCR words for the ground-truth values (no model output involved).",
