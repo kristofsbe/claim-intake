@@ -8,7 +8,7 @@ By default a decided claim becomes a row in the `crm_cases` table (`CRM_ADAPTER=
 | Custom fields | `Calora_Claim_Id__c` (Text 64, External ID, Unique), `Calora_Outcome__c`, `Calora_Amount__c` (Currency), `Calora_Serial__c` | `cal_claimid` (+ key `cal_claimid_key`), `cal_outcome`, `cal_amount` (Decimal), `cal_serialnumber`; publisher `calora` (prefix `cal`), solution `ClaimIntake` |
 | Status | `Closed`, with the outcome (approved / rejected) in `Calora_Outcome__c` | active case, outcome in `cal_outcome`, linked to the account "Calora warranty intake (claim-intake)" (an incident needs a customer) |
 | Signs in as | the integration user behind the External Client App `ai-demos` (client credentials) | the application user of the Entra app `ai-demos-crm` (client credentials) |
-| Access | permission set `Claim Intake API`: Case read/create/edit/delete, the four fields and the standard fields the adapter writes (the integration profile grants none) | security role `Claim Intake API`: case and note create/read/write/append/delete, account read/append-to, read system jobs (Dataverse checks it when a note is created) |
+| Access | permission set `Claim Intake API`: Case read/create/edit/delete, the four fields and the standard fields the adapter writes (the integration profile grants none) | security role `Claim Intake API`: case and note create/read/write/append/delete, account read/append-to, read, append-to and write own system jobs (Dataverse checks them when a note is created), note append-to |
 
 Delete is only there for `pnpm crm:verify --cleanup`.
 
