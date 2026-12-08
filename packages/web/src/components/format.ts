@@ -2,7 +2,7 @@
  * Pure formatting helpers shared by the pages. Times are passed in (`now`), so
  * views stay pure: the current time comes from a clock Subscription.
  */
-import type { ClaimState, ClaimSummary, DecisionOutcome, RuleStatus, UserId } from "@claim-intake/domain"
+import type { ClaimState, ClaimSummary, DecisionOutcome, FinalOutcome, RuleStatus, UserId } from "@claim-intake/domain"
 
 export const userNames: Record<UserId, string> = { hanne: "Hanne", mathieu: "Mathieu", system: "System" }
 
@@ -13,7 +13,7 @@ export const stateLabels: Record<ClaimState, string> = {
   extracting: "Extracting",
   validating: "Validating",
   waiting_review: "Waiting for review",
-  waiting_second_approval: "Waiting for 2nd approval",
+  waiting_second_approval: "Waiting for second approval",
   waiting_info: "Waiting for info",
   finalising: "Finalising",
   closed: "Closed",
@@ -26,6 +26,12 @@ export const decisionLabels: Record<DecisionOutcome, string> = {
   review: "Review"
 }
 
+export const outcomeLabels: Record<FinalOutcome, string> = {
+  approved: "Approved",
+  rejected: "Rejected",
+  not_a_claim: "Not a claim"
+}
+
 export const ruleStatusLabels: Record<RuleStatus, string> = { pass: "Pass", fail: "Fail", unknown: "Unknown" }
 
 export const isProcessing = (state: ClaimState) =>
@@ -35,6 +41,9 @@ export const isProcessing = (state: ClaimState) =>
   state === "extracting" ||
   state === "validating" ||
   state === "finalising"
+
+export const isWaiting = (state: ClaimState) =>
+  state === "waiting_review" || state === "waiting_second_approval" || state === "waiting_info"
 
 /** "3h12m", "4m", "2d 3h". */
 export const duration = (ms: number): string => {
@@ -47,20 +56,81 @@ export const duration = (ms: number): string => {
 
 export const since = (iso: string, now: number) => duration(now - Date.parse(iso))
 
-/** "waiting for review · 3h12m", or the plain state. */
+/** "Waiting for review · 3h12m", "Approved", or the plain state. */
 export const workflowLabel = (summary: ClaimSummary, now: number): string => {
+  if (summary.state === "closed" && summary.finalOutcome !== null) return outcomeLabels[summary.finalOutcome]
   const label = stateLabels[summary.state]
-  if (summary.state === "closed" && summary.finalOutcome !== null) {
-    return `Closed · ${summary.finalOutcome.replaceAll("_", " ")}`
-  }
   return summary.waitingSince === null || now === 0 ? label : `${label} · ${since(summary.waitingSince, now)}`
 }
 
+export type Tone = "ok" | "warn" | "bad" | "info" | "muted"
+
+/** The colour of a claim's state: running, waiting, approved, rejected or not a claim. */
+export const stateTone = (s: ClaimSummary): Tone =>
+  s.state === "closed"
+    ? s.finalOutcome === "approved"
+      ? "ok"
+      : s.finalOutcome === "rejected"
+        ? "bad"
+        : "muted"
+    : s.state === "failed"
+      ? "bad"
+      : isProcessing(s.state)
+        ? "info"
+        : "warn"
+
+const deadlineVerbs: Record<NonNullable<ClaimSummary["nextDeadlineKind"]>, readonly [string, string]> = {
+  reminder: ["Reminder in", "Reminder due"],
+  escalation: ["Escalates in", "Escalation due"],
+  stale: ["Goes stale in", "Stale check due"]
+}
+
+/** "Reminder in 1h13m", or null when nothing is scheduled. */
 export const deadlineLabel = (summary: ClaimSummary, now: number): string | null => {
   if (summary.nextDeadline === null || summary.nextDeadlineKind === null || now === 0) return null
   const left = Date.parse(summary.nextDeadline) - now
-  return `${summary.nextDeadlineKind} in ${duration(left)}`
+  const [soon, due] = deadlineVerbs[summary.nextDeadlineKind]
+  return left <= 0 ? due : `${soon} ${duration(left)}`
 }
+
+/** The words before a live countdown: "Reminder in", "Escalates in", "Goes stale in". */
+export const deadlineLead = (kind: NonNullable<ClaimSummary["nextDeadlineKind"]>, overdue: boolean) =>
+  deadlineVerbs[kind][overdue ? 1 : 0]
+
+/** "1h 59m 58s", "4m 03s", "12s": a countdown that changes every second. */
+export const countdown = (ms: number): string => {
+  const total = Math.max(0, Math.floor(ms / 1000))
+  const d = Math.floor(total / 86_400)
+  const h = Math.floor((total % 86_400) / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  const pad = (n: number) => String(n).padStart(2, "0")
+  if (d > 0) return `${d}d ${h}h ${pad(m)}m`
+  if (h > 0) return `${h}h ${pad(m)}m ${pad(s)}s`
+  if (m > 0) return `${m}m ${pad(s)}s`
+  return `${s}s`
+}
+
+/** "just now", "4 min ago", "3 h ago", "2 d ago". */
+export const relative = (iso: string, now: number): string => {
+  if (now === 0) return ""
+  const secs = Math.round((now - Date.parse(iso)) / 1000)
+  if (secs < 45) return "just now"
+  const minutes = Math.round(secs / 60)
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.round(minutes / 60)
+  if (hours < 36) return `${hours} h ago`
+  return `${Math.round(hours / 24)} d ago`
+}
+
+/** "12.5%", or "—" for a missing metric. */
+export const pct = (n: number | null, digits = 1) => (n === null ? "—" : `${(n * 100).toFixed(digits)}%`)
+export const usd = (n: number | null, digits = 4) => (n === null ? "—" : `$${n.toFixed(digits)}`)
+export const seconds = (ms: number | null) => (ms === null ? "—" : `${(ms / 1000).toFixed(1)} s`)
+
+/** "412 KB", "3.4 MB". */
+export const fileSize = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
 const eur = new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR" })
 export const money = (amount: number | null) => (amount === null ? "—" : eur.format(amount))
@@ -80,7 +150,8 @@ export type ConfidenceLevel = "high" | "medium" | "low"
 /** Green from 0.9, amber from the 0.8 policy threshold, red below. */
 export const confidenceLevel = (c: number): ConfidenceLevel => (c >= 0.9 ? "high" : c >= 0.8 ? "medium" : "low")
 
-export const roleLabel = (role: "handler" | "manager" | "system") => role
+export const roleLabel = (role: "handler" | "manager" | "system") =>
+  role === "handler" ? "claims handler" : role === "manager" ? "manager" : "system"
 
 const dateOnly = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 /** "17 May 2021" for an ISO `YYYY-MM-DD`. */

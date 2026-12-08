@@ -10,12 +10,15 @@ import {
   deadlineLabel,
   decisionLabels,
   isProcessing,
+  isWaiting,
   money,
   stateLabels,
+  stateTone,
   userNames,
   when,
   workflowLabel
 } from "../components/format.ts"
+import { Icon } from "../components/Icon.ts"
 import { AppRoute } from "../routes.ts"
 
 const ClaimsRoute = AppRoute.subset(["Claims"])
@@ -33,17 +36,6 @@ export const ClaimsIndexMessage = UiSchema.TaggedEnum({
   SelectedStateFilter: { state: Schema.NullOr(ClaimStateSchema) },
   Ticked: { now: Schema.Number }
 })
-
-const stateTone = (s: ClaimSummary) =>
-  s.state === "closed"
-    ? s.finalOutcome === "approved"
-      ? "ok"
-      : "muted"
-    : s.state === "failed"
-      ? "bad"
-      : isProcessing(s.state)
-        ? "info"
-        : "warn"
 
 export const ClaimsIndexNoDeps = Html.component({
   name: "ClaimsIndex",
@@ -71,10 +63,12 @@ export const ClaimsIndexNoDeps = Html.component({
   head: () => [Head.title("Claims")],
   view: (h, model) => {
     const selected = h.props.route.search.state ?? "all"
-    const row = (s: ClaimSummary) =>
-      h.tr
+    const row = (s: ClaimSummary) => {
+      const deadline = isWaiting(s.state) ? deadlineLabel(s, model.now) : null
+      return h.tr
         .key(s.id)
-        .class("row", s.state.startsWith("waiting") && "row-actionable")
+        .class("row", isWaiting(s.state) && "row-actionable", s.state === "closed" && "row-closed")
+        .attr("data-state", s.state)
         .children(
           h.td.class("muted", "nowrap").children(when(s.receivedAt)),
           h.td(
@@ -96,28 +90,34 @@ export const ClaimsIndexNoDeps = Html.component({
           ),
           h.td(
             h.div
-              .class("state")
+              .class("state", `state-${stateTone(s)}`)
               .children(
                 h.span.class("dot", `tone-${stateTone(s)}`, isProcessing(s.state) && "pulse"),
-                workflowLabel(s, model.now)
+                h.span.class("state-label").children(workflowLabel(s, model.now))
               ),
             h.div
               .class("chips")
               .children(
+                s.state === "waiting_second_approval" &&
+                  h.span.class("chip", "chip-info").children(Icon(h, "shield"), "four-eyes"),
                 s.flags.reminded && h.span.class("chip", "chip-warn").children("reminded"),
                 s.flags.escalated && h.span.class("chip", "chip-bad").children("escalated"),
                 s.flags.stale && h.span.class("chip", "chip-muted").children("stale"),
-                deadlineLabel(s, model.now) !== null && h.span.class("sub").children(deadlineLabel(s, model.now))
+                deadline !== null && h.span.class("deadline").children(Icon(h, "clock"), deadline)
               )
           ),
           h.td(
-            s.assignee === null
+            s.assignee === null || s.state === "closed"
               ? h.span.class("muted").children("—")
               : h.span
                   .class("assignee")
-                  .children(h.span.class("avatar").children(userNames[s.assignee].slice(0, 1)), userNames[s.assignee])
+                  .children(
+                    h.span.class("avatar", `avatar-${s.assignee}`).children(userNames[s.assignee].slice(0, 1)),
+                    userNames[s.assignee]
+                  )
           )
         )
+    }
 
     return h.section.class("page").children(
       h.div.class("page-head").children(
@@ -125,20 +125,28 @@ export const ClaimsIndexNoDeps = Html.component({
           h.h1("Claims"),
           h.p.class("muted").children("Warranty claims received by email and upload, newest first.")
         ),
-        h.label.class("filter").children(
-          h.span.class("filter-label").children("State"),
-          h.select
-            .attr("aria-label", "Filter by state")
-            .value(selected)
-            .on("change", ({ value }) =>
-              ClaimsIndexMessage.SelectedStateFilter({
-                state: Schema.is(ClaimStateSchema)(value) ? value : null
-              })
-            )
-            .children(
-              filters.map((f) => h.option.attr("value", f).children(f === "all" ? "All states" : stateLabels[f]))
-            )
-        )
+        h.div
+          .class("page-actions")
+          .children(
+            h.label.class("filter").children(
+              h.span.class("filter-label").children("State"),
+              h.select
+                .attr("aria-label", "Filter by state")
+                .value(selected)
+                .on("change", ({ value }) =>
+                  ClaimsIndexMessage.SelectedStateFilter({
+                    state: Schema.is(ClaimStateSchema)(value) ? value : null
+                  })
+                )
+                .children(
+                  filters.map((f) => h.option.attr("value", f).children(f === "all" ? "All states" : stateLabels[f]))
+                )
+            ),
+            h.a
+              .class("button", "button-primary")
+              .attr("href", AppRoute.Upload.href())
+              .children(Icon(h, "upload"), "Upload")
+          )
       ),
       AsyncResult.match(h.queries.claims, {
         onInitial: () => h.div.class("card", "empty").children("Loading claims…"),
@@ -147,36 +155,53 @@ export const ClaimsIndexNoDeps = Html.component({
             .class("card", "empty", "error")
             .attr("role", "alert")
             .children("The claims couldn't be loaded. Is the API running?"),
-        onSuccess: ({ value, waiting }) =>
-          h.div
+        onSuccess: ({ value, waiting }) => {
+          const needsAction = value.filter((s) => isWaiting(s.state)).length
+          const running = value.filter((s) => isProcessing(s.state)).length
+          return h.div
             .class("card", "table-card")
             .attr("aria-busy", `${waiting}`)
             .children(
               h.div
                 .class("table-meta")
                 .children(
-                  h.span(`${value.length} claim${value.length === 1 ? "" : "s"}`),
-                  h.span.class("live").children(h.span.class("dot", "tone-ok", "pulse"), "Live")
+                  h.span(
+                    `${value.length} claim${value.length === 1 ? "" : "s"}`,
+                    needsAction > 0 && ` · ${needsAction} waiting for a person`,
+                    running > 0 && ` · ${running} in progress`
+                  ),
+                  h.span
+                    .class("live")
+                    .attr("title", "The list refreshes every few seconds")
+                    .children(h.span.class("dot", "tone-ok", "pulse"), "Live")
                 ),
               value.length === 0
-                ? h.p.class("empty").children("No claims in this state.")
-                : h.table
-                    .class("claims")
+                ? h.div
+                    .class("empty")
                     .children(
-                      h.thead(
-                        h.tr(
-                          h.th("Received"),
-                          h.th("Claimant"),
-                          h.th("Appliance"),
-                          h.th.class("num").children("Amount"),
-                          h.th("Decision"),
-                          h.th("Workflow"),
-                          h.th("Assignee")
-                        )
-                      ),
-                      h.tbody(value.map(row))
+                      h.p(selected === "all" ? "No claims yet." : "No claims in this state."),
+                      h.a.attr("href", AppRoute.Upload.href()).children("Upload a document")
                     )
+                : h.div.class("table-scroll").children(
+                    h.table
+                      .class("claims")
+                      .children(
+                        h.thead(
+                          h.tr(
+                            h.th.attr("scope", "col").children("Received"),
+                            h.th.attr("scope", "col").children("Claimant"),
+                            h.th.attr("scope", "col").children("Appliance"),
+                            h.th.class("num").attr("scope", "col").children("Amount"),
+                            h.th.attr("scope", "col").children("Decision"),
+                            h.th.attr("scope", "col").children("Workflow"),
+                            h.th.attr("scope", "col").children("Assignee")
+                          )
+                        ),
+                        h.tbody(value.map(row))
+                      )
+                  )
             )
+        }
       })
     )
   }

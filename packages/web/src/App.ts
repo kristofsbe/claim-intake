@@ -1,22 +1,45 @@
-import { demoUsers, UserId } from "@claim-intake/domain"
-import { Schema } from "effect"
+import { type DemoUser, demoUsers, UserId } from "@claim-intake/domain"
+import { Effect, Layer, Schema } from "effect"
+import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { ToggleGroup } from "effect/ui/kit"
+import { PlayDemo } from "./claims/commands/ClaimCommands.ts"
+import { GetHealth } from "./claims/queries/GetHealth.ts"
+import { ListClaims } from "./claims/queries/ListClaims.ts"
+import { ListUsers } from "./claims/queries/ListUsers.ts"
+import { ClaimsClient } from "./claims/services/ClaimsClient.ts"
 import { roleLabel } from "./components/format.ts"
-import { Preferences, PreferencesMessage, Theme } from "./components/Preferences.ts"
+import { Icon } from "./components/Icon.ts"
+import { Preferences, PreferencesMessage, StoredPreferences, Theme } from "./components/Preferences.ts"
 import { ClaimsIndex } from "./pages/ClaimsIndex.ts"
 import { ClaimPage } from "./pages/claims/ClaimPage.ts"
+import { EvalsPage } from "./pages/EvalsPage.ts"
+import { UploadPage } from "./pages/UploadPage.ts"
 import { AppRoute } from "./routes.ts"
 
 const AppNavigation = Router.navigable(AppRoute)
+
+const Toast = Schema.NullOr(
+  Schema.Struct({ seq: Schema.Number, tone: Schema.Literals(["ok", "bad"]), text: Schema.String })
+)
 
 export const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   ClickedBackToClaims: {},
   SelectedUser: { user: UserId },
-  SelectedTheme: { theme: Theme }
+  SelectedTheme: { theme: Theme },
+  ClickedPlayDemo: {},
+  SucceededPlayDemo: { queued: Schema.Number },
+  FailedPlayDemo: { text: Schema.String },
+  ExpiredToast: { seq: Schema.Number },
+  ClickedDismissToast: {}
 })
+
+/** Hides the toast after a few seconds, unless a newer one replaced it. */
+const ExpireToast = Command.make("app/ExpireToast", { args: { seq: Schema.Number }, mode: "switch" }, ({ seq }) =>
+  Effect.sleep("6 seconds").pipe(Effect.as(AppMessage.ExpiredToast({ seq })))
+)
 
 const themes: ReadonlyArray<{ readonly theme: Theme; readonly label: string; readonly text: string }> = [
   { theme: "light", label: "Light theme", text: "Light" },
@@ -24,36 +47,88 @@ const themes: ReadonlyArray<{ readonly theme: Theme; readonly label: string; rea
   { theme: "dark", label: "Dark theme", text: "Dark" }
 ]
 
+const navItems = [
+  { tag: "Claims", label: "Claims", href: AppRoute.Claims.href() },
+  { tag: "Upload", label: "Upload", href: AppRoute.Upload.href() },
+  { tag: "Evals", label: "Evaluation", href: AppRoute.Evals.href() }
+] as const
+
+const isActive = (route: AppRoute, tag: (typeof navItems)[number]["tag"]) =>
+  route._tag === tag || (tag === "Claims" && route._tag === "Claim")
+
 const AppNoProviders = Html.component({
   name: "App",
-  props: Schema.Struct({ route: AppRoute }),
-  model: Schema.Struct({ route: AppRoute }),
+  props: Schema.Struct({ route: AppRoute, preferences: StoredPreferences }),
+  model: Schema.Struct({ route: AppRoute, toast: Toast }),
   message: AppMessage,
-  reads: { preferences: Preferences }
+  reads: { preferences: Preferences },
+  queries: {
+    health: { query: GetHealth, args: () => ({}) },
+    users: { query: ListUsers, args: () => ({}) }
+  },
+  restore: (model) => ({ ...model, toast: null })
 }).make({
-  init: ($) => ({ route: $.props.route }),
+  init: ($) => ({ route: $.props.route, toast: null }),
   update: {
-    ChangedRoute: ($, { route }) => $.set({ route }),
+    ChangedRoute: ($, { route }) => $.evolve({ route }),
     ClickedBackToClaims: ($) => $.run(AppNavigation.Claims.push().pipe(Command.asNoop)),
     SelectedUser: ($, { user }) => $.send(Preferences, PreferencesMessage.SelectedUser({ user })),
-    SelectedTheme: ($, { theme }) => $.send(Preferences, PreferencesMessage.SelectedTheme({ theme }))
+    SelectedTheme: ($, { theme }) => $.send(Preferences, PreferencesMessage.SelectedTheme({ theme })),
+    ClickedPlayDemo: ($) =>
+      $.run(
+        PlayDemo.make().pipe(
+          Command.match({
+            onSuccess: ({ queued }) => AppMessage.SucceededPlayDemo({ queued }),
+            onFailure: (error) =>
+              AppMessage.FailedPlayDemo({
+                text: error._tag === "ActionNotAllowed" ? error.message : "The demo couldn't be started."
+              })
+          })
+        )
+      ),
+    SucceededPlayDemo: ($, { queued }) => {
+      const seq = ($.model.toast?.seq ?? 0) + 1
+      return $.evolve({
+        toast: {
+          seq,
+          tone: "ok",
+          text:
+            queued === 0
+              ? "Nothing to play: no demo documents found."
+              : `Demo started: ${queued} document${queued === 1 ? "" : "s"} arriving over the next few seconds.`
+        }
+      })
+        .run(AppNavigation.Claims.push().pipe(Command.asNoop))
+        .run(ExpireToast.make({ seq }))
+    },
+    FailedPlayDemo: ($, { text }) => {
+      const seq = ($.model.toast?.seq ?? 0) + 1
+      return $.evolve({ toast: { seq, tone: "bad", text } }).run(ExpireToast.make({ seq }))
+    },
+    ExpiredToast: ($, { seq }) => ($.model.toast?.seq === seq ? $.evolve({ toast: null }) : $.model),
+    ClickedDismissToast: ($) => $.evolve({ toast: null })
   },
   subscriptions: ({ model }) => [
     Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route }))
   ],
   head: () => [Head.titleTemplate((title) => `${title} · Calora claims`), HtmlHead.lang("en")],
-  view: (h, { route }) => {
+  view: (h, { route, toast }) => {
     const { theme, user } = h.reads.preferences
+    const health = h.queries.health
+    const demoMode = AsyncResult.isSuccess(health) && health.value.demoMode
+    const users: ReadonlyArray<DemoUser> = AsyncResult.isSuccess(h.queries.users) ? h.queries.users.value : demoUsers
+    const current = users.find((u) => u.id === user)
     return h.div
       .class("app")
       .attr("data-theme", theme)
       .children(
+        h.a.class("skip-link").attr("href", "#main").children("Skip to content"),
         h.header.class("topbar").children(
           h.a
             .class("brand")
-            .attr("href", AppRoute.Claims.href())
+            .attrs({ href: AppRoute.Claims.href(), "aria-label": "Calora claim intake, home" })
             .children(
-              h.span.class("brand-mark").children("C"),
+              h.span.class("brand-mark").attr("aria-hidden", "true").children("C"),
               h.span.class("brand-name").children("Calora"),
               h.span.class("brand-product").children("Claim intake")
             ),
@@ -61,12 +136,22 @@ const AppNoProviders = Html.component({
             .class("nav")
             .attr("aria-label", "Main")
             .children(
-              h.a
-                .class("nav-link", route._tag !== "NotFound" && "is-active")
-                .attr("href", AppRoute.Claims.href())
-                .children("Claims")
+              navItems.map((item) =>
+                h.a
+                  .key(item.tag)
+                  .class("nav-link", isActive(route, item.tag) && "is-active")
+                  .attrs({ href: item.href, "aria-current": isActive(route, item.tag) ? "page" : undefined })
+                  .children(item.label)
+              )
             ),
           h.div.class("topbar-right").children(
+            demoMode &&
+              h.button
+                .class("button", "button-demo")
+                .attrs({ type: "button", title: "Send the demo documents through the workflow" })
+                .disabled(h.isRunning(PlayDemo))
+                .on("click", AppMessage.ClickedPlayDemo())
+                .children(Icon(h, "play"), h.isRunning(PlayDemo) ? "Starting…" : "Play demo"),
             // Kit ToggleGroup: roving tab stop and arrow keys; the value stays ours.
             ToggleGroup(h, {
               props: { value: [theme], items: themes.map((t) => ({ value: t.theme })) },
@@ -75,7 +160,7 @@ const AppNoProviders = Html.component({
                 return Schema.is(Theme)(next) ? AppMessage.SelectedTheme({ theme: next }) : undefined
               },
               view: (group) =>
-                group.root(h.div.class("segmented").attr("aria-label", "Theme")).children(
+                group.root(h.div.class("segmented").attrs({ role: "group", "aria-label": "Theme" })).children(
                   themes.map((t) =>
                     group.item({
                       element: h.button
@@ -88,43 +173,74 @@ const AppNoProviders = Html.component({
                 )
             }),
             h.label.class("user-switch").children(
-              h.span.class("avatar").children(user.slice(0, 1).toUpperCase()),
+              h.span
+                .class("avatar", `avatar-${user}`)
+                .attr("aria-hidden", "true")
+                .children((current?.name ?? user).slice(0, 1).toUpperCase()),
+              h.span.class("visually-hidden").children("Acting as"),
               h.select
-                .attr("aria-label", "Acting as")
+                .attrs({ "aria-label": "Acting as", "data-testid": "user-switch" })
                 .value(user)
                 .on("change", ({ value }) =>
                   AppMessage.SelectedUser({ user: Schema.is(UserId)(value) ? value : "hanne" })
                 )
                 .children(
-                  demoUsers.map((u) => h.option.attr("value", u.id).children(`${u.name} (${roleLabel(u.role)})`))
+                  users.map((u) =>
+                    h.option.key(u.id).attr("value", u.id).children(`${u.name} · ${roleLabel(u.role)}`)
+                  )
                 )
             )
           )
         ),
-        h.main.class("main").children(
-          AppRoute.match(route, {
-            Claims: (route) => ClaimsIndex(h, { key: AppRoute.printPath(route), props: { route } }),
-            Claim: (route) => ClaimPage(h, { key: AppRoute.printPath(route), props: { id: route.params.id } }),
-            NotFound: () =>
-              h.section
-                .class("page", "not-found")
-                .children(
-                  h.div
-                    .class("card", "empty")
-                    .children(
-                      h.h1("Page not found"),
-                      h.p.class("muted").children("There is nothing at this address."),
-                      h.button
-                        .class("button", "button-primary")
-                        .on("click", AppMessage.ClickedBackToClaims())
-                        .children("Back to all claims")
-                    )
-                )
-          })
-        )
+        toast !== null &&
+          h.div
+            .class("toast", `toast-${toast.tone}`)
+            .attr("role", toast.tone === "bad" ? "alert" : "status")
+            .children(
+              Icon(h, toast.tone === "ok" ? "check" : "alert"),
+              h.span(toast.text),
+              h.button
+                .class("icon-button", "icon-button-ghost")
+                .attrs({ type: "button", "aria-label": "Dismiss" })
+                .on("click", AppMessage.ClickedDismissToast())
+                .children(Icon(h, "x"))
+            ),
+        h.main
+          .class("main")
+          .attrs({ id: "main", tabindex: "-1" })
+          .children(
+            AppRoute.match(route, {
+              Claims: (route) => ClaimsIndex(h, { key: AppRoute.printPath(route), props: { route } }),
+              Upload: () => UploadPage(h, { key: "upload", props: {} }),
+              Evals: (route) => EvalsPage(h, { key: "evals", props: { route } }),
+              Claim: (route) => ClaimPage(h, { key: AppRoute.printPath(route), props: { id: route.params.id } }),
+              NotFound: () =>
+                h.section
+                  .class("page", "not-found")
+                  .children(
+                    h.div
+                      .class("card", "empty")
+                      .children(
+                        h.h1("Page not found"),
+                        h.p.class("muted").children("There is nothing at this address."),
+                        h.button
+                          .class("button", "button-primary")
+                          .on("click", AppMessage.ClickedBackToClaims())
+                          .children("Back to all claims")
+                      )
+                  )
+            })
+          )
       )
   }
 })
 
-/** The root, hosting the app-wide `Preferences` provider. */
-export const App = AppNoProviders.pipe(Component.provide([Preferences]))
+/** The root, hosting the app-wide `Preferences` provider and the shell's queries. */
+export const App = AppNoProviders.pipe(
+  Component.provide([
+    { provider: Preferences, props: (props: { readonly preferences: StoredPreferences }) => ({ initial: props.preferences }) },
+    Layer.mergeAll(GetHealth.layer, ListUsers.layer, PlayDemo.layer, ListClaims.layer).pipe(
+      Layer.provide(ClaimsClient.layer)
+    )
+  ])
+)
