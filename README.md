@@ -87,7 +87,7 @@ pnpm --filter @claim-intake/web e2e      # Playwright against a real server, rep
 
 ## What I'd do in production
 
-Real photos in the eval set; corrections fed back into it; authentication and roles instead of the demo user switcher; retention for documents and workflow tables; several workflow runners; ingestion from a mailbox; the Dataverse and Salesforce adapters run against production tenants (today: unit tests on request shapes, plus `pnpm crm:verify` for the trial orgs, see [docs/crm.md](docs/crm.md)); an email provider's own delivery API instead of Mailpit's search for the crash-safe email check.
+Real photos in the eval set; corrections fed back into it; authentication and roles instead of the demo user switcher; retention for documents and workflow tables; several workflow runners; ingestion from a mailbox; the Dataverse and Salesforce adapters run against production tenants (today: verified in a Salesforce developer org and a Dynamics 365 trial with `pnpm crm:verify`, see [docs/crm.md](docs/crm.md)); an email provider's own delivery API instead of Mailpit's search for the crash-safe email check.
 
 ## Repo and commands
 

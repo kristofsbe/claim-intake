@@ -12,6 +12,8 @@ By default a decided claim becomes a row in the `crm_cases` table (`CRM_ADAPTER=
 
 Delete is only there for `pnpm crm:verify --cleanup`.
 
+Both adapters passed `pnpm crm:verify` on 2026-12-08: Salesforce in a developer org, Dataverse in a Customer Service trial with the application user holding only its demo roles (least privilege).
+
 ## Settings
 
 Read from `~/.config/ai-demos/.env` (never from the repo); one External Client App and one Entra app serve several demos, each with its own permission set or role.
