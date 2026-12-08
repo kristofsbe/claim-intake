@@ -20,6 +20,10 @@
  *   approval (both approvers must see the same data).
  * - `STUB_EVALS=sample` serves sample eval reports (marked synthetic).
  * - `STUB_DEMO=0` turns demo mode off.
+ * - Ground truth (`/v1/ground-truth`): the real dataset in `data/documents/`,
+ *   edits kept in memory (see `stub/groundTruth.ts`). `STUB_LABEL_EDITING=0`
+ *   simulates a server without LABEL_EDITING (read-only);
+ *   `POST /__reset?labelEditing=0` switches it for one test.
  *
  * Page images are served at `pageImagePath(id, page)`: rendered uploads, else
  * `dev/fixtures/pages/<id>-<page>.png`.
@@ -33,6 +37,7 @@ import { HttpRouter, HttpServer } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { demoDocuments } from "./stub/documents.ts"
 import { sampleReports } from "./stub/evals.ts"
+import * as GroundTruth from "./stub/groundTruth.ts"
 import * as Store from "./stub/store.ts"
 
 const PORT = Number(process.env.STUB_PORT ?? 8280)
@@ -46,7 +51,14 @@ let evalsMode = process.env.STUB_EVALS === "sample" ? "sample" : "empty"
 
 const SystemHandlers = HttpApiBuilder.group(ClaimsApi, "system", (handlers) =>
   handlers.handleAll({
-    health: () => Effect.succeed({ status: "ok" as const, version: "stub", llmMode: "replay", demoMode }),
+    health: () =>
+      Effect.sync(() => ({
+        status: "ok" as const,
+        version: "stub",
+        llmMode: "replay",
+        demoMode,
+        labelEditing: GroundTruth.isLabelEditing()
+      })),
     users: () => Effect.succeed(demoUsers)
   })
 )
@@ -77,8 +89,17 @@ const DemoHandlers = HttpApiBuilder.group(ClaimsApi, "demo", (handlers) =>
   })
 )
 
+const GroundTruthHandlers = HttpApiBuilder.group(ClaimsApi, "groundTruth", (handlers) =>
+  handlers.handleAll({
+    list: () => Effect.sync(() => GroundTruth.list()),
+    get: ({ params }) => GroundTruth.get(params.id),
+    save: ({ params, payload }) => GroundTruth.save(params.id, payload),
+    confirm: ({ params }) => GroundTruth.confirm(params.id)
+  })
+)
+
 const ApiLive = HttpApiBuilder.layer(ClaimsApi).pipe(
-  Layer.provide([SystemHandlers, ClaimsHandlers, EvalsHandlers, DemoHandlers]),
+  Layer.provide([SystemHandlers, ClaimsHandlers, EvalsHandlers, DemoHandlers, GroundTruthHandlers]),
   Layer.provide(HttpServer.layerServices)
 )
 
@@ -102,6 +123,8 @@ const toRequest = (req: IncomingMessage): Request => {
 }
 
 const pageRoute = /^\/v1\/claims\/([^/]+)\/pages\/(\d+)\.png$/
+/** `groundTruthPagePath(id, page)`: the original page of a dataset document. */
+const truthPageRoute = /^\/v1\/ground-truth\/([^/]+)\/pages\/(\d+)\.png$/
 
 const json = (res: import("node:http").ServerResponse, status: number, body: unknown) =>
   res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body))
@@ -136,6 +159,8 @@ createServer(async (req, res) => {
     // Test hooks, outside the typed API: restore the fixtures, switch the evals.
     if (path === "/__reset" && req.method === "POST") {
       Store.reset()
+      const editing = url.searchParams.get("labelEditing")
+      GroundTruth.reset(editing === null ? undefined : editing !== "0")
       evalsMode =
         url.searchParams.get("evals") === "sample" ? "sample" : process.env.STUB_EVALS === "sample" ? "sample" : "empty"
       res.writeHead(204).end()
@@ -143,6 +168,13 @@ createServer(async (req, res) => {
     }
     if (path === "/v1/claims" && req.method === "POST") {
       await upload(req, res)
+      return
+    }
+    const truthPage = truthPageRoute.exec(path)
+    if (truthPage !== null && req.method === "GET") {
+      const png = await GroundTruth.pageImage(decodeURIComponent(truthPage[1] ?? ""), Number(truthPage[2]))
+      if (png === null) res.writeHead(404).end()
+      else res.writeHead(200, { "content-type": "image/png", "cache-control": "max-age=3600" }).end(png)
       return
     }
     const page = pageRoute.exec(path)
@@ -164,5 +196,7 @@ createServer(async (req, res) => {
     res.writeHead(500).end()
   }
 }).listen(PORT, () => {
-  console.log(`stub API on http://localhost:${PORT} (${Store.size()} claims, evals: ${evalsMode}, demo: ${demoMode})`)
+  console.log(
+    `stub API on http://localhost:${PORT} (${Store.size()} claims, ${GroundTruth.list().total} ground-truth documents, evals: ${evalsMode}, demo: ${demoMode}, label editing: ${GroundTruth.isLabelEditing()})`
+  )
 })

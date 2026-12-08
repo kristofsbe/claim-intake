@@ -2345,3 +2345,452 @@ a.button:hover {
 .skip-link {
   color: var(--on-accent);
 }
+
+/* =====================================================================
+   Ground truth: the dataset list and the review / error-analysis screen
+   ===================================================================== */
+
+/* The compared run's boxes: violet, distinct from the accent (truth) and the tones. */
+.app {
+  --compare: #7c3aed;
+}
+.app[data-theme="dark"] {
+  --compare: #b794f6;
+}
+@media (prefers-color-scheme: dark) {
+  .app[data-theme="system"] {
+    --compare: #b794f6;
+  }
+}
+
+.filter-check {
+  gap: 6px;
+  cursor: pointer;
+}
+.filter-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.gt-progress {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.gt-progress-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.gt-progress-text strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.gt-bar {
+  height: 8px;
+}
+.gt-bar .bar-fill {
+  background: var(--ok);
+}
+.gt-progress + .table-card,
+.banner + .gt-progress {
+  margin-top: 0;
+}
+.review-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.review-mark .icon {
+  width: 13px;
+  height: 13px;
+}
+.review-mark.is-reviewed {
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+}
+.gt-table td .chip + .chip {
+  margin-left: 4px;
+}
+
+/* Viewer boxes */
+.box-passive {
+  pointer-events: none;
+}
+.box-label {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  margin-bottom: 1px;
+  padding: 0 4px;
+  border-radius: 3px 3px 3px 0;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--on-accent);
+  background: color-mix(in srgb, var(--accent) 82%, transparent);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.box-truth {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: rgb(14 124 134 / 0.06);
+}
+.box-truth.is-approximate {
+  border-style: dashed;
+}
+.box-truth.is-focused.is-approximate {
+  border-style: dashed;
+}
+.box-truth.is-miss {
+  border-color: var(--bad);
+}
+.box-truth.is-miss .box-label,
+.box-truth.is-mismatch .box-label {
+  background: color-mix(in srgb, var(--bad) 88%, transparent);
+  color: #fff;
+}
+.box-truth.is-mismatch {
+  background: rgb(240 113 103 / 0.16);
+}
+.box-truth.is-hovered .box-label,
+.box-truth:hover .box-label,
+.box-truth.is-focused .box-label {
+  opacity: 1;
+  z-index: 2;
+}
+.box-compare {
+  border: 1.5px solid color-mix(in srgb, var(--compare) 75%, transparent);
+  background: color-mix(in srgb, var(--compare) 8%, transparent);
+  border-radius: 2px;
+}
+.box-compare.is-miss {
+  border-color: var(--compare);
+  background: color-mix(in srgb, var(--compare) 16%, transparent);
+  border-width: 2px;
+}
+.box-compare.is-hovered {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--compare) 30%, transparent);
+}
+.labels-toggle {
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+/* Error analysis card */
+.gt-legend {
+  flex-wrap: wrap;
+}
+.swatch-box {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1.5px solid var(--accent);
+  margin-left: 8px;
+}
+.swatch-box:first-child {
+  margin-left: 0;
+}
+.swatch-box.is-approximate {
+  border-style: dashed;
+}
+.swatch-compare {
+  border-color: var(--compare);
+  background: color-mix(in srgb, var(--compare) 12%, transparent);
+}
+.swatch-miss {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 16%, transparent);
+}
+.gt-compare select {
+  width: 100%;
+}
+.gt-run {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.gt-run p {
+  margin: 0;
+}
+.gt-synthetic {
+  margin: 0;
+  font-size: 13px;
+}
+.gt-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Document card */
+.gt-doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.gt-doc-field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.gt-doc-field select {
+  width: 100%;
+}
+.gt-static {
+  padding: 6px 0;
+}
+.gt-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+.gt-facts dt {
+  color: var(--muted);
+}
+.gt-facts dd {
+  margin: 0;
+}
+.gt-facts dd.chips {
+  margin: 0;
+}
+
+/* Field list */
+.gt-field {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 8px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  scroll-margin: 80px;
+}
+.gt-field.is-hovered {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.gt-field.is-focused {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.gt-field-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.gt-field-name:hover .field-label {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.gt-field-name.no-source {
+  cursor: default;
+}
+.gt-field-name.no-source:hover .field-label {
+  color: var(--muted);
+  text-decoration: none;
+}
+.gt-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  min-height: 30px;
+}
+input.gt-input[readonly],
+select.gt-input:disabled {
+  background: transparent;
+  border-color: transparent;
+  opacity: 1;
+  color: var(--text);
+  padding-left: 0;
+}
+select.gt-input:disabled {
+  appearance: none;
+}
+.gt-field.is-edited .gt-input {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.gt-input.is-invalid {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 20%, transparent);
+}
+.gt-extra {
+  font-size: 12px;
+  font-style: italic;
+}
+.box-dot {
+  flex: none;
+  width: 10px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1.5px solid var(--accent);
+}
+.box-dot-approx {
+  border-style: dashed;
+}
+.box-dot-none {
+  border-color: var(--border-strong);
+  border-style: dotted;
+}
+.legend .box-dot:not(:first-child) {
+  margin-left: 8px;
+}
+.gt-compared {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12px;
+  padding-bottom: 2px;
+}
+.gt-compared-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gt-compared-value .icon {
+  width: 12px;
+  height: 12px;
+  color: var(--ok);
+  flex: none;
+}
+.gt-compared-value.is-mismatch {
+  color: var(--bad);
+  font-weight: 500;
+}
+.gt-compared-source {
+  color: var(--compare);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gt-box-status {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.gt-box-status.is-miss {
+  color: var(--bad);
+  font-weight: 500;
+}
+.gt-field.has-value-mismatch,
+.gt-rule.has-value-mismatch,
+.gt-doc-field.has-value-mismatch {
+  background: color-mix(in srgb, var(--bad-soft) 70%, transparent);
+}
+.gt-field.has-box-miss {
+  box-shadow: inset 3px 0 0 var(--bad);
+}
+
+/* Rules */
+.gt-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gt-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.5rem;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+.gt-rule + .gt-rule {
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+.gt-rule .gt-compared-value {
+  grid-column: 1 / -1;
+}
+.gt-rule-select.rule-pass {
+  color: var(--ok);
+}
+.gt-rule-select.rule-fail {
+  color: var(--bad);
+}
+.gt-rule-select.rule-unknown {
+  color: var(--warn);
+}
+
+/* History */
+.gt-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gt-history-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gt-changes {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.gt-changes li + li {
+  margin-top: 2px;
+}
+
+.button.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.chips-inline {
+  margin-top: 0;
+  gap: 6px;
+}
+.gt-compared-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.gt-compared-value {
+  max-width: 100%;
+}
+.gt-details {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.gt-details summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.gt-details .gt-facts {
+  margin-top: 8px;
+}
+.gt-doc-field + .gt-doc-field,
+.gt-doc-grid + .note {
+  margin-top: 0;
+}

@@ -15,6 +15,8 @@ import { Preferences, PreferencesMessage, StoredPreferences, Theme } from "./com
 import { ClaimsIndex } from "./pages/ClaimsIndex.ts"
 import { ClaimPage } from "./pages/claims/ClaimPage.ts"
 import { EvalsPage } from "./pages/EvalsPage.ts"
+import { GroundTruthIndex } from "./pages/groundTruth/GroundTruthIndex.ts"
+import { GroundTruthPage } from "./pages/groundTruth/GroundTruthPage.ts"
 import { UploadPage } from "./pages/UploadPage.ts"
 import { AppRoute } from "./routes.ts"
 
@@ -50,11 +52,14 @@ const themes: ReadonlyArray<{ readonly theme: Theme; readonly label: string; rea
 const navItems = [
   { tag: "Claims", label: "Claims", href: AppRoute.Claims.href() },
   { tag: "Upload", label: "Upload", href: AppRoute.Upload.href() },
-  { tag: "Evals", label: "Evaluation", href: AppRoute.Evals.href() }
+  { tag: "Evals", label: "Evaluation", href: AppRoute.Evals.href() },
+  { tag: "GroundTruth", label: "Ground truth", href: AppRoute.GroundTruth.href() }
 ] as const
 
 const isActive = (route: AppRoute, tag: (typeof navItems)[number]["tag"]) =>
-  route._tag === tag || (tag === "Claims" && route._tag === "Claim")
+  route._tag === tag ||
+  (tag === "Claims" && route._tag === "Claim") ||
+  (tag === "GroundTruth" && route._tag === "GroundTruthDocument")
 
 const AppNoProviders = Html.component({
   name: "App",
@@ -217,6 +222,8 @@ const AppNoProviders = Html.component({
               Upload: () => UploadPage(h, { key: "upload", props: {} }),
               Evals: (route) => EvalsPage(h, { key: "evals", props: { route } }),
               Claim: (route) => ClaimPage(h, { key: AppRoute.printPath(route), props: { id: route.params.id } }),
+              GroundTruth: (route) => GroundTruthIndex(h, { key: "ground-truth", props: { route } }),
+              GroundTruthDocument: (route) => GroundTruthPage(h, { key: AppRoute.printPath(route), props: { route } }),
               NotFound: () =>
                 h.section
                   .class("page", "not-found")
