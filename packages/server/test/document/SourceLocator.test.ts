@@ -12,7 +12,7 @@ import {
   SourceLocator
 } from "../../src/document/SourceLocator.ts"
 import { alignAll, canonicalId, tokenSetF1 } from "../../src/document/TextMatch.ts"
-import { CHAR_W, rows, type Segment, syntheticDoc } from "./helpers/syntheticOcr.ts"
+import { CHAR_W, LINE_H, rows, type Segment, syntheticDoc } from "./helpers/syntheticOcr.ts"
 
 const claim = (values: Partial<WarrantyClaim>): WarrantyClaim => ({ ...emptyClaim, ...values })
 const L = 0.08
@@ -198,6 +198,14 @@ describe("locateFields", () => {
     expect(iou(r.siteAddress!.box, unionBox([boxes.addr1!, boxes.addr2!]))).toBeGreaterThan(0.9)
     expect(iou(r.errorCode!.box, boxes.code!)).toBeGreaterThan(0.9)
     expect(iou(r.faultDescription!.box, unionBox([boxes.desc1!, boxes.desc2!]))).toBeGreaterThan(0.9)
+  })
+
+  it("includes a separate currency sign in an amount's box", () => {
+    const { doc, boxes } = syntheticDoc([rows([affixed("Totaal:", "€", "431,00", "", "total")])])
+    const box = locateFields(doc, claim({ totalAmount: 431 })).totalAmount!.box
+    expect(box.x).toBeCloseTo(V, 9)
+    expect(box.x + box.width).toBeCloseTo(boxes.total!.x + boxes.total!.width, 9)
+    expect(box.height).toBeCloseTo(LINE_H, 9)
   })
 
   it("returns null below the threshold", () => {

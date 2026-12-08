@@ -8,6 +8,7 @@ import {
   type PageTransform,
   unionBox
 } from "../../src/document/Geometry.ts"
+import { inkBox } from "../../src/document/InkBox.ts"
 
 const box = (x: number, y: number, width: number, height: number) => ({ x, y, width, height })
 const close = (b: { x: number; y: number; width: number; height: number }) =>
@@ -100,5 +101,26 @@ describe("page transform mapping", () => {
         }
       )
     )
+  })
+})
+
+describe("inkBox", () => {
+  // 20×10 white image with a dark 4×3 glyph at (5,5) and ink from a
+  // neighbouring line at y=0, four blank rows above the glyph.
+  const width = 20
+  const height = 10
+  const pixels = new Uint8Array(width * height).fill(255)
+  for (let y = 5; y < 8; y++) for (let x = 5; x < 9; x++) pixels[y * width + x] = 0
+  for (let x = 2; x < 4; x++) pixels[x] = 0
+  const img = { width, height, pixels }
+
+  it("shrinks a font box to the ink and ignores ink of a neighbouring line", () => {
+    const b = inkBox(img, { x: 0, y: 0, width: 0.6, height: 0.9 })
+    expect(b).toEqual(close({ x: 5 / 20, y: 5 / 10, width: 4 / 20, height: 3 / 10 }))
+  })
+
+  it("keeps the box when there is no ink", () => {
+    const empty = { x: 0.7, y: 0.2, width: 0.2, height: 0.3 }
+    expect(inkBox(img, empty)).toEqual(empty)
   })
 })

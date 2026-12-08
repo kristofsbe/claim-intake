@@ -1,0 +1,26 @@
+{
+  "documentSha256": "1fd789ff034f44ee806d26cf6de154b30be86e526d542ad34aba4737fce6c001",
+  "documentId": "doc-036",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:1fd789ff034f44ee:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "1fd789ff034f44ee806d26cf6de154b30be86e526d542ad34aba4737fce6c001",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "invoice",
+      "confidence": 0.97,
+      "reason": "An invoice with line items and totals, no warranty request."
+    },
+    "usage": {
+      "inputTokens": 2220,
+      "outputTokens": 79
+    },
+    "latencyMs": 854
+  },
+  "extract": {}
+}

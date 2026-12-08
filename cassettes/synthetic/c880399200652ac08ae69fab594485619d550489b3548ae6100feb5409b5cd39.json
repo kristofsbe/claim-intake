@@ -1,0 +1,217 @@
+{
+  "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+  "documentId": "doc-008",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:c880399200652ac0:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "claim_form",
+      "confidence": 0.85,
+      "reason": "A filled-in warranty claim form with appliance, serial and parts sections."
+    },
+    "usage": {
+      "inputTokens": 2230,
+      "outputTokens": 112
+    },
+    "latencyMs": 1148
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:c880399200652ac0:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Lien Aerts",
+          "submitterCompany": "De Smet Installaties BV",
+          "submitterEmail": "lien@desmet-installaties.example",
+          "submitterPhone": "016 24 30 50",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 127, 3080 Tervuren",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2319-05388-3",
+          "installDate": "2023-06-01",
+          "failureDate": "2026-11-02",
+          "errorCode": "E",
+          "faultDescription": "Ontdooicyclus mislukt, ventilator buitenunit draait niet meer. Ventilatormotor vervangen.",
+          "installerName": "De Smet Installaties BV",
+          "installerVat": "BE0400124109",
+          "parts": [
+            {
+              "partNumber": "NW-P-FAN",
+              "description": "Ventilatormotor buitenun",
+              "amount": 265
+            }
+          ],
+          "labourHours": 2.5,
+          "totalAmount": 435,
+          "invoiceNumber": "F2026/1558"
+        },
+        "uncertainFields": [
+          "errorCode"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2937,
+        "outputTokens": 693
+      },
+      "latencyMs": 7399
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:c880399200652ac0:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Lien Aerts",
+          "submitterCompany": "De Smet Installaties BV",
+          "submitterEmail": "lien@desmet-installaties.example",
+          "submitterPhone": "016 24 30 50",
+          "submitterLanguage": null,
+          "siteAddress": "Wilgendreef 127, 3080 Tervuren",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2319-05388-3",
+          "installDate": "2023-06-01",
+          "failureDate": "2026-11-02",
+          "errorCode": "E61",
+          "faultDescription": "Ontdooicyclus mislukt, ventilator buitenunit draait niet meer. Ventilatormotor vervangen.",
+          "installerName": "De Smet Installaties BV",
+          "installerVat": "BE0400124109",
+          "parts": [
+            {
+              "partNumber": "NW-P-FAN",
+              "description": "Ventilatormotor buitenunit",
+              "amount": 265
+            }
+          ],
+          "labourHours": 2.5,
+          "totalAmount": 435,
+          "invoiceNumber": "F2026/1558"
+        },
+        "uncertainFields": [
+          "failureDate"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2196,
+        "outputTokens": 654
+      },
+      "latencyMs": 3145
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:c880399200652ac0:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Lien Aerts",
+          "submitterCompany": "De Smet Installaties",
+          "submitterEmail": "lien@desmet-installaties.example",
+          "submitterPhone": "016 24 30 50",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 127, 3080",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2319-05388-3",
+          "installDate": "2023-06-01",
+          "failureDate": "2026-11-02",
+          "errorCode": "E61",
+          "faultDescription": null,
+          "installerName": "De Smet Installaties BV",
+          "installerVat": "BE0400124109",
+          "parts": [
+            {
+              "partNumber": "NW-P-FAN",
+              "description": "Ventilatormotor buitenunit",
+              "amount": 265
+            }
+          ],
+          "labourHours": 2.5,
+          "totalAmount": 435,
+          "invoiceNumber": "F2026/1558"
+        },
+        "uncertainFields": [
+          "submitterCompany",
+          "faultDescription",
+          "siteAddress"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2438,
+        "outputTokens": 895
+      },
+      "latencyMs": 5770
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:c880399200652ac0:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c880399200652ac08ae69fab594485619d550489b3548ae6100feb5409b5cd39",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Lien Aerts",
+          "submitterCompany": "De Smet Installaties BV",
+          "submitterEmail": "lien@desmet-installaties.example",
+          "submitterPhone": "016 24 30 50",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 127, 3080 Tervuren",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2319-05388-3",
+          "installDate": "2023-06-01",
+          "failureDate": "2026-11-02",
+          "errorCode": "E61",
+          "faultDescription": "Ontdooicyclus mislukt, ventilator buitenunit draait niet meer. Ventilatormotor vervangen.",
+          "installerName": "De Smet Installaties BV",
+          "installerVat": "BE0400124109",
+          "parts": [
+            {
+              "partNumber": "NW-P-FAN",
+              "description": "Ventilatormotor buitenunit",
+              "amount": 265
+            }
+          ],
+          "labourHours": 2.5,
+          "totalAmount": 435,
+          "invoiceNumber": "F2026/1558"
+        },
+        "uncertainFields": [
+          "parts.0.amount"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2831,
+        "outputTokens": 653
+      },
+      "latencyMs": 7064
+    }
+  }
+}

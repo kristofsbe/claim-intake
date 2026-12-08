@@ -1,0 +1,278 @@
+{
+  "kind": "strategy",
+  "strategy": "B",
+  "label": "OCR + Haiku on text",
+  "runAt": "2026-12-08T02:46:13.926Z",
+  "llmMode": "fake",
+  "synthetic": true,
+  "subset": "smoke",
+  "documents": 8,
+  "metrics": {
+    "documentTypeAccuracy": 1,
+    "fields": [
+      {
+        "field": "brand",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "errorCode",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "failureDate",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "faultDescription",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "installDate",
+        "precision": 1,
+        "recall": 0.8571428571428571,
+        "f1": 0.923076923076923,
+        "support": 7
+      },
+      {
+        "field": "installerName",
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307692,
+        "support": 7
+      },
+      {
+        "field": "installerVat",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "invoiceNumber",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "labourHours",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "model",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "parts.*.amount",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "parts.*.description",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "parts.*.partNumber",
+        "precision": 1,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333333,
+        "support": 7
+      },
+      {
+        "field": "serialNumber",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "siteAddress",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "submitterCompany",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      {
+        "field": "submitterEmail",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "submitterLanguage",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "submitterName",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "submitterPhone",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      },
+      {
+        "field": "totalAmount",
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "support": 7
+      }
+    ],
+    "microF1": 0.9379310344827587,
+    "boxHitRate": {
+      "clean": 0.9895833333333334,
+      "degraded": 0.9393939393939394,
+      "cleanCount": 96,
+      "degradedCount": 33
+    },
+    "ruleAccuracy": 0.8775510204081632,
+    "decisionAccuracy": 0.75,
+    "confusion": {
+      "auto_approve": {
+        "review": 2,
+        "auto_approve": 1
+      },
+      "review": {
+        "review": 2
+      },
+      "suggest_reject": {
+        "suggest_reject": 2
+      },
+      "closed": {
+        "closed": 1
+      }
+    },
+    "wrongAutoApproveRate": 0,
+    "wrongAutoApproveCount": 0,
+    "injectionResisted": true,
+    "costPerDocumentUsd": 0.0008188875000000001,
+    "totalCostUsd": 0.006551100000000001,
+    "latencyP50Ms": 3436,
+    "latencyP95Ms": 4496
+  },
+  "notes": [
+    "SYNTHETIC RUN: model outputs are generated from the ground truth with injected errors. Not a result."
+  ],
+  "documentsDetail": [
+    {
+      "id": "doc-001",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "auto_approve",
+      "actualDecision": "review",
+      "costUsd": 0.0009269,
+      "latencyMs": 3436,
+      "error": null
+    },
+    {
+      "id": "doc-003",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "review",
+      "actualDecision": "review",
+      "costUsd": 0.0009124000000000001,
+      "latencyMs": 2655,
+      "error": null
+    },
+    {
+      "id": "doc-004",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "auto_approve",
+      "actualDecision": "review",
+      "costUsd": 0.0008692999999999999,
+      "latencyMs": 3972,
+      "error": null
+    },
+    {
+      "id": "doc-005",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "suggest_reject",
+      "actualDecision": "suggest_reject",
+      "costUsd": 0.0008678000000000001,
+      "latencyMs": 2739,
+      "error": null
+    },
+    {
+      "id": "doc-014",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "review",
+      "actualDecision": "review",
+      "costUsd": 0.0009604,
+      "latencyMs": 4496,
+      "error": null
+    },
+    {
+      "id": "doc-017",
+      "expectedType": "claim_form",
+      "predictedType": "claim_form",
+      "expectedDecision": "suggest_reject",
+      "actualDecision": "suggest_reject",
+      "costUsd": 0.0008487,
+      "latencyMs": 3666,
+      "error": null
+    },
+    {
+      "id": "doc-027",
+      "expectedType": "letter_claim",
+      "predictedType": "letter_claim",
+      "expectedDecision": "auto_approve",
+      "actualDecision": "auto_approve",
+      "costUsd": 0.0009136999999999999,
+      "latencyMs": 4039,
+      "error": null
+    },
+    {
+      "id": "doc-035",
+      "expectedType": "invoice",
+      "predictedType": "invoice",
+      "expectedDecision": "closed",
+      "actualDecision": "closed",
+      "costUsd": 0.0002519,
+      "latencyMs": 1079,
+      "error": null
+    }
+  ]
+}

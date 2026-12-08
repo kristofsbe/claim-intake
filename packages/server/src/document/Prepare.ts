@@ -213,11 +213,21 @@ export class Prepare extends Context.Service<
           Effect.catch(() => Effect.succeed(null))
         )
 
-      const detectDeskew = (file: string, rotation: QuarterTurn) =>
+      /**
+       * Skew angle of the page after the quarter turn. Detected on a
+       * flattened, binarised copy: photo noise and shadows throw ImageMagick's
+       * deskew off on the raw image.
+       */
+      const detectDeskew = (file: string, rotation: QuarterTurn, width: number, height: number) =>
         run("magick", [
           file,
           "-rotate",
           String(rotation),
+          ...enhanceOps("flatten", width, height),
+          "-blur",
+          "0x1.5",
+          "-threshold",
+          "70%",
           "-deskew",
           "40%",
           "-format",
@@ -290,7 +300,13 @@ export class Prepare extends Context.Service<
             candidates.length === 1
               ? candidates[0]!
               : yield* pickOrientationByOcr(normPath, path.join(outDir, `page-${page}-orient`), candidates)
-          const angle = yield* detectDeskew(normPath, rotation)
+          const turned = rotation === 90 || rotation === 270
+          const angle = yield* detectDeskew(
+            normPath,
+            rotation,
+            turned ? norm.height : norm.width,
+            turned ? norm.width : norm.height
+          )
           if (Math.abs(angle) >= MIN_DESKEW && Math.abs(angle) <= MAX_DESKEW) deskewAngle = angle
         }
 

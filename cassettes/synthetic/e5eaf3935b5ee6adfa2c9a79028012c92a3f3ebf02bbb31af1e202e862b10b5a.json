@@ -1,0 +1,212 @@
+{
+  "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+  "documentId": "doc-009",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:e5eaf3935b5ee6ad:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "claim_form",
+      "confidence": 0.97,
+      "reason": "A filled-in warranty claim form with appliance, serial and parts sections."
+    },
+    "usage": {
+      "inputTokens": 2570,
+      "outputTokens": 105
+    },
+    "latencyMs": 1436
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:e5eaf3935b5ee6ad:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Koen Verstraete",
+          "submitterCompany": "Polderklimaat Vlaanderen BV",
+          "submitterEmail": "koen@polderklimaat.example",
+          "submitterPhone": "016 54 33 63",
+          "submitterLanguage": "nl",
+          "siteAddress": "Mereldreef 99A, 2000 Antwerpen",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2350-03713-4",
+          "installDate": "2024-01-15",
+          "failureDate": "2026-11-09",
+          "errorCode": "E12",
+          "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+          "installerName": "Polderklimaat Vlaanderen BV",
+          "installerVat": "BE0728306781",
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 300
+            }
+          ],
+          "labourHours": 1.5,
+          "totalAmount": 402,
+          "invoiceNumber": "F2026/2250"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2851,
+        "outputTokens": 574
+      },
+      "latencyMs": 7644
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:e5eaf3935b5ee6ad:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Koen Verstraete",
+          "submitterCompany": "Polderklimaat Vlaanderen BV",
+          "submitterEmail": "koen@polderklimaat.example",
+          "submitterPhone": "016 54 33 63",
+          "submitterLanguage": "nl",
+          "siteAddress": "Mereldreef 99A, 2000 Antwerpen",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2350-03713-4",
+          "installDate": "2024-01-15",
+          "failureDate": "2026-11-09",
+          "errorCode": "E12",
+          "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+          "installerName": "Polderklimaat Vlaanderen BV",
+          "installerVat": "BE072B306781",
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 300
+            }
+          ],
+          "labourHours": null,
+          "totalAmount": 402,
+          "invoiceNumber": "F2026/2250"
+        },
+        "uncertainFields": [
+          "installerVat",
+          "labourHours"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2353,
+        "outputTokens": 561
+      },
+      "latencyMs": 2008
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:e5eaf3935b5ee6ad:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Koen Verstraete",
+          "submitterCompany": "Polderklimaat Vlaanderen BV",
+          "submitterEmail": "koen@polderklimaat.example",
+          "submitterPhone": "016 54 33 63",
+          "submitterLanguage": "nl",
+          "siteAddress": "Mereldreef 99A, 2000 Antwerpen",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2350-03713-4",
+          "installDate": "2024-01-15",
+          "failureDate": "2026-11-09",
+          "errorCode": "E12",
+          "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+          "installerName": "Polderklimaat Vlaanderen BV",
+          "installerVat": "BE0728306781",
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 300
+            }
+          ],
+          "labourHours": 1.5,
+          "totalAmount": 402,
+          "invoiceNumber": "F2026/2250"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2106,
+        "outputTokens": 573
+      },
+      "latencyMs": 6776
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:e5eaf3935b5ee6ad:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e5eaf3935b5ee6adfa2c9a79028012c92a3f3ebf02bbb31af1e202e862b10b5a",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Koen Verstraete",
+          "submitterCompany": "Polderklimaat Vlaanderen BV",
+          "submitterEmail": "koen@polderklimaat.example",
+          "submitterPhone": "016 54 33 63",
+          "submitterLanguage": "nl",
+          "siteAddress": "Mereldreef 99A, 2000 Antwerpen",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2350-03713-4",
+          "installDate": "2024-01-15",
+          "failureDate": "2026-11-09",
+          "errorCode": "E12",
+          "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+          "installerName": "Polderklimaat Vlaanderen BV",
+          "installerVat": "BE0728306781",
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 300
+            }
+          ],
+          "labourHours": 1.5,
+          "totalAmount": 402,
+          "invoiceNumber": "F2026/5250"
+        },
+        "uncertainFields": [
+          "invoiceNumber"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2902,
+        "outputTokens": 598
+      },
+      "latencyMs": 4405
+    }
+  }
+}

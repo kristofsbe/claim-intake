@@ -1,0 +1,26 @@
+{
+  "documentSha256": "588043d7f235dca2ff61989431a4ad17c4a0036ad854b6f4275067501432402b",
+  "documentId": "doc-037",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:588043d7f235dca2:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "588043d7f235dca2ff61989431a4ad17c4a0036ad854b6f4275067501432402b",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "appliance_photo",
+      "confidence": 0.95,
+      "reason": "A photo of an appliance nameplate; no written claim."
+    },
+    "usage": {
+      "inputTokens": 2295,
+      "outputTokens": 80
+    },
+    "latencyMs": 823
+  },
+  "extract": {}
+}

@@ -193,6 +193,9 @@ export class LlmGateway extends Context.Service<
       const config = yield* AppConfig
       const mode = config.llmMode
       const openrouterModel = yield* Config.String("OPENROUTER_MODEL").pipe(Config.withDefault("google/gemini-3-flash"))
+      // Overrides for tests (a local mock of the Messages API) and proxies.
+      const anthropicUrl = yield* Config.option(Config.String("ANTHROPIC_BASE_URL"))
+      const openrouterUrl = yield* Config.option(Config.String("OPENROUTER_BASE_URL"))
 
       const decode = <S extends Schema.Top>(req: LlmRequest<S>, output: unknown) =>
         Schema.decodeUnknownEffect(req.schema)(output).pipe(
@@ -212,7 +215,15 @@ export class LlmGateway extends Context.Service<
                       AnthropicLanguageModel.model(req.model, {
                         max_tokens: req.maxTokens,
                         ...(req.effort ? { output_config: { effort: req.effort } } : {})
-                      }).pipe(Layer.provide(AnthropicClient.layer({ apiKey })), Layer.provide(FetchHttpClient.layer))
+                      }).pipe(
+                        Layer.provide(
+                          AnthropicClient.layer({
+                            apiKey,
+                            ...Option.match(anthropicUrl, { onNone: () => ({}), onSome: (apiUrl) => ({ apiUrl }) })
+                          })
+                        ),
+                        Layer.provide(FetchHttpClient.layer)
+                      )
                     )
                 })
               : yield* Option.match(config.openrouterApiKey, {
@@ -221,7 +232,15 @@ export class LlmGateway extends Context.Service<
                     Effect.succeed(
                       OpenRouterLanguageModel.model(req.model === "openrouter" ? openrouterModel : req.model, {
                         strictJsonSchema: true
-                      }).pipe(Layer.provide(OpenRouterClient.layer({ apiKey })), Layer.provide(FetchHttpClient.layer))
+                      }).pipe(
+                        Layer.provide(
+                          OpenRouterClient.layer({
+                            apiKey,
+                            ...Option.match(openrouterUrl, { onNone: () => ({}), onSome: (apiUrl) => ({ apiUrl }) })
+                          })
+                        ),
+                        Layer.provide(FetchHttpClient.layer)
+                      )
                     )
                 })
           const response = yield* LanguageModel.generateObject({

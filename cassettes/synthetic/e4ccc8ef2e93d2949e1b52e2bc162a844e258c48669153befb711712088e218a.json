@@ -1,0 +1,211 @@
+{
+  "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+  "documentId": "doc-031",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:e4ccc8ef2e93d294:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "letter_claim",
+      "confidence": 0.94,
+      "reason": "A letter describing a failed appliance and asking for warranty cover."
+    },
+    "usage": {
+      "inputTokens": 2219,
+      "outputTokens": 113
+    },
+    "latencyMs": 961
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:e4ccc8ef2e93d294:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Clos des Mésanges 29, 1180 Uccle",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2208-13870-8",
+          "installDate": "2022-06-21",
+          "failureDate": "2026-10-29",
+          "errorCode": "E21",
+          "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-COMP6",
+              "description": "Compresseur 6-9 kW (R290)",
+              "amount": 1420
+            }
+          ],
+          "labourHours": 4,
+          "totalAmount": 1692,
+          "invoiceNumber": "FAC-20261805"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 4400,
+        "outputTokens": 680
+      },
+      "latencyMs": 7621
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:e4ccc8ef2e93d294:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontai",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Clos des Mésanges 29, 1180 Uccle",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2208-13870-8",
+          "installDate": "2022-06-21",
+          "failureDate": "2026-10-29",
+          "errorCode": "E21",
+          "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-COMP6",
+              "description": "Compresseur 6-9 kW (R290)",
+              "amount": 1420
+            }
+          ],
+          "labourHours": 4,
+          "totalAmount": 1692,
+          "invoiceNumber": "FAC-20261805"
+        },
+        "uncertainFields": [
+          "submitterName"
+        ]
+      },
+      "usage": {
+        "inputTokens": 3164,
+        "outputTokens": 633
+      },
+      "latencyMs": 3471
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:e4ccc8ef2e93d294:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Clos des Mésanges 29, 1180 Uccle",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2208-13870-8",
+          "installDate": "2022-06-21",
+          "failureDate": "2026-10-29",
+          "errorCode": "E21",
+          "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-COMP6",
+              "description": "Compresseur 6-9 kW (R290)",
+              "amount": 1420
+            }
+          ],
+          "labourHours": 4,
+          "totalAmount": 1692,
+          "invoiceNumber": "FAC-20261805"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 3270,
+        "outputTokens": 578
+      },
+      "latencyMs": 6630
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:e4ccc8ef2e93d294:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Clos des Mésanges 29, 1180 Uccle",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-2208-13870-8",
+          "installDate": "2022-06-21",
+          "failureDate": "2026-10-29",
+          "errorCode": "E21",
+          "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-COMP6",
+              "description": "Compresseur 6-9 kW (R290)",
+              "amount": 1420
+            }
+          ],
+          "labourHours": 40,
+          "totalAmount": 1692,
+          "invoiceNumber": "FAC-20261805"
+        },
+        "uncertainFields": [
+          "labourHours"
+        ]
+      },
+      "usage": {
+        "inputTokens": 4484,
+        "outputTokens": 640
+      },
+      "latencyMs": 4555
+    }
+  }
+}

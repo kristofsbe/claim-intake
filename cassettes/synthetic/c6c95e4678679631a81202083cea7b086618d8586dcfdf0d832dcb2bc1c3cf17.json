@@ -1,0 +1,209 @@
+{
+  "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+  "documentId": "doc-032",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:c6c95e4678679631:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "letter_claim",
+      "confidence": 0.97,
+      "reason": "A letter describing a failed appliance and asking for warranty cover."
+    },
+    "usage": {
+      "inputTokens": 1912,
+      "outputTokens": 118
+    },
+    "latencyMs": 727
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:c6c95e4678679631:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Marco Novak",
+          "submitterCompany": "GreenLoop HVAC BV",
+          "submitterEmail": "marco@greenloop-hvac.example",
+          "submitterPhone": "016 44 93 41",
+          "submitterLanguage": "en",
+          "siteAddress": "Avenue des Lilas 114 bus 3, 1060 Saint-Gilles",
+          "brand": "Polderlucht",
+          "model": "PL-D300",
+          "serialNumber": "PL-2023-036038-8",
+          "installDate": "2024-04-09",
+          "failureDate": "2026-11-06",
+          "errorCode": "P4",
+          "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
+          "installerName": "GreenLoop HVAC BV",
+          "installerVat": "BE0985877019",
+          "parts": [
+            {
+              "partNumber": "PL-P-ECFAN",
+              "description": "EC fan",
+              "amount": 228
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 296,
+          "invoiceNumber": "INV-20262077"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2891,
+        "outputTokens": 859
+      },
+      "latencyMs": 10998
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:c6c95e4678679631:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Marco Novak",
+          "submitterCompany": "GreenLoop HVAC BV",
+          "submitterEmail": "marco@greenloop-hvac.example",
+          "submitterPhone": "016 44 93 41",
+          "submitterLanguage": "en",
+          "siteAddress": "Avenue des Lilas 114 bus 3, 1060 Saint-Gilles",
+          "brand": "Polderlucht",
+          "model": "PL-D300",
+          "serialNumber": "PL-2023-036038-8",
+          "installDate": "2024-04-09",
+          "failureDate": "2026-11-06",
+          "errorCode": "P4",
+          "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
+          "installerName": "GreenLoop HVAC BV",
+          "installerVat": "BE0985877019",
+          "parts": [
+            {
+              "partNumber": "PL-P-ECFAN",
+              "description": "EC fan",
+              "amount": 228
+            }
+          ],
+          "labourHours": 2,
+          "totalAmount": 296,
+          "invoiceNumber": "INV-20262077"
+        },
+        "uncertainFields": [
+          "labourHours"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2428,
+        "outputTokens": 865
+      },
+      "latencyMs": 1836
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:c6c95e4678679631:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Marco Novak",
+          "submitterCompany": "GreenLoop HVAC BV",
+          "submitterEmail": "marco@greenloop-hvac.example",
+          "submitterPhone": "016 44 93 41",
+          "submitterLanguage": "en",
+          "siteAddress": "Avenue des Lilas 114 bus 3, 1060 Saint-Gilles",
+          "brand": "Polderlucht",
+          "model": "PL-D300",
+          "serialNumber": "PL-2023-036038-8",
+          "installDate": "2024-04-09",
+          "failureDate": "2026-11-06",
+          "errorCode": "P4",
+          "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
+          "installerName": "GreenLoop HVAC BV",
+          "installerVat": "BE0985877019",
+          "parts": [
+            {
+              "partNumber": "PL-P-ECFAN",
+              "description": "EC fan",
+              "amount": 228
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 296,
+          "invoiceNumber": "INV-20262077"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2118,
+        "outputTokens": 626
+      },
+      "latencyMs": 6514
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:c6c95e4678679631:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "c6c95e4678679631a81202083cea7b086618d8586dcfdf0d832dcb2bc1c3cf17",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Marco Novak",
+          "submitterCompany": "GreenLoop HVAC BV",
+          "submitterEmail": "marco@greenloop-hvac.example",
+          "submitterPhone": "016 44 93 41",
+          "submitterLanguage": "en",
+          "siteAddress": "Avenue des Lilas 114 bus 3, 1060 Saint-Gilles",
+          "brand": "Polderlucht",
+          "model": "PL-D300",
+          "serialNumber": "PL-2023-036038-8",
+          "installDate": "2024-04-09",
+          "failureDate": "2026-11-06",
+          "errorCode": "P4",
+          "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
+          "installerName": "GreenLoop HVAC BV",
+          "installerVat": "BE0985877019",
+          "parts": [
+            {
+              "partNumber": "PL-P-ECFAN",
+              "description": "EC fan",
+              "amount": 228
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 296,
+          "invoiceNumber": "INV-20262077"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2806,
+        "outputTokens": 838
+      },
+      "latencyMs": 4689
+    }
+  }
+}

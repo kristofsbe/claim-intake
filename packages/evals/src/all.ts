@@ -8,7 +8,7 @@
  * then go to reports/synthetic/ and are marked as not results).
  */
 
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { type EvalReport, type ExtractionStrategy, strategyLabels } from "@claim-intake/domain"
@@ -43,10 +43,18 @@ export const summaryMarkdown = (reports: ReadonlyArray<EvalReport>) => {
   ].join("\n")
 }
 
+/** True when cassettes/recorded holds extraction recordings made with this strategy. */
 const hasRecordings = (strategy: ExtractionStrategy) => {
   const model = strategy === "B" ? "claude-haiku-5-5" : strategy === "D" ? "openrouter" : "claude-sonnet-5-5"
-  const dir = join(repoRoot, "cassettes", "recorded", "extract", model)
-  return existsSync(dir) && readdirSync(dir).length > 0
+  const dir = join(process.env.CASSETTE_DIR ?? join(repoRoot, "cassettes"), "recorded", "extract", model)
+  if (!existsSync(dir)) return false
+  return readdirSync(dir).some((f) => {
+    try {
+      return (JSON.parse(readFileSync(join(dir, f), "utf8")) as { strategy?: string }).strategy === strategy
+    } catch {
+      return false
+    }
+  })
 }
 
 const main = Effect.gen(function* () {

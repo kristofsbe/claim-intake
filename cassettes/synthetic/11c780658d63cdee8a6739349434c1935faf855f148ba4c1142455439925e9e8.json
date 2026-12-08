@@ -1,0 +1,215 @@
+{
+  "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+  "documentId": "doc-014",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:11c780658d63cdee:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "claim_form",
+      "confidence": 0.91,
+      "reason": "A filled-in warranty claim form with appliance, serial and parts sections."
+    },
+    "usage": {
+      "inputTokens": 2271,
+      "outputTokens": 70
+    },
+    "latencyMs": 1348
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:11c780658d63cdee:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Drève des Bouleaux 77, 1190 Forest",
+          "brand": "Ardenne Thermique",
+          "model": "AT-CONDENSA-30",
+          "serialNumber": "AT-LG-24053013-H",
+          "installDate": "2025-02-04",
+          "failureDate": "2026-10-18",
+          "errorCode": "F28",
+          "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "AT-P-IGN",
+              "description": "Électrode d'allumage",
+              "amount": 34
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 102,
+          "invoiceNumber": "FAC-20261141"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2881,
+        "outputTokens": 726
+      },
+      "latencyMs": 7543
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:11c780658d63cdee:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Drève des Bouleaux 77, 1190 Forest",
+          "brand": "Ardenne Thermique",
+          "model": "AT-CONDENSA-30",
+          "serialNumber": "AT-LG-24053013-H",
+          "installDate": "2025-02-04",
+          "failureDate": "2026-10-19",
+          "errorCode": "F28",
+          "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+          "installerName": null,
+          "installerVat": "BEO534959453",
+          "parts": [
+            {
+              "partNumber": "AT-P-IGN",
+              "description": "Électrode d'allumage",
+              "amount": 34
+            }
+          ],
+          "labourHours": 10,
+          "totalAmount": 102,
+          "invoiceNumber": "FAC-20261141"
+        },
+        "uncertainFields": [
+          "installerName",
+          "installerVat"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2553,
+        "outputTokens": 886
+      },
+      "latencyMs": 3148
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:11c780658d63cdee:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Drève des Bouleaux 77, 1190 Forest",
+          "brand": "Ardenne Thermique",
+          "model": "AT-CONDENSA-30",
+          "serialNumber": "AT-LG-24053013-H",
+          "installDate": "2025-02-04",
+          "failureDate": "2026-10-19",
+          "errorCode": "F28",
+          "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0537959453",
+          "parts": [
+            {
+              "partNumber": "AT-P-IGN",
+              "description": "Électrode d'allumage",
+              "amount": 34
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 102,
+          "invoiceNumber": "FAC-20261141"
+        },
+        "uncertainFields": [
+          "failureDate",
+          "installerVat"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2275,
+        "outputTokens": 630
+      },
+      "latencyMs": 4400
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:11c780658d63cdee:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": null,
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Drève des Bouleaux 77, 1190 Forest",
+          "brand": "Ardenne Thermique",
+          "model": "AT-CONDENSA-30",
+          "serialNumber": "AT-LG-24053013-H",
+          "installDate": "2025-02-04",
+          "failureDate": "2026-10-18",
+          "errorCode": "F28",
+          "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "AT-P-IGN",
+              "description": "Électrode d'allumage",
+              "amount": 34
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 102,
+          "invoiceNumber": "FAC-20261141"
+        },
+        "uncertainFields": [
+          "submitterEmail"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2858,
+        "outputTokens": 582
+      },
+      "latencyMs": 4711
+    }
+  }
+}

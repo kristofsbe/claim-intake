@@ -1,0 +1,219 @@
+{
+  "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+  "documentId": "doc-030",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:eb2f4938e556641d:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "letter_claim",
+      "confidence": 0.86,
+      "reason": "A letter describing a failed appliance and asking for warranty cover."
+    },
+    "usage": {
+      "inputTokens": 1962,
+      "outputTokens": 80
+    },
+    "latencyMs": 763
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:eb2f4938e556641d:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Griet De Smet",
+          "submitterCompany": null,
+          "submitterEmail": "griet.desmet@skynet.example",
+          "submitterPhone": "+32 490 47 12 79",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 84, 2440 Geel",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-1933-28633-4",
+          "installDate": "2019-09-16",
+          "failureDate": "2026-10-15",
+          "errorCode": "E52",
+          "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
+          "installerName": null,
+          "installerVat": null,
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 298
+            }
+          ],
+          "labourHours": 2,
+          "totalAmount": 434,
+          "invoiceNumber": "F2026/1590"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2888,
+        "outputTokens": 704
+      },
+      "latencyMs": 10804
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:eb2f4938e556641d:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Griet De Smet",
+          "submitterCompany": null,
+          "submitterEmail": "griet.desmet@skynet.example",
+          "submitterPhone": "+32 490 47 12 79",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 84, 2440",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-1933-58633-4",
+          "installDate": "2019-09-17",
+          "failureDate": "2026-10-16",
+          "errorCode": "E52",
+          "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
+          "installerName": null,
+          "installerVat": null,
+          "parts": [
+            {
+              "partNumber": "NW-P-PUMP",
+              "description": "Circulatiepomp",
+              "amount": 298
+            }
+          ],
+          "labourHours": 2,
+          "totalAmount": 434,
+          "invoiceNumber": "F2026/1590"
+        },
+        "uncertainFields": [
+          "serialNumber",
+          "brand"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2043,
+        "outputTokens": 796
+      },
+      "latencyMs": 2131
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:eb2f4938e556641d:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": null,
+          "submitterCompany": null,
+          "submitterEmail": "griet.desmet@skynet.example",
+          "submitterPhone": "+32 490 47 12",
+          "submitterLanguage": null,
+          "siteAddress": "Wilgendreef 84, 2440",
+          "brand": "Noordwind",
+          "model": "NW-A",
+          "serialNumber": "NW-1933-28633-4",
+          "installDate": "2019-09-17",
+          "failureDate": "2026-10-15",
+          "errorCode": null,
+          "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
+          "installerName": null,
+          "installerVat": null,
+          "parts": [
+            {
+              "partNumber": null,
+              "description": "Circulatiepomp",
+              "amount": 268
+            }
+          ],
+          "labourHours": 2,
+          "totalAmount": 434,
+          "invoiceNumber": "F2026/1590"
+        },
+        "uncertainFields": [
+          "submitterName",
+          "submitterPhone",
+          "parts.0.partNumber",
+          "parts.0.amount",
+          "serialNumber"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2285,
+        "outputTokens": 728
+      },
+      "latencyMs": 6408
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:eb2f4938e556641d:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Griet De Smet",
+          "submitterCompany": null,
+          "submitterEmail": "griet.desmet@skynet.example",
+          "submitterPhone": "+32 490 47 12 79",
+          "submitterLanguage": "nl",
+          "siteAddress": "Wilgendreef 84, 2440 Geel",
+          "brand": "Noordwind",
+          "model": "NW-AQ9",
+          "serialNumber": "NW-1933-28633-4",
+          "installDate": "2019-09-16",
+          "failureDate": "2026-10-15",
+          "errorCode": "E52",
+          "faultDescription": null,
+          "installerName": null,
+          "installerVat": null,
+          "parts": [
+            {
+              "partNumber": null,
+              "description": "Circulatiepomp",
+              "amount": 298
+            }
+          ],
+          "labourHours": 2,
+          "totalAmount": 434,
+          "invoiceNumber": "F2026/1590"
+        },
+        "uncertainFields": [
+          "faultDescription",
+          "model"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2824,
+        "outputTokens": 783
+      },
+      "latencyMs": 5611
+    }
+  }
+}

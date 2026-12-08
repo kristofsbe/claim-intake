@@ -28,7 +28,12 @@ export interface SyntheticDoc {
   readonly boxes: Record<string, BBox>
 }
 
-export const syntheticDoc = (pages: ReadonlyArray<ReadonlyArray<Row>>, confidence = 0.9): SyntheticDoc => {
+/** Build an OCR document from rows of text; `boxes` holds the box of every keyed segment. */
+export const syntheticDoc = (
+  pages: ReadonlyArray<ReadonlyArray<Row>>,
+  confidence = 0.9,
+  method: OcrDocument["method"] = "pdf_text"
+): SyntheticDoc => {
   const boxes: Record<string, BBox> = {}
   const ocrPages = pages.map((rows, p) => {
     const raw: Array<RawWord> = []
@@ -47,7 +52,7 @@ export const syntheticDoc = (pages: ReadonlyArray<ReadonlyArray<Row>>, confidenc
     })
     return buildPage(p + 1, 1654, 2339, raw)
   })
-  return { doc: { method: "tesseract", pages: ocrPages }, boxes }
+  return { doc: { method, pages: ocrPages }, boxes }
 }
 
 /** Shorthand: one segment per row, rows 0.03 apart. */

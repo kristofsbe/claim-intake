@@ -40,10 +40,19 @@ const baseArgs = (pointsize: number) => [
   "black"
 ]
 
+const trimBox = (args: ReadonlyArray<string>) => {
+  const info = execFileSync("magick", [...args, "-format", "%@ %w %h", "info:"], { encoding: "utf8" })
+  const m = /^(\d+)x(\d+)\+(-?\d+)\+(-?\d+) (\d+) (\d+)/.exec(info.trim())
+  if (!m) throw new Error(`unexpected trim box: ${info}`)
+  const [w, h, x, y, W, H] = m.slice(1).map(Number) as [number, number, number, number, number, number]
+  return { x, y, w, h, W, H }
+}
+
 /**
  * Render a page to `out` (any ImageMagick output path). `post` are extra
  * operators applied after drawing (e.g. `-rotate 90`). Returns the
- * normalised ink box of every keyed text on the final image.
+ * normalised ink box of every keyed text on the final image (the generator's
+ * ground-truth boxes are ink boxes too).
  */
 export const renderPage = (
   out: string,
@@ -56,15 +65,8 @@ export const renderPage = (
   const boxes: Record<string, BBox> = {}
   for (const t of texts) {
     if (t.key === undefined) continue
-    const info = execFileSync(
-      "magick",
-      [...baseArgs(pointsize), ...annotate([t]), ...post, "-format", "%@ %w %h", "info:"],
-      { encoding: "utf8" }
-    )
-    const m = /^(\d+)x(\d+)\+(-?\d+)\+(-?\d+) (\d+) (\d+)/.exec(info.trim())
-    if (!m) throw new Error(`unexpected trim box: ${info}`)
-    const [w, h, x, y, W, H] = m.slice(1).map(Number) as [number, number, number, number, number, number]
-    boxes[t.key] = { x: x / W, y: y / H, width: w / W, height: h / H }
+    const b = trimBox([...baseArgs(pointsize), ...annotate([t]), ...post])
+    boxes[t.key] = { x: b.x / b.W, y: b.y / b.H, width: b.w / b.W, height: b.h / b.H }
   }
   return boxes
 }

@@ -8,7 +8,9 @@ import { iou, mapBoxToOriginal } from "../../src/document/Geometry.ts"
 import { Ocr } from "../../src/document/Ocr.ts"
 import { ocrTextWithLineNumbers } from "../../src/document/OcrDocument.ts"
 import {
+  enhanceOps,
   isUsableTextLayer,
+  orientationCandidates,
   Prepare,
   parseDeskewAngle,
   parseOsd,
@@ -58,6 +60,12 @@ layer(Layer.mergeAll(Prepare.layer, Ocr.layer))("Prepare + Ocr (real tools)", (i
     expect(isUsableTextLayer("", 1)).toBe(false)
     expect(isUsableTextLayer("\f\f", 2)).toBe(false)
     expect(isUsableTextLayer("Naam: Jan Peeters, Kerkstraat 12, 9000 Gent, serienummer NW-2023", 1)).toBe(true)
+    // Weak orientation guesses are checked by OCR; landscape pages also try both quarter turns.
+    expect(orientationCandidates({ rotate: 90, confidence: 9 }, 1000, 1400)).toEqual([90])
+    expect(orientationCandidates({ rotate: 90, confidence: 1.2 }, 1000, 1400)).toEqual([0, 90])
+    expect(orientationCandidates(null, 1400, 1000)).toEqual([0, 90, 270])
+    expect(enhanceOps("flatten", 100, 200)).toContain("100x200!")
+    expect(enhanceOps("none", 1, 1)).toEqual([])
   })
 
   it.effect("fixes a page scanned upside down and sideways, and maps boxes back", () =>

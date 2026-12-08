@@ -62,7 +62,7 @@ const arg = (name: string, fallback: string) => {
 }
 
 export const cacheDir = join(repoRoot, "var", "eval-cache")
-export const reportsDir = join(repoRoot, "packages", "evals", "reports")
+export const reportsDir = process.env.EVAL_REPORTS_DIR ?? join(repoRoot, "packages", "evals", "reports")
 
 /** Prepare + OCR once per document; later runs reuse the cached result. */
 export const preparedAndOcr = (doc: DatasetDocument) =>

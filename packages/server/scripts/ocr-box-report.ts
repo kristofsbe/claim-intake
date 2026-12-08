@@ -66,13 +66,14 @@ interface DocResult {
 
 const fieldGroup = (path: string) => path.replace(/^parts\.\d+\./, "parts.*.")
 
-const evaluate = (truth: GroundTruth) =>
+/** `forceTesseract`: OCR the rendered pages even when the PDF has a text layer. */
+const evaluate = (truth: GroundTruth, forceTesseract = false) =>
   Effect.gen(function* () {
     const started = Date.now()
     const prepared = yield* (yield* Prepare).prepare({ path: join(docsDir, truth.file) }, truth.mediaType, {
       outDir: join(workRoot, truth.id)
     })
-    const ocr = yield* (yield* Ocr).recognize(prepared)
+    const ocr = yield* (yield* Ocr).recognize(prepared, { forceTesseract })
     const values = truth.values!
     const located = locateFields(ocr, values)
     const fields: Array<FieldResult> = []
@@ -135,7 +136,11 @@ const main = Effect.gen(function* () {
     .filter((t) => !only || only.includes(t.id))
     .slice(0, limit)
   console.log(`evaluating ${truths.length} claim documents…`)
-  const docs = yield* Effect.forEach(truths, evaluate, { concurrency: 3 })
+  const docs = yield* Effect.forEach(truths, (t) => evaluate(t), { concurrency: 3 })
+  // The clean documents are PDFs with a text layer; also measure them through tesseract.
+  const cleanPdfs = truths.filter((t) => t.degradation === null && t.mediaType === "application/pdf")
+  const forced = yield* Effect.forEach(cleanPdfs, (t) => evaluate(t, true), { concurrency: 3 })
+  const forcedFields = forced.flatMap((d) => d.fields)
   const all = docs.flatMap((d) => d.fields)
   const clean = all.filter((f) => !f.degraded)
   const degraded = all.filter((f) => f.degraded)
@@ -168,6 +173,7 @@ const main = Effect.gen(function* () {
     "fields[].recall is the per-field hit rate; precision is hits / boxes returned; f1 combines them.",
     "Ground-truth boxes on degraded documents went through a perspective warp and are approximate (axis-aligned hull).",
     ...[...byMethod].map(([m, xs]) => `method ${m}: ${pct(rate(xs))} of ${xs.length} boxes`),
+    `clean PDFs read with tesseract instead of their text layer: ${pct(rate(forcedFields))} of ${forcedFields.length} boxes`,
     ...[...byKind].map(([k, xs]) => `${k}: ${pct(rate(xs))} of ${xs.length} boxes`)
   ]
 
@@ -221,6 +227,9 @@ const main = Effect.gen(function* () {
     `| Clean | ${pct(rate(clean))} | ${clean.length} |`,
     `| Degraded (photo/scan) | ${pct(rate(degraded))} | ${degraded.length} |`,
     `| All | ${pct(rate(all))} | ${all.length} |`,
+    `| Clean PDFs through tesseract (text layer ignored) | ${pct(rate(forcedFields))} | ${forcedFields.length} |`,
+    "",
+    "Clean documents are PDFs with a text layer, so their boxes come from `pdftotext`; degraded documents (photos and scans) go through page preparation and tesseract. The last row OCRs the clean PDFs' rendered pages with tesseract, to show the OCR path on clean input.",
     "",
     "## Per field",
     "",
@@ -258,7 +267,7 @@ const main = Effect.gen(function* () {
   ].join("\n")
 
   console.log(
-    `clean ${pct(rate(clean))} (${clean.length}) · degraded ${pct(rate(degraded))} (${degraded.length}) · all ${pct(rate(all))}`
+    `clean ${pct(rate(clean))} (${clean.length}) · degraded ${pct(rate(degraded))} (${degraded.length}) · all ${pct(rate(all))} · clean via tesseract ${pct(rate(forcedFields))}`
   )
   if (verbose) {
     for (const g of groups) {

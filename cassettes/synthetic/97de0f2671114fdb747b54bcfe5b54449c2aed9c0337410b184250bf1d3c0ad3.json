@@ -1,0 +1,216 @@
+{
+  "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+  "documentId": "doc-021",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:97de0f2671114fdb:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "claim_form",
+      "confidence": 0.92,
+      "reason": "A filled-in warranty claim form with appliance, serial and parts sections."
+    },
+    "usage": {
+      "inputTokens": 2025,
+      "outputTokens": 64
+    },
+    "latencyMs": 942
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:97de0f2671114fdb:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "An Maes",
+          "submitterCompany": "Klimaatcomfort Maes BV",
+          "submitterEmail": "an@klimaatcomfort-maes.example",
+          "submitterPhone": "016 71 69 57",
+          "submitterLanguage": "nl",
+          "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": null,
+          "installDate": "2024-07-09",
+          "failureDate": "2026-11-04",
+          "errorCode": "E33",
+          "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
+          "installerName": "Klimaatcomfort Maes BV",
+          "installerVat": "BE0805171561",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Buitenvoeler",
+              "amount": 44
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 112,
+          "invoiceNumber": "F2026/0948"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2892,
+        "outputTokens": 702
+      },
+      "latencyMs": 10841
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:97de0f2671114fdb:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "An Maes",
+          "submitterCompany": "Klimaatcomfort Maes",
+          "submitterEmail": "an@klimaatcomfort-maes.example",
+          "submitterPhone": "016 71 69",
+          "submitterLanguage": "nl",
+          "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
+          "brand": "Noordwind",
+          "model": null,
+          "serialNumber": null,
+          "installDate": "2024-07-09",
+          "failureDate": null,
+          "errorCode": "E33",
+          "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
+          "installerName": null,
+          "installerVat": "BE0805171561",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Buitenvoeler",
+              "amount": 44
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 112,
+          "invoiceNumber": "F2026/0948"
+        },
+        "uncertainFields": [
+          "submitterCompany",
+          "submitterPhone",
+          "model",
+          "failureDate",
+          "installerName"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2403,
+        "outputTokens": 748
+      },
+      "latencyMs": 2691
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:97de0f2671114fdb:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "An Maes",
+          "submitterCompany": "Klimaatcomfort Maes BV",
+          "submitterEmail": "an@klimaatcomfort-maes.example",
+          "submitterPhone": "016 71 69 57",
+          "submitterLanguage": "nl",
+          "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": null,
+          "installDate": "2024-07-09",
+          "failureDate": "2026-11-04",
+          "errorCode": "E33",
+          "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
+          "installerName": "Klimaatcomfort Maes BV",
+          "installerVat": "BE0805171561",
+          "parts": [
+            {
+              "partNumber": null,
+              "description": "Buitenvoeler",
+              "amount": 40
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 112,
+          "invoiceNumber": "F2026/0948"
+        },
+        "uncertainFields": [
+          "parts.0.partNumber",
+          "parts.0.amount"
+        ]
+      },
+      "usage": {
+        "inputTokens": 2121,
+        "outputTokens": 599
+      },
+      "latencyMs": 6301
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:97de0f2671114fdb:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "An Maes",
+          "submitterCompany": "Klimaatcomfort Maes BV",
+          "submitterEmail": "an@klimaatcomfort-maes.example",
+          "submitterPhone": "016 71 69",
+          "submitterLanguage": "nl",
+          "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": null,
+          "installDate": "2024-07-09",
+          "failureDate": "2026-11-04",
+          "errorCode": "E33",
+          "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
+          "installerName": "Klimaatcomfort Maes BV",
+          "installerVat": "BE0805171561",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Buitenvoeler",
+              "amount": 44
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 101,
+          "invoiceNumber": "F2026/0948"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2918,
+        "outputTokens": 863
+      },
+      "latencyMs": 6795
+    }
+  }
+}

@@ -3,14 +3,16 @@
  *
  * PDFs with a usable text layer are read with `pdftotext -bbox-layout`
  * (confidence 1); everything else goes through tesseract (`-l nld+fra+eng`,
- * TSV output) on the prepared page images. Boxes are normalised and relative
+ * TSV output) on the prepared page images. Boxes are normalised, relative
  * to the prepared page image (for text-layer PDFs that page has an identity
- * transform, so they're also original-page boxes).
+ * transform, so they're also original-page boxes), and tight around the ink
+ * (text-layer font boxes are shrunk to the dark pixels on the rendered page).
  */
 import { NodeServices } from "@effect/platform-node"
-import { Context, Effect, Layer } from "effect"
+import { Context, Effect, FileSystem, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process"
-import { type OcrError, OcrParseError } from "./Errors.ts"
+import { DocumentIoError, type OcrError, OcrParseError } from "./Errors.ts"
+import { type GrayImage, tightenToInk } from "./InkBox.ts"
 import { buildPage, type OcrDocument, type OcrPage } from "./OcrDocument.ts"
 import { parsePdfTextLayout } from "./PdfTextLayout.ts"
 import type { PreparedDocument, PreparedPage } from "./Prepare.ts"
@@ -42,6 +44,7 @@ export class Ocr extends Context.Service<
     Ocr,
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
+      const fs = yield* FileSystem.FileSystem
       const run = (tool: string, args: ReadonlyArray<string>, env?: Record<string, string>) =>
         runTool(tool, args, env ? { env } : undefined).pipe(
           Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner)
@@ -73,7 +76,33 @@ export class Ocr extends Context.Service<
             message: `expected ${doc.pages.length} pages, parsed ${pdfPages.length}`
           })
         }
-        return doc.pages.map((p, i) => buildPage(p.page, p.width, p.height, pdfPages[i]!.words))
+        return yield* Effect.forEach(
+          doc.pages,
+          (p, i) =>
+            Effect.gen(function* () {
+              const img = yield* readGray(p.path, p.width, p.height)
+              return buildPage(p.page, p.width, p.height, tightenToInk(img, pdfPages[i]!.words))
+            }),
+          { concurrency: 3 }
+        )
+      })
+
+      /** Decode a page image to raw 8-bit greyscale pixels. */
+      const readGray = Effect.fnUntraced(function* (path: string, width: number, height: number) {
+        const raw = `${path}.gray`
+        yield* run("magick", [path, "-colorspace", "Gray", "-depth", "8", `gray:${raw}`])
+        const pixels = yield* fs
+          .readFile(raw)
+          .pipe(Effect.mapError((e) => new DocumentIoError({ path: raw, message: e.message })))
+        yield* fs.remove(raw).pipe(Effect.ignore)
+        if (pixels.length !== width * height) {
+          return yield* new OcrParseError({
+            source: "magick",
+            message: `expected ${width * height} grey pixels, got ${pixels.length}`
+          })
+        }
+        const img: GrayImage = { width, height, pixels }
+        return img
       })
 
       const recognize = Effect.fn("Ocr.recognize")(function* (

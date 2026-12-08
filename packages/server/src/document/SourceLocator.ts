@@ -28,7 +28,6 @@ import {
   f1UpperBound,
   foldText,
   lookalikeToDigit,
-  MIN_TOKEN_SIM,
   ratio,
   stripDiacritics,
   textTokens,
@@ -99,7 +98,18 @@ export interface Candidate {
 // equal, or when it starts with a keyword of 4+ characters.
 
 const KEYWORDS: Record<string, ReadonlyArray<string>> = {
-  submitterName: ["naam", "nom", "name", "aanvrager", "demandeur", "contactpersoon", "contact", "klant", "client", "customer"],
+  submitterName: [
+    "naam",
+    "nom",
+    "name",
+    "aanvrager",
+    "demandeur",
+    "contactpersoon",
+    "contact",
+    "klant",
+    "client",
+    "customer"
+  ],
   submitterCompany: ["bedrijf", "firma", "societe", "entreprise", "company", "onderneming"],
   submitterEmail: ["mail", "email", "courriel", "e"],
   submitterPhone: ["tel", "telefoon", "telephone", "phone", "gsm", "mobile", "mobiel"],
@@ -107,13 +117,36 @@ const KEYWORDS: Record<string, ReadonlyArray<string>> = {
   brand: ["merk", "marque", "brand", "fabrikant"],
   model: ["model", "modele", "type"],
   serialNumber: ["serie", "serienummer", "serial", "sn", "numero"],
-  installDate: ["installatie", "installation", "installe", "plaatsing", "geplaatst", "ingebruikname", "service", "mise", "installed"],
+  installDate: [
+    "installatie",
+    "installation",
+    "installe",
+    "plaatsing",
+    "geplaatst",
+    "ingebruikname",
+    "service",
+    "mise",
+    "installed"
+  ],
   failureDate: ["defect", "panne", "storing", "failure", "uitval", "breakdown", "fault", "incident", "probleem"],
   errorCode: ["foutcode", "fout", "code", "erreur", "error"],
   faultDescription: ["omschrijving", "beschrijving", "description", "probleem", "probleme", "symptomen", "symptomes"],
   installerName: ["installateur", "installer", "installeur", "vakman", "technicus"],
   installerVat: ["btw", "tva", "vat", "ondernemingsnummer", "kbo", "bce"],
-  labourHours: ["arbeid", "arbeidsuren", "werkuren", "uren", "uur", "heures", "heure", "oeuvre", "labour", "labor", "hours", "werk"],
+  labourHours: [
+    "arbeid",
+    "arbeidsuren",
+    "werkuren",
+    "uren",
+    "uur",
+    "heures",
+    "heure",
+    "oeuvre",
+    "labour",
+    "labor",
+    "hours",
+    "werk"
+  ],
   totalAmount: ["totaal", "total", "totale", "bedrag", "montant", "amount", "som"],
   invoiceNumber: ["factuur", "factuurnummer", "facture", "invoice", "nr", "no", "numero"]
 }
@@ -122,7 +155,7 @@ const KEYWORDS: Record<string, ReadonlyArray<string>> = {
 const COMPETING: Record<string, ReadonlyArray<string>> = {
   installDate: KEYWORDS.failureDate!,
   failureDate: [...KEYWORDS.installDate!, "factuur", "facture", "invoice"],
-  totalAmount: ["subtotaal", "subtotal", "sous", "btw", "tva", "vat", "arbeid", "main"],
+  totalAmount: ["subtotaal", "subtotal", "sous", "arbeid", "main"],
   submitterName: ["installateur", "installer", "installeur"],
   submitterCompany: ["installateur", "installer", "installeur"],
   installerName: ["aanvrager", "demandeur", "klant", "client"],
@@ -254,10 +287,15 @@ type PatternKind = "id" | "email" | "phone" | "date" | "amount" | "hours"
 const isAlnum = (c: string) => /[\p{L}\p{N}]/u.test(c)
 const isDigit = (c: string) => c >= "0" && c <= "9"
 
+/**
+ * Whether a run of characters is probably a number OCR'd with look-alike
+ * letters: mostly digits, or a short run of look-alikes only ("IS" for 15).
+ */
 const numericish = (seg: string) => {
   const alnum = Array.from(seg).filter(isAlnum)
   const digits = alnum.filter(isDigit).length
-  return digits > 0 && digits * 2 >= alnum.length
+  if (digits > 0 && digits * 2 >= alnum.length) return true
+  return alnum.length > 0 && alnum.length <= 2 && alnum.every((c) => isDigit(lookalikeToDigit(c)))
 }
 
 /** Canonical characters of one word (or value string) for a pattern kind. */
@@ -310,8 +348,10 @@ const canonWord = (text: string, kind: PatternKind, word: number): Array<CanonCh
     // Separators only count between digits.
     while (mapped[0]?.c === ".") mapped.shift()
     while (mapped[mapped.length - 1]?.c === ".") mapped.pop()
-    mapped.forEach((m, n) => {
-      push(m.c, m.i, n === 0)
+    // Only the first character of the original run starts a segment, so
+    // "F12" doesn't offer "12" as a stand-alone number.
+    mapped.forEach((m) => {
+      push(m.c, m.i, m.i === i)
     })
     i = j
   }
@@ -375,7 +415,14 @@ export const dateVariants = (iso: string): ReadonlyArray<string> => {
     out.add(`${dd} ${name} ${y}`)
     out.add(`${name} ${d} ${y}`)
     if (d === "1") out.add(`1er ${name} ${y}`)
-    const suffix = d.endsWith("1") && d !== "11" ? "st" : d.endsWith("2") && d !== "12" ? "nd" : d.endsWith("3") && d !== "13" ? "rd" : "th"
+    const suffix =
+      d.endsWith("1") && d !== "11"
+        ? "st"
+        : d.endsWith("2") && d !== "12"
+          ? "nd"
+          : d.endsWith("3") && d !== "13"
+            ? "rd"
+            : "th"
     out.add(`${d}${suffix} ${name} ${y}`)
   }
   return [...out]
@@ -437,7 +484,10 @@ const charsBox = (idx: PageIndex, chars: ReadonlyArray<CanonChar>, wordCanonLeng
   for (const c of chars) {
     if (c.word < 0) continue
     const cur = byWord.get(c.word)
-    byWord.set(c.word, cur ? { f0: Math.min(cur.f0, c.f0), f1: Math.max(cur.f1, c.f1), n: cur.n + 1 } : { f0: c.f0, f1: c.f1, n: 1 })
+    byWord.set(
+      c.word,
+      cur ? { f0: Math.min(cur.f0, c.f0), f1: Math.max(cur.f1, c.f1), n: cur.n + 1 } : { f0: c.f0, f1: c.f1, n: 1 }
+    )
   }
   const boxes = [...byWord.entries()].map(([w, r]) => {
     const b = idx.page.words[w]!.box
@@ -477,6 +527,13 @@ const patternCandidates = (
         }
         if (score < threshold) continue
         const { words, box } = charsBox(idx, line.chars.slice(a.start, a.end), wordCanonLength)
+        // Numbers span words only as thousands groups ("1 234,50").
+        if (
+          (kind === "amount" || kind === "hours") &&
+          words.slice(1).some((w) => !/^\d{3}([.,]\d{1,2})?\D{0,3}$/.test(idx.page.words[w]!.text))
+        ) {
+          continue
+        }
         const key = `${a.start}:${a.end}`
         const prev = best.get(key)
         if (prev && prev.score >= score) continue
@@ -527,7 +584,8 @@ const applyContext = (field: string, kind: FieldKind, idx: PageIndex, c: Candida
   if (keywordHit(ctx, negative)) bonus -= CONTEXT_BONUS
   if (kind === "hours") {
     const unit =
-      followingTokens(idx, last).some((t) => HOUR_UNITS.has(t)) ||
+      // "u ×" is often read as one word "ux".
+      followingTokens(idx, last).some((t) => HOUR_UNITS.has(t) || /^[uh]x$/.test(t)) ||
       /\d\s*(u|h|uur|uren|hrs?|hours?|heures?)\.?$/i.test(idx.page.words[last]?.text ?? "")
     // A bare small number is only a labour-hours value next to a label or unit.
     if (unit) bonus += CONTEXT_BONUS
@@ -573,11 +631,7 @@ export const findCandidates = (
 
 const CURRENCY = /^(€|eur|euro)$/i
 
-/**
- * The reported box: the matched characters, stretched vertically to the
- * height of their OCR lines (so short words without ascenders or descenders
- * get a full text-line box), plus an adjacent currency sign for amounts.
- */
+/** The reported box: the matched characters plus an adjacent currency sign for amounts. */
 const finalBox = (doc: OcrDocument, path: string, c: Candidate): BBox => {
   const page = doc.pages.find((p) => p.page === c.page)
   if (!page) return c.box
@@ -591,37 +645,7 @@ const finalBox = (doc: OcrDocument, path: string, c: Candidate): BBox => {
       if (w && anchor && w.lineIndex === anchor.lineIndex && CURRENCY.test(w.text)) boxes.push(w.box)
     }
   }
-  const box = unionBox(boxes)
-  if (doc.method !== "tesseract") return box
-  // Tesseract boxes hug the ink; a PDF text layer (and the UI highlight)
-  // uses the font's line box. Grow each matched line to ~1.3× the tallest
-  // word on that OCR line, around the matched words.
-  let top = box.y
-  let bottom = box.y + box.height
-  const byLine = new Map<number, Array<OcrWord>>()
-  for (const w of c.words) {
-    const word = page.words[w]
-    if (word) byLine.set(word.lineIndex, [...(byLine.get(word.lineIndex) ?? []), word])
-  }
-  for (const [lineIndex, ws] of byLine) {
-    const line = page.lines[lineIndex]
-    if (!line) continue
-    // Ignore rules and borders OCR'd as "|" and outliers when sizing the line.
-    const heights = line.wordIndexes
-      .map((i) => page.words[i])
-      .filter((w) => w !== undefined && /[\p{L}\p{N}]/u.test(w.text))
-      .map((w) => w!.box.height)
-      .sort((a, b) => a - b)
-    const median = heights[Math.floor(heights.length / 2)] ?? 0
-    const tallest = Math.min(Math.max(0, ...heights), 1.6 * median)
-    const y0 = Math.min(...ws.map((w) => w.box.y))
-    const y1 = Math.max(...ws.map((w) => w.box.y + w.box.height))
-    const target = Math.max(1.3 * tallest, y1 - y0)
-    const centre = (y0 + y1) / 2
-    top = Math.min(top, centre - target / 2)
-    bottom = Math.max(bottom, centre + target / 2)
-  }
-  return { x: box.x, y: Math.max(0, top), width: box.width, height: Math.min(1, bottom) - Math.max(0, top) }
+  return unionBox(boxes)
 }
 
 const toSource = (doc: OcrDocument, path: string, c: Candidate): FieldSource => ({
@@ -749,4 +773,3 @@ export class SourceLocator extends Context.Service<
     )
 }
 
-export { MIN_TOKEN_SIM }

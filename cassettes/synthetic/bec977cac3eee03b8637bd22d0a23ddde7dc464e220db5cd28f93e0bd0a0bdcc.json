@@ -1,0 +1,26 @@
+{
+  "documentSha256": "bec977cac3eee03b8637bd22d0a23ddde7dc464e220db5cd28f93e0bd0a0bdcc",
+  "documentId": "doc-040",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:bec977cac3eee03b:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "bec977cac3eee03b8637bd22d0a23ddde7dc464e220db5cd28f93e0bd0a0bdcc",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "other",
+      "confidence": 0.97,
+      "reason": "Correspondence unrelated to a warranty claim."
+    },
+    "usage": {
+      "inputTokens": 2020,
+      "outputTokens": 63
+    },
+    "latencyMs": 1484
+  },
+  "extract": {}
+}

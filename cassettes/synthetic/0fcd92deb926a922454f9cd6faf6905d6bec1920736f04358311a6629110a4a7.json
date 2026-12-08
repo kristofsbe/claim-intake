@@ -1,0 +1,207 @@
+{
+  "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+  "documentId": "doc-002",
+  "note": "SYNTHETIC: generated from ground truth with injected errors (packages/evals/src/synthetic.ts). Not a model output.",
+  "classify": {
+    "kind": "synthetic",
+    "key": "synthetic:0fcd92deb926a922:classify:-",
+    "step": "classify",
+    "model": "claude-haiku-5-5",
+    "promptVersion": "classify-v1",
+    "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+    "strategy": null,
+    "recordedAt": "synthetic",
+    "output": {
+      "documentType": "claim_form",
+      "confidence": 0.94,
+      "reason": "A filled-in warranty claim form with appliance, serial and parts sections."
+    },
+    "usage": {
+      "inputTokens": 1974,
+      "outputTokens": 77
+    },
+    "latencyMs": 939
+  },
+  "extract": {
+    "A": {
+      "kind": "synthetic",
+      "key": "synthetic:0fcd92deb926a922:extract:A",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+      "strategy": "A",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Avenue des Sorbiers 150, 1030 Schaerbeek",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2227-18423-X",
+          "installDate": "2022-10-05",
+          "failureDate": "2026-09-14",
+          "errorCode": "E33",
+          "faultDescription": "La sonde extérieure affiche des valeurs irréalistes (-40 °C). Sonde remplacée, fonctionnement normal.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Sonde extérieure",
+              "amount": 42
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 110,
+          "invoiceNumber": "FAC-20260938"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2940,
+        "outputTokens": 642
+      },
+      "latencyMs": 8014
+    },
+    "B": {
+      "kind": "synthetic",
+      "key": "synthetic:0fcd92deb926a922:extract:B",
+      "step": "extract",
+      "model": "claude-haiku-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+      "strategy": "B",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": null,
+          "siteAddress": "Avenue des Sorbiers 150, 1030 Schaerbeek",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2227-18423-X",
+          "installDate": "2022-10-05",
+          "failureDate": "2026-09-14",
+          "errorCode": "E33",
+          "faultDescription": "La sonde extérieure affiche des valeurs irréalistes (-40 °C). Sonde remplacée, fonctionnement normal.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Sonde extérieure",
+              "amount": 42
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 110,
+          "invoiceNumber": "FAC-20260938"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2456,
+        "outputTokens": 739
+      },
+      "latencyMs": 2349
+    },
+    "C": {
+      "kind": "synthetic",
+      "key": "synthetic:0fcd92deb926a922:extract:C",
+      "step": "extract",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v1",
+      "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+      "strategy": "C",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Avenue des Sorbiers 150, 1030 Schaerbeek",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2227-18423-X",
+          "installDate": "2022-10-05",
+          "failureDate": "2026-09-14",
+          "errorCode": "E33",
+          "faultDescription": "La sonde extérieure affiche des valeurs irréalistes (-40 °C). Sonde remplacée, fonctionnement normal.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Sonde extérieure",
+              "amount": 42
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 110,
+          "invoiceNumber": "FAC-20260938"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2448,
+        "outputTokens": 848
+      },
+      "latencyMs": 5093
+    },
+    "D": {
+      "kind": "synthetic",
+      "key": "synthetic:0fcd92deb926a922:extract:D",
+      "step": "extract",
+      "model": "google/gemini-3-flash",
+      "promptVersion": "extract-v1",
+      "documentSha256": "0fcd92deb926a922454f9cd6faf6905d6bec1920736f04358311a6629110a4a7",
+      "strategy": "D",
+      "recordedAt": "synthetic",
+      "output": {
+        "claim": {
+          "submitterName": "Thibault Fontaine",
+          "submitterCompany": "Chauffage Lambert SRL",
+          "submitterEmail": "thibault@chauffage-lambert.example",
+          "submitterPhone": "02 348 16 64",
+          "submitterLanguage": "fr",
+          "siteAddress": "Avenue des Sorbiers 150, 1030 Schaerbeek",
+          "brand": "Noordwind",
+          "model": "NW-AQ6",
+          "serialNumber": "NW-2227-18423-X",
+          "installDate": "2022-10-05",
+          "failureDate": "2026-09-14",
+          "errorCode": "E33",
+          "faultDescription": "La sonde extérieure affiche des valeurs irréalistes (-40 °C). Sonde remplacée, fonctionnement normal.",
+          "installerName": "Chauffage Lambert SRL",
+          "installerVat": "BE0534959453",
+          "parts": [
+            {
+              "partNumber": "NW-P-OATS",
+              "description": "Sonde extérieure",
+              "amount": 42
+            }
+          ],
+          "labourHours": 1,
+          "totalAmount": 110,
+          "invoiceNumber": "FAC-20260938"
+        },
+        "uncertainFields": []
+      },
+      "usage": {
+        "inputTokens": 2832,
+        "outputTokens": 697
+      },
+      "latencyMs": 5823
+    }
+  }
+}
