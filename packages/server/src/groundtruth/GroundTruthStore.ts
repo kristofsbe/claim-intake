@@ -1,50 +1,25 @@
 /**
- * The ground-truth dataset as a reviewable resource: list, detail (with page
- * images and what the evaluated systems produced for comparison), and,
- * with LABEL_EDITING=true only, edits and confirmations written back to the
- * truth JSON files.
- *
- * Files keep the generator's exact formatting (`JSON.stringify(x, null, 2)`
- * plus a newline, key order unchanged). Review state lives in a sidecar per
- * document (`<id>.review.json`: `reviewed_by_human`, `reviewed_at`, edit
- * history); `meta.json`'s `reviewed_by_human` flips to true only when every
- * document is reviewed.
+ * Prediction vs ground truth: the generated dataset as a read-only resource
+ * for error analysis. Lists the documents, serves their original page images,
+ * and for each document what the evaluated systems produced (the key-free
+ * OCR + SourceLocator report, and each strategy run) next to the truth.
  */
-
 import { execFile } from "node:child_process"
 import { existsSync } from "node:fs"
-import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises"
+import { mkdir, readdir, readFile } from "node:fs/promises"
 import { join } from "node:path"
 import {
   type Comparison,
   DocumentsMeta,
-  emptyClaim,
-  type FieldChange,
-  fieldPaths,
   GroundTruth,
   type GroundTruthDetail,
   type GroundTruthList,
   GroundTruthNotFound,
-  getFieldValue,
-  InvalidGroundTruth,
-  isClaimDocument,
-  LabelEditingDisabled,
   type LocatedBox,
-  ReviewSidecar,
-  type SaveGroundTruth,
   type WarrantyClaim
 } from "@claim-intake/domain"
-import { Context, Effect, Layer, Schema, Semaphore } from "effect"
+import { Context, Effect, Layer, Schema } from "effect"
 import { AppConfig, repoRoot } from "../config/AppConfig.ts"
-
-const pretty = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
-
-/** Writes via a temp file and rename, so a reader never sees half a file. */
-const writeAtomic = async (path: string, text: string) => {
-  const tmp = `${path}.${process.pid}.tmp`
-  await writeFile(tmp, text)
-  await rename(tmp, path)
-}
 
 const run = (cmd: string, args: ReadonlyArray<string>) =>
   new Promise<void>((resolve, reject) =>
@@ -55,29 +30,6 @@ const run = (cmd: string, args: ReadonlyArray<string>) =>
 export const pngSize = (bytes: Uint8Array) => {
   const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   return { width: v.getUint32(16), height: v.getUint32(20) }
-}
-
-const emptySidecar: ReviewSidecar = { reviewed_by_human: false, reviewed_at: null, history: [] }
-
-/** Field-level differences between two claims (scalars and part lines). */
-export const diffClaims = (before: WarrantyClaim | null, after: WarrantyClaim | null): Array<FieldChange> => {
-  const paths = new Set([...(before ? fieldPaths(before) : []), ...(after ? fieldPaths(after) : [])])
-  const changes: Array<FieldChange> = []
-  for (const path of paths) {
-    const b = before ? getFieldValue(before, path) : null
-    const a = after ? getFieldValue(after, path) : null
-    if (b !== a) changes.push({ path: `values.${path}`, before: b, after: a })
-  }
-  return changes
-}
-
-/** Rebuilds `next` with the key order of `previous` (new keys appended), so saved files diff cleanly. */
-const inKeyOrder = <A extends Record<string, unknown>>(previous: Record<string, unknown> | null, next: A): A => {
-  if (previous === null) return next
-  const out: Record<string, unknown> = {}
-  for (const k of Object.keys(previous)) if (k in next) out[k] = next[k]
-  for (const k of Object.keys(next)) if (!(k in out)) out[k] = next[k]
-  return out as A
 }
 
 interface StrategyDoc {
@@ -95,11 +47,6 @@ export class GroundTruthStore extends Context.Service<
   {
     readonly list: Effect.Effect<GroundTruthList>
     get(id: string): Effect.Effect<GroundTruthDetail, GroundTruthNotFound>
-    save(
-      id: string,
-      payload: SaveGroundTruth
-    ): Effect.Effect<GroundTruthDetail, GroundTruthNotFound | LabelEditingDisabled | InvalidGroundTruth>
-    confirm(id: string): Effect.Effect<GroundTruthDetail, GroundTruthNotFound | LabelEditingDisabled>
     pageImage(id: string, page: number): Effect.Effect<Uint8Array | undefined>
   }
 >()("claim-intake/groundtruth/GroundTruthStore") {
@@ -109,7 +56,6 @@ export class GroundTruthStore extends Context.Service<
       const config = yield* AppConfig
       const docsDir = join(config.dataDir, "documents")
       const cacheDir = join(repoRoot, "var", "ground-truth-pages")
-      const writes = yield* Semaphore.make(1)
 
       const readJson = (path: string) =>
         Effect.promise(() => readFile(path, "utf8").then((t) => JSON.parse(t) as unknown))
@@ -128,14 +74,6 @@ export class GroundTruthStore extends Context.Service<
 
       const truthOf = (file: string) =>
         readJson(join(docsDir, file)).pipe(Effect.map(Schema.decodeUnknownSync(GroundTruth)))
-
-      const sidecarPath = (id: string) => join(docsDir, `${id}.review.json`)
-      const sidecarOf = (id: string) =>
-        Effect.promise(() =>
-          existsSync(sidecarPath(id))
-            ? readFile(sidecarPath(id), "utf8").then((t) => Schema.decodeUnknownSync(ReviewSidecar)(JSON.parse(t)))
-            : Promise.resolve(emptySidecar)
-        )
 
       const pagePng = (id: string, file: string, mediaType: string, page: number) =>
         Effect.promise(async () => {
@@ -240,7 +178,6 @@ export class GroundTruthStore extends Context.Service<
         const documents = yield* Effect.forEach(m.documents, (d) =>
           Effect.gen(function* () {
             const t = yield* truthOf(d.truth)
-            const s = yield* sidecarOf(d.id)
             return {
               id: t.id,
               file: t.file,
@@ -253,18 +190,21 @@ export class GroundTruthStore extends Context.Service<
               degraded: t.degradation !== null,
               handwritten: t.handwritten,
               expectedDecision: t.expectedDecision,
-              tags: t.tags,
-              reviewed: s.reviewed_by_human,
-              reviewedAt: s.reviewed_at
+              tags: t.tags
             }
           })
         )
+        const sources = new Map<string, { source: string; label: string; synthetic: boolean }>()
+        for (const d of documents) {
+          for (const c of yield* comparisonsFor(d.id)) {
+            if (!sources.has(c.source))
+              sources.set(c.source, { source: c.source, label: c.label, synthetic: c.synthetic })
+          }
+        }
         return {
           documents,
-          reviewed: documents.filter((d) => d.reviewed).length,
-          total: documents.length,
-          allReviewed: m.reviewed_by_human,
-          labelEditing: config.labelEditing
+          reviewedByHuman: m.reviewed_by_human,
+          sources: [...sources.values()]
         } satisfies GroundTruthList
       })
 
@@ -272,7 +212,6 @@ export class GroundTruthStore extends Context.Service<
         Effect.gen(function* () {
           const { meta: m, index, doc } = yield* entry(id)
           const truth = yield* truthOf(doc.truth)
-          const sidecar = yield* sidecarOf(id)
           const pages = yield* Effect.forEach(
             Array.from({ length: truth.pages }, (_, i) => i + 1),
             (page) =>
@@ -280,112 +219,12 @@ export class GroundTruthStore extends Context.Service<
           )
           return {
             truth,
-            reviewed: sidecar.reviewed_by_human,
-            reviewedAt: sidecar.reviewed_at,
-            history: sidecar.history,
             pages,
             comparisons: yield* comparisonsFor(id),
             previous: m.documents[index - 1]?.id ?? null,
-            next: m.documents[index + 1]?.id ?? null,
-            labelEditing: config.labelEditing
+            next: m.documents[index + 1]?.id ?? null
           } satisfies GroundTruthDetail
         })
-
-      const requireEditing = config.labelEditing
-        ? Effect.void
-        : Effect.fail(
-            new LabelEditingDisabled({
-              message: "Ground-truth editing is off. Start the server with LABEL_EDITING=true (development only)."
-            })
-          )
-
-      /** Marks the document reviewed, appends to its history and keeps meta.json in step. */
-      const recordReview = (id: string, entryAction: "confirm" | "edit", changes: ReadonlyArray<FieldChange>) =>
-        Effect.gen(function* () {
-          const now = new Date().toISOString()
-          const sidecar = yield* sidecarOf(id)
-          const next: ReviewSidecar = {
-            reviewed_by_human: true,
-            reviewed_at: now,
-            history: [...sidecar.history, { at: now, action: entryAction, changes }]
-          }
-          yield* Effect.promise(() => writeAtomic(sidecarPath(id), pretty(next)))
-          const metaPath = join(docsDir, "meta.json")
-          const raw = (yield* readJson(metaPath)) as Record<string, unknown>
-          const m = Schema.decodeUnknownSync(DocumentsMeta)(raw)
-          const states = yield* Effect.forEach(m.documents, (d) => sidecarOf(d.id))
-          const all = states.every((s) => s.reviewed_by_human)
-          if (raw.reviewed_by_human !== all) {
-            raw.reviewed_by_human = all
-            yield* Effect.promise(() => writeAtomic(metaPath, pretty(raw)))
-          }
-        })
-
-      const confirm = (id: string) =>
-        writes.withPermits(1)(
-          Effect.gen(function* () {
-            yield* requireEditing
-            yield* entry(id)
-            yield* recordReview(id, "confirm", [])
-            return yield* get(id)
-          })
-        )
-
-      const save = (id: string, payload: SaveGroundTruth) =>
-        writes.withPermits(1)(
-          Effect.gen(function* () {
-            yield* requireEditing
-            const { doc } = yield* entry(id)
-            const path = join(docsDir, doc.truth)
-            const raw = (yield* readJson(path)) as Record<string, unknown>
-            const before = Schema.decodeUnknownSync(GroundTruth)(raw)
-            const claim = isClaimDocument(payload.documentType)
-            if (
-              claim &&
-              (payload.values === null || payload.expectedRules === null || payload.expectedDecision === null)
-            ) {
-              return yield* new InvalidGroundTruth({
-                message: "A claim document needs values, expected rule results and an expected decision."
-              })
-            }
-            const values = claim ? payload.values : null
-            const expectedRules = claim ? payload.expectedRules : null
-            const expectedDecision = claim ? payload.expectedDecision : null
-            const changes: Array<FieldChange> = [
-              ...(before.documentType !== payload.documentType
-                ? [{ path: "documentType", before: before.documentType, after: payload.documentType }]
-                : []),
-              ...diffClaims(before.values, values),
-              ...(["R1", "R2", "R3", "R4", "R5", "R6", "R7"] as const).flatMap((r) => {
-                const b = before.expectedRules?.[r] ?? null
-                const a = expectedRules?.[r] ?? null
-                return b === a ? [] : [{ path: `expectedRules.${r}`, before: b, after: a }]
-              }),
-              ...(before.expectedDecision !== expectedDecision
-                ? [{ path: "expectedDecision", before: before.expectedDecision, after: expectedDecision }]
-                : [])
-            ]
-            if (changes.length > 0) {
-              raw.documentType = payload.documentType
-              raw.values =
-                values === null
-                  ? null
-                  : inKeyOrder((raw.values as Record<string, unknown> | null) ?? { ...emptyClaim }, { ...values })
-              raw.expectedRules =
-                expectedRules === null
-                  ? null
-                  : inKeyOrder(raw.expectedRules as Record<string, unknown> | null, { ...expectedRules })
-              raw.expectedDecision = expectedDecision
-              // Validate before writing: the file must stay a valid GroundTruth.
-              yield* Schema.decodeUnknownEffect(GroundTruth)(raw).pipe(
-                Effect.mapError((e) => new InvalidGroundTruth({ message: e.message }))
-              )
-              yield* Effect.promise(() => writeAtomic(path, pretty(raw)))
-            }
-            yield* recordReview(id, changes.length > 0 ? "edit" : "confirm", changes)
-            return yield* get(id)
-          })
-        )
 
       const pageImage = (id: string, page: number) =>
         Effect.gen(function* () {
@@ -396,7 +235,7 @@ export class GroundTruthStore extends Context.Service<
           return yield* pagePng(id, truth.file, truth.mediaType, page)
         })
 
-      return GroundTruthStore.of({ list, get, save, confirm, pageImage })
+      return GroundTruthStore.of({ list, get, pageImage })
     })
   )
 }

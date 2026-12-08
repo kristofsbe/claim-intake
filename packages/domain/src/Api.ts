@@ -25,9 +25,7 @@ export const Health = Schema.Struct({
   status: Schema.Literal("ok"),
   version: Schema.String,
   llmMode: Schema.String,
-  demoMode: Schema.Boolean,
-  /** Ground-truth editing endpoints enabled (LABEL_EDITING=true, development only). */
-  labelEditing: Schema.Boolean
+  demoMode: Schema.Boolean
 })
 export type Health = typeof Health.Type
 

@@ -19,8 +19,7 @@ export const SystemHandlers = HttpApiBuilder.group(ClaimsApi, "system", (handler
           status: "ok" as const,
           version: "0.1.0",
           llmMode: config.llmMode,
-          demoMode: config.demoMode,
-          labelEditing: config.labelEditing
+          demoMode: config.demoMode
         })
       )
       .handle("users", () => Effect.succeed(demoUsers))
@@ -150,11 +149,7 @@ export const StaticRoutes = HttpRouter.use((router) =>
 export const GroundTruthHandlers = HttpApiBuilder.group(ClaimsApi, "groundTruth", (handlers) =>
   Effect.gen(function* () {
     const store = yield* GroundTruthStore
-    return handlers
-      .handle("list", () => store.list)
-      .handle("get", ({ params }) => store.get(params.id))
-      .handle("save", ({ params, payload }) => store.save(params.id, payload))
-      .handle("confirm", ({ params }) => store.confirm(params.id))
+    return handlers.handle("list", () => store.list).handle("get", ({ params }) => store.get(params.id))
   })
 )
 
