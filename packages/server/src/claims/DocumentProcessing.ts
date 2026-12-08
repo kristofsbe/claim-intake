@@ -35,6 +35,7 @@ import { Prepare, type PreparedDocument } from "../document/Prepare.ts"
 import { SourceLocator } from "../document/SourceLocator.ts"
 import { DocumentClassifier, Extractor } from "../llm/DocumentAi.ts"
 import type { LlmFailure, LlmResult } from "../llm/LlmGateway.ts"
+import { toWarrantyClaim } from "../llm/Prompts.ts"
 import { ReferenceData } from "../registry/ReferenceData.ts"
 
 export class StepFailed extends Schema.TaggedError<StepFailed>()("StepFailed", {
@@ -198,7 +199,7 @@ export class DocumentProcessing extends Context.Service<
         const result = yield* extractor
           .extract(strategy, { documentSha256: doc.sha256, pages: images, ocrText: ocrTextWithLineNumbers(doc.ocr) })
           .pipe(Effect.mapError(llmStepError("extract")))
-        const values = result.value.claim
+        const values = toWarrantyClaim(result.value.claim)
         const sources = yield* locator.locate(doc.ocr, values)
         return {
           extraction: { strategy, values, evidence: buildEvidence(values, sources, result.value.uncertainFields) },

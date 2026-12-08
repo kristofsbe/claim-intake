@@ -28,7 +28,7 @@
       "key": "synthetic:40b973d4ec2a9b0d:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "40b973d4ec2a9b0d51e95f1c015b2fe71acb8c8f822a49e40956b0d384f141cb",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
           "installerName": "Klimaatcomfort Maes BV",
           "installerVat": "BE0805171561",
+          "labourHours": "2",
+          "totalAmount": "541",
+          "invoiceNumber": "F2026/1366",
           "parts": [
             {
               "partNumber": "NW-P-PCB-IU",
               "description": "Printplaat binnenunit",
-              "amount": 405
+              "amount": "405"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 541,
-          "invoiceNumber": "F2026/1366"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:40b973d4ec2a9b0d:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "40b973d4ec2a9b0d51e95f1c015b2fe71acb8c8f822a49e40956b0d384f141cb",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
           "installerName": "Klimaatcomfort Maes BV",
           "installerVat": "BE0805171561",
+          "labourHours": "2",
+          "totalAmount": "541",
+          "invoiceNumber": "F2026/1366",
           "parts": [
             {
-              "partNumber": null,
+              "partNumber": "",
               "description": "Printplaat binnenunit",
-              "amount": 405
+              "amount": "405"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 541,
-          "invoiceNumber": "F2026/1366"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:40b973d4ec2a9b0d:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "40b973d4ec2a9b0d51e95f1c015b2fe71acb8c8f822a49e40956b0d384f141cb",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
           "installerName": "Klimaatcomfort Maes BV",
           "installerVat": "BE0805171561",
+          "labourHours": "2",
+          "totalAmount": "541",
+          "invoiceNumber": "F2026/1366",
           "parts": [
             {
               "partNumber": "NW-P-PCB-IU",
               "description": "Printplaat binnenunit",
-              "amount": 405
+              "amount": "405"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 541,
-          "invoiceNumber": "F2026/1366"
+          ]
         },
         "uncertainFields": []
       },

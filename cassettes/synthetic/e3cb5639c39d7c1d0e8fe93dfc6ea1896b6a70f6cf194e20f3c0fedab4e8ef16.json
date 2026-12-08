@@ -28,7 +28,7 @@
       "key": "synthetic:e3cb5639c39d7c1d:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e3cb5639c39d7c1d0e8fe93dfc6ea1896b6a70f6cf194e20f3c0fedab4e8ef16",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,26 +49,26 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Vercammen Warmtetechniek BV",
           "installerVat": "BE0475441045",
+          "labourHours": "5",
+          "totalAmount": "1615",
+          "invoiceNumber": "F2026/2043",
           "parts": [
             {
               "partNumber": "AT-P-HEX24",
               "description": "Warmtewisselaar 24-30",
-              "amount": 675
+              "amount": "675"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 232
+              "amount": "232"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 368
+              "amount": "368"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 1615,
-          "invoiceNumber": "F2026/2043"
+          ]
         },
         "uncertainFields": [
           "parts.0.description"
@@ -85,7 +85,7 @@
       "key": "synthetic:e3cb5639c39d7c1d:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e3cb5639c39d7c1d0e8fe93dfc6ea1896b6a70f6cf194e20f3c0fedab4e8ef16",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -106,26 +106,26 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Vercammen Warmtetechniek BV",
           "installerVat": "BE0475441045",
+          "labourHours": "5",
+          "totalAmount": "1615",
+          "invoiceNumber": "F2026/2043",
           "parts": [
             {
               "partNumber": "AT-P-HEX24",
               "description": "Warmtewisselaar 24-30 kW",
-              "amount": 675
+              "amount": "675"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 232
+              "amount": "232"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 368
+              "amount": "368"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 1615,
-          "invoiceNumber": "F2026/2043"
+          ]
         },
         "uncertainFields": [
           "siteAddress"
@@ -142,7 +142,7 @@
       "key": "synthetic:e3cb5639c39d7c1d:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e3cb5639c39d7c1d0e8fe93dfc6ea1896b6a70f6cf194e20f3c0fedab4e8ef16",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -163,26 +163,26 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Vercammen Warmtetechniek BV",
           "installerVat": "BE0475441045",
+          "labourHours": "5",
+          "totalAmount": "1615",
+          "invoiceNumber": "F2026/2043",
           "parts": [
             {
               "partNumber": "AT-P-HEX24",
               "description": "Warmtewisselaar 24-30 kW",
-              "amount": 675
+              "amount": "675"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 232
+              "amount": "232"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 368
+              "amount": "368"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 1615,
-          "invoiceNumber": "F2026/2043"
+          ]
         },
         "uncertainFields": []
       },

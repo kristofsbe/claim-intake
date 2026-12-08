@@ -28,7 +28,7 @@
       "key": "synthetic:0b033879e2d854d3:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b033879e2d854d33de91747b083de3d0f85ff5c97e7489541e99839eb071b66",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Toevoerventilator valt stil (P4), ook na herstart. Ventilator vervangen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "1.5",
+          "totalAmount": "327",
+          "invoiceNumber": "F2026/0839",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 225
+              "amount": "225"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 327,
-          "invoiceNumber": "F2026/0839"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:0b033879e2d854d3:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b033879e2d854d33de91747b083de3d0f85ff5c97e7489541e99839eb071b66",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Toevoerventilator valt stil (P4), ook na herstart. Ventilator vervangen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "1.5",
+          "totalAmount": "327",
+          "invoiceNumber": "F2026/0839",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 225
+              "amount": "225"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 327,
-          "invoiceNumber": "F2026/0839"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:0b033879e2d854d3:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b033879e2d854d33de91747b083de3d0f85ff5c97e7489541e99839eb071b66",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "Toevoerventilator valt stil (P4), ook na herstart. Ventilator vervangen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "1.5",
+          "totalAmount": "327",
+          "invoiceNumber": "F2026/0839",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 225
+              "amount": "225"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 327,
-          "invoiceNumber": "F2026/0839"
+          ]
         },
         "uncertainFields": []
       },

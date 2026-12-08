@@ -28,7 +28,7 @@
       "key": "synthetic:68d55e22a9124c34:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "68d55e22a9124c34b64655f33da6962ff8da25684440754d0cb0c6db4fb28562",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
           "installerName": "Brussels Heat Solutions SRL",
           "installerVat": "BE0978991009",
+          "labourHours": "5",
+          "totalAmount": "2180",
+          "invoiceNumber": "INV-20260893",
           "parts": [
             {
               "partNumber": "NW-P-COMP12",
               "description": "Compressor 12 kW (R290)",
-              "amount": 1840
+              "amount": "1840"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 2180,
-          "invoiceNumber": "INV-20260893"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:68d55e22a9124c34:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "68d55e22a9124c34b64655f33da6962ff8da25684440754d0cb0c6db4fb28562",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
           "installerName": "Brussels Heat Solutions SRL",
           "installerVat": "BE0978991009",
+          "labourHours": "5",
+          "totalAmount": "2180",
+          "invoiceNumber": "INV-20260893",
           "parts": [
             {
               "partNumber": "NW-P-COMP12",
               "description": "Compressor 12 kW (R290)",
-              "amount": 1840
+              "amount": "1840"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 2180,
-          "invoiceNumber": "INV-20260893"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:68d55e22a9124c34:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "68d55e22a9124c34b64655f33da6962ff8da25684440754d0cb0c6db4fb28562",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
           "installerName": "Brussels Heat Solutions SRL",
           "installerVat": "BE0978991009",
+          "labourHours": "5",
+          "totalAmount": "2180",
+          "invoiceNumber": "INV-20260893",
           "parts": [
             {
               "partNumber": "NW-P-COMP12",
               "description": "Compressor 12 kW (R290)",
-              "amount": 1840
+              "amount": "1840"
             }
-          ],
-          "labourHours": 5,
-          "totalAmount": 2180,
-          "invoiceNumber": "INV-20260893"
+          ]
         },
         "uncertainFields": []
       },

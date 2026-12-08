@@ -28,7 +28,7 @@
       "key": "synthetic:11c780658d63cdee:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "1",
+          "totalAmount": "102",
+          "invoiceNumber": "FAC-20261141",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 34
+              "amount": "34"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 102,
-          "invoiceNumber": "FAC-20261141"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:11c780658d63cdee:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -92,18 +92,18 @@
           "failureDate": "2026-10-19",
           "errorCode": "F28",
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
-          "installerName": null,
+          "installerName": "",
           "installerVat": "BEO534959453",
+          "labourHours": "10",
+          "totalAmount": "102",
+          "invoiceNumber": "FAC-20261141",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 34
+              "amount": "34"
             }
-          ],
-          "labourHours": 10,
-          "totalAmount": 102,
-          "invoiceNumber": "FAC-20261141"
+          ]
         },
         "uncertainFields": [
           "installerName",
@@ -121,7 +121,7 @@
       "key": "synthetic:11c780658d63cdee:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "11c780658d63cdee8a6739349434c1935faf855f148ba4c1142455439925e9e8",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -142,16 +142,16 @@
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0537959453",
+          "labourHours": "1",
+          "totalAmount": "102",
+          "invoiceNumber": "FAC-20261141",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 34
+              "amount": "34"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 102,
-          "invoiceNumber": "FAC-20261141"
+          ]
         },
         "uncertainFields": [
           "failureDate",

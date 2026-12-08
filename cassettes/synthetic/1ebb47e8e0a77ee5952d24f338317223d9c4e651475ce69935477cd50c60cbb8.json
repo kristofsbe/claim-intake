@@ -28,14 +28,14 @@
       "key": "synthetic:1ebb47e8e0a77ee5:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "1ebb47e8e0a77ee5952d24f338317223d9c4e651475ce69935477cd50c60cbb8",
       "strategy": "A",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Nele Verbeke",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "nele.verbeke@mail.example",
           "submitterPhone": "+32 492 33 72 97",
           "submitterLanguage": "nl",
@@ -47,23 +47,23 @@
           "failureDate": "2026-09-11",
           "errorCode": "F28",
           "faultDescription": "Ketel gaat in storing F28 (geen vlam). Ontstekingselektrode versleten, gasklep geeft geen gas door.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "544",
+          "invoiceNumber": "F2026/0430",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Ontstekingselektrode",
-              "amount": 33
+              "amount": "33"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 375
+              "amount": "375"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 544,
-          "invoiceNumber": "F2026/0430"
+          ]
         },
         "uncertainFields": [
           "brand"
@@ -80,14 +80,14 @@
       "key": "synthetic:1ebb47e8e0a77ee5:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "1ebb47e8e0a77ee5952d24f338317223d9c4e651475ce69935477cd50c60cbb8",
       "strategy": "B",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Nele Verbeke",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "nele.verbeke@mail.example",
           "submitterPhone": "+32 492 33 72 97",
           "submitterLanguage": "nl",
@@ -99,23 +99,23 @@
           "failureDate": "2026-09-11",
           "errorCode": "F",
           "faultDescription": "Ketel gaat in storing F28 (geen vlam). Ontstekingselektrode versleten, gasklep geeft geen gas door.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "544",
+          "invoiceNumber": "F2026/0430",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
-              "description": null,
-              "amount": 33
+              "description": "",
+              "amount": "33"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 337
+              "amount": "337"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 544,
-          "invoiceNumber": "F2026/0430"
+          ]
         },
         "uncertainFields": [
           "errorCode",
@@ -135,14 +135,14 @@
       "key": "synthetic:1ebb47e8e0a77ee5:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "1ebb47e8e0a77ee5952d24f338317223d9c4e651475ce69935477cd50c60cbb8",
       "strategy": "C",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Nele Verbeke",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "nele.verbeke@mail.example",
           "submitterPhone": "+32 492 33 72 97",
           "submitterLanguage": "nl",
@@ -154,23 +154,23 @@
           "failureDate": "2026-09-11",
           "errorCode": "F28",
           "faultDescription": "Ketel gaat in storing F28 (geen vlam). Ontstekingselektrode versleten, gasklep geeft geen gas door.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "544",
+          "invoiceNumber": "F2026/0430",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Ontstekingselektrode",
-              "amount": 330
+              "amount": "330"
             },
             {
               "partNumber": "AT-P-PCB",
               "description": "Hoofdprintplaat",
-              "amount": 375
+              "amount": "375"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 544,
-          "invoiceNumber": "F2026/0430"
+          ]
         },
         "uncertainFields": []
       },

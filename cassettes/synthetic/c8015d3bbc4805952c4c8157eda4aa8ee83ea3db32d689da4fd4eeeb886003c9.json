@@ -28,7 +28,7 @@
       "key": "synthetic:c8015d3bbc480595:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "c8015d3bbc4805952c4c8157eda4aa8ee83ea3db32d689da4fd4eeeb886003c9",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Afvoerventilator defect (P5), lagers lawaaierig. Ventilator vervangen.",
           "installerName": "De Smet Installaties BV",
           "installerVat": "BE0400124190",
+          "labourHours": "1.5",
+          "totalAmount": "332",
+          "invoiceNumber": "F2026/0899",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 230
+              "amount": "230"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 332,
-          "invoiceNumber": "F2026/0899"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:c8015d3bbc480595:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "c8015d3bbc4805952c4c8157eda4aa8ee83ea3db32d689da4fd4eeeb886003c9",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -91,19 +91,19 @@
           "installDate": "2024-02-19",
           "failureDate": "2026-09-17",
           "errorCode": "P5",
-          "faultDescription": null,
+          "faultDescription": "",
           "installerName": "De Smet Installaties BV",
           "installerVat": "BE0400124190",
+          "labourHours": "1.5",
+          "totalAmount": "365",
+          "invoiceNumber": "F2026/0869",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 230
+              "amount": "230"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 365,
-          "invoiceNumber": "F2026/0869"
+          ]
         },
         "uncertainFields": [
           "faultDescription",
@@ -122,7 +122,7 @@
       "key": "synthetic:c8015d3bbc480595:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "c8015d3bbc4805952c4c8157eda4aa8ee83ea3db32d689da4fd4eeeb886003c9",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -143,16 +143,16 @@
           "faultDescription": "Afvoerventilator defect (P5), lagers lawaaierig. Ventilator vervangen.",
           "installerName": "De Smet Installaties BV",
           "installerVat": "BE0400124190",
+          "labourHours": "1.5",
+          "totalAmount": "332",
+          "invoiceNumber": "F2026/0869",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC-ventilator",
-              "amount": 230
+              "amount": "230"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 332,
-          "invoiceNumber": "F2026/0869"
+          ]
         },
         "uncertainFields": [
           "submitterLanguage"

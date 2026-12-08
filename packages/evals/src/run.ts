@@ -152,6 +152,12 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
           // A claim sent to triage has no extracted fields or rules yet (missed until a person sends it on).
           if (t.values) compareFields(t.values, null, fieldCounts)
           if (t.expectedRules) rulesTotal += 7
+          // When recording with the app's default strategy, also record the
+          // extraction, so "Process as claim" on this document replays too.
+          // It doesn't count towards this document's metrics or cost.
+          if (process.env.LLM_MODE === "record" && strategy === "B") {
+            yield* processing.extract(strategy, read).pipe(Effect.ignore)
+          }
           // Never closed by the model: a person confirms in triage.
           return { predictedType, decision: "triage", cost: spent, latency }
         }

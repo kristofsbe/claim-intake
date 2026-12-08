@@ -28,7 +28,7 @@
       "key": "synthetic:871f9ffacead3cd5:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "871f9ffacead3cd54ca67e1a4cb291d930b20b8135ccbd2b9f44afc0782188e0",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Installatiebedrijf Wouters BV",
           "installerVat": "BE0419703261",
+          "labourHours": "1.5",
+          "totalAmount": "338",
+          "invoiceNumber": "F2026/2046",
           "parts": [
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 236
+              "amount": "236"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 338,
-          "invoiceNumber": "F2026/2046"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:871f9ffacead3cd5:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "871f9ffacead3cd54ca67e1a4cb291d930b20b8135ccbd2b9f44afc0782188e0",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Installatiebedrijf Wouters BV",
           "installerVat": "BE0419703261",
+          "labourHours": "1.5",
+          "totalAmount": "338",
+          "invoiceNumber": "F2026/2046",
           "parts": [
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 236
+              "amount": "236"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 338,
-          "invoiceNumber": "F2026/2046"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:871f9ffacead3cd5:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "871f9ffacead3cd54ca67e1a4cb291d930b20b8135ccbd2b9f44afc0782188e0",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
           "installerName": "Installatiebedrijf Wouters BV",
           "installerVat": "BE0419703261",
+          "labourHours": "1.5",
+          "totalAmount": "338",
+          "invoiceNumber": "F2026/2046",
           "parts": [
             {
               "partNumber": "AT-P-GASV",
               "description": "Gasklep",
-              "amount": 236
+              "amount": "236"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 338,
-          "invoiceNumber": "F2026/2046"
+          ]
         },
         "uncertainFields": []
       },

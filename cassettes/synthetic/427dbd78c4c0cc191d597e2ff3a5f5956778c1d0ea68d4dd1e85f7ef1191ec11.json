@@ -28,7 +28,7 @@
       "key": "synthetic:427dbd78c4c0cc19:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "427dbd78c4c0cc191d597e2ff3a5f5956778c1d0ea68d4dd1e85f7ef1191ec11",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,21 +49,21 @@
           "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
           "installerName": "Polderklimaat Vlaanderen BV",
           "installerVat": "BE0728306781",
+          "labourHours": "6",
+          "totalAmount": "787",
+          "invoiceNumber": "F2026/1978",
           "parts": [
             {
               "partNumber": "NW-P-FLOW",
               "description": "Debietsensor",
-              "amount": 90
+              "amount": "90"
             },
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 289
+              "amount": "289"
             }
-          ],
-          "labourHours": 6,
-          "totalAmount": 787,
-          "invoiceNumber": "F2026/1978"
+          ]
         },
         "uncertainFields": []
       },
@@ -78,7 +78,7 @@
       "key": "synthetic:427dbd78c4c0cc19:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "427dbd78c4c0cc191d597e2ff3a5f5956778c1d0ea68d4dd1e85f7ef1191ec11",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -99,21 +99,21 @@
           "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
           "installerName": "Polderklimaat Vlaanderen BV",
           "installerVat": "BE0728306781",
+          "labourHours": "6",
+          "totalAmount": "787",
+          "invoiceNumber": "F2026/1978",
           "parts": [
             {
               "partNumber": "NW-P-FLOW",
               "description": "Debietsensor",
-              "amount": 90
+              "amount": "90"
             },
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 260
+              "amount": "260"
             }
-          ],
-          "labourHours": 6,
-          "totalAmount": 787,
-          "invoiceNumber": "F2026/1978"
+          ]
         },
         "uncertainFields": [
           "submitterEmail",
@@ -131,7 +131,7 @@
       "key": "synthetic:427dbd78c4c0cc19:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "427dbd78c4c0cc191d597e2ff3a5f5956778c1d0ea68d4dd1e85f7ef1191ec11",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -152,21 +152,21 @@
           "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
           "installerName": "Polderklimaat Vlaanderen BV",
           "installerVat": "BE0728306781",
+          "labourHours": "6",
+          "totalAmount": "787",
+          "invoiceNumber": "F2026/1978",
           "parts": [
             {
               "partNumber": "NW-P-FLOW",
               "description": "Debietsensor",
-              "amount": 90
+              "amount": "90"
             },
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 289
+              "amount": "289"
             }
-          ],
-          "labourHours": 6,
-          "totalAmount": 787,
-          "invoiceNumber": "F2026/1978"
+          ]
         },
         "uncertainFields": []
       },

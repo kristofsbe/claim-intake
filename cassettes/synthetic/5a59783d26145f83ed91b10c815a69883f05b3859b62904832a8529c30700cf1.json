@@ -28,7 +28,7 @@
       "key": "synthetic:5a59783d26145f83:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "5a59783d26145f83ed91b10c815a69883f05b3859b62904832a8529c30700cf1",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "2",
+          "totalAmount": "334",
+          "invoiceNumber": "FAC-20261170",
           "parts": [
             {
               "partNumber": "AT-P-FAN",
               "description": "Ventilateur de combustion",
-              "amount": 198
+              "amount": "198"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 334,
-          "invoiceNumber": "FAC-20261170"
+          ]
         },
         "uncertainFields": [
           "brand"
@@ -75,14 +75,14 @@
       "key": "synthetic:5a59783d26145f83:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "5a59783d26145f83ed91b10c815a69883f05b3859b62904832a8529c30700cf1",
       "strategy": "B",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Thibault Fontaine",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "thibault@chauffage-lambert.example",
           "submitterPhone": "02 348 16 64",
           "submitterLanguage": "fr",
@@ -96,16 +96,16 @@
           "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "1",
+          "totalAmount": "367",
+          "invoiceNumber": "FAC-20261170",
           "parts": [
             {
-              "partNumber": null,
+              "partNumber": "",
               "description": "Ventilateur de combustion",
-              "amount": 198
+              "amount": "198"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 367,
-          "invoiceNumber": "FAC-20261170"
+          ]
         },
         "uncertainFields": [
           "submitterCompany",
@@ -125,7 +125,7 @@
       "key": "synthetic:5a59783d26145f83:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "5a59783d26145f83ed91b10c815a69883f05b3859b62904832a8529c30700cf1",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -133,7 +133,7 @@
         "claim": {
           "submitterName": "Thibault Fontaine",
           "submitterCompany": "Chauffage Lambert SRL",
-          "submitterEmail": null,
+          "submitterEmail": "",
           "submitterPhone": "02 348 16 64",
           "submitterLanguage": "fr",
           "siteAddress": "Drève des Pinsons 115A, 1060 Saint-Gilles",
@@ -146,16 +146,16 @@
           "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "2",
+          "totalAmount": "334",
+          "invoiceNumber": "FAC-20261170",
           "parts": [
             {
               "partNumber": "AT-P-FAN",
               "description": "Ventilateur de combustion",
-              "amount": 198
+              "amount": "198"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 334,
-          "invoiceNumber": "FAC-20261170"
+          ]
         },
         "uncertainFields": [
           "submitterEmail",

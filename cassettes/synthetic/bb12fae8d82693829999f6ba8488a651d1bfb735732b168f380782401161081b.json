@@ -28,7 +28,7 @@
       "key": "synthetic:bb12fae8d8269382:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "bb12fae8d82693829999f6ba8488a651d1bfb735732b168f380782401161081b",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Waterdruk zakt telkens onder 0,5 bar. Lekkende pomp gevonden en vervangen.",
           "installerName": "Warmtehuis Antwerpen BV",
           "installerVat": "BE0944696163",
+          "labourHours": "2",
+          "totalAmount": "384",
+          "invoiceNumber": "F2026/0234",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Ketelpomp",
-              "amount": 248
+              "amount": "248"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 384,
-          "invoiceNumber": "F2026/0234"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:bb12fae8d8269382:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "bb12fae8d82693829999f6ba8488a651d1bfb735732b168f380782401161081b",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Waterdruk zakt telkens onder 0,5 bar. Lekkende pomp gevonden en vervangen.",
           "installerName": "Warmtehuis Antwerpen BV",
           "installerVat": "BE0944696163",
+          "labourHours": "2",
+          "totalAmount": "384",
+          "invoiceNumber": "F2026/0234",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Ketelpomp",
-              "amount": 248
+              "amount": "248"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 384,
-          "invoiceNumber": "F2026/0234"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:bb12fae8d8269382:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "bb12fae8d82693829999f6ba8488a651d1bfb735732b168f380782401161081b",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "Waterdruk zakt telkens onder 0,5 bar. Lekkende pomp gevonden en vervangen.",
           "installerName": "Warmtehuis Antwerpen BV",
           "installerVat": "BE0944696163",
+          "labourHours": "2",
+          "totalAmount": "384",
+          "invoiceNumber": "F2026/0234",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Ketelpomp",
-              "amount": 248
+              "amount": "248"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 384,
-          "invoiceNumber": "F2026/0234"
+          ]
         },
         "uncertainFields": []
       },

@@ -28,14 +28,14 @@
       "key": "synthetic:48a818fb2b48101f:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "48a818fb2b48101fe5f4c20d7c39c7d36dd4f5db1b87887d9f55d8ad1c89b39e",
       "strategy": "A",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Quentin Dubois",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "quentin.dubois@webpost.example",
           "submitterPhone": "+32 475 96 35 35",
           "submitterLanguage": "fr",
@@ -47,18 +47,18 @@
           "failureDate": "2026-10-03",
           "errorCode": "P8",
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "220",
+          "invoiceNumber": "FAC-20260938",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 118
+              "amount": "118"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 220,
-          "invoiceNumber": "FAC-20260938"
+          ]
         },
         "uncertainFields": [
           "installDate"
@@ -75,14 +75,14 @@
       "key": "synthetic:48a818fb2b48101f:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "48a818fb2b48101fe5f4c20d7c39c7d36dd4f5db1b87887d9f55d8ad1c89b39e",
       "strategy": "B",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Quentin Dubois",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "quentin.dubois@webpost.example",
           "submitterPhone": "+32 475 96 35 35",
           "submitterLanguage": "fr",
@@ -94,18 +94,18 @@
           "failureDate": "2026-10-03",
           "errorCode": "P8",
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "220",
+          "invoiceNumber": "FAC-20260938",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 118
+              "amount": "118"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 220,
-          "invoiceNumber": "FAC-20260938"
+          ]
         },
         "uncertainFields": []
       },
@@ -120,37 +120,37 @@
       "key": "synthetic:48a818fb2b48101f:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "48a818fb2b48101fe5f4c20d7c39c7d36dd4f5db1b87887d9f55d8ad1c89b39e",
       "strategy": "C",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Quentin Dubois",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "quentin.dubois@webpost.example",
           "submitterPhone": "+32 475 96 35",
           "submitterLanguage": "fr",
           "siteAddress": "Rue des Sorbiers 108, 1080 Molenbeek-Saint-Jean",
           "brand": "Polderlucht",
           "model": "PL-D300",
-          "serialNumber": null,
+          "serialNumber": "",
           "installDate": "2021-04-14",
           "failureDate": "2026-10-03",
           "errorCode": "P8",
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "220",
+          "invoiceNumber": "FAC-20260938",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 118
+              "amount": "118"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 220,
-          "invoiceNumber": "FAC-20260938"
+          ]
         },
         "uncertainFields": [
           "failureDate"

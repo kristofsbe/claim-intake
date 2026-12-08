@@ -28,7 +28,7 @@
       "key": "synthetic:0b743ada1690fd9a:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b743ada1690fd9a3e721e32093c929b4f901840d9b7a81ab369d17b27f93f9f",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Flame lost during operation; heat exchanger leaking at the back.",
           "installerName": "Brussels Heat Solutions SRL",
           "installerVat": "BE0978991009",
+          "labourHours": "4",
+          "totalAmount": "1012",
+          "invoiceNumber": "INV-20260764",
           "parts": [
             {
               "partNumber": "AT-P-HEXC",
               "description": "Heat exchanger combi",
-              "amount": 740
+              "amount": "740"
             }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1012,
-          "invoiceNumber": "INV-20260764"
+          ]
         },
         "uncertainFields": [
           "submitterCompany"
@@ -75,7 +75,7 @@
       "key": "synthetic:0b743ada1690fd9a:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b743ada1690fd9a3e721e32093c929b4f901840d9b7a81ab369d17b27f93f9f",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -85,7 +85,7 @@
           "submitterCompany": "Brussels Heat Solutions",
           "submitterEmail": "hannah@brusselsheat.example",
           "submitterPhone": "02 200 68",
-          "submitterLanguage": null,
+          "submitterLanguage": "",
           "siteAddress": "Esdoornpad 13, 3080 Tervuren",
           "brand": "Ardenne Thermique",
           "model": "AT-COMBI-28",
@@ -96,16 +96,16 @@
           "faultDescription": "Flame lost during operation; heat exchanger leaking at the back.",
           "installerName": "Brussels Heat Solutions SRL",
           "installerVat": "BE0978991009",
+          "labourHours": "4",
+          "totalAmount": "1012",
+          "invoiceNumber": "INV-20260764",
           "parts": [
             {
               "partNumber": "AT-P-HEXC",
               "description": "Heat exchanger combi",
-              "amount": 740
+              "amount": "740"
             }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1012,
-          "invoiceNumber": "INV-20260764"
+          ]
         },
         "uncertainFields": [
           "submitterCompany",
@@ -124,7 +124,7 @@
       "key": "synthetic:0b743ada1690fd9a:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0b743ada1690fd9a3e721e32093c929b4f901840d9b7a81ab369d17b27f93f9f",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -134,7 +134,7 @@
           "submitterCompany": "Brussels Heat Solutions SRL",
           "submitterEmail": "hannah@brusselsheat.example",
           "submitterPhone": "02 200 68 17",
-          "submitterLanguage": null,
+          "submitterLanguage": "",
           "siteAddress": "Esdoornpad 13, 3080",
           "brand": "Ardenne Thermiq",
           "model": "AT-COMBI-28",
@@ -145,16 +145,16 @@
           "faultDescription": "Flame lost during operation; heat exchanger leaking at the back.",
           "installerName": "Brussels Heat Solutions",
           "installerVat": "BE0978991009",
+          "labourHours": "3",
+          "totalAmount": "1012",
+          "invoiceNumber": "INV-20260764",
           "parts": [
             {
               "partNumber": "AT-P-HEXC",
               "description": "Heat exchanger combi",
-              "amount": 740
+              "amount": "740"
             }
-          ],
-          "labourHours": 3,
-          "totalAmount": 1012,
-          "invoiceNumber": "INV-20260764"
+          ]
         },
         "uncertainFields": [
           "submitterLanguage",

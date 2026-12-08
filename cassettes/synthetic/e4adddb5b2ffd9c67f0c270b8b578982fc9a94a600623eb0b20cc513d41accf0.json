@@ -28,7 +28,7 @@
       "key": "synthetic:e4adddb5b2ffd9c6:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4adddb5b2ffd9c67f0c270b8b578982fc9a94a600623eb0b20cc513d41accf0",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Communication error between indoor and outdoor unit, also after a restart. Indoor control board found faulty and replaced.",
           "installerName": "GreenLoop HVAC BV",
           "installerVat": "BE0985877019",
+          "labourHours": "2",
+          "totalAmount": "512",
+          "invoiceNumber": "INV-20261715",
           "parts": [
             {
               "partNumber": "NW-P-PCB-IU",
               "description": "Indoor unit control board",
-              "amount": 376
+              "amount": "376"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 512,
-          "invoiceNumber": "INV-20261715"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:e4adddb5b2ffd9c6:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4adddb5b2ffd9c67f0c270b8b578982fc9a94a600623eb0b20cc513d41accf0",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -83,7 +83,7 @@
           "submitterCompany": "GreenLoop HVAC BV",
           "submitterEmail": "marco@greenloop-hvac.examp",
           "submitterPhone": "016 44 93 41",
-          "submitterLanguage": null,
+          "submitterLanguage": "",
           "siteAddress": "Square des Alouettes 24, 1030 Schaerbeek",
           "brand": "Noordwind",
           "model": "NW-GEO10",
@@ -94,16 +94,16 @@
           "faultDescription": "Communication error between indoor and outdoor unit, also after a restart. Indoor control board found faulty and",
           "installerName": "GreenLoop HVAC BV",
           "installerVat": "BE0985877019",
+          "labourHours": "2",
+          "totalAmount": "512",
+          "invoiceNumber": "INV-20261715",
           "parts": [
             {
               "partNumber": "NW-P-PCB-IU",
               "description": "Indoor unit control board",
-              "amount": 376
+              "amount": "376"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 512,
-          "invoiceNumber": "INV-20261715"
+          ]
         },
         "uncertainFields": [
           "submitterEmail",
@@ -122,7 +122,7 @@
       "key": "synthetic:e4adddb5b2ffd9c6:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4adddb5b2ffd9c67f0c270b8b578982fc9a94a600623eb0b20cc513d41accf0",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -131,7 +131,7 @@
           "submitterName": "Marco Novak",
           "submitterCompany": "GreenLoop HVAC BV",
           "submitterEmail": "marco@greenloop-hvac.examp",
-          "submitterPhone": null,
+          "submitterPhone": "",
           "submitterLanguage": "en",
           "siteAddress": "Square des Alouettes 24, 1030 Schaerbeek",
           "brand": "Noordwind",
@@ -143,16 +143,16 @@
           "faultDescription": "Communication error between indoor and outdoor unit, also after a restart. Indoor control board found faulty and replaced.",
           "installerName": "GreenLoop HVAC",
           "installerVat": "BE0985877019",
+          "labourHours": "2",
+          "totalAmount": "512",
+          "invoiceNumber": "INV-20261715",
           "parts": [
             {
               "partNumber": "NW-P-PCB-IU",
               "description": "Indoor unit control board",
-              "amount": 376
+              "amount": "376"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 512,
-          "invoiceNumber": "INV-20261715"
+          ]
         },
         "uncertainFields": [
           "submitterEmail",

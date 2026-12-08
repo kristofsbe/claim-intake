@@ -27,7 +27,7 @@ import {
 import { repoRoot } from "@claim-intake/server/config/AppConfig"
 import { HAIKU, SONNET } from "@claim-intake/server/llm/DocumentAi"
 import type { CassetteEntry, SyntheticFile } from "@claim-intake/server/llm/LlmGateway"
-import { CLASSIFY_VERSION, EXTRACT_VERSION } from "@claim-intake/server/llm/Prompts"
+import { CLASSIFY_VERSION, EXTRACT_VERSION, toModelClaim } from "@claim-intake/server/llm/Prompts"
 import { type DatasetDocument, loadDataset } from "./Dataset.ts"
 
 /** Small deterministic PRNG (mulberry32) seeded from a string. */
@@ -113,7 +113,7 @@ export const syntheticExtraction = (doc: DatasetDocument, strategy: ExtractionSt
     const pick = paths[Math.floor(r() * paths.length)]
     if (pick && !uncertain.includes(pick)) uncertain.push(pick)
   }
-  return { claim, uncertainFields: uncertain }
+  return { claim: toModelClaim(claim), uncertainFields: uncertain }
 }
 
 export const syntheticClassification = (doc: DatasetDocument) => {

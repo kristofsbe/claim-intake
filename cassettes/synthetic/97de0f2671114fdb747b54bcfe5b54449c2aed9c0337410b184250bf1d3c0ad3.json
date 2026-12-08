@@ -28,7 +28,7 @@
       "key": "synthetic:97de0f2671114fdb:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -42,23 +42,23 @@
           "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
           "brand": "Noordwind",
           "model": "NW-AQ6",
-          "serialNumber": null,
+          "serialNumber": "",
           "installDate": "2024-07-09",
           "failureDate": "2026-11-04",
           "errorCode": "E33",
           "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
           "installerName": "Klimaatcomfort Maes BV",
           "installerVat": "BE0805171561",
+          "labourHours": "1",
+          "totalAmount": "112",
+          "invoiceNumber": "F2026/0948",
           "parts": [
             {
               "partNumber": "NW-P-OATS",
               "description": "Buitenvoeler",
-              "amount": 44
+              "amount": "44"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 112,
-          "invoiceNumber": "F2026/0948"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:97de0f2671114fdb:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -86,24 +86,24 @@
           "submitterLanguage": "nl",
           "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
           "brand": "Noordwind",
-          "model": null,
-          "serialNumber": null,
+          "model": "",
+          "serialNumber": "",
           "installDate": "2024-07-09",
-          "failureDate": null,
+          "failureDate": "",
           "errorCode": "E33",
           "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
-          "installerName": null,
+          "installerName": "",
           "installerVat": "BE0805171561",
+          "labourHours": "1",
+          "totalAmount": "112",
+          "invoiceNumber": "F2026/0948",
           "parts": [
             {
               "partNumber": "NW-P-OATS",
               "description": "Buitenvoeler",
-              "amount": 44
+              "amount": "44"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 112,
-          "invoiceNumber": "F2026/0948"
+          ]
         },
         "uncertainFields": [
           "submitterCompany",
@@ -124,7 +124,7 @@
       "key": "synthetic:97de0f2671114fdb:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "97de0f2671114fdb747b54bcfe5b54449c2aed9c0337410b184250bf1d3c0ad3",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -138,23 +138,23 @@
           "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
           "brand": "Noordwind",
           "model": "NW-AQ6",
-          "serialNumber": null,
+          "serialNumber": "",
           "installDate": "2024-07-09",
           "failureDate": "2026-11-04",
           "errorCode": "E33",
           "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
           "installerName": "Klimaatcomfort Maes BV",
           "installerVat": "BE0805171561",
+          "labourHours": "1",
+          "totalAmount": "112",
+          "invoiceNumber": "F2026/0948",
           "parts": [
             {
-              "partNumber": null,
+              "partNumber": "",
               "description": "Buitenvoeler",
-              "amount": 40
+              "amount": "40"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 112,
-          "invoiceNumber": "F2026/0948"
+          ]
         },
         "uncertainFields": [
           "parts.0.partNumber",

@@ -19,6 +19,7 @@ import { createServer } from "node:http"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { emptyClaim, type GroundTruth } from "@claim-intake/domain"
+import { toModelClaim } from "@claim-intake/server/llm/Prompts"
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url))
 const docsDir = join(repoRoot, "data", "documents")
@@ -46,7 +47,7 @@ const answer = (system: string, blocks: ReadonlyArray<ContentBlock>) => {
         (t.values.invoiceNumber !== null && text.includes(t.values.invoiceNumber)))
   )
   return {
-    claim: match?.values ?? { ...emptyClaim, submitterName: "Mock Submitter", totalAmount: 100 },
+    claim: toModelClaim(match?.values ?? { ...emptyClaim, submitterName: "Mock Submitter", totalAmount: 100 }),
     uncertainFields: []
   }
 }

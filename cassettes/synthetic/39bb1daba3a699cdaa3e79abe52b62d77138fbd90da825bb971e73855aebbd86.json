@@ -28,7 +28,7 @@
       "key": "synthetic:39bb1daba3a699cd:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "39bb1daba3a699cdaa3e79abe52b62d77138fbd90da825bb971e73855aebbd86",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,21 +49,21 @@
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
           "installerName": "Renard Climatisation SRL",
           "installerVat": "BE0990167090",
+          "labourHours": "1.5",
+          "totalAmount": "362",
+          "invoiceNumber": "FAC-20261967",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 32
+              "amount": "32"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Vanne gaz",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 362,
-          "invoiceNumber": "FAC-20261967"
+          ]
         },
         "uncertainFields": []
       },
@@ -78,7 +78,7 @@
       "key": "synthetic:39bb1daba3a699cd:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "39bb1daba3a699cdaa3e79abe52b62d77138fbd90da825bb971e73855aebbd86",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -99,21 +99,21 @@
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
           "installerName": "Renard Climatisation",
           "installerVat": "BE0990167090",
+          "labourHours": "1.5",
+          "totalAmount": "362",
+          "invoiceNumber": "FAC-20261967",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 32
+              "amount": "32"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Vanne gaz",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 362,
-          "invoiceNumber": "FAC-20261967"
+          ]
         },
         "uncertainFields": [
           "model",
@@ -131,7 +131,7 @@
       "key": "synthetic:39bb1daba3a699cd:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "39bb1daba3a699cdaa3e79abe52b62d77138fbd90da825bb971e73855aebbd86",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -152,21 +152,21 @@
           "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
           "installerName": "Renard Climatisation SRL",
           "installerVat": "BE0990167090",
+          "labourHours": "1.5",
+          "totalAmount": "362",
+          "invoiceNumber": "FAC-20261967",
           "parts": [
             {
               "partNumber": "AT-P-IGN",
               "description": "Électrode d'allumage",
-              "amount": 32
+              "amount": "32"
             },
             {
               "partNumber": "AT-P-GASV",
               "description": "Vanne gaz",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 362,
-          "invoiceNumber": "FAC-20261967"
+          ]
         },
         "uncertainFields": []
       },

@@ -28,7 +28,7 @@
       "key": "synthetic:99a5fbd3c4e4f538:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "99a5fbd3c4e4f538c95a0b7a13ee231505abe4ff596a3af458c811114a5e87f5",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Éco-Thermie Bruxelles SRL",
           "installerVat": "BE0789069264",
+          "labourHours": "1.5",
+          "totalAmount": "354",
+          "invoiceNumber": "FAC-20260958",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 252
+              "amount": "252"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 354,
-          "invoiceNumber": "FAC-20260958"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:99a5fbd3c4e4f538:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "99a5fbd3c4e4f538c95a0b7a13ee231505abe4ff596a3af458c811114a5e87f5",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Éco-Thermie Bruxelles SRL",
           "installerVat": "BE0789069264",
+          "labourHours": "1.5",
+          "totalAmount": "354",
+          "invoiceNumber": "",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 252
+              "amount": "252"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 354,
-          "invoiceNumber": null
+          ]
         },
         "uncertainFields": []
       },
@@ -118,7 +118,7 @@
       "key": "synthetic:99a5fbd3c4e4f538:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "99a5fbd3c4e4f538c95a0b7a13ee231505abe4ff596a3af458c811114a5e87f5",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -139,16 +139,16 @@
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Éco-Thermie Bruxelles SRL",
           "installerVat": "BE0789069264",
+          "labourHours": "1.5",
+          "totalAmount": "354",
+          "invoiceNumber": "FAC-20260958",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 252
+              "amount": "252"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 354,
-          "invoiceNumber": "FAC-20260958"
+          ]
         },
         "uncertainFields": []
       },

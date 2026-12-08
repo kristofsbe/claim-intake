@@ -28,7 +28,7 @@
       "key": "synthetic:0358f24e406b6c04:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0358f24e406b6c045f39fb5a2d13025c1a8c6a0d31288399045d7ec3ee4d933e",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
           "installerName": "GreenLoop HVAC BV",
           "installerVat": "BE0985877019",
+          "labourHours": "1",
+          "totalAmount": "296",
+          "invoiceNumber": "INV-20262077",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC fan",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 296,
-          "invoiceNumber": "INV-20262077"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:0358f24e406b6c04:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0358f24e406b6c045f39fb5a2d13025c1a8c6a0d31288399045d7ec3ee4d933e",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
           "installerName": "GreenLoop HVAC BV",
           "installerVat": "BE0985877019",
+          "labourHours": "2",
+          "totalAmount": "296",
+          "invoiceNumber": "INV-20262077",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC fan",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 296,
-          "invoiceNumber": "INV-20262077"
+          ]
         },
         "uncertainFields": [
           "labourHours"
@@ -120,7 +120,7 @@
       "key": "synthetic:0358f24e406b6c04:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "0358f24e406b6c045f39fb5a2d13025c1a8c6a0d31288399045d7ec3ee4d933e",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -141,16 +141,16 @@
           "faultDescription": "Supply fan stops (P4), also after a restart. Fan replaced.",
           "installerName": "GreenLoop HVAC BV",
           "installerVat": "BE0985877019",
+          "labourHours": "1",
+          "totalAmount": "296",
+          "invoiceNumber": "INV-20262077",
           "parts": [
             {
               "partNumber": "PL-P-ECFAN",
               "description": "EC fan",
-              "amount": 228
+              "amount": "228"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 296,
-          "invoiceNumber": "INV-20262077"
+          ]
         },
         "uncertainFields": []
       },

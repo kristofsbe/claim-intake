@@ -28,7 +28,7 @@
       "key": "synthetic:e4ccc8ef2e93d294:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "4",
+          "totalAmount": "1692",
+          "invoiceNumber": "FAC-20261805",
           "parts": [
             {
               "partNumber": "NW-P-COMP6",
               "description": "Compresseur 6-9 kW (R290)",
-              "amount": 1420
+              "amount": "1420"
             }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1692,
-          "invoiceNumber": "FAC-20261805"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,7 +73,7 @@
       "key": "synthetic:e4ccc8ef2e93d294:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -94,16 +94,16 @@
           "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "4",
+          "totalAmount": "1692",
+          "invoiceNumber": "FAC-20261805",
           "parts": [
             {
               "partNumber": "NW-P-COMP6",
               "description": "Compresseur 6-9 kW (R290)",
-              "amount": 1420
+              "amount": "1420"
             }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1692,
-          "invoiceNumber": "FAC-20261805"
+          ]
         },
         "uncertainFields": [
           "submitterName"
@@ -120,7 +120,7 @@
       "key": "synthetic:e4ccc8ef2e93d294:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -141,16 +141,16 @@
           "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
           "installerName": "Chauffage Lambert SRL",
           "installerVat": "BE0534959453",
+          "labourHours": "4",
+          "totalAmount": "1692",
+          "invoiceNumber": "FAC-20261805",
           "parts": [
             {
               "partNumber": "NW-P-COMP6",
               "description": "Compresseur 6-9 kW (R290)",
-              "amount": 1420
+              "amount": "1420"
             }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1692,
-          "invoiceNumber": "FAC-20261805"
+          ]
         },
         "uncertainFields": []
       },

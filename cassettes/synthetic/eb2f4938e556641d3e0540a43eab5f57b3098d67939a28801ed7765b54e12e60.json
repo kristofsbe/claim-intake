@@ -28,14 +28,14 @@
       "key": "synthetic:eb2f4938e556641d:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
       "strategy": "A",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Griet De Smet",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "griet.desmet@skynet.example",
           "submitterPhone": "+32 490 47 12 79",
           "submitterLanguage": "nl",
@@ -47,18 +47,18 @@
           "failureDate": "2026-10-15",
           "errorCode": "E52",
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "434",
+          "invoiceNumber": "F2026/1590",
           "parts": [
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 298
+              "amount": "298"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 434,
-          "invoiceNumber": "F2026/1590"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,14 +73,14 @@
       "key": "synthetic:eb2f4938e556641d:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
       "strategy": "B",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Griet De Smet",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "griet.desmet@skynet.example",
           "submitterPhone": "+32 490 47 12 79",
           "submitterLanguage": "nl",
@@ -92,18 +92,18 @@
           "failureDate": "2026-10-16",
           "errorCode": "E52",
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "434",
+          "invoiceNumber": "F2026/1590",
           "parts": [
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 298
+              "amount": "298"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 434,
-          "invoiceNumber": "F2026/1590"
+          ]
         },
         "uncertainFields": [
           "serialNumber",
@@ -121,37 +121,37 @@
       "key": "synthetic:eb2f4938e556641d:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
       "strategy": "C",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
-          "submitterName": null,
-          "submitterCompany": null,
+          "submitterName": "",
+          "submitterCompany": "",
           "submitterEmail": "griet.desmet@skynet.example",
           "submitterPhone": "+32 490 47 12",
-          "submitterLanguage": null,
+          "submitterLanguage": "",
           "siteAddress": "Wilgendreef 84, 2440",
           "brand": "Noordwind",
           "model": "NW-A",
           "serialNumber": "NW-1933-28633-4",
           "installDate": "2019-09-17",
           "failureDate": "2026-10-15",
-          "errorCode": null,
+          "errorCode": "",
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
-          "installerName": null,
-          "installerVat": null,
+          "installerName": "",
+          "installerVat": "",
+          "labourHours": "2",
+          "totalAmount": "434",
+          "invoiceNumber": "F2026/1590",
           "parts": [
             {
-              "partNumber": null,
+              "partNumber": "",
               "description": "Circulatiepomp",
-              "amount": 268
+              "amount": "268"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 434,
-          "invoiceNumber": "F2026/1590"
+          ]
         },
         "uncertainFields": [
           "submitterName",

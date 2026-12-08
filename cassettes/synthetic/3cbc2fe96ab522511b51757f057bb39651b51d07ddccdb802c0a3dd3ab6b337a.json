@@ -28,7 +28,7 @@
       "key": "synthetic:3cbc2fe96ab52251:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "3cbc2fe96ab522511b51757f057bb39651b51d07ddccdb802c0a3dd3ab6b337a",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "2",
+          "totalAmount": "431",
+          "invoiceNumber": "F2026/0635",
           "parts": [
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 295
+              "amount": "295"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 431,
-          "invoiceNumber": "F2026/0635"
+          ]
         },
         "uncertainFields": [
           "submitterLanguage"
@@ -75,7 +75,7 @@
       "key": "synthetic:3cbc2fe96ab52251:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "3cbc2fe96ab522511b51757f057bb39651b51d07ddccdb802c0a3dd3ab6b337a",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -90,22 +90,22 @@
           "brand": "Noordwind",
           "model": "NW-H",
           "serialNumber": "NW-2347-23856-6",
-          "installDate": null,
+          "installDate": "",
           "failureDate": "2026-09-19",
           "errorCode": "E52",
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "2",
+          "totalAmount": "431",
+          "invoiceNumber": "F2026/0665",
           "parts": [
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 295
+              "amount": "295"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 431,
-          "invoiceNumber": "F2026/0665"
+          ]
         },
         "uncertainFields": [
           "model",
@@ -123,13 +123,13 @@
       "key": "synthetic:3cbc2fe96ab52251:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "3cbc2fe96ab522511b51757f057bb39651b51d07ddccdb802c0a3dd3ab6b337a",
       "strategy": "C",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
-          "submitterName": null,
+          "submitterName": "",
           "submitterCompany": "Thermo Peeters & Zonen BV",
           "submitterEmail": "jens@thermopeeters.example",
           "submitterPhone": "03 590 80 59",
@@ -144,16 +144,16 @@
           "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
           "installerName": "Thermo Peeters & Zonen BV",
           "installerVat": "BE0493274197",
+          "labourHours": "2",
+          "totalAmount": "431",
+          "invoiceNumber": "F2026/0635",
           "parts": [
             {
               "partNumber": "NW-P-PUMP",
               "description": "Circulatiepomp",
-              "amount": 295
+              "amount": "295"
             }
-          ],
-          "labourHours": 2,
-          "totalAmount": 431,
-          "invoiceNumber": "F2026/0635"
+          ]
         },
         "uncertainFields": [
           "errorCode"

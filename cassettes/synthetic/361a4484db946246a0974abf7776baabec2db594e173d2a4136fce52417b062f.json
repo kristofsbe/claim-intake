@@ -28,7 +28,7 @@
       "key": "synthetic:361a4484db946246:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "361a4484db946246a0974abf7776baabec2db594e173d2a4136fce52417b062f",
       "strategy": "A",
       "recordedAt": "synthetic",
@@ -49,16 +49,16 @@
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
           "installerName": "Renard Climatisation SRL",
           "installerVat": "BE0990167090",
+          "labourHours": "1",
+          "totalAmount": "183",
+          "invoiceNumber": "FAC-20261013",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 115
+              "amount": "115"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 183,
-          "invoiceNumber": "FAC-20261013"
+          ]
         },
         "uncertainFields": [
           "serialNumber"
@@ -75,7 +75,7 @@
       "key": "synthetic:361a4484db946246:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "361a4484db946246a0974abf7776baabec2db594e173d2a4136fce52417b062f",
       "strategy": "B",
       "recordedAt": "synthetic",
@@ -96,16 +96,16 @@
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
           "installerName": "Renard Climatisation SRL",
           "installerVat": "BE0990167090",
+          "labourHours": "1",
+          "totalAmount": "183",
+          "invoiceNumber": "FAC-20261013",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 115
+              "amount": "115"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 183,
-          "invoiceNumber": "FAC-20261013"
+          ]
         },
         "uncertainFields": []
       },
@@ -120,7 +120,7 @@
       "key": "synthetic:361a4484db946246:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "361a4484db946246a0974abf7776baabec2db594e173d2a4136fce52417b062f",
       "strategy": "C",
       "recordedAt": "synthetic",
@@ -141,16 +141,16 @@
           "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
           "installerName": "Renard Climatisation SRL",
           "installerVat": "BE0990167090",
+          "labourHours": "1",
+          "totalAmount": "183",
+          "invoiceNumber": "FAC-20261013",
           "parts": [
             {
               "partNumber": "PL-P-BYPASS",
               "description": "Moteur de bypass",
-              "amount": 115
+              "amount": "115"
             }
-          ],
-          "labourHours": 1,
-          "totalAmount": 183,
-          "invoiceNumber": "FAC-20261013"
+          ]
         },
         "uncertainFields": []
       },

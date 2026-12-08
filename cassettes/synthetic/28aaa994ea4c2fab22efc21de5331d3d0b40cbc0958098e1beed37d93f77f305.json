@@ -28,14 +28,14 @@
       "key": "synthetic:28aaa994ea4c2fab:extract:A",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "28aaa994ea4c2fab22efc21de5331d3d0b40cbc0958098e1beed37d93f77f305",
       "strategy": "A",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Hélène Mercier",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "helene.mercier@webpost.example",
           "submitterPhone": "+32 497 94 76 84",
           "submitterLanguage": "fr",
@@ -48,17 +48,17 @@
           "errorCode": "F22",
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Renard Climatisation SRL",
-          "installerVat": null,
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "357",
+          "invoiceNumber": "FAC-20261624",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 255
+              "amount": "255"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 357,
-          "invoiceNumber": "FAC-20261624"
+          ]
         },
         "uncertainFields": []
       },
@@ -73,17 +73,17 @@
       "key": "synthetic:28aaa994ea4c2fab:extract:B",
       "step": "extract",
       "model": "claude-haiku-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "28aaa994ea4c2fab22efc21de5331d3d0b40cbc0958098e1beed37d93f77f305",
       "strategy": "B",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Hélène Mercier",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "helene.mercier@webpost.example",
           "submitterPhone": "+32 497 94 76 84",
-          "submitterLanguage": null,
+          "submitterLanguage": "",
           "siteAddress": "Clos des Mésanges 5, 1060 Saint-Gilles",
           "brand": "Ardenne Thermique",
           "model": "AT-COMBI-28",
@@ -93,17 +93,17 @@
           "errorCode": "F22",
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Renard Climatisation SRL",
-          "installerVat": null,
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "357",
+          "invoiceNumber": "FAC-20261624",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 255
+              "amount": "255"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 357,
-          "invoiceNumber": "FAC-20261624"
+          ]
         },
         "uncertainFields": []
       },
@@ -118,14 +118,14 @@
       "key": "synthetic:28aaa994ea4c2fab:extract:C",
       "step": "extract",
       "model": "claude-sonnet-5-5",
-      "promptVersion": "extract-v1",
+      "promptVersion": "extract-v2",
       "documentSha256": "28aaa994ea4c2fab22efc21de5331d3d0b40cbc0958098e1beed37d93f77f305",
       "strategy": "C",
       "recordedAt": "synthetic",
       "output": {
         "claim": {
           "submitterName": "Hélène Mercier",
-          "submitterCompany": null,
+          "submitterCompany": "",
           "submitterEmail": "helene.mercier@webpost.example",
           "submitterPhone": "+32 497 94 76 84",
           "submitterLanguage": "fr",
@@ -138,17 +138,17 @@
           "errorCode": "F22",
           "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
           "installerName": "Renard Climatisation SRL",
-          "installerVat": null,
+          "installerVat": "",
+          "labourHours": "1.5",
+          "totalAmount": "357",
+          "invoiceNumber": "FAC-20261624",
           "parts": [
             {
               "partNumber": "AT-P-PUMP",
               "description": "Circulateur chaudière",
-              "amount": 255
+              "amount": "255"
             }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 357,
-          "invoiceNumber": "FAC-20261624"
+          ]
         },
         "uncertainFields": []
       },
