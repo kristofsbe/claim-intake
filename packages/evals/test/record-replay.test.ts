@@ -18,7 +18,7 @@ const tmp = mkdtempSync(join(tmpdir(), "claim-intake-rr-"))
 const env = {
   ...process.env,
   ANTHROPIC_API_KEY: "test-key-not-real",
-  ANTHROPIC_BASE_URL: "http://localhost:8293",
+  CLAIM_INTAKE_ANTHROPIC_URL: "http://localhost:8293",
   CASSETTE_DIR: join(tmp, "cassettes"),
   EVAL_REPORTS_DIR: join(tmp, "reports")
 }

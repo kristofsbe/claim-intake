@@ -97,7 +97,7 @@ data/               brands, models, parts, registry, documents + ground truth
 |---|---|
 | `pnpm dev` · `pnpm dev:web` | API on :8200 · Vite on :3200 |
 | `pnpm seed` · `pnpm db:reset` | load the registry · drop everything and reseed (server stopped) |
-| `pnpm doctor` | check key, tools, data, services; show the LLM mode; estimate the recording cost |
+| `pnpm run doctor` | check key, tools, data, services; show the LLM mode; estimate the recording cost |
 | `pnpm record` · `pnpm eval:all` | record real model outputs (about $1) · replay them and write the eval reports |
 | `pnpm eval:ocr` · `pnpm media` | key-free OCR box report · re-record screenshots and the GIF |
 

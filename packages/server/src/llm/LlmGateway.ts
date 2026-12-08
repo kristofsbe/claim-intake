@@ -199,8 +199,9 @@ export class LlmGateway extends Context.Service<
     Effect.gen(function* () {
       const config = yield* AppConfig
       const mode = config.llmMode
-      // Overrides for tests (a local mock of the Messages API) and proxies.
-      const anthropicUrl = yield* Config.option(Config.String("ANTHROPIC_BASE_URL"))
+      // Test override (a local mock of the Messages API). Deliberately not the
+      // standard ANTHROPIC_BASE_URL, which tools on a developer machine may set.
+      const anthropicUrl = yield* Config.option(Config.String("CLAIM_INTAKE_ANTHROPIC_URL"))
 
       const decode = <S extends Schema.Top>(req: LlmRequest<S>, output: unknown) =>
         Schema.decodeUnknownEffect(req.schema)(output).pipe(

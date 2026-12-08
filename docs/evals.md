@@ -32,7 +32,7 @@ The ground truth (every value, its box from the DOM of the rendered form, transf
 ## Running
 
 ```bash
-pnpm doctor          # validates the key for free and estimates the cost
+pnpm run doctor        # validates the key for free and estimates the cost
 pnpm record          # strategies A–C on all 40 documents (about $1; resumable)
 pnpm eval:all        # replays the recordings (free) and writes the reports
 pnpm eval --strategy B --subset smoke --mode fake   # 8 documents on synthetic outputs (what CI runs)

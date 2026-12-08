@@ -3,7 +3,7 @@
  * live/record/replay plumbing without a key or money:
  *
  *   node packages/evals/scripts/mock-anthropic.ts [port]
- *   ANTHROPIC_API_KEY=test ANTHROPIC_BASE_URL=http://localhost:8292 pnpm record ...
+ *   ANTHROPIC_API_KEY=test CLAIM_INTAKE_ANTHROPIC_URL=http://localhost:8292 pnpm record ...
  *
  * It checks the request shape the app depends on (model, max_tokens,
  * structured output schema, image blocks) and answers with schema-valid JSON:

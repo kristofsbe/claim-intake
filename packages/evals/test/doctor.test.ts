@@ -45,7 +45,7 @@ const doctor = (env: Record<string, string>, args: Array<string>) =>
   runAsync([join(repoRoot, "packages/server/scripts/doctor.ts"), "--dotenv", join(tmp, "repo.env"), ...args], {
     PATH: process.env.PATH ?? "",
     HOME: tmp,
-    ANTHROPIC_BASE_URL: "http://localhost:8294",
+    CLAIM_INTAKE_ANTHROPIC_URL: "http://localhost:8294",
     ...env
   })
 

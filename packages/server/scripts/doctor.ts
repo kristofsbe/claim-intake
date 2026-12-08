@@ -1,5 +1,5 @@
 /**
- * `pnpm doctor`: checks that everything the morning session needs is in
+ * `pnpm run doctor`: checks that everything the morning session needs is in
  * place, without spending money. It
  *
  * 1. copies ANTHROPIC_API_KEY from ~/.config/ai-demos/.env
@@ -13,7 +13,7 @@
  * Exit code 0 when everything needed for recording is OK.
  * Flags: --no-copy (don't touch .env), --source <path> (other key file),
  * --dotenv <path> (the repo .env to read and write).
- * ANTHROPIC_BASE_URL overrides the API host (tests).
+ * CLAIM_INTAKE_ANTHROPIC_URL overrides the API host (tests).
  */
 import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -101,7 +101,7 @@ const main = async () => {
   if (anthropicKey === "") {
     report("fail", "Anthropic key", "ANTHROPIC_API_KEY not set (put it in ~/.config/ai-demos/.env)")
   } else {
-    const base = process.env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com"
+    const base = process.env.CLAIM_INTAKE_ANTHROPIC_URL ?? "https://api.anthropic.com"
     try {
       const res = await fetch(`${base}/v1/models?limit=100`, {
         headers: { "x-api-key": anthropicKey, "anthropic-version": "2023-06-01" }
