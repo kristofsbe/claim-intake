@@ -211,6 +211,16 @@ const setupDataverse = Effect.gen(function* () {
     publisherId = publishers[0].publisherid
     yield* Console.log("  exists (created by support-triage or an earlier run)")
   } else {
+    // Never a second publisher with the shared prefix, whatever its unique name.
+    const samePrefix = yield* list<{ uniquename: string }>(
+      `/publishers?$select=uniquename&$filter=customizationprefix eq '${PUBLISHER.prefix}'`
+    )
+    if (samePrefix.length)
+      return yield* Effect.die(
+        new Error(
+          `Publisher ${samePrefix[0]!.uniquename} already uses prefix ${PUBLISHER.prefix}; expected unique name ${PUBLISHER.uniquename}. Not creating another.`
+        )
+      )
     const created = yield* post<{ publisherid: string }>("/publishers", {
       uniquename: PUBLISHER.uniquename,
       friendlyname: PUBLISHER.friendlyname,
