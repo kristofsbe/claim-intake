@@ -7,7 +7,7 @@
  *
  * Writes packages/evals/reports/ocr-boxes.json (EvalReport) and ocr-boxes.md.
  *
- *   node packages/server/scripts/ocr-box-report.ts [--limit N] [--only doc-001,doc-002] [--verbose] [--dry]
+ *   pnpm eval:ocr [--limit N] [--only doc-001,doc-002] [--verbose] [--dry]
  *
  * `--dry` prints the summary without writing the report files; `--dir <path>`
  * reads the documents from another directory (e.g. a snapshot).
@@ -19,10 +19,10 @@ import type { EvalReport, FieldScore } from "@claim-intake/domain/EvalReport"
 import { DocumentsMeta, GroundTruth } from "@claim-intake/domain/GroundTruth"
 import { getFieldValue, isClaimDocument } from "@claim-intake/domain/WarrantyClaim"
 import { Effect, Layer, Schema } from "effect"
-import { iou, mapBoxToOriginal } from "../src/document/Geometry.ts"
-import { Ocr } from "../src/document/Ocr.ts"
-import { Prepare } from "../src/document/Prepare.ts"
-import { locateFields } from "../src/document/SourceLocator.ts"
+import { iou, mapBoxToOriginal } from "@claim-intake/server/document/Geometry"
+import { Ocr } from "@claim-intake/server/document/Ocr"
+import { Prepare } from "@claim-intake/server/document/Prepare"
+import { locateFields } from "@claim-intake/server/document/SourceLocator"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
 const cliArgs = process.argv.slice(2)
@@ -30,7 +30,7 @@ const docsDir = cliArgs.includes("--dir")
   ? resolve(cliArgs[cliArgs.indexOf("--dir") + 1] ?? ".")
   : join(root, "data/documents")
 const reportsDir = join(root, "packages/evals/reports")
-const workRoot = join(root, "node_modules/.cache/ocr-box-report")
+const workRoot = join(root, "var/ocr-boxes")
 
 const args = process.argv.slice(2)
 const argValue = (name: string) => {

@@ -1,7 +1,7 @@
 /**
  * The claim lifecycle as one durable workflow, keyed by claim id.
  *
- *   prepare → classify → (not a claim → close) → extract → validate → decide
+ *   prepare → classify → (not a claim? a person decides in triage) → extract → assess (rules + decision)
  *   auto_approve → finalise
  *   review / suggest_reject → wait for a human, racing reminder (24 h),
  *     escalation (72 h) and stale (5 d) timers; request_info → email the
@@ -19,7 +19,7 @@
  * races come back from storage. Anything with side effects or that reads the
  * database is therefore inside an activity.
  */
-import { Decision, ReviewDecision, RuleResult, type UserId } from "@claim-intake/domain"
+import { Decision, ReviewDecision, type UserId } from "@claim-intake/domain"
 import { Context, Effect, Schema } from "effect"
 import { ClusterSchema } from "effect/cluster"
 import { Activity, DurableClock, DurableDeferred, Workflow } from "effect/workflow"
@@ -133,8 +133,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
         }
       }
       yield* step("extract", pipeline.extract(claimId))
-      yield* stepWith("validate", Schema.Array(RuleResult), pipeline.validate(claimId))
-      const decision = yield* stepWith("decide", Decision, pipeline.decide(claimId))
+      const decision = yield* stepWith("assess", Decision, pipeline.assess(claimId))
       yield* step("record-decision", acts.recordDecision(claimId, decision))
 
       if (decision.outcome === "auto_approve") {

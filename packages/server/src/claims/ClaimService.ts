@@ -237,8 +237,7 @@ export class ClaimService extends Context.Service<
       const refreshRulesAndDecision = (id: string) =>
         Effect.gen(function* () {
           // Re-validation of a waiting claim never touches its state.
-          yield* pipeline.validate(id, { keepState: true })
-          yield* pipeline.decide(id)
+          yield* pipeline.assess(id, { keepState: true })
         }).pipe(Effect.mapError((e) => new ActionNotAllowed({ message: e.message })))
 
       const correct = Effect.fn("ClaimService.correct")(function* (
@@ -261,7 +260,7 @@ export class ClaimService extends Context.Service<
         const values = setFieldValue(extraction.values, req.path, req.value)
         const after = getFieldValue(values, req.path)
         const relocated = yield* pipeline
-          .relocate(id, values, [])
+          .relocate(id, values)
           .pipe(Effect.mapError((e) => new ActionNotAllowed({ message: e.message })))
         // Only the corrected field changes: other fields keep their evidence
         // (including earlier human confirmations and the model's doubts). A

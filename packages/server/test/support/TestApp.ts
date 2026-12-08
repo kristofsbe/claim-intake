@@ -60,30 +60,24 @@ const FakePipeline = Layer.effect(
           const extraction: Extraction = { strategy: "B", values, evidence: {} }
           yield* repo.patch(id, { state: "extracting", extraction })
         }),
-      validate: (id) =>
+      assess: (id) =>
         Effect.gen(function* () {
-          const { scenario } = scenarioOf((yield* row(id)).file_name)
+          const { scenario, total } = scenarioOf((yield* row(id)).file_name)
           const rules: Array<RuleResult> = ruleIds.map((rule) => ({
             rule,
             status: scenario === "suggest" && rule === "R4" ? "fail" : "pass",
             message: "scripted",
             fields: []
           }))
-          yield* repo.patch(id, { state: "validating", rules })
-          return rules
-        }),
-      decide: (id) =>
-        Effect.gen(function* () {
-          const { scenario, total } = scenarioOf((yield* row(id)).file_name)
           const decision: Decision = {
             outcome: scenario === "auto" ? "auto_approve" : scenario === "suggest" ? "suggest_reject" : "review",
             reasons: [],
             requiresSecondApproval: total > 1500
           }
-          yield* repo.patch(id, { decision })
+          yield* repo.patch(id, { state: "validating", rules, decision })
           return decision
         }),
-      relocate: (id) => row(id).pipe(Effect.map((r) => r.extraction as Extraction)),
+      relocate: (id) => row(id).pipe(Effect.map((r) => r.extraction!)),
       pagePath: () => Effect.succeed(undefined)
     })
   })

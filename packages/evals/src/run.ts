@@ -19,21 +19,17 @@ import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import {
   type BBox,
-  decide,
-  defaultPolicy,
   type EvalReport,
   type ExtractionStrategy,
-  evaluateRules,
   getFieldValue as getValue,
-  isClaimDocument,
   strategyLabels,
   type WarrantyClaim
 } from "@claim-intake/domain"
-import { buildEvidence } from "@claim-intake/server/claims/Pipeline"
+import { DocumentProcessing } from "@claim-intake/server/claims/DocumentProcessing"
 import { AppConfig, repoRoot } from "@claim-intake/server/config/AppConfig"
 import { mapBoxToOriginal } from "@claim-intake/server/document/Geometry"
 import { Ocr } from "@claim-intake/server/document/Ocr"
-import { type OcrDocument, ocrTextWithLineNumbers } from "@claim-intake/server/document/OcrDocument"
+import type { OcrDocument } from "@claim-intake/server/document/OcrDocument"
 import { Prepare, type PreparedDocument } from "@claim-intake/server/document/Prepare"
 import { SourceLocator } from "@claim-intake/server/document/SourceLocator"
 import { DocumentClassifier, Extractor } from "@claim-intake/server/llm/DocumentAi"
@@ -79,10 +75,10 @@ export const preparedAndOcr = (doc: DatasetDocument) =>
       }
       if (cached.prepared.pages.every((p) => existsSync(p.path))) return cached
     }
-    const prepared = yield* (yield* Prepare).prepare({ path: doc.path }, doc.truth.mediaType, {
-      outDir: join(dir, "pages")
-    })
-    const ocr = yield* (yield* Ocr).recognize(prepared)
+    const { prepared, ocr } = yield* (yield* DocumentProcessing).read(
+      { path: doc.path, mediaType: doc.truth.mediaType },
+      join(dir, "pages")
+    )
     yield* Effect.promise(async () => {
       await mkdir(dir, { recursive: true })
       await writeFile(cacheFile, JSON.stringify({ prepared, ocr }))
@@ -120,12 +116,7 @@ interface DocOutcome {
 export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke", maxCostUsd: number) =>
   Effect.gen(function* () {
     const config = yield* AppConfig
-    const classifier = yield* DocumentClassifier
-    const extractor = yield* Extractor
-    const locator = yield* SourceLocator
-    const reference = yield* ReferenceData
-    const registry = yield* reference.registry
-    const otherClaims = yield* reference.otherClaims(null)
+    const processing = yield* DocumentProcessing
     const docs = loadDataset(config.dataDir, subset)
 
     const fieldCounts = new Map<string, FieldCounts>()
@@ -151,51 +142,29 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
       let spent = 0
       const result = yield* Effect.gen(function* () {
         const { prepared, ocr } = yield* preparedAndOcr(doc)
-        const firstPage = new Uint8Array(yield* Effect.promise(() => readFile(prepared.pages[0]!.path)))
-        const cls = yield* classifier.classify({
-          documentSha256: doc.sha256,
-          firstPage,
-          ocrSnippet: ocrTextWithLineNumbers({ ...ocr, pages: ocr.pages.slice(0, 1) }).slice(0, 2000)
-        })
-        spent += cls.costUsd
-        let latency = cls.latencyMs
-        const predictedType = cls.value.documentType
+        const read = { sha256: doc.sha256, pages: prepared.pages, ocr }
+        const cls = yield* processing.classify(read)
+        spent += cls.ai.costUsd
+        let latency = cls.ai.latencyMs
+        const predictedType = cls.classification.documentType
         if (predictedType === t.documentType) typeCorrect++
-        if (!isClaimDocument(predictedType)) {
+        if (!cls.isClaim) {
           // A claim sent to triage has no extracted fields or rules yet (missed until a person sends it on).
           if (t.values) compareFields(t.values, null, fieldCounts)
           if (t.expectedRules) rulesTotal += 7
           // Never closed by the model: a person confirms in triage.
           return { predictedType, decision: "triage", cost: spent, latency }
         }
-        const images =
-          strategy === "A"
-            ? yield* Effect.promise(() =>
-                Promise.all(prepared.pages.map((p) => readFile(p.path).then((b) => new Uint8Array(b))))
-              )
-            : []
-        const ext = yield* extractor.extract(strategy, {
-          documentSha256: doc.sha256,
-          pages: images,
-          ocrText: ocrTextWithLineNumbers(ocr)
-        })
-        spent += ext.costUsd
-        latency += ext.latencyMs
-        const values = ext.value.claim
-        const sources = yield* locator.locate(ocr, values)
-        const evidence = buildEvidence(values, sources, ext.value.uncertainFields)
-        const rules = evaluateRules(values, {
-          catalog: reference.catalog,
-          registry,
+        const ext = yield* processing.extract(strategy, read)
+        spent += ext.ai.costUsd
+        latency += ext.ai.latencyMs
+        const values = ext.extraction.values
+        const sources = Object.fromEntries(Object.entries(ext.extraction.evidence).map(([path, e]) => [path, e.source]))
+        const { rules, decision } = yield* processing.assess({
+          extraction: ext.extraction,
+          documentConfidence: cls.classification.confidence,
           receivedDate: t.receivedDate,
-          otherClaims
-        })
-        const decision = decide({
-          values,
-          evidence,
-          rules,
-          documentConfidence: cls.value.confidence,
-          policy: defaultPolicy
+          claimId: null
         })
         if (t.values) {
           compareFields(t.values, values, fieldCounts)
@@ -348,7 +317,8 @@ export const writeReport = (report: EvalReport, outcomes: ReadonlyArray<DocOutco
     return base
   })
 
-export const EvalLayer = Layer.mergeAll(DocumentClassifier.layer, Extractor.layer).pipe(
+export const EvalLayer = DocumentProcessing.layer.pipe(
+  Layer.provideMerge(Layer.mergeAll(DocumentClassifier.layer, Extractor.layer)),
   Layer.provideMerge(LlmGateway.layer),
   Layer.provideMerge(Layer.mergeAll(Prepare.layer, Ocr.layer, SourceLocator.layer, ReferenceData.layerFiles)),
   Layer.provideMerge(AppConfig.layer)

@@ -22,7 +22,7 @@
     "record": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy A,B,C",
     "eval": "node --env-file-if-exists=.env packages/evals/src/run.ts",
     "eval:all": "node --env-file-if-exists=.env packages/evals/src/all.ts",
-    "eval:ocr": "node packages/server/scripts/ocr-box-report.ts",
+    "eval:ocr": "node packages/evals/src/ocr-boxes.ts",
     "media": "node packages/web/e2e/media.ts"
   },
   "devDependencies": {

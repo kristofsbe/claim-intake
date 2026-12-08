@@ -13,6 +13,7 @@ import { FetchHttpClient, HttpRouter } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { ClaimRepo } from "./claims/ClaimRepo.ts"
 import { ClaimService } from "./claims/ClaimService.ts"
+import { DocumentProcessing } from "./claims/DocumentProcessing.ts"
 import { Pipeline } from "./claims/Pipeline.ts"
 import { AppConfig } from "./config/AppConfig.ts"
 import { Crm } from "./crm/Crm.ts"
@@ -56,6 +57,7 @@ export const ServicesLive = Layer.merge(DemoPlayer.layer, GroundTruthStore.layer
   Layer.provideMerge(ClaimWorkflowLive),
   Layer.provideMerge(ClaimActivities.layer),
   Layer.provideMerge(Pipeline.layer),
+  Layer.provideMerge(DocumentProcessing.layer),
   Layer.provideMerge(
     Layer.mergeAll(DocumentClassifier.layer, Extractor.layer).pipe(Layer.provideMerge(LlmGateway.layer))
   ),
