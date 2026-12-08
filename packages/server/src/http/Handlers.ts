@@ -88,3 +88,43 @@ export const PageRoutes = HttpRouter.use((router) =>
 )
 
 export const AllHandlers = Layer.mergeAll(SystemHandlers, ClaimsHandlers, EvalsHandlers, DemoHandlers)
+
+const contentTypes: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".json": "application/json"
+}
+
+/**
+ * Serves the built web app (packages/web/dist) when it exists, so one
+ * container runs the whole demo. Unknown paths get index.html (client-side
+ * routing). In development Vite serves the app instead.
+ */
+export const StaticRoutes = HttpRouter.use((router) =>
+  Effect.gen(function* () {
+    const dist = process.env.STATIC_DIR ?? join(repoRoot, "packages", "web", "dist")
+    const index = yield* Effect.promise(() => readFile(join(dist, "index.html")).catch(() => null))
+    if (index === null) return
+    yield* router.add("GET", "/*", (request) =>
+      Effect.gen(function* () {
+        const path = decodeURIComponent(new URL(request.url, "http://x").pathname)
+        const safe = join(dist, path.replace(/\.\.+/g, ""))
+        const ext = /\.[a-z0-9]+$/i.exec(safe)?.[0] ?? ""
+        const file =
+          ext !== "" && safe.startsWith(dist) ? yield* Effect.promise(() => readFile(safe).catch(() => null)) : null
+        if (file !== null) {
+          return HttpServerResponse.uint8Array(new Uint8Array(file), {
+            contentType: contentTypes[ext] ?? "application/octet-stream",
+            headers: path.startsWith("/assets/") ? { "cache-control": "public, max-age=31536000, immutable" } : {}
+          })
+        }
+        return HttpServerResponse.uint8Array(new Uint8Array(index), { contentType: contentTypes[".html"]! })
+      })
+    )
+  })
+)

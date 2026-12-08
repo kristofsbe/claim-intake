@@ -27,5 +27,32 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: "1"
       MP_SMTP_AUTH_ALLOW_INSECURE: "1"
 
+  # The demo app: API + built web UI + OCR tools in one image. Open http://localhost:8200
+  # Needs the registry seeded once: `pnpm seed` (from the host, against port 5442).
+  app:
+    build: .
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_started }
+    environment:
+      DATABASE_URL: postgres://claims:claims@postgres:5432/claims
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAILPIT_API_URL: http://mailpit:8025
+      PUBLIC_URL: http://localhost:8200
+      LLM_MODE: ${LLM_MODE:-replay}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OTEL_TRACES_EXPORTER: ${OTEL_TRACES_EXPORTER:-none}
+      LANGFUSE_HOST: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-local-claim-intake}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-local-claim-intake}
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - storage:/app/var/storage
+
 volumes:
   pgdata:
+  storage:

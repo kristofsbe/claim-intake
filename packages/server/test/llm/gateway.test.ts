@@ -1,10 +1,10 @@
-import { describe, expect, it } from "@effect/vitest"
-import { Schema } from "effect"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { deflateSync } from "node:zlib"
+import { describe, expect, it } from "@effect/vitest"
+import { Schema } from "effect"
 import { repoRoot } from "../../src/config/AppConfig.ts"
-import { cassetteKey, imageContentHash, type LlmRequest } from "../../src/llm/LlmGateway.ts"
+import { cassetteKey, imageContentHash, inputHash, type LlmRequest } from "../../src/llm/LlmGateway.ts"
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n
@@ -54,14 +54,19 @@ describe("cassette keys", () => {
     const c = png([10, 21], "2026-12-08T03:00:00")
     expect(imageContentHash(a)).toBe(imageContentHash(b))
     expect(imageContentHash(a)).not.toBe(imageContentHash(c))
-    expect(cassetteKey(req(a))).toBe(cassetteKey(req(b)))
-    expect(cassetteKey(req(a))).not.toBe(cassetteKey(req(c)))
+    expect(inputHash(req(a))).toBe(inputHash(req(b)))
+    expect(inputHash(req(a))).not.toBe(inputHash(req(c)))
   })
 
-  it("change with the prompt version and the model", () => {
+  it("depend on model, prompt version, step, strategy and document, not on rendering details", () => {
     const a = png([1, 2])
-    expect(cassetteKey(req(a))).not.toBe(cassetteKey({ ...req(a), promptVersion: "v2" }))
-    expect(cassetteKey(req(a))).not.toBe(cassetteKey({ ...req(a), model: "claude-sonnet-5-5" }))
+    const k = cassetteKey(req(a))
+    expect(cassetteKey({ ...req(a), promptVersion: "v2" })).not.toBe(k)
+    expect(cassetteKey({ ...req(a), model: "claude-sonnet-5-5" })).not.toBe(k)
+    expect(cassetteKey({ ...req(a), documentSha256: "def" })).not.toBe(k)
+    expect(cassetteKey({ ...req(a), strategy: "A" })).not.toBe(k)
+    // Same document, slightly different OCR/pixels on another machine: same key.
+    expect(cassetteKey(req(png([1, 3])))).toBe(k)
   })
 
   it("hash non-PNG images by their bytes", () => {

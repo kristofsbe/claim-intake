@@ -97,6 +97,8 @@ export const CassetteEntry = Schema.Struct({
   promptVersion: Schema.String,
   documentSha256: Schema.String,
   strategy: Schema.NullOr(Schema.String),
+  /** Hash of the exact rendered input (prompt text and image pixels) at record time. */
+  inputHash: Schema.optional(Schema.String),
   recordedAt: Schema.String,
   output: Schema.Unknown,
   usage: Schema.Struct({ inputTokens: Schema.Number, outputTokens: Schema.Number }),
@@ -144,9 +146,17 @@ export const inputHash = (req: Pick<LlmRequest<Schema.Top>, "system" | "content"
   return h.digest("hex")
 }
 
+/**
+ * Cassette key: model + prompt version + step + strategy + the SHA-256 of the
+ * submitted document. The rendered input (OCR text, page pixels) is derived
+ * from the document, but tesseract and ImageMagick versions differ slightly
+ * between machines (this laptop, CI, the Docker image), so keying on it would
+ * make recordings unportable. Its hash is stored in the entry instead, and a
+ * mismatch on replay is logged as a warning.
+ */
 export const cassetteKey = (req: LlmRequest<Schema.Top>) =>
   createHash("sha256")
-    .update(`${req.model}|${req.promptVersion}|${inputHash(req)}`)
+    .update(`${req.model}|${req.promptVersion}|${req.step}|${req.strategy ?? "-"}|${req.documentSha256}`)
     .digest("hex")
     .slice(0, 32)
 
@@ -297,6 +307,7 @@ export class LlmGateway extends Context.Service<
                 promptVersion: req.promptVersion,
                 documentSha256: req.documentSha256,
                 strategy: req.strategy ?? null,
+                inputHash: inputHash(req),
                 recordedAt: new Date().toISOString(),
                 output,
                 usage,
@@ -320,6 +331,11 @@ export class LlmGateway extends Context.Service<
                     ? `No recorded cassette for ${req.step} (${req.model}, ${req.promptVersion}). Record with LLM_MODE=record.`
                     : `No synthetic output for document ${req.documentSha256.slice(0, 12)}. Fake mode only knows the generated dataset.`
               })
+            }
+            if (mode === "replay" && entry.value.inputHash !== undefined && entry.value.inputHash !== inputHash(req)) {
+              yield* Effect.logWarning(
+                `Replaying ${req.step} for ${req.documentSha256.slice(0, 12)}: the rendered input differs from the recording (OCR or rendering tools changed). Using the recording.`
+              )
             }
             output = entry.value.output
             usage = entry.value.usage

@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+var
+.env
+.git
+**/dist
+test-results
+playwright-report
+packages/evals/reports/synthetic
