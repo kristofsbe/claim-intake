@@ -12,7 +12,7 @@
 | B · OCR + Haiku (default) | **0 of 28** | 82.5% | 97.7% | 99.8% / 97.5% | $0.001 |
 | C · OCR + Sonnet | **0 of 28** | 85.0% | 97.9% | 99.8% / 97.5% | $0.009 |
 
-Every wrong decision is a clean claim sent to a person instead of approved (phone photos, an O/0 serial the model flags, the wrong person taken as submitter); none goes the other way. The whole run cost $1.03.
+Every wrong decision is a clean claim sent to a person instead of approved (phone photos, an O/0 serial the model flags, the wrong person taken as submitter); none goes the other way. Recording all three on the whole set cost $0.98.
 
 **Source boxes found without a model: 99.8% on clean documents, 96.6% on photos and scans** (OCR + SourceLocator against the generator's ground-truth boxes, IoU ≥ 0.5, 680 boxes; the photo number was tuned on the same 9 photos, so expect lower on new ones).
 
