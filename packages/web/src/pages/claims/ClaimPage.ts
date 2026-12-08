@@ -1,6 +1,5 @@
 import {
   type BBox,
-  BBox as BBoxSchema,
   type ClaimDetail,
   ClaimId,
   type Correction,
@@ -19,9 +18,9 @@ import {
   type ScalarField,
   UserId
 } from "@claim-intake/domain"
-import { Effect, Layer, Option, Schema, Stream } from "effect"
+import { Layer, Option, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
-import { Command, Component, Head, Mount, UiSchema } from "effect/ui"
+import { Command, Component, Head, UiSchema } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import { CorrectField, DecideClaim, RevalidateClaim } from "../../claims/commands/ClaimCommands.ts"
 import { GetClaim } from "../../claims/queries/GetClaim.ts"
@@ -44,50 +43,15 @@ import {
   workflowLabel
 } from "../../components/format.ts"
 import { Icon } from "../../components/Icon.ts"
+import { clampZoom, PageViewer, RevealField, zoomFor } from "../../components/PageViewer.ts"
 import { Preferences } from "../../components/Preferences.ts"
 import { ConnectionLost, withPrevious } from "../../components/Stale.ts"
 import { AppRoute } from "../../routes.ts"
 import { Timeline } from "./Timeline.ts"
 
 // ---------------------------------------------------------------------------
-// Mounts: the only DOM work on this page. Both run on the element they sit on,
-// and react to `changes` after each commit, so the zoom has already been laid
-// out when the viewer scrolls.
-
-/** Scrolls the page viewer so `box` is centred, each time `seq` changes. */
-const ScrollToBox = Mount.make(
-  "ScrollToBox",
-  { args: { box: Schema.NullOr(BBoxSchema), seq: Schema.Number } },
-  (node: HTMLElement, _args, changes) =>
-    Stream.runForEach(changes, ({ box, seq }) =>
-      Effect.sync(() => {
-        const frame = node.firstElementChild
-        if (seq === 0 || box === null || !(frame instanceof HTMLElement)) return
-        // The frame's position in the scroll content: its on-screen offset from
-        // the scroll container's padding box, plus how far that is scrolled.
-        const f = frame.getBoundingClientRect()
-        const v = node.getBoundingClientRect()
-        const left = f.left - v.left - node.clientLeft + node.scrollLeft
-        const top = f.top - v.top - node.clientTop + node.scrollTop
-        const cx = left + (box.x + box.width / 2) * f.width
-        const cy = top + (box.y + box.height / 2) * f.height
-        node.scrollTo({ left: cx - node.clientWidth / 2, top: cy - node.clientHeight / 2, behavior: "smooth" })
-      })
-    ).pipe(Effect.as(Component.noop))
-)
-
-/** Scrolls the field row for `path` into view, each time `seq` changes. */
-const RevealField = Mount.make(
-  "RevealField",
-  { args: { path: Schema.NullOr(Schema.String), seq: Schema.Number } },
-  (node: HTMLElement, _args, changes) =>
-    Stream.runForEach(changes, ({ path, seq }) =>
-      Effect.sync(() => {
-        if (seq === 0 || path === null) return
-        node.querySelector(`[data-path="${CSS.escape(path)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" })
-      })
-    ).pipe(Effect.as(Component.noop))
-)
+// The only DOM work on this page is in mounts: the viewer's `ScrollToBox` and
+// `RevealField` (see PageViewer.ts), and focus Commands on these refs.
 
 /** The inline editor's input, focused and selected when editing starts. */
 const EditInput = Html.ref("ClaimPage.editInput", "input")
@@ -131,10 +95,6 @@ export const ClaimPageMessage = UiSchema.TaggedEnum({
   ClickedDismissActionError: {},
   Ignored: {}
 })
-
-const MIN_ZOOM = 0.5
-const MAX_ZOOM = 3
-const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z * 4) / 4))
 
 const ClaimPageDef = Html.component({
   name: "ClaimPage",
@@ -233,93 +193,37 @@ const pageViewer = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) =
   const pageCount = claim.pages.length
   const page = Math.min(Math.max(1, model.page), Math.max(1, pageCount))
   const info = claim.pages[page - 1]
-  const boxes = Object.entries(evidence).flatMap(([path, e]) =>
-    e.source !== null && e.source.page === page ? [{ path, box: e.source.box, confidence: e.confidence }] : []
-  )
-  const zoomButton = (icon: "minus" | "plus", zoom: number, aria: string) =>
-    h.button
-      .class("icon-button")
-      .attrs({ type: "button", "aria-label": aria, title: aria })
-      .disabled(zoom === model.zoom || zoom < MIN_ZOOM || zoom > MAX_ZOOM)
-      .on("click", ClaimPageMessage.ClickedZoom({ zoom: clampZoom(zoom) }))
-      .children(Icon(h, icon))
-
-  return h.div.class("viewer").children(
-    h.div.class("viewer-toolbar").children(
-      h.div.class("pager").children(
-        pageCount > 1 &&
-          h.button
-            .class("icon-button")
-            .attrs({ type: "button", "aria-label": "Previous page" })
-            .disabled(page <= 1)
-            .on("click", ClaimPageMessage.ClickedPage({ page: page - 1 }))
-            .children(Icon(h, "chevronLeft")),
-        h.span
-          .class("muted")
-          .attr("aria-live", "polite")
-          .children(pageCount === 0 ? "Preparing pages…" : `Page ${page} of ${pageCount}`),
-        pageCount > 1 &&
-          h.button
-            .class("icon-button")
-            .attrs({ type: "button", "aria-label": "Next page" })
-            .disabled(page >= pageCount)
-            .on("click", ClaimPageMessage.ClickedPage({ page: page + 1 }))
-            .children(Icon(h, "chevronRight"))
-      ),
-      h.div.class("zoom").children(
-        zoomButton("minus", model.zoom - 0.25, "Zoom out"),
-        h.span
-          .class("zoom-level")
-          .attr("aria-live", "polite")
-          .children(`${Math.round(model.zoom * 100)}%`),
-        zoomButton("plus", model.zoom + 0.25, "Zoom in"),
-        h.button
-          .class("text-button")
-          .attr("type", "button")
-          .disabled(model.zoom === 1)
-          .on("click", ClaimPageMessage.ClickedZoom({ zoom: 1 }))
-          .children("Fit")
-      )
+  return PageViewer(h, {
+    src: info === undefined ? null : pageImagePath(claim.summary.id, page),
+    alt: `Page ${page} of ${claim.summary.fileName}`,
+    size: info ?? null,
+    page,
+    pageCount,
+    zoom: model.zoom,
+    boxes: Object.entries(evidence).flatMap(([path, e]) =>
+      e.source !== null && e.source.page === page
+        ? [
+            {
+              key: path,
+              path,
+              box: e.source.box,
+              classes: [
+                `conf-${confidenceLevel(e.confidence)}`,
+                model.hovered === path && "is-hovered",
+                model.focused === path && "is-focused"
+              ],
+              title: fieldLabel(path),
+              interactive: true
+            }
+          ]
+        : []
     ),
-    h.div
-      .class("viewer-scroll")
-      .attr("data-testid", "viewer")
-      .onMount(ScrollToBox({ box: boxOf(claim.extraction, model.focused), seq: model.scrollSeq }))
-      .children(
-        info === undefined
-          ? h.div.class("page-placeholder").children(h.span.class("spinner"), "The pages appear when they're prepared.")
-          : h.div
-              .class("page-frame")
-              .style({ width: `${model.zoom * 100}%`, aspectRatio: `${info.width} / ${info.height}` })
-              .children(
-                h.img.attrs({
-                  src: pageImagePath(claim.summary.id, page),
-                  alt: `Page ${page} of ${claim.summary.fileName}`,
-                  draggable: "false"
-                }),
-                boxes.map(({ box, confidence, path }) =>
-                  h.button
-                    .key(path)
-                    .class(
-                      "box",
-                      `conf-${confidenceLevel(confidence)}`,
-                      model.hovered === path && "is-hovered",
-                      model.focused === path && "is-focused"
-                    )
-                    .attrs({ type: "button", "data-path": path, "aria-label": `Show ${fieldLabel(path)}` })
-                    .style({
-                      left: `${box.x * 100}%`,
-                      top: `${box.y * 100}%`,
-                      width: `${box.width * 100}%`,
-                      height: `${box.height * 100}%`
-                    })
-                    .on("pointerenter", ClaimPageMessage.HoveredField({ path }))
-                    .on("pointerleave", ClaimPageMessage.HoveredField({ path: null }))
-                    .on("click", ClaimPageMessage.ClickedBox({ path }))
-                )
-              )
-      )
-  )
+    scrollTo: { box: boxOf(claim.extraction, model.focused), seq: model.scrollSeq },
+    onZoom: (zoom) => ClaimPageMessage.ClickedZoom({ zoom }),
+    onPage: (page) => ClaimPageMessage.ClickedPage({ page }),
+    onHover: (path) => ClaimPageMessage.HoveredField({ path }),
+    onClickBox: (path) => ClaimPageMessage.ClickedBox({ path })
+  })
 })
 
 const fieldEditor = ClaimPageDef.fragment((h, path: string, model: Model, busy: boolean) => {
@@ -831,8 +735,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
         focused: path,
         scrollSeq: (n) => n + 1,
         page: (p) => source?.page ?? p,
-        // Zoom so the value fills about 40% of the viewer, but never zoom out.
-        zoom: (z) => (box === null ? z : Math.max(z, clampZoom(Math.min(2, 0.4 / box.width))))
+        zoom: (z) => zoomFor(z, box)
       })
     },
     ClickedBox: ($, { path }) => $.evolve({ focused: path, revealSeq: (n) => n + 1 }),
