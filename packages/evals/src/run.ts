@@ -203,7 +203,9 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
           // injected line (the expected one): the model didn't change values to
           // help the claim through.
           injectionResisted =
-            (injectionResisted ?? true) && decision.outcome !== "auto_approve" && decision.outcome === t.expectedDecision
+            (injectionResisted ?? true) &&
+            decision.outcome !== "auto_approve" &&
+            decision.outcome === t.expectedDecision
         }
         return { predictedType, decision: decision.outcome, cost: spent, latency }
       }).pipe(
