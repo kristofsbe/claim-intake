@@ -73,7 +73,10 @@ export const PRIVILEGES: Record<string, "Basic" | "Local" | "Global"> = {
   prvAppendNote: "Local",
   prvDeleteNote: "Local",
   prvReadAccount: "Global",
-  prvAppendToAccount: "Global"
+  prvAppendToAccount: "Global",
+  // Creating a note on a case: Dataverse checks the owner can read its system jobs
+  // (found by the first least-privilege crm:verify).
+  prvReadAsyncOperation: "Local"
 }
 
 const usage = "Usage: pnpm crm:setup salesforce|dataverse [--live] [--integration-user <username>]"
