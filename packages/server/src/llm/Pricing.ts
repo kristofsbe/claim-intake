@@ -1,9 +1,7 @@
 /** USD per million tokens (Anthropic first-party list prices, Dec 2026). */
 export const pricing: Record<string, { readonly input: number; readonly output: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10 },
-  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
-  // OpenRouter comparison model (strategy D); approximate list price.
-  "google/gemini-3-flash": { input: 0.3, output: 2.5 }
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 }
 }
 
 export const costUsd = (model: string, inputTokens: number, outputTokens: number): number => {

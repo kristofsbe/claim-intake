@@ -36,7 +36,6 @@ const png = (pixels: Array<number>, text?: string) => {
 
 const req = (image: Uint8Array): LlmRequest<typeof Schema.String> => ({
   step: "classify",
-  provider: "anthropic",
   model: "claude-haiku-5-5",
   promptVersion: "v1",
   system: "sys",

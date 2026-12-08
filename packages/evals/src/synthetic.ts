@@ -57,14 +57,7 @@ interface StrategyProfile {
 const profiles: Record<ExtractionStrategy, StrategyProfile> = {
   A: { model: SONNET, cleanError: 0.01, degradedError: 0.04, handwrittenExtra: 0.02, latency: [6000, 11000] },
   B: { model: HAIKU, cleanError: 0.03, degradedError: 0.12, handwrittenExtra: 0.12, latency: [1500, 3500] },
-  C: { model: SONNET, cleanError: 0.02, degradedError: 0.09, handwrittenExtra: 0.1, latency: [4000, 7000] },
-  D: {
-    model: "google/gemini-3-flash",
-    cleanError: 0.015,
-    degradedError: 0.05,
-    handwrittenExtra: 0.03,
-    latency: [4000, 8000]
-  }
+  C: { model: SONNET, cleanError: 0.02, degradedError: 0.09, handwrittenExtra: 0.1, latency: [4000, 7000] }
 }
 
 const lookalike: Record<string, string> = { "0": "O", "1": "I", "5": "S", "8": "B" }
@@ -177,8 +170,8 @@ export const buildSyntheticFile = (doc: DatasetDocument): SyntheticFile => {
   )
   const extract: Record<string, CassetteEntry> = {}
   if (doc.isClaim && doc.truth.values) {
-    for (const s of ["A", "B", "C", "D"] as const) {
-      const vision = s === "A" || s === "D"
+    for (const s of ["A", "B", "C"] as const) {
+      const vision = s === "A"
       const p = profiles[s]
       extract[s] = entry(
         doc,

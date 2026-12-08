@@ -37,7 +37,6 @@ const startServer = async (extraEnv: Record<string, string> = {}) => {
       LLM_MODE: "fake",
       DEMO_MODE: "true",
       STORAGE_DIR: storageDir,
-      OTEL_TRACES_EXPORTER: "none",
       ...extraEnv
     },
     stdio: ["ignore", "pipe", "pipe"]

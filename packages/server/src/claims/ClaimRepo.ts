@@ -51,8 +51,6 @@ export class ClaimRow extends Schema.Class<ClaimRow>("ClaimRow")({
   final_outcome: Schema.NullOr(Schema.String),
   close_reason: Schema.NullOr(Schema.String),
   crm_case_id: Schema.NullOr(Schema.String),
-  trace_id: Schema.NullOr(Schema.String),
-  span_id: Schema.NullOr(Schema.String),
   pending_wait: Schema.NullOr(Schema.String)
 }) {}
 
@@ -77,8 +75,6 @@ export interface ClaimPatch {
   readonly final_outcome?: FinalOutcome | null
   readonly close_reason?: string | null
   readonly crm_case_id?: string | null
-  readonly trace_id?: string | null
-  readonly span_id?: string | null
   /** The durable wait a human decision currently completes, e.g. "review/1" or "second/1". */
   readonly pending_wait?: string | null
 }
@@ -133,7 +129,7 @@ export class ClaimRepo extends Context.Service<
     }): Effect.Effect<{ readonly id: ClaimId; readonly duplicate: boolean }>
     find(id: string): Effect.Effect<ClaimRow | undefined>
     list(state?: ClaimState): Effect.Effect<ReadonlyArray<ClaimSummary>>
-    detail(id: string, langfuseHost: string): Effect.Effect<ClaimDetail | undefined>
+    detail(id: string): Effect.Effect<ClaimDetail | undefined>
     patch(id: string, patch: ClaimPatch): Effect.Effect<void>
     addEvent(id: string, event: NewEvent): Effect.Effect<void>
     addCorrection(id: string, c: Omit<Correction, "at">): Effect.Effect<void>
@@ -148,7 +144,7 @@ export class ClaimRepo extends Context.Service<
       const sql = yield* SqlClient.SqlClient
       const decodeRow = Schema.decodeUnknownSync(ClaimRow)
       const columns = sql.unsafe(
-        "id, sha256, file_name, media_type, storage_path, received_at::text AS received_at, state, reminded, escalated, stale, assignee, waiting_since::text AS waiting_since, next_deadline::text AS next_deadline, next_deadline_kind, review_round, pages, ocr, classification, extraction, rules, decision, first_approval_by, final_outcome, close_reason, crm_case_id, trace_id, span_id, pending_wait"
+        "id, sha256, file_name, media_type, storage_path, received_at::text AS received_at, state, reminded, escalated, stale, assignee, waiting_since::text AS waiting_since, next_deadline::text AS next_deadline, next_deadline_kind, review_round, pages, ocr, classification, extraction, rules, decision, first_approval_by, final_outcome, close_reason, crm_case_id, pending_wait"
       )
       const selectRow = (id: string) =>
         sql`SELECT ${columns} FROM claims WHERE id = ${id}`.pipe(
@@ -177,7 +173,7 @@ export class ClaimRepo extends Context.Service<
           return rows.map((r) => toSummary(decodeRow(normaliseTimes(r))))
         }).pipe(Effect.orDie)
 
-      const detail = (id: string, langfuseHost: string) =>
+      const detail = (id: string) =>
         Effect.gen(function* () {
           const row = yield* selectRow(id)
           if (!row) return undefined
@@ -229,7 +225,6 @@ export class ClaimRepo extends Context.Service<
               after: parseJson<string | number | null>(c.after)
             })),
             timeline,
-            traceUrl: row.trace_id ? `${langfuseHost}/project/claim-intake/traces/${row.trace_id}` : null,
             totalCostUsd: Number(cost[0]?.total ?? 0)
           } satisfies ClaimDetail
         }).pipe(Effect.orDie)

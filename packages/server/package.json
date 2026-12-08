@@ -14,7 +14,6 @@
   "dependencies": {
     "@claim-intake/domain": "workspace:*",
     "@effect/ai-anthropic": "4.2.1",
-    "@effect/ai-openrouter": "4.2.1",
     "@effect/platform-node": "4.2.1",
     "@effect/sql-pg": "4.2.1",
     "effect": "4.2.1"

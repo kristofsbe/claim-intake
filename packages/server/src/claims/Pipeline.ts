@@ -251,7 +251,7 @@ export class Pipeline extends Context.Service<
         const chosen = strategy ?? config.extractionStrategy
         const pages = (row.pages ?? []) as ReadonlyArray<StoredPage>
         const ocr = (row.ocr as OcrDocument | null) ?? { method: "tesseract" as const, pages: [] }
-        const images = chosen === "A" || chosen === "D" ? yield* readPages(pages) : []
+        const images = chosen === "A" ? yield* readPages(pages) : []
         const result = yield* extractor
           .extract(chosen, { documentSha256: row.sha256, pages: images, ocrText: ocrTextWithLineNumbers(ocr) })
           .pipe(Effect.mapError(llmStepError("extract")))

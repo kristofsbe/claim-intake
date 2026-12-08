@@ -39,7 +39,6 @@ const migrations = {
         final_outcome text,
         close_reason text,
         crm_case_id text,
-        trace_id text,
         updated_at timestamptz NOT NULL DEFAULT now()
       )`
     yield* sql`CREATE INDEX claims_received_at ON claims (received_at DESC)`
@@ -130,7 +129,6 @@ const migration0003 = Effect.gen(function* () {
       at timestamptz NOT NULL DEFAULT now(),
       UNIQUE (claim_id, wait)
     )`
-  yield* sql`ALTER TABLE claims ADD COLUMN span_id text`
   yield* sql`ALTER TABLE claims ADD COLUMN pending_wait text`
 })
 

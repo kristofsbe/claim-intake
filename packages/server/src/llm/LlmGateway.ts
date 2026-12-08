@@ -19,7 +19,6 @@ import { createHash } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { AnthropicClient, AnthropicLanguageModel } from "@effect/ai-anthropic"
-import { OpenRouterClient, OpenRouterLanguageModel } from "@effect/ai-openrouter"
 import { Config, Context, Effect, Layer, Option, type Redacted, Schema } from "effect"
 import { LanguageModel, Prompt } from "effect/ai"
 import { FetchHttpClient } from "effect/http"
@@ -34,7 +33,6 @@ export type ContentPart =
 
 export interface LlmRequest<S extends Schema.Top> {
   readonly step: LlmStep
-  readonly provider: "anthropic" | "openrouter"
   readonly model: string
   readonly promptVersion: string
   readonly system: string
@@ -62,7 +60,6 @@ export interface LlmResult<A> {
   readonly costUsd: number
   readonly latencyMs: number
   readonly mode: LlmMode
-  /** Input/output for tracing (Langfuse observation attributes). */
   readonly inputPreview: string
   readonly outputJson: string
 }
@@ -202,10 +199,8 @@ export class LlmGateway extends Context.Service<
     Effect.gen(function* () {
       const config = yield* AppConfig
       const mode = config.llmMode
-      const openrouterModel = yield* Config.String("OPENROUTER_MODEL").pipe(Config.withDefault("google/gemini-3-flash"))
       // Overrides for tests (a local mock of the Messages API) and proxies.
       const anthropicUrl = yield* Config.option(Config.String("ANTHROPIC_BASE_URL"))
-      const openrouterUrl = yield* Config.option(Config.String("OPENROUTER_BASE_URL"))
 
       const decode = <S extends Schema.Top>(req: LlmRequest<S>, output: unknown) =>
         Schema.decodeUnknownEffect(req.schema)(output).pipe(
@@ -216,44 +211,24 @@ export class LlmGateway extends Context.Service<
         Effect.gen(function* () {
           const started = Date.now()
           const prompt = toPrompt(req)
-          const modelLayer =
-            req.provider === "anthropic"
-              ? yield* Option.match(config.anthropicApiKey, {
-                  onNone: () => Effect.fail(new NoApiKey({ provider: "anthropic" })),
-                  onSome: (apiKey) =>
-                    Effect.succeed(
-                      AnthropicLanguageModel.model(req.model, {
-                        max_tokens: req.maxTokens,
-                        ...(req.effort ? { output_config: { effort: req.effort } } : {})
-                      }).pipe(
-                        Layer.provide(
-                          AnthropicClient.layer({
-                            apiKey,
-                            ...Option.match(anthropicUrl, { onNone: () => ({}), onSome: (apiUrl) => ({ apiUrl }) })
-                          })
-                        ),
-                        Layer.provide(FetchHttpClient.layer)
-                      )
-                    )
-                })
-              : yield* Option.match(config.openrouterApiKey, {
-                  onNone: () => Effect.fail(new NoApiKey({ provider: "openrouter" })),
-                  onSome: (apiKey) =>
-                    Effect.succeed(
-                      OpenRouterLanguageModel.model(req.model, {
-                        strictJsonSchema: true,
-                        max_tokens: req.maxTokens
-                      }).pipe(
-                        Layer.provide(
-                          OpenRouterClient.layer({
-                            apiKey,
-                            ...Option.match(openrouterUrl, { onNone: () => ({}), onSome: (apiUrl) => ({ apiUrl }) })
-                          })
-                        ),
-                        Layer.provide(FetchHttpClient.layer)
-                      )
-                    )
-                })
+          const modelLayer = yield* Option.match(config.anthropicApiKey, {
+            onNone: () => Effect.fail(new NoApiKey({ provider: "anthropic" })),
+            onSome: (apiKey) =>
+              Effect.succeed(
+                AnthropicLanguageModel.model(req.model, {
+                  max_tokens: req.maxTokens,
+                  ...(req.effort ? { output_config: { effort: req.effort } } : {})
+                }).pipe(
+                  Layer.provide(
+                    AnthropicClient.layer({
+                      apiKey,
+                      ...Option.match(anthropicUrl, { onNone: () => ({}), onSome: (apiUrl) => ({ apiUrl }) })
+                    })
+                  ),
+                  Layer.provide(FetchHttpClient.layer)
+                )
+              )
+          })
           const response = yield* LanguageModel.generateObject({
             prompt,
             // biome-ignore lint/suspicious/noExplicitAny: the object schema is the caller's; decoded again below.
@@ -287,14 +262,8 @@ export class LlmGateway extends Context.Service<
           Effect.map(Option.flatMap(Option.fromNullishOr))
         )
 
-      const generate = <S extends Schema.Top>(original: LlmRequest<S>) =>
+      const generate = <S extends Schema.Top>(req: LlmRequest<S>) =>
         Effect.gen(function* () {
-          // Strategy D names its model via OPENROUTER_MODEL; resolve it once so
-          // cassettes, cost, traces and the audit log all see the real name.
-          const req: LlmRequest<S> =
-            original.provider === "openrouter" && original.model === "openrouter"
-              ? { ...original, model: openrouterModel }
-              : original
           const key = cassetteKey(req)
           let output: unknown
           let usage: LlmUsage
@@ -362,24 +331,6 @@ export class LlmGateway extends Context.Service<
           }
           const value = yield* decode(req, output)
           const cost = costUsd(model, usage.inputTokens, usage.outputTokens)
-          // Langfuse reads these to show the call as a generation with input,
-          // output, usage and cost (otherwise it shows empty inputs).
-          yield* Effect.annotateCurrentSpan({
-            "langfuse.observation.type": "generation",
-            "langfuse.observation.input": preview(req),
-            "langfuse.observation.output": JSON.stringify(output),
-            "langfuse.observation.model.name": model,
-            "langfuse.observation.usage_details": JSON.stringify({
-              input: usage.inputTokens,
-              output: usage.outputTokens
-            }),
-            "langfuse.observation.cost_details": JSON.stringify({ total: cost }),
-            "langfuse.observation.metadata.prompt_version": req.promptVersion,
-            "langfuse.observation.metadata.llm_mode": mode,
-            "gen_ai.response.model": model,
-            "gen_ai.usage.input_tokens": usage.inputTokens,
-            "gen_ai.usage.output_tokens": usage.outputTokens
-          })
           return {
             value,
             model,
@@ -392,16 +343,8 @@ export class LlmGateway extends Context.Service<
             outputJson: JSON.stringify(output)
           } satisfies LlmResult<S["Type"]>
         }).pipe(
-          Effect.withSpan(`llm.${original.step}`, {
-            attributes: {
-              "gen_ai.request.model":
-                original.provider === "openrouter" && original.model === "openrouter"
-                  ? openrouterModel
-                  : original.model,
-              "llm.prompt_version": original.promptVersion,
-              "llm.mode": mode,
-              "llm.strategy": original.strategy ?? ""
-            }
+          Effect.withSpan(`llm.${req.step}`, {
+            attributes: { model: req.model, promptVersion: req.promptVersion, mode, strategy: req.strategy ?? "" }
           })
         )
 

@@ -21,16 +21,14 @@ export const SONNET = "claude-sonnet-5-5"
 export const HAIKU = "claude-haiku-5-5"
 
 export interface StrategySpec {
-  readonly provider: "anthropic" | "openrouter"
   readonly model: string
   readonly input: "vision" | "text"
 }
 
 export const strategies: Record<ExtractionStrategy, StrategySpec> = {
-  A: { provider: "anthropic", model: SONNET, input: "vision" },
-  B: { provider: "anthropic", model: HAIKU, input: "text" },
-  C: { provider: "anthropic", model: SONNET, input: "text" },
-  D: { provider: "openrouter", model: "openrouter", input: "vision" }
+  A: { model: SONNET, input: "vision" },
+  B: { model: HAIKU, input: "text" },
+  C: { model: SONNET, input: "text" }
 }
 
 export interface ClassifyInput {
@@ -62,7 +60,6 @@ export class DocumentClassifier extends Context.Service<
         ]
         return yield* llm.generate({
           step: "classify",
-          provider: "anthropic",
           model: HAIKU,
           promptVersion: CLASSIFY_VERSION,
           system: classifySystem,
@@ -98,7 +95,6 @@ export class Extractor extends Context.Service<
             : [{ type: "text", text: extractUserText(input.ocrText) }]
         return yield* llm.generate({
           step: "extract",
-          provider: spec.provider,
           model: spec.model,
           promptVersion: EXTRACT_VERSION,
           system: extractSystem,

@@ -45,12 +45,7 @@ export const summaryMarkdown = (reports: ReadonlyArray<EvalReport>) => {
 
 /** True when cassettes/recorded holds extraction recordings made with this strategy. */
 const hasRecordings = (strategy: ExtractionStrategy) => {
-  const model =
-    strategy === "B"
-      ? "claude-haiku-5-5"
-      : strategy === "D"
-        ? (process.env.OPENROUTER_MODEL ?? "google/gemini-3-flash").replace(/[^a-z0-9.-]/gi, "_")
-        : "claude-sonnet-5-5"
+  const model = strategy === "B" ? "claude-haiku-5-5" : "claude-sonnet-5-5"
   const dir = join(process.env.CASSETTE_DIR ?? join(repoRoot, "cassettes"), "recorded", "extract", model)
   if (!existsSync(dir)) return false
   return readdirSync(dir).some((f) => {
@@ -65,9 +60,8 @@ const hasRecordings = (strategy: ExtractionStrategy) => {
 const main = Effect.gen(function* () {
   const mode = process.env.LLM_MODE ?? "replay"
   const subset = arg("subset", "all") === "smoke" ? "smoke" : "all"
-  const all: Array<ExtractionStrategy> = ["A", "B", "C", "D"]
-  const strategies =
-    mode === "replay" ? all.filter(hasRecordings) : all.filter((s) => s !== "D" || process.env.OPENROUTER_API_KEY)
+  const all: Array<ExtractionStrategy> = ["A", "B", "C"]
+  const strategies = mode === "replay" ? all.filter(hasRecordings) : all
   if (strategies.length === 0) {
     yield* Console.log(
       "No recorded cassettes found. Run `pnpm record` first (or pass --mode fake for a synthetic dry run)."

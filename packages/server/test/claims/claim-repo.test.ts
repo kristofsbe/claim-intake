@@ -34,7 +34,7 @@ layer(ClaimRepo.layer.pipe(Layer.provideMerge(TestDb)))("ClaimRepo", (it) => {
       })
       yield* repo.addEvent(id, { kind: "reminder_sent", title: "Reminder", dedupeKey: `${id}:remind:1` })
       yield* repo.addEvent(id, { kind: "reminder_sent", title: "Reminder", dedupeKey: `${id}:remind:1` })
-      const detail = (yield* repo.detail(id, "http://lf"))!
+      const detail = (yield* repo.detail(id))!
       assert.strictEqual(detail.summary.state, "waiting_review")
       assert.strictEqual(detail.summary.assignee, "hanne")
       assert.strictEqual(detail.summary.waitingSince, "2026-12-08T03:00:00.000Z")

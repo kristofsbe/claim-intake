@@ -251,9 +251,6 @@ importers:
       '@effect/ai-anthropic':
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)
-      '@effect/ai-openrouter':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
       '@effect/platform-node':
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)(redis@6.4.0)
@@ -350,11 +347,6 @@ packages:
 
   '@effect/ai-anthropic@4.2.1':
     resolution: {integrity: sha512-HWES05v3WnIRfg9I7a1+g+uUs5phBK3KFv7ND00IGUV9MJMjZ9107jxL2xCs1ml0B0SIxmYaFCD8mHdvJYvfAQ==}
-    peerDependencies:
-      effect: ^4.2.1
-
-  '@effect/ai-openrouter@4.2.1':
-    resolution: {integrity: sha512-lvw+X7JDHir/K0TL0OpAk6wuW1zXWC7pv9SccLURRQV+9X4CifcX8fZ5VoveKONe3k6Mak6DzSN6VFYFF5ZTxA==}
     peerDependencies:
       effect: ^4.2.1
 
@@ -1035,10 +1027,6 @@ snapshots:
     optional: true
 
   '@effect/ai-anthropic@4.2.1(effect@4.2.1)':
-    dependencies:
-      effect: 4.2.1
-
-  '@effect/ai-openrouter@4.2.1(effect@4.2.1)':
     dependencies:
       effect: 4.2.1
 

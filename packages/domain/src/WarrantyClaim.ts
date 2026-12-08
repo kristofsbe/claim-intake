@@ -181,14 +181,13 @@ export const FieldEvidence = Schema.Struct({
 })
 export type FieldEvidence = typeof FieldEvidence.Type
 
-export const ExtractionStrategy = Schema.Literals(["A", "B", "C", "D"])
+export const ExtractionStrategy = Schema.Literals(["A", "B", "C"])
 export type ExtractionStrategy = typeof ExtractionStrategy.Type
 
 export const strategyLabels: Record<ExtractionStrategy, string> = {
   A: "Sonnet vision on page images",
   B: "OCR + Haiku on text",
-  C: "OCR + Sonnet on text",
-  D: "Gemini vision via OpenRouter"
+  C: "OCR + Sonnet on text"
 }
 
 /** The full result of extraction: values plus evidence keyed by field path. */

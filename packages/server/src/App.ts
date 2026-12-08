@@ -27,7 +27,6 @@ import { DocumentClassifier, Extractor } from "./llm/DocumentAi.ts"
 import { LlmGateway } from "./llm/LlmGateway.ts"
 import { Mailer } from "./mail/Mailer.ts"
 import { Outbox } from "./mail/Outbox.ts"
-import { TelemetryLive } from "./observability/Telemetry.ts"
 import { ReferenceData } from "./registry/ReferenceData.ts"
 import { Storage } from "./storage/Storage.ts"
 import { ClaimActivities } from "./workflow/ClaimActivities.ts"
@@ -91,6 +90,5 @@ export const HttpLive = Layer.unwrap(
 
 export const AppLive = Layer.mergeAll(HttpLive, RecoveryLive).pipe(
   Layer.provide(ServicesLive),
-  Layer.provide(TelemetryLive),
   Layer.provideMerge(AppConfig.layer)
 )

@@ -20,12 +20,10 @@
     "synthetic": "node packages/evals/src/synthetic.ts",
     "doctor": "node packages/server/scripts/doctor.ts",
     "record": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy A,B,C",
-    "record:d": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy D",
     "eval": "node --env-file-if-exists=.env packages/evals/src/run.ts",
     "eval:all": "node --env-file-if-exists=.env packages/evals/src/all.ts",
     "eval:ocr": "node packages/server/scripts/ocr-box-report.ts",
-    "media": "node packages/web/e2e/media.ts",
-    "label": "pnpm --filter @claim-intake/web build && LABEL_EDITING=true node --env-file-if-exists=.env packages/server/src/main.ts"
+    "media": "node packages/web/e2e/media.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
