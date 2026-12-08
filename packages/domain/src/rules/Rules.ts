@@ -6,7 +6,7 @@ import { type Brand, type Catalog, findBrand, findModel, type Model } from "../C
 import { type Asset, type Contract, formatSiteAddress, type Registry, type Site } from "../Registry.ts"
 import type { RuleId, RuleResult, RuleStatus } from "../RuleResult.ts"
 import type { WarrantyClaim } from "../WarrantyClaim.ts"
-import { daysBetween, isAfter, parseIsoDate } from "./Dates.ts"
+import { daysBetween, formatIsoDate, isAfter, parseIsoDate } from "./Dates.ts"
 import { addressMatches } from "./Fuzzy.ts"
 import { brandFromSerialPrefix, checkSerial, fixDigitLookalikes, normaliseSerial } from "./Serial.ts"
 import { checkBelgianVat } from "./Vat.ts"
@@ -138,6 +138,13 @@ export const ruleRegistry = (claim: WarrantyClaim, ctx: RuleContext): RuleResult
   if (!addressMatches(claim.siteAddress, registered)) {
     return result("R3", "fail", `Appliance is registered at ${registered}, not at the claimed site.`, fields)
   }
+  const model = resolveModel(claim, ctx.catalog)
+  if (model && model.code !== asset.model) {
+    return result("R3", "fail", `Serial is registered as a ${asset.model}, but the claim says ${model.code}.`, [
+      ...fields,
+      "model"
+    ])
+  }
   return result("R3", "pass", `Registered at ${registered}.`, fields)
 }
 
@@ -151,6 +158,9 @@ export const ruleWarranty = (claim: WarrantyClaim, ctx: RuleContext): RuleResult
   const asset = findAsset(ctx.registry, claim.serialNumber)
   const install = parseIsoDate(asset?.install_date ?? claim.installDate)
   if (!install) return result("R4", "unknown", "No install date in the registry or on the document.", fields)
+  if (isAfter(install, failure)) {
+    return result("R4", "unknown", `Failure date is before the install date ${formatIsoDate(install)}; see R2.`, fields)
+  }
   const contract = asset ? contractOf(ctx.registry, asset) : undefined
   const coverage = coverageAt(install, failure, brand.claim_policy, contract)
   const source = asset ? "registry install date" : "install date on the document"
@@ -199,11 +209,15 @@ export const ruleDuplicate = (claim: WarrantyClaim, ctx: RuleContext, windowDays
 
 export const rulePolicy = (claim: WarrantyClaim, ctx: RuleContext): RuleResult => {
   const partFields = claim.parts.flatMap((_, i) => [`parts.${i}.partNumber`, `parts.${i}.amount`])
-  const fields = ["model", "labourHours", "errorCode", ...partFields]
+  const fields = ["model", "labourHours", "errorCode", "totalAmount", ...partFields]
   const model = resolveModel(claim, ctx.catalog)
   if (!model) return result("R6", "unknown", "Model not recognised, so parts can't be checked.", fields)
   const brand = ctx.catalog.brands.find((b) => b.id === model.brand)
+  const claimedBrand = resolveBrand(claim, ctx.catalog)
   const problems: Array<string> = []
+  const unknowns: Array<string> = []
+  if (claimedBrand && claimedBrand.id !== model.brand)
+    problems.push(`${model.code} is not a ${claimedBrand.name} model`)
   claim.parts.forEach((line, i) => {
     if (line.partNumber === null) {
       problems.push(`part line ${i + 1} has no part number`)
@@ -211,23 +225,34 @@ export const rulePolicy = (claim: WarrantyClaim, ctx: RuleContext): RuleResult =
     }
     const pn = line.partNumber.toUpperCase().replace(/\s+/g, "")
     const part = ctx.catalog.parts.find((p) => p.part_number === pn)
-    if (!part) {
-      problems.push(`${pn} is not in the parts catalogue`)
-    } else if (!model.parts.includes(part.part_number)) {
-      problems.push(`${pn} is not valid for ${model.name}`)
-    } else if (line.amount !== null && line.amount > part.max_amount) {
+    if (!part) problems.push(`${pn} is not in the parts catalogue`)
+    else if (!model.parts.includes(part.part_number)) problems.push(`${pn} is not valid for ${model.name}`)
+    else if (line.amount === null) unknowns.push(`no amount for ${pn}`)
+    else if (line.amount <= 0) problems.push(`${pn} has a non-positive amount`)
+    else if (line.amount > part.max_amount) {
       problems.push(`${pn} claimed €${line.amount.toFixed(2)} exceeds the €${part.max_amount} cap`)
     }
   })
   if (claim.labourHours !== null) {
     const code = brand?.error_codes.find((c) => c.code.toUpperCase() === claim.errorCode?.trim().toUpperCase())
     const max = code?.max_labour_hours ?? brand?.claim_policy.default_max_labour_hours ?? 4
-    if (claim.labourHours > max) {
+    if (claim.labourHours < 0) problems.push("negative labour hours")
+    else if (claim.labourHours > max) {
       problems.push(`${claim.labourHours} h labour exceeds the ${max} h allowed${code ? ` for ${code.code}` : ""}`)
     }
   }
+  if (claim.totalAmount !== null && claim.totalAmount <= 0) problems.push("the total is not positive")
+  // The total must add up: parts plus labour at the reimbursed hourly rate.
+  if (claim.totalAmount !== null && claim.totalAmount > 0 && unknowns.length === 0 && claim.parts.length > 0) {
+    const rate = brand?.claim_policy.labour_rate_eur ?? 0
+    const expected = claim.parts.reduce((n, l) => n + (l.amount ?? 0), 0) + (claim.labourHours ?? 0) * rate
+    if (Math.abs(expected - claim.totalAmount) > 1) {
+      problems.push(`total €${claim.totalAmount.toFixed(2)} doesn't match parts + labour (€${expected.toFixed(2)})`)
+    }
+  }
   if (problems.length > 0) return result("R6", "fail", `${capitalise(problems.join("; "))}.`, fields)
-  return result("R6", "pass", "Parts valid for the model and amounts within policy.", fields)
+  if (unknowns.length > 0) return result("R6", "unknown", `${capitalise(unknowns.join("; "))}.`, fields)
+  return result("R6", "pass", "Parts valid for the model, amounts within policy, total adds up.", fields)
 }
 
 // R7 ------------------------------------------------------------------------

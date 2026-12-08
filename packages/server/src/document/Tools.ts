@@ -33,8 +33,21 @@ export const runTool = Effect.fnUntraced(function* (
   const fail = (exitCode: number | null, stderr: string, message: string) =>
     new ToolError({ tool, args: [...args], exitCode, stderr: truncate(stderr), message })
 
+  // ImageMagick resource caps against decompression bombs (uploads are
+  // already restricted to real PDF/PNG/JPEG by their magic bytes).
+  const limits =
+    tool === "magick"
+      ? {
+          MAGICK_MEMORY_LIMIT: "512MiB",
+          MAGICK_MAP_LIMIT: "1GiB",
+          MAGICK_AREA_LIMIT: "128MP",
+          MAGICK_DISK_LIMIT: "2GiB",
+          MAGICK_TIME_LIMIT: "120"
+        }
+      : {}
+  const env = { ...limits, ...options?.env }
   const command = ChildProcess.make(tool, [...args], {
-    ...(options?.env ? { env: options.env, extendEnv: true } : {})
+    ...(Object.keys(env).length > 0 ? { env, extendEnv: true } : {})
   })
   const output = yield* Effect.scoped(
     Effect.gen(function* () {
@@ -49,7 +62,13 @@ export const runTool = Effect.fnUntraced(function* (
       )
       return { stdout, stderr, exitCode: Number(exitCode) }
     })
-  ).pipe(Effect.mapError((cause) => fail(null, "", `failed to run ${tool}: ${cause.message}`)))
+  ).pipe(
+    Effect.mapError((cause) => fail(null, "", `failed to run ${tool}: ${cause.message}`)),
+    Effect.timeoutOrElse({
+      duration: "3 minutes",
+      orElse: () => Effect.fail(fail(null, "", `${tool} timed out after 3 minutes`))
+    })
+  )
 
   const ok = options?.okExitCodes ?? [0]
   if (!ok.includes(output.exitCode)) {

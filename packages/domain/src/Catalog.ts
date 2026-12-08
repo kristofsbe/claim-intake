@@ -24,7 +24,9 @@ export const ClaimPolicy = Schema.Struct({
   extended_years: Schema.Number,
   extension_condition: Schema.String,
   max_service_gap_months: Schema.Number,
-  default_max_labour_hours: Schema.Number
+  default_max_labour_hours: Schema.Number,
+  /** Hourly labour rate the warranty reimburses, EUR excl. VAT. */
+  labour_rate_eur: Schema.Number
 })
 export type ClaimPolicy = typeof ClaimPolicy.Type
 

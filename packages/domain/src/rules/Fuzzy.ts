@@ -5,6 +5,8 @@
 export const stripDiacritics = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "")
 
 const abbreviations: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\b([a-z]+)str\b\.?/g, "$1straat"],
+  [/\b([a-z]+)stwg\b\.?/g, "$1steenweg"],
   [/\bstr\b\.?/g, "straat"],
   [/\bstwg\b\.?/g, "steenweg"],
   [/\bln\b\.?/g, "laan"],
@@ -70,13 +72,31 @@ export const tokenSetRatio = (a: string, b: string): number => {
 
 const postalCode = (s: string) => /\b(\d{4})\b/.exec(normaliseText(s))?.[1]
 
+/** House numbers: numeric tokens other than the postcode ("12", "12a" → "12"). */
+const houseNumbers = (s: string): ReadonlyArray<string> => {
+  const pc = postalCode(s)
+  const tokens = normaliseText(s).split(" ")
+  return tokens.filter((t) => /^\d{1,4}$/.test(t) && t !== pc)
+}
+
+/** Street tokens: the words before the first number. */
+const streetTokens = (s: string): string => normaliseText(s).split(/\s\d/)[0] ?? ""
+
 /**
- * Does a free-text site address match a registry address? Postal codes must
- * agree when both are present; the rest is a token-set ratio threshold.
+ * Does a free-text site address match a registry address? Postcodes and house
+ * numbers must agree exactly when both sides have them, the street name must
+ * be (nearly) the same, and the whole address must pass a token-set ratio
+ * threshold. "Molenstraat 12" and "Kerkstraat 21" are not "Kerkstraat 12".
  */
 export const addressMatches = (claimed: string, registered: string, threshold = 0.75): boolean => {
   const pa = postalCode(claimed)
   const pb = postalCode(registered)
   if (pa !== undefined && pb !== undefined && pa !== pb) return false
+  const ha = houseNumbers(claimed).filter((n) => n !== pa)
+  const hb = houseNumbers(registered).filter((n) => n !== pb)
+  if (ha.length > 0 && hb.length > 0 && ha[0] !== hb[0]) return false
+  const sa = streetTokens(claimed)
+  const sb = streetTokens(registered)
+  if (sa !== "" && sb !== "" && tokenSetRatio(sa, sb) < 0.8) return false
   return tokenSetRatio(claimed, registered) >= threshold
 }

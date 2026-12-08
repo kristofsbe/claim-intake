@@ -162,6 +162,8 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
         if (d2.action === "approve") return yield* finalise("approved", null, d2.actor)
         if (d2.action === "reject") return yield* finalise("rejected", d2.reason, d2.actor)
         yield* step(`info/second/${round}`, acts.requestInfo(claimId, `second/${round}`, d2.reason ?? ""))
+        // The information may change the claim: the next round starts from a fresh first approval.
+        yield* step(`clear-first-approval/${round}`, acts.clearFirstApproval(claimId))
         round++
       }
     })

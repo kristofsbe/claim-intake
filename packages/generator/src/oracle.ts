@@ -65,6 +65,8 @@ export const computeExpectedRules = (
     const install = asset?.install_date ?? claim.installDate
     if (install === null) return "unknown"
     const policy = brand.claim_policy
+    // Failure before install is a date problem (R2), not a warranty verdict.
+    if (claim.failureDate < install) return "unknown"
     if (claim.failureDate <= addYears(install, policy.base_years)) return "pass"
     if (!asset) return "unknown"
     if (claim.failureDate > addYears(install, policy.extended_years)) return "fail"

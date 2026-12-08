@@ -57,9 +57,13 @@ export class Outbox extends Context.Service<
           yield* sql`UPDATE outbound_emails SET sent_at = now() WHERE message_id = ${messageId}`.pipe(Effect.orDie)
           return "confirmed_after_crash" as const
         }
-        yield* sql`UPDATE outbound_emails SET attempts = attempts + 1 WHERE message_id = ${messageId}`.pipe(
-          Effect.orDie
-        )
+        // Claim this attempt atomically: if another fiber got here first, it
+        // owns the send.
+        const claimed = yield* sql<{ attempts: number }>`
+          UPDATE outbound_emails SET attempts = attempts + 1
+          WHERE message_id = ${messageId} AND sent_at IS NULL AND attempts = ${row!.attempts}
+          RETURNING attempts`.pipe(Effect.orDie)
+        if (claimed.length === 0) return "already_sent" as const
         yield* mailer.send({
           messageId,
           from: fromAddress,

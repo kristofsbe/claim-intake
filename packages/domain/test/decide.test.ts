@@ -51,6 +51,10 @@ describe("decide", () => {
     expect(d.reasons).toContainEqual(expect.objectContaining({ code: "low_confidence", subject: "serialNumber" }))
   })
 
+  it("never auto-approves when a rule result is missing", () => {
+    expect(decide({ ...base, rules: allPass.filter((r) => r.rule !== "R5") }).outcome).toBe("review")
+  })
+
   it("reviews a missing required field and an uncertain document type", () => {
     expect(decide({ ...base, values: { ...cleanClaim, serialNumber: null } }).outcome).toBe("review")
     expect(decide({ ...base, documentConfidence: 0.6 }).outcome).toBe("review")

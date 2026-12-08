@@ -50,6 +50,12 @@ describe("R3 registry", () => {
   it("passes a registered asset at the claimed site", () => expect(ruleRegistry(cleanClaim, ctx()).status).toBe("pass"))
   it("fails an unknown serial", () =>
     expect(ruleRegistry({ ...cleanClaim, serialNumber: "NW-2114-00388-4" }, ctx()).status).toBe("fail"))
+  it("fails a serial registered as another model", () =>
+    expect(ruleRegistry({ ...cleanClaim, model: "NW-AQ9" }, ctx()).message).toContain("registered as a NW-AQ6"))
+  it("fails a different street or house number in the same city", () => {
+    expect(ruleRegistry({ ...cleanClaim, siteAddress: "Molenstraat 12, 9000 Gent" }, ctx()).status).toBe("fail")
+    expect(ruleRegistry({ ...cleanClaim, siteAddress: "Kerkstraat 21, 9000 Gent" }, ctx()).status).toBe("fail")
+  })
   it("fails a different site", () =>
     expect(ruleRegistry({ ...cleanClaim, siteAddress: "Molenweg 3, 2000 Antwerpen" }, ctx()).status).toBe("fail"))
   it("is unknown without an address", () =>
@@ -89,6 +95,17 @@ describe("R4 warranty", () => {
         ctx()
       ).status
     ).toBe("unknown"))
+  it("is unknown (not out of warranty) when the failure is before the install", () =>
+    expect(ruleWarranty({ ...cleanClaim, failureDate: "2019-01-01" }, ctx()).status).toBe("unknown"))
+  it("ignores a contract that started after the failure", () => {
+    const later = {
+      ...ctx().registry,
+      contracts: ctx().registry.contracts.map((k) => (k.id === "K2" ? { ...k, start_date: "2024-02-01" } : k))
+    }
+    expect(ruleWarranty({ ...ardenne, failureDate: "2024-01-10" }, ctx({ registry: later })).message).toContain(
+      "only started"
+    )
+  })
   it("uses the registry install date over the document", () =>
     expect(ruleWarranty({ ...cleanClaim, installDate: "2024-01-01", failureDate: "2025-06-01" }, ctx()).status).toBe(
       "fail"
@@ -178,8 +195,26 @@ describe("R6 parts and amounts", () => {
       rulePolicy({ ...cleanClaim, parts: [{ partNumber: "NW-P-FLOW", description: "", amount: 150 }] }, ctx()).status
     ).toBe("fail"))
   it("allows more labour for codes that need it", () => {
-    expect(rulePolicy({ ...cleanClaim, labourHours: 5, errorCode: "E47" }, ctx()).status).toBe("fail")
-    expect(rulePolicy({ ...cleanClaim, labourHours: 5, errorCode: "E21" }, ctx()).status).toBe("pass")
+    const fiveHours = { ...cleanClaim, labourHours: 5, totalAmount: 95 + 5 * 68 }
+    expect(rulePolicy({ ...fiveHours, errorCode: "E47" }, ctx()).status).toBe("fail")
+    expect(rulePolicy({ ...fiveHours, errorCode: "E21" }, ctx()).status).toBe("pass")
+  })
+  it("fails a total that doesn't add up, and non-positive amounts", () => {
+    expect(rulePolicy({ ...cleanClaim, totalAmount: 900 }, ctx()).message).toContain("doesn't match")
+    expect(rulePolicy({ ...cleanClaim, totalAmount: -197 }, ctx()).status).toBe("fail")
+    expect(
+      rulePolicy({ ...cleanClaim, parts: [{ partNumber: "NW-P-FLOW", description: "", amount: -5 }] }, ctx()).status
+    ).toBe("fail")
+  })
+  it("is unknown when a part amount is missing", () => {
+    expect(
+      rulePolicy({ ...cleanClaim, parts: [{ partNumber: "NW-P-FLOW", description: "", amount: null }] }, ctx()).status
+    ).toBe("unknown")
+  })
+  it("fails a model of another brand", () => {
+    expect(rulePolicy({ ...cleanClaim, model: "AT-COMBI-28", parts: [] }, ctx()).message).toContain(
+      "not a Noordwind model"
+    )
   })
   it("is unknown for an unknown model", () =>
     expect(rulePolicy({ ...cleanClaim, model: "X-1" }, ctx()).status).toBe("unknown"))

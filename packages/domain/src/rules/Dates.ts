@@ -42,7 +42,7 @@ export const isOnOrBefore = (a: CalendarDate, b: CalendarDate) => compareDates(a
 export const addMonths = (d: CalendarDate, months: number): CalendarDate => {
   const index = d.year * 12 + (d.month - 1) + months
   const year = Math.floor(index / 12)
-  const month = (index % 12) + 1
+  const month = (((index % 12) + 12) % 12) + 1
   return { year, month, day: Math.min(d.day, daysInMonth(year, month)) }
 }
 

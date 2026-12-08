@@ -486,9 +486,9 @@ export const scenarios: ReadonlyArray<Scenario> = [
     invoice: true,
     handwritten: true,
     tags: ["handwritten", "failure_before_install"],
-    expect: { decision: "review", rules: { ...clean, R2: "fail" } },
+    expect: { decision: "review", rules: { ...clean, R2: "fail", R4: "unknown" } },
     notes:
-      "Handwritten failure date 2024-10-02 is before the install date 2025-03-14 (wrong year written). R2 fails; the truth value is what is written."
+      "Handwritten failure date 2024-10-02 is before the install date 2025-03-14 (wrong year written). R2 fails and R4 can't be judged (unknown); the truth value is what is written."
   },
   {
     kind: "claim",

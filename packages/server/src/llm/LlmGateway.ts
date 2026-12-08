@@ -240,8 +240,9 @@ export class LlmGateway extends Context.Service<
                   onNone: () => Effect.fail(new NoApiKey({ provider: "openrouter" })),
                   onSome: (apiKey) =>
                     Effect.succeed(
-                      OpenRouterLanguageModel.model(req.model === "openrouter" ? openrouterModel : req.model, {
-                        strictJsonSchema: true
+                      OpenRouterLanguageModel.model(req.model, {
+                        strictJsonSchema: true,
+                        max_tokens: req.maxTokens
                       }).pipe(
                         Layer.provide(
                           OpenRouterClient.layer({
@@ -286,8 +287,14 @@ export class LlmGateway extends Context.Service<
           Effect.map(Option.flatMap(Option.fromNullishOr))
         )
 
-      const generate = <S extends Schema.Top>(req: LlmRequest<S>) =>
+      const generate = <S extends Schema.Top>(original: LlmRequest<S>) =>
         Effect.gen(function* () {
+          // Strategy D names its model via OPENROUTER_MODEL; resolve it once so
+          // cassettes, cost, traces and the audit log all see the real name.
+          const req: LlmRequest<S> =
+            original.provider === "openrouter" && original.model === "openrouter"
+              ? { ...original, model: openrouterModel }
+              : original
           const key = cassetteKey(req)
           let output: unknown
           let usage: LlmUsage
@@ -374,12 +381,15 @@ export class LlmGateway extends Context.Service<
             outputJson: JSON.stringify(output)
           } satisfies LlmResult<S["Type"]>
         }).pipe(
-          Effect.withSpan(`llm.${req.step}`, {
+          Effect.withSpan(`llm.${original.step}`, {
             attributes: {
-              "gen_ai.request.model": req.model,
-              "llm.prompt_version": req.promptVersion,
+              "gen_ai.request.model":
+                original.provider === "openrouter" && original.model === "openrouter"
+                  ? openrouterModel
+                  : original.model,
+              "llm.prompt_version": original.promptVersion,
               "llm.mode": mode,
-              "llm.strategy": req.strategy ?? ""
+              "llm.strategy": original.strategy ?? ""
             }
           })
         )

@@ -45,7 +45,12 @@ export const summaryMarkdown = (reports: ReadonlyArray<EvalReport>) => {
 
 /** True when cassettes/recorded holds extraction recordings made with this strategy. */
 const hasRecordings = (strategy: ExtractionStrategy) => {
-  const model = strategy === "B" ? "claude-haiku-5-5" : strategy === "D" ? "openrouter" : "claude-sonnet-5-5"
+  const model =
+    strategy === "B"
+      ? "claude-haiku-5-5"
+      : strategy === "D"
+        ? (process.env.OPENROUTER_MODEL ?? "google/gemini-3-flash").replace(/[^a-z0-9.-]/gi, "_")
+        : "claude-sonnet-5-5"
   const dir = join(process.env.CASSETTE_DIR ?? join(repoRoot, "cassettes"), "recorded", "extract", model)
   if (!existsSync(dir)) return false
   return readdirSync(dir).some((f) => {

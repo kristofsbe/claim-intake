@@ -12,10 +12,14 @@ import {
   type ClaimState,
   type ClaimSummary,
   type DecideRequest,
+  defaultPolicy,
   displayName,
   type Extraction,
+  fieldPaths,
   getFieldValue,
   InvalidUpload,
+  type ReviewAction,
+  requiresSecondApproval,
   roleOf,
   setFieldValue,
   type UploadResult,
@@ -28,16 +32,27 @@ import { AppConfig } from "../config/AppConfig.ts"
 import { isSupportedMediaType } from "../document/Prepare.ts"
 import { Storage } from "../storage/Storage.ts"
 import { ClaimWorkflow, decisionDeferred } from "../workflow/ClaimWorkflow.ts"
-import { ClaimRepo } from "./ClaimRepo.ts"
+import { ClaimRepo, pgTime } from "./ClaimRepo.ts"
 import { Pipeline } from "./Pipeline.ts"
 
 const waitingStates: ReadonlyArray<ClaimState> = ["waiting_review", "waiting_second_approval", "waiting_info"]
 
-const sniffMediaType = (bytes: Uint8Array, declared: string): string => {
+/** The media type from the file's magic bytes; the declared type is never trusted. */
+export const sniffMediaType = (bytes: Uint8Array): string | undefined => {
   if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return "application/pdf"
-  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "image/png"
-  if (bytes[0] === 0xff && bytes[1] === 0xd8) return "image/jpeg"
-  return declared
+  if (
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  )
+    return "image/png"
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg"
+  return undefined
 }
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -91,9 +106,9 @@ export class ClaimService extends Context.Service<
         if (file.bytes.length === 0) return yield* new InvalidUpload({ message: "The file is empty." })
         if (file.bytes.length > MAX_UPLOAD_BYTES)
           return yield* new InvalidUpload({ message: "The file is larger than 10 MB." })
-        const mediaType = sniffMediaType(file.bytes, file.contentType)
-        if (!isSupportedMediaType(mediaType)) {
-          return yield* new InvalidUpload({ message: `Unsupported file type ${mediaType}; send a PDF, JPG or PNG.` })
+        const mediaType = sniffMediaType(file.bytes)
+        if (mediaType === undefined || !isSupportedMediaType(mediaType)) {
+          return yield* new InvalidUpload({ message: "Unsupported file type; send a PDF, JPG or PNG." })
         }
         const stored = yield* storage
           .put(file.bytes, mediaType)
@@ -120,6 +135,38 @@ export class ClaimService extends Context.Service<
         return result
       })
 
+      const complete = (
+        id: string,
+        wait: string,
+        d: { action: ReviewAction; actor: UserId; reason: string | null; at?: string }
+      ) =>
+        Effect.gen(function* () {
+          const deferred = decisionDeferred(wait)
+          const executionId = yield* ClaimWorkflow.executionId({ claimId: id })
+          const token = DurableDeferred.tokenFromExecutionId(deferred, { workflow: ClaimWorkflow, executionId })
+          yield* DurableDeferred.succeed(deferred, {
+            token,
+            value: { action: d.action, actor: d.actor, reason: d.reason, at: d.at ?? new Date().toISOString() }
+          }).pipe(Effect.provideService(WorkflowEngine.WorkflowEngine, engine))
+        })
+
+      /** Re-delivers a recorded decision for the claim's current wait, if there is one. */
+      const redrive = (id: string) =>
+        Effect.gen(function* () {
+          const rows = yield* sql<{
+            wait: string
+            action: ReviewAction
+            actor: UserId
+            reason: string | null
+            at: string
+          }>`
+            SELECT d.wait, d.action, d.actor, d.reason, d.at::text AS at FROM review_decisions d
+            JOIN claims c ON c.id = d.claim_id AND c.pending_wait = d.wait
+            WHERE d.claim_id = ${id}`.pipe(Effect.orDie)
+          for (const r of rows) yield* complete(id, r.wait, { ...r, at: pgTime(r.at) })
+          return rows.length
+        })
+
       const decide = Effect.fn("ClaimService.decide")(function* (id: string, req: DecideRequest) {
         const row = yield* repo.find(id)
         if (!row) return yield* new ClaimNotFound({ id })
@@ -134,13 +181,15 @@ export class ClaimService extends Context.Service<
             message: req.action === "reject" ? "A rejection needs a reason." : "Say what information is needed."
           })
         }
+        // Four-eyes: every decision in the second step (approve, reject or
+        // request info) belongs to a manager other than the first approver.
         if (row.state === "waiting_second_approval") {
           if (roleOf(req.actor) !== "manager") {
-            return yield* new ActionNotAllowed({ message: "The second approval needs a warranty manager." })
+            return yield* new ActionNotAllowed({ message: "The second approval step needs a warranty manager." })
           }
           if (req.actor === row.first_approval_by) {
             return yield* new ActionNotAllowed({
-              message: "Four-eyes: the second approval must come from a different person than the first."
+              message: "Four-eyes: the second step must be decided by a different person than the first approver."
             })
           }
         }
@@ -148,7 +197,12 @@ export class ClaimService extends Context.Service<
           INSERT INTO review_decisions (claim_id, wait, action, actor, reason)
           VALUES (${id}, ${wait}, ${req.action}, ${req.actor}, ${reason || null})
           ON CONFLICT (claim_id, wait) DO NOTHING RETURNING id`.pipe(Effect.orDie)
-        if (inserted.length === 0) return yield* new ActionNotAllowed({ message: "Someone already decided this step." })
+        if (inserted.length === 0) {
+          // A decision is recorded but may not have reached the workflow (crash
+          // in between): deliver it again. Completing a deferred is idempotent.
+          yield* redrive(id)
+          return yield* new ActionNotAllowed({ message: "Someone already decided this step." })
+        }
         const verb =
           req.action === "approve"
             ? row.state === "waiting_second_approval"
@@ -164,19 +218,25 @@ export class ClaimService extends Context.Service<
           actor: req.actor,
           dedupeKey: `${id}:decision:${wait}`
         })
+        // Deliver to the workflow before changing what the UI shows: if the
+        // process dies here, `recover` delivers the recorded decision again.
+        yield* complete(id, wait, { action: req.action, actor: req.actor, reason: reason || null })
+        const final =
+          req.action === "reject" ||
+          (req.action === "approve" &&
+            (row.state === "waiting_second_approval" ||
+              !requiresSecondApproval(
+                (row.extraction as Extraction | null)?.values.totalAmount ?? null,
+                defaultPolicy
+              )))
+        // The workflow sets the next state itself; until then the claim is
+        // finalising (final decisions) or moving to its next wait.
         yield* repo.patch(id, {
-          state: "finalising",
+          ...(final ? { state: "finalising" as const } : {}),
           pending_wait: null,
           next_deadline: null,
           next_deadline_kind: null
         })
-        const deferred = decisionDeferred(wait)
-        const executionId = yield* ClaimWorkflow.executionId({ claimId: id })
-        const token = DurableDeferred.tokenFromExecutionId(deferred, { workflow: ClaimWorkflow, executionId })
-        yield* DurableDeferred.succeed(deferred, {
-          token,
-          value: { action: req.action, actor: req.actor, reason: reason || null, at: new Date().toISOString() }
-        }).pipe(Effect.provideService(WorkflowEngine.WorkflowEngine, engine))
         return yield* get(id)
       })
 
@@ -185,18 +245,9 @@ export class ClaimService extends Context.Service<
 
       const refreshRulesAndDecision = (id: string) =>
         Effect.gen(function* () {
-          yield* pipeline.validate(id)
+          // Re-validation of a waiting claim never touches its state.
+          yield* pipeline.validate(id, { keepState: true })
           yield* pipeline.decide(id)
-          // validate() moved the state to "validating"; put the waiting state back.
-          const row = yield* repo.find(id)
-          if (row?.pending_wait) {
-            const state: ClaimState = row.pending_wait.startsWith("second/")
-              ? "waiting_second_approval"
-              : row.pending_wait === "review/1"
-                ? "waiting_review"
-                : "waiting_info"
-            yield* repo.patch(id, { state })
-          }
         }).pipe(Effect.mapError((e) => new ActionNotAllowed({ message: e.message })))
 
       const correct = Effect.fn("ClaimService.correct")(function* (
@@ -205,20 +256,28 @@ export class ClaimService extends Context.Service<
       ) {
         const row = yield* repo.find(id)
         if (!row) return yield* new ClaimNotFound({ id })
+        if (req.actor === "system") return yield* new ActionNotAllowed({ message: "Corrections need a person." })
         if (!editable(row))
           return yield* new ActionNotAllowed({
             message: "Fields can only be corrected while the claim waits for review."
           })
         const extraction = row.extraction as Extraction
+        // Only existing field paths: a scalar field or an existing part line.
+        if (!(fieldPaths(extraction.values) as ReadonlyArray<string>).includes(req.path)) {
+          return yield* new ActionNotAllowed({ message: `Unknown field ${req.path}.` })
+        }
         const before = getFieldValue(extraction.values, req.path)
         const values = setFieldValue(extraction.values, req.path, req.value)
         const after = getFieldValue(values, req.path)
         const relocated = yield* pipeline
           .relocate(id, values, [])
           .pipe(Effect.mapError((e) => new ActionNotAllowed({ message: e.message })))
-        // A human-confirmed value is certain; keep the newly located source if any.
-        const evidence = { ...relocated.evidence }
-        if (after !== null) evidence[req.path] = { confidence: 1, source: relocated.evidence[req.path]?.source ?? null }
+        // Only the corrected field changes: other fields keep their evidence
+        // (including earlier human confirmations and the model's doubts). A
+        // human-confirmed value is certain; keep its newly located source.
+        const evidence = { ...extraction.evidence }
+        if (after === null) delete evidence[req.path]
+        else evidence[req.path] = { confidence: 1, source: relocated.evidence[req.path]?.source ?? null }
         yield* repo.patch(id, { extraction: { ...relocated, evidence } })
         yield* repo.addCorrection(id, { actor: req.actor, path: req.path, before, after })
         yield* repo.addEvent(id, {
@@ -234,6 +293,7 @@ export class ClaimService extends Context.Service<
       const revalidate = Effect.fn("ClaimService.revalidate")(function* (id: string, actor: UserId) {
         const row = yield* repo.find(id)
         if (!row) return yield* new ClaimNotFound({ id })
+        if (actor === "system") return yield* new ActionNotAllowed({ message: "Re-validation needs a person." })
         if (!editable(row))
           return yield* new ActionNotAllowed({ message: "Only claims waiting for review can be re-validated." })
         yield* refreshRulesAndDecision(id)
@@ -244,7 +304,12 @@ export class ClaimService extends Context.Service<
       const recover = Effect.gen(function* () {
         const rows = yield* sql<{ id: string }>`SELECT id FROM claims WHERE state = 'received'`.pipe(Effect.orDie)
         yield* Effect.forEach(rows, (r) => start(r.id), { discard: true })
-        return rows.length
+        const stuck = yield* sql<{ id: string }>`
+          SELECT c.id FROM claims c JOIN review_decisions d ON d.claim_id = c.id AND d.wait = c.pending_wait`.pipe(
+          Effect.orDie
+        )
+        yield* Effect.forEach(stuck, (r) => redrive(r.id), { discard: true })
+        return rows.length + stuck.length
       })
 
       return ClaimService.of({

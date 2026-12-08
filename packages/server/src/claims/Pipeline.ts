@@ -115,7 +115,11 @@ export class Pipeline extends Context.Service<
     prepare(claimId: string): Effect.Effect<void, StepFailed>
     classify(claimId: string): Effect.Effect<ClassifyStepResult, StepFailed>
     extract(claimId: string, strategy?: ExtractionStrategy): Effect.Effect<void, StepFailed>
-    validate(claimId: string): Effect.Effect<ReadonlyArray<RuleResult>, StepFailed>
+    /** `keepState` re-validates a waiting claim without changing its workflow state. */
+    validate(
+      claimId: string,
+      options?: { readonly keepState?: boolean }
+    ): Effect.Effect<ReadonlyArray<RuleResult>, StepFailed>
     decide(claimId: string): Effect.Effect<Decision, StepFailed>
     /** Re-locates the sources of a corrected value (no AI call). */
     relocate(
@@ -253,9 +257,12 @@ export class Pipeline extends Context.Service<
         })
       })
 
-      const validate = Effect.fn("Pipeline.validate")(function* (claimId: string) {
+      const validate = Effect.fn("Pipeline.validate")(function* (
+        claimId: string,
+        options?: { readonly keepState?: boolean }
+      ) {
         const row = yield* load(claimId, "validate")
-        yield* repo.patch(claimId, { state: "validating" })
+        if (!options?.keepState) yield* repo.patch(claimId, { state: "validating" })
         const extraction = row.extraction as Extraction | null
         if (!extraction) return yield* new StepFailed({ step: "validate", message: "No extraction to validate" })
         const registry = yield* reference.registry

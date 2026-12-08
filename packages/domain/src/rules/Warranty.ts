@@ -18,7 +18,13 @@ export type Coverage =
   | { readonly _tag: "Extended"; readonly until: string }
   | { readonly _tag: "Expired"; readonly reason: ExpiredReason; readonly baseUntil: string; readonly detail: string }
 
-export type ExpiredReason = "beyond_extended" | "no_contract" | "contract_ended" | "service_gap"
+export type ExpiredReason =
+  | "beyond_extended"
+  | "no_contract"
+  | "contract_not_started"
+  | "contract_ended"
+  | "service_gap"
+  | "failure_before_install"
 
 export interface ServiceGap {
   readonly from: string
@@ -53,6 +59,14 @@ export const coverageAt = (
   policy: ClaimPolicy,
   contract: ServiceContract | undefined
 ): Coverage => {
+  if (isAfter(install, failure)) {
+    return {
+      _tag: "Expired",
+      reason: "failure_before_install",
+      baseUntil: formatIsoDate(addYears(install, policy.base_years)),
+      detail: `Failure date is before the install date ${formatIsoDate(install)}.`
+    }
+  }
   const baseEnd = addYears(install, policy.base_years)
   if (isOnOrBefore(failure, baseEnd)) return { _tag: "Base", until: formatIsoDate(baseEnd) }
   const baseUntil = formatIsoDate(baseEnd)
@@ -71,6 +85,15 @@ export const coverageAt = (
       reason: "no_contract",
       baseUntil,
       detail: `Base warranty ended ${baseUntil} and there is no service contract.`
+    }
+  }
+  const start = parseIsoDate(contract.start_date)
+  if (start !== undefined && isAfter(start, failure)) {
+    return {
+      _tag: "Expired",
+      reason: "contract_not_started",
+      baseUntil,
+      detail: `Base warranty ended ${baseUntil}; the service contract only started on ${contract.start_date}.`
     }
   }
   const end = parseIsoDate(contract.end_date)

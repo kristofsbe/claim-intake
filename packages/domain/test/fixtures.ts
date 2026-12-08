@@ -99,6 +99,6 @@ export const cleanClaim: WarrantyClaim = {
   faultDescription: "Flow sensor defect, no water flow.",
   parts: [{ partNumber: "NW-P-FLOW", description: "Flow sensor", amount: 95 }],
   labourHours: 1.5,
-  totalAmount: 215,
+  totalAmount: 197, // 95 + 1.5 h × €68
   invoiceNumber: "INV-2024-1120"
 }

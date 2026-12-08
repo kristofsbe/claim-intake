@@ -9,7 +9,7 @@
  * - Everything else goes to `review`, with reason codes.
  */
 import type { Decision, DecisionPolicy, DecisionReason } from "../Decision.ts"
-import { type RuleResult, ruleTitles } from "../RuleResult.ts"
+import { type RuleResult, ruleIds, ruleTitles } from "../RuleResult.ts"
 import { type FieldEvidence, fieldLabels, getFieldValue, requiredFields, type WarrantyClaim } from "../WarrantyClaim.ts"
 
 export interface DecideInput {
@@ -82,6 +82,13 @@ export const decide = (input: DecideInput): Decision => {
           ? "Total unknown: an approval needs a second approval by a manager."
           : `Total above €${policy.fourEyesAboveAmount}: an approval needs a second approval by a manager.`
     })
+  }
+
+  // Every rule must have run: a missing result never counts as a pass.
+  for (const id of ruleIds) {
+    if (!rules.some((r) => r.rule === id)) {
+      reasons.push({ code: "rule_unknown", subject: id, message: `${id} ${ruleTitles[id]}: not evaluated.` })
+    }
   }
 
   const outOfWarranty = rules.some((r) => r.rule === "R4" && r.status === "fail")

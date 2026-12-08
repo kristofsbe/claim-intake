@@ -19,6 +19,18 @@ export interface Email {
   readonly text: string
 }
 
+/** A conservative address check: one address, no spaces, no CR/LF, no angle brackets inside. */
+export const isValidEmail = (s: string) => /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(s)
+
+/** Splits `Name <addr>` or `addr` into its parts; `undefined` when malformed. */
+export const parseAddress = (s: string): { readonly name: string | null; readonly address: string } | undefined => {
+  if (/[\r\n]/.test(s)) return undefined
+  const m = /^\s*(?:"?([^"<>]*?)"?\s*<([^<>\s]+)>|([^<>\s]+))\s*$/.exec(s)
+  const address = m?.[2] ?? m?.[3]
+  if (!address || !isValidEmail(address)) return undefined
+  return { name: m?.[1]?.trim() || null, address }
+}
+
 const encodeHeader = (s: string) =>
   /^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${Buffer.from(s, "utf8").toString("base64")}?=`
 
@@ -39,12 +51,17 @@ export const renderMessage = (mail: Email) =>
 
 const smtpSend = (host: string, port: number, mail: Email) =>
   new Promise<void>((resolve, reject) => {
+    const from = parseAddress(mail.from)
+    const to = parseAddress(mail.to)
+    if (!from || !to || /[\r\n]/.test(mail.subject) || /[\r\n<>]/.test(mail.messageId)) {
+      return reject(new Error(`Refusing to send: invalid address or header (${JSON.stringify(mail.to)})`))
+    }
     const socket = createConnection({ host, port })
     socket.setTimeout(10_000)
     const steps = [
       { expect: "220", send: "EHLO claim-intake.local" },
-      { expect: "250", send: `MAIL FROM:<${mail.from.replace(/.*</, "").replace(/>.*/, "")}>` },
-      { expect: "250", send: `RCPT TO:<${mail.to.replace(/.*</, "").replace(/>.*/, "")}>` },
+      { expect: "250", send: `MAIL FROM:<${from.address}>` },
+      { expect: "250", send: `RCPT TO:<${to.address}>` },
       { expect: "250", send: "DATA" },
       { expect: "354", send: `${renderMessage(mail).replace(/^\./gm, "..")}\r\n.` },
       { expect: "250", send: "QUIT" }

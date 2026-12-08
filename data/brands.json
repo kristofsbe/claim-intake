@@ -148,7 +148,8 @@
         "extended_years": 10,
         "extension_condition": "service contract with annual maintenance; no gap over 15 months between visits",
         "max_service_gap_months": 15,
-        "default_max_labour_hours": 4
+        "default_max_labour_hours": 4,
+        "labour_rate_eur": 68
       }
     },
     {
@@ -278,7 +279,8 @@
         "extended_years": 5,
         "extension_condition": "service contract with annual maintenance incl. combustion analysis; no gap over 15 months",
         "max_service_gap_months": 15,
-        "default_max_labour_hours": 4
+        "default_max_labour_hours": 4,
+        "labour_rate_eur": 68
       }
     },
     {
@@ -379,7 +381,8 @@
         "extended_years": 6,
         "extension_condition": "service contract with filter service; no gap over 15 months between visits",
         "max_service_gap_months": 15,
-        "default_max_labour_hours": 4
+        "default_max_labour_hours": 4,
+        "labour_rate_eur": 68
       }
     }
   ],

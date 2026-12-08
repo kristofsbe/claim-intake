@@ -17,11 +17,12 @@ import {
   roleOf,
   type UserId
 } from "@claim-intake/domain"
-import { Context, Effect, Layer, Schema } from "effect"
+import { Context, Effect, Layer, Schedule, Schema } from "effect"
 import { ClaimRepo } from "../claims/ClaimRepo.ts"
 import { AppConfig } from "../config/AppConfig.ts"
 import { pauseBeforeNotify } from "../config/TestHooks.ts"
 import { Crm } from "../crm/Crm.ts"
+import { isValidEmail } from "../mail/Mailer.ts"
 import { Outbox } from "../mail/Outbox.ts"
 import { escalationMail, reminderMail, submitterMail, teamAddresses } from "../mail/Templates.ts"
 import { ReferenceData } from "../registry/ReferenceData.ts"
@@ -33,6 +34,9 @@ export class ActivityFailed extends Schema.TaggedError<ActivityFailed>()("Activi
 
 export type WaitKind = "review" | "second" | "info"
 export type FinalOutcome = "approved" | "rejected"
+
+/** Short outages (SMTP, CRM) are retried in place: 5 attempts over about half a minute. */
+const transientRetry = Schedule.exponential("1 second").pipe(Schedule.upTo({ times: 4 }))
 
 const reference = (claimId: string) => `CLM-${claimId.slice(0, 8).toUpperCase()}`
 
@@ -57,6 +61,7 @@ export class ClaimActivities extends Context.Service<
     markStale(claimId: string, wait: string): Effect.Effect<void>
     needsSecondApproval(claimId: string): Effect.Effect<boolean>
     recordFirstApproval(claimId: string, actor: UserId): Effect.Effect<void>
+    clearFirstApproval(claimId: string): Effect.Effect<void>
     requestInfo(claimId: string, wait: string, message: string): Effect.Effect<void, ActivityFailed>
     createCrmCase(claimId: string, outcome: FinalOutcome, reason: string | null): Effect.Effect<string, ActivityFailed>
     notifySubmitter(claimId: string, outcome: FinalOutcome, reason: string | null): Effect.Effect<void, ActivityFailed>
@@ -95,7 +100,15 @@ export class ClaimActivities extends Context.Service<
           const asset = findAsset(registry, values?.serialNumber ?? null)
           const site = asset ? registry.sites.find((s) => s.id === asset.site_id) : undefined
           const customer = site ? registry.customers.find((c) => c.id === site.customer_id) : undefined
-          const email = values?.submitterEmail ?? customer?.email ?? null
+          // The extracted address is untrusted text: use it only if it is one
+          // well-formed address, otherwise the registered customer's.
+          const extracted = values?.submitterEmail?.trim() ?? null
+          const email =
+            extracted !== null && isValidEmail(extracted)
+              ? extracted
+              : customer?.email && isValidEmail(customer.email)
+                ? customer.email
+                : null
           const name = values?.submitterName ?? customer?.name ?? null
           const language: Language = values?.submitterLanguage ?? customer?.language ?? "nl"
           return { row, values, email, name, language }
@@ -163,9 +176,18 @@ export class ClaimActivities extends Context.Service<
             humanDuration(timers.reminderMs),
             claimUrl(claimId)
           )
-          yield* outbox
-            .send({ claimId, kind: `reminder:${wait}`, to, ...mail, language: "en" })
-            .pipe(Effect.mapError((e) => new ActivityFailed({ step: "remind", message: e.message })))
+          // A failed reminder email must not end the review: record it and go on.
+          yield* outbox.send({ claimId, kind: `reminder:${wait}`, to, ...mail, language: "en" }).pipe(
+            Effect.retry(transientRetry),
+            Effect.catch((e) =>
+              repo.addEvent(claimId, {
+                kind: "error",
+                title: "Reminder email failed",
+                detail: e.message,
+                dedupeKey: `${claimId}:remind-failed:${wait}`
+              })
+            )
+          )
           yield* repo.patch(claimId, {
             reminded: true,
             next_deadline: sinceWaiting(row, timers.escalationMs),
@@ -197,7 +219,17 @@ export class ClaimActivities extends Context.Service<
           )
           yield* outbox
             .send({ claimId, kind: `escalation:${wait}`, to: teamAddresses[target], ...mail, language: "en" })
-            .pipe(Effect.mapError((e) => new ActivityFailed({ step: "escalate", message: e.message })))
+            .pipe(
+              Effect.retry(transientRetry),
+              Effect.catch((e) =>
+                repo.addEvent(claimId, {
+                  kind: "error",
+                  title: "Escalation email failed",
+                  detail: e.message,
+                  dedupeKey: `${claimId}:escalate-failed:${wait}`
+                })
+              )
+            )
           yield* repo.patch(claimId, {
             escalated: true,
             assignee: target,
@@ -233,6 +265,7 @@ export class ClaimActivities extends Context.Service<
         )
 
       const recordFirstApproval = (claimId: string, actor: UserId) => repo.patch(claimId, { first_approval_by: actor })
+      const clearFirstApproval = (claimId: string) => repo.patch(claimId, { first_approval_by: null })
 
       const requestInfo = (claimId: string, wait: string, message: string) =>
         Effect.gen(function* () {
@@ -257,7 +290,10 @@ export class ClaimActivities extends Context.Service<
           })
           const result = yield* outbox
             .send({ claimId, kind: `info:${wait}`, to: s.email, ...mail, language: s.language })
-            .pipe(Effect.mapError((e) => new ActivityFailed({ step: "request info", message: e.message })))
+            .pipe(
+              Effect.retry(transientRetry),
+              Effect.mapError((e) => new ActivityFailed({ step: "request info", message: e.message }))
+            )
           yield* repo.addEvent(claimId, {
             kind: "email",
             title: `Information requested from ${s.email}`,
@@ -287,7 +323,10 @@ export class ClaimActivities extends Context.Service<
               note: `Extraction strategy ${extraction?.strategy ?? "?"}. Decision: ${outcome}${reason ? ` (${reason})` : ""}. ${claimUrl(claimId)}`,
               attachment: { fileName: s.row.file_name, mediaType: s.row.media_type, bytes }
             })
-            .pipe(Effect.mapError((e) => new ActivityFailed({ step: "crm", message: e.message })))
+            .pipe(
+              Effect.retry(transientRetry),
+              Effect.mapError((e) => new ActivityFailed({ step: "crm", message: e.message }))
+            )
           yield* repo.patch(claimId, { crm_case_id: ref.caseId, state: "finalising" })
           yield* repo.addEvent(claimId, {
             kind: "crm_case",
@@ -323,7 +362,10 @@ export class ClaimActivities extends Context.Service<
           })
           const result = yield* outbox
             .send({ claimId, kind: `decision:${outcome}`, to: s.email, ...mail, language: s.language })
-            .pipe(Effect.mapError((e) => new ActivityFailed({ step: "notify", message: e.message })))
+            .pipe(
+              Effect.retry(transientRetry),
+              Effect.mapError((e) => new ActivityFailed({ step: "notify", message: e.message }))
+            )
           yield* repo.addEvent(claimId, {
             kind: "email",
             title: `Emailed the submitter (${outcome})`,
@@ -390,6 +432,7 @@ export class ClaimActivities extends Context.Service<
         markStale,
         needsSecondApproval,
         recordFirstApproval,
+        clearFirstApproval,
         requestInfo,
         createCrmCase,
         notifySubmitter,
