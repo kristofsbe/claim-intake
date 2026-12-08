@@ -26,10 +26,21 @@ export const documentFile = (name: string, unique = false) => {
   return { name, mimeType, buffer: Buffer.concat([bytes, trailer]) }
 }
 
-/** Restores the stub's fixtures (and picks its eval reports); a no-op on the real stack. */
-export const resetStub = async (page: Page, evals: "empty" | "sample" = "empty") => {
+/**
+ * Restores the stub's fixtures and in-memory ground-truth labels (and picks its
+ * eval reports, and whether label editing is on); a no-op on the real stack.
+ */
+export const resetStub = async (
+  page: Page,
+  evals: "empty" | "sample" = "empty",
+  options: { readonly labelEditing?: boolean } = {}
+) => {
   if (!onStub) return
-  const response = await page.request.post(`${apiUrl}/__reset${evals === "sample" ? "?evals=sample" : ""}`)
+  const query = new URLSearchParams()
+  if (evals === "sample") query.set("evals", "sample")
+  if (options.labelEditing !== undefined) query.set("labelEditing", options.labelEditing ? "1" : "0")
+  const search = query.size === 0 ? "" : `?${query}`
+  const response = await page.request.post(`${apiUrl}/__reset${search}`)
   expect(response.ok()).toBe(true)
 }
 
