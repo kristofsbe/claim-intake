@@ -222,7 +222,8 @@ const main = async () => {
   const a = (4600 * 2 + 800 * 10) / 1e6
   const b = (2500 * 0.1 + 800 * 0.5) / 1e6
   const c = (2500 * 2 + 800 * 10) / 1e6
-  const perRun = totalDocs * classify * 3 + claimDocs * (a + b + c)
+  // Classification is recorded once and reused by every strategy.
+  const perRun = totalDocs * classify + claimDocs * (a + b + c)
   console.log(
     `\nEstimated cost of \`pnpm record\` (A+B+C on ${totalDocs} docs): ~$${perRun.toFixed(2)} (budget $20). \`pnpm eval:all\` then replays for free.`
   )
