@@ -11,8 +11,20 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
-    "dev": "pnpm --filter @claim-intake/server dev",
-    "dev:web": "pnpm --filter @claim-intake/web dev"
+    "dev": "node --env-file-if-exists=.env --watch packages/server/src/main.ts",
+    "dev:web": "pnpm --filter @claim-intake/web dev",
+    "start": "node --env-file-if-exists=.env packages/server/src/main.ts",
+    "seed": "node --env-file-if-exists=.env packages/server/scripts/seed.ts",
+    "db:reset": "node --env-file-if-exists=.env packages/server/scripts/db-reset.ts",
+    "generate": "pnpm --filter @claim-intake/generator generate",
+    "synthetic": "node packages/evals/src/synthetic.ts",
+    "doctor": "node packages/server/scripts/doctor.ts",
+    "record": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy A,B,C",
+    "record:d": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy D",
+    "eval": "node --env-file-if-exists=.env packages/evals/src/run.ts",
+    "eval:all": "node --env-file-if-exists=.env packages/evals/src/all.ts",
+    "eval:ocr": "node packages/server/scripts/ocr-box-report.ts",
+    "media": "node packages/web/e2e/media.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

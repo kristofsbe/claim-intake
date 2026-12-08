@@ -18,6 +18,7 @@ import {
 import { Context, Effect, Layer, Schema } from "effect"
 import { ClaimRepo } from "../claims/ClaimRepo.ts"
 import { AppConfig } from "../config/AppConfig.ts"
+import { pauseBeforeNotify } from "../config/TestHooks.ts"
 import { Crm } from "../crm/Crm.ts"
 import { Outbox } from "../mail/Outbox.ts"
 import { escalationMail, reminderMail, submitterMail, teamAddresses } from "../mail/Templates.ts"
@@ -276,6 +277,7 @@ export class ClaimActivities extends Context.Service<
 
       const notifySubmitter = (claimId: string, outcome: FinalOutcome, reason: string | null) =>
         Effect.gen(function* () {
+          yield* pauseBeforeNotify
           const s = yield* submitter(claimId)
           if (s.email === null) {
             yield* repo.addEvent(claimId, {

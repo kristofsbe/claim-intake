@@ -23,7 +23,7 @@ import { ReferenceData } from "../../src/registry/ReferenceData.ts"
 import { Storage } from "../../src/storage/Storage.ts"
 import { ClaimActivities } from "../../src/workflow/ClaimActivities.ts"
 import { ClaimWorkflowLive } from "../../src/workflow/ClaimWorkflow.ts"
-import { testDatabaseUrl } from "./TestDb.ts"
+import { databaseUrl, ensureFreshDatabase } from "./TestDb.ts"
 
 export const testTimers = { reminderMs: 1500, escalationMs: 3000, staleMs: 4500 }
 
@@ -89,7 +89,7 @@ const FakePipeline = Layer.effect(
   })
 )
 
-export const makeTestLayer = (sent: Array<Email>) =>
+export const makeTestLayer = (sent: Array<Email>, dbName: string) =>
   ClaimService.layer.pipe(
     Layer.provideMerge(ClaimWorkflowLive),
     Layer.provideMerge(ClaimActivities.layer),
@@ -101,7 +101,7 @@ export const makeTestLayer = (sent: Array<Email>) =>
     Layer.provideMerge(DatabaseLive),
     Layer.provideMerge(
       AppConfig.test({
-        databaseUrl: Redacted.make(testDatabaseUrl),
+        databaseUrl: Redacted.make(databaseUrl(dbName)),
         timers: testTimers,
         storageDir: `${repoRoot}var/test-storage`
       })
@@ -111,15 +111,20 @@ export const makeTestLayer = (sent: Array<Email>) =>
 export type TestServices = ClaimService | ClaimRepo
 
 /** An app instance that can be "restarted" (runtime disposed and rebuilt) mid-test. */
-export const makeTestApp = () => {
+export const makeTestApp = (dbName: string) => {
   const sent: Array<Email> = []
-  let runtime = ManagedRuntime.make(makeTestLayer(sent))
+  let runtime = ManagedRuntime.make(makeTestLayer(sent, dbName))
   return {
     sent,
+    /** Drops and recreates the suite's database, then builds the app. */
+    init: async () => {
+      await Effect.runPromise(ensureFreshDatabase(dbName))
+      await runtime.runPromise(Effect.void)
+    },
     run: <A, E>(effect: Effect.Effect<A, E, TestServices>) => runtime.runPromise(effect),
     restart: async () => {
       await runtime.dispose()
-      runtime = ManagedRuntime.make(makeTestLayer(sent))
+      runtime = ManagedRuntime.make(makeTestLayer(sent, dbName))
       // Build eagerly so the runner re-acquires its shards and resumes work.
       await runtime.runPromise(Effect.void)
     },

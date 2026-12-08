@@ -9,8 +9,8 @@ import type { ClaimRepo } from "../../src/claims/ClaimRepo.ts"
 import { ClaimService } from "../../src/claims/ClaimService.ts"
 import { claimRow, makeTestApp, uploadScenario, waitFor } from "../support/TestApp.ts"
 
-const app = makeTestApp()
-beforeAll(() => app.run(Effect.void), 60_000)
+const app = makeTestApp("claims_wf_test")
+beforeAll(() => app.init(), 60_000)
 afterAll(() => app.dispose())
 
 const state = (id: string) => claimRow(id).pipe(Effect.map((r) => r.state))

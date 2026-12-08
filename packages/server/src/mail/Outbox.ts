@@ -9,6 +9,7 @@
  */
 import { Context, Effect, Layer } from "effect"
 import { SqlClient } from "effect/sql"
+import { killAfterSmtpSend } from "../config/TestHooks.ts"
 import { type MailError, Mailer } from "./Mailer.ts"
 import { fromAddress } from "./Templates.ts"
 
@@ -66,6 +67,7 @@ export class Outbox extends Context.Service<
           subject: row!.subject,
           text: row!.body
         })
+        yield* killAfterSmtpSend(m.kind)
         yield* sql`UPDATE outbound_emails SET sent_at = now() WHERE message_id = ${messageId}`.pipe(Effect.orDie)
         return "sent" as const
       })
