@@ -119,7 +119,7 @@ Demo mode (`DEMO_MODE=true`) scales the timers to 30 s / 90 s / 3 min, so a remi
 
 `packages/domain` holds the Schemas (`WarrantyClaim`, `FieldSource`, `RuleResult`, `Decision`, `ClaimDetail`, …), the pure rules and `decide`, and the `HttpApi` definition. The server implements that API; the web app calls it through a client **derived from the same definition at compile time** (`HttpApiClient` / `UiHttpApi`). Rename a field and the server, the client and the UI fail to compile together. Errors are part of the contract too: `ClaimNotFound`, `ActionNotAllowed` (four-eyes) and `InvalidUpload` arrive typed in the UI.
 
-Kristof's other demo, `support-triage`, takes the other common route, a Python API with an OpenAPI spec and generated TypeScript clients. Both work; this one removes the generation step and the drift it guards against.
+Kristof's other demo, `support-triage`, takes the other common route: a Python API whose OpenAPI spec generates the TypeScript types for the web app (openapi-typescript). Both work; this one removes the generation step and the drift it guards against.
 
 ## Document AI: what's measured
 
