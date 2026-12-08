@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: claims
+          POSTGRES_PASSWORD: claims
+          POSTGRES_DB: claims_test
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U claims" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      LLM_MODE: replay
+      TEST_DATABASE_URL: postgres://claims:claims@localhost:5442/claims_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: System packages (OCR)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-nld tesseract-ocr-fra tesseract-ocr-eng poppler-utils imagemagick
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Eval smoke subset (replay)
+        run: pnpm eval --strategy B --subset smoke --mode replay

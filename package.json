@@ -1,0 +1,26 @@
+{
+  "name": "claim-intake",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "pnpm -r --parallel check",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "dev": "pnpm --filter @claim-intake/server dev",
+    "dev:web": "pnpm --filter @claim-intake/web dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@effect/vitest": "4.2.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "fast-check": "4.11.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

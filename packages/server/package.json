@@ -1,0 +1,22 @@
+{
+  "name": "@claim-intake/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts"
+  },
+  "dependencies": {
+    "@claim-intake/domain": "workspace:*",
+    "@effect/ai-anthropic": "4.2.1",
+    "@effect/ai-openrouter": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@effect/sql-pg": "4.2.1",
+    "effect": "4.2.1"
+  }
+}
