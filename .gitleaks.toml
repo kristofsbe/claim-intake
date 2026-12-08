@@ -1,0 +1,10 @@
+# Recorded model cassettes are keyed by hex hashes of the request ("key",
+# "inputHash", "documentSha256"); the generic-api-key rule flags them.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "cassette keys and hashes"
+paths = ['''^cassettes/recorded/.*\.json$''']
+regexTarget = "match"
+regexes = ['''(?i)(key|hash|sha256)"\s*:\s*"[0-9a-f]{32,64}"''']
