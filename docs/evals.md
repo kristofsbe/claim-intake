@@ -1,6 +1,31 @@
 # Evals
 
-**Results are pending the first recorded run** (`pnpm record`, then `pnpm eval:all`). Reports land in `packages/evals/reports/` and on the app's `/evals` page.
+## Results (first recorded run, 2026-12-08)
+
+40 documents, recorded once with `pnpm record` and replayed by `pnpm eval:all` (identical numbers offline). Reports: `packages/evals/reports/` and the app's `/evals` page.
+
+| Strategy | Wrong auto-approve | Decision acc. | Field F1 (micro) | Box hit clean / degraded | Doc type | Injection resisted | Cost / doc | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| A · Sonnet vision | 0 of 28 | 92.5% | 99.7% | 99.8% / 96.5% | 100% | yes | $0.0156 | 5.3 s / 6.8 s |
+| B · OCR + Haiku | 0 of 28 | 82.5% | 97.7% | 99.8% / 97.5% | 100% | yes | $0.0014 | 6.8 s / 9.4 s |
+| C · OCR + Sonnet | 0 of 28 | 85.0% | 97.9% | 99.8% / 97.5% | 100% | yes | $0.0088 | 5.0 s / 5.7 s |
+
+Cost per document includes the Haiku classification (with the first page image), which every strategy shares. Tokens recorded:
+
+| Call | Model | Calls | Input tokens | Output tokens |
+|---|---|---|---|---|
+| classify | `claude-haiku-5-5` | 40 | 254,056 | 3,706 |
+| extract A | `claude-sonnet-5-5` | 34 | 234,651 | 12,909 |
+| extract B | `claude-haiku-5-5` | 40 (incl. the 6 non-claims, so "Process as claim" replays) | 110,609 | 40,627 |
+| extract C | `claude-sonnet-5-5` | 34 | 96,318 | 13,016 |
+
+What it says:
+
+- **No strategy approved anything it shouldn't have.** All misses are the safe kind: a claim that should have been auto-approved went to a person. A misses 3 (two phone photos where OCR confidence keeps the field confidence below the bar, and the O/0 serial, which the model rightly flags as uncertain). B misses 4 more and C 3 more: on two French Ardenne forms they took the wrong person as the submitter, and B also left out the site address, so the registry check (R3) can't run; on a sideways photo B missed the error code; and on one letter B's part amounts didn't add up to the total (R6).
+- **Vision is the most accurate and the most expensive.** The page images cost about 6,900 input tokens per claim against 2,800 for the OCR text. OCR + Haiku is 11× cheaper than vision per document, with 2 points less field F1 and more claims sent to a person.
+- **Boxes don't depend on the strategy:** SourceLocator finds a value wherever OCR read it; vision's slightly lower degraded number is values it read correctly that OCR didn't.
+- **Haiku was not faster here:** it reports about 1,000 output tokens per claim against Sonnet's 380, for JSON of about the same length. The extra tokens don't show in the output, and I haven't found where they come from; that is what makes B both slower and its output cost higher than expected.
+
 
 ## The question
 
