@@ -8,7 +8,8 @@
       "!cassettes",
       "!**/dist",
       "!packages/evals/reports",
-      "!media"
+      "!media",
+      "!**/*.md"
     ]
   },
   "formatter": {
@@ -49,9 +50,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "**/*.css"
-      ],
+      "includes": ["**/*.css"],
       "linter": {
         "rules": {
           "style": {
