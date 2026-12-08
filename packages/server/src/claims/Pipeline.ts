@@ -79,7 +79,11 @@ export const buildEvidence = (
   for (const path of fieldPaths(claim)) {
     if (getFieldValue(claim, path) === null) continue
     const source = sources[path] ?? null
-    evidence[path] = { confidence: fieldConfidence(source, uncertain.has(path)), source }
+    // The submitter's language is inferred from the text, never printed, so
+    // there is nothing to locate; only the model's own doubt lowers it.
+    const confidence =
+      path === "submitterLanguage" ? (uncertain.has(path) ? 0.5 : 0.9) : fieldConfidence(source, uncertain.has(path))
+    evidence[path] = { confidence, source }
   }
   return evidence
 }
