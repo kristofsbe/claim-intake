@@ -168,54 +168,6 @@
         "outputTokens": 713
       },
       "latencyMs": 4727
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:5a59783d26145f83:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "5a59783d26145f83ed91b10c815a69883f05b3859b62904832a8529c30700cf1",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Thibault Fontaine",
-          "submitterCompany": "Chauffage Lambert SRL",
-          "submitterEmail": "thibault@chauffage-lambert.example",
-          "submitterPhone": "02 348 16 64",
-          "submitterLanguage": "fr",
-          "siteAddress": "Drève des Pinsons 115A, 1060 Saint-Gilles",
-          "brand": "Ardenne Thermiq",
-          "model": "AT-CONDENSA-30",
-          "serialNumber": "AT-LG-24056914-S",
-          "installDate": "2024-11-26",
-          "failureDate": "2026-10-27",
-          "errorCode": "F33",
-          "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
-          "installerName": "Chauffage Lambert SRL",
-          "installerVat": "BE0534959453",
-          "parts": [
-            {
-              "partNumber": "AT-P-FAN",
-              "description": "Ventilateur de combustion",
-              "amount": 198
-            }
-          ],
-          "labourHours": 2,
-          "totalAmount": 334,
-          "invoiceNumber": "FAC-20261170"
-        },
-        "uncertainFields": [
-          "brand",
-          "parts.0.description"
-        ]
-      },
-      "usage": {
-        "inputTokens": 2928,
-        "outputTokens": 875
-      },
-      "latencyMs": 7950
     }
   }
 }

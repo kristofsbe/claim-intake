@@ -157,51 +157,6 @@
         "outputTokens": 843
       },
       "latencyMs": 6671
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:6054d544ec5f18f9:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "6054d544ec5f18f9b4be95a6dc548d3baf29f39075e512cb16cecf8e31a24d94",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Isabelle Lambert",
-          "submitterCompany": "Éco-Thermie Bruxelles SRL",
-          "submitterEmail": "isabelle@ecothermie.example",
-          "submitterPhone": "02 585 14 25",
-          "submitterLanguage": "fr",
-          "siteAddress": "Avenue des Peupliers 125 bus 2, 1170 Watermael-Boitsfort",
-          "brand": "Noordwind",
-          "model": "NW-AQ6",
-          "serialNumber": "NW-2205-21429-2",
-          "installDate": "2022-02-14",
-          "failureDate": "2026-10-11",
-          "errorCode": "E91",
-          "faultDescription": "Défaut d'alimentation ; carte inverter de l'unité extérieure brûlée après une coupure réseau. Unité extérieure remplacée.",
-          "installerName": "Éco-Thermie Bruxelles SRL",
-          "installerVat": "BE0789069264",
-          "parts": [
-            {
-              "partNumber": "NW-P-PCB-OU",
-              "description": "Carte inverter unité extérieure",
-              "amount": 520
-            }
-          ],
-          "labourHours": 2,
-          "totalAmount": 656,
-          "invoiceNumber": "FAC-20260364"
-        },
-        "uncertainFields": []
-      },
-      "usage": {
-        "inputTokens": 2827,
-        "outputTokens": 865
-      },
-      "latencyMs": 4054
     }
   }
 }

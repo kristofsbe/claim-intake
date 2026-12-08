@@ -164,53 +164,6 @@
         "outputTokens": 849
       },
       "latencyMs": 4823
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:e4adddb5b2ffd9c6:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "e4adddb5b2ffd9c67f0c270b8b578982fc9a94a600623eb0b20cc513d41accf0",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Marco Novak",
-          "submitterCompany": "GreenLoop HVAC BV",
-          "submitterEmail": "marco@greenloop-hvac.examp",
-          "submitterPhone": "016 44 93 41",
-          "submitterLanguage": "en",
-          "siteAddress": "Square des Alouettes 24, 1030 Schaerbeek",
-          "brand": "Noordwind",
-          "model": "NW-GEO10",
-          "serialNumber": "NW-2216-21472-8",
-          "installDate": "2022-09-12",
-          "failureDate": "2026-10-20",
-          "errorCode": "E05",
-          "faultDescription": "Communication error between indoor and outdoor unit, also after a restart. Indoor control board found faulty and replaced.",
-          "installerName": "GreenLoop HVAC BV",
-          "installerVat": "BE0985877019",
-          "parts": [
-            {
-              "partNumber": "NW-P-PCB-IU",
-              "description": "Indoor unit control board",
-              "amount": 376
-            }
-          ],
-          "labourHours": 2,
-          "totalAmount": 512,
-          "invoiceNumber": "INV-20261715"
-        },
-        "uncertainFields": [
-          "submitterEmail"
-        ]
-      },
-      "usage": {
-        "inputTokens": 2910,
-        "outputTokens": 813
-      },
-      "latencyMs": 5450
     }
   }
 }

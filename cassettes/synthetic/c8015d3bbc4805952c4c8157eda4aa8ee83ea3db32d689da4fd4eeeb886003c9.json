@@ -163,51 +163,6 @@
         "outputTokens": 783
       },
       "latencyMs": 5272
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:c8015d3bbc480595:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "c8015d3bbc4805952c4c8157eda4aa8ee83ea3db32d689da4fd4eeeb886003c9",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Lien Aerts",
-          "submitterCompany": "De Smet Installaties BV",
-          "submitterEmail": "lien@desmet-installaties.example",
-          "submitterPhone": "016 24 30 50",
-          "submitterLanguage": "nl",
-          "siteAddress": "Vlinderstraat 156, 9800 Deinze",
-          "brand": "Polderlucht",
-          "model": "PL-C200",
-          "serialNumber": "PL-2024-027227-6",
-          "installDate": "2024-02-19",
-          "failureDate": "2026-09-17",
-          "errorCode": "P5",
-          "faultDescription": "Afvoerventilator defect (P5), lagers lawaaierig. Ventilator vervangen.",
-          "installerName": "De Smet Installaties BV",
-          "installerVat": "BE0400124190",
-          "parts": [
-            {
-              "partNumber": "PL-P-ECFAN",
-              "description": "EC-ventilat",
-              "amount": 230
-            }
-          ],
-          "labourHours": 1.5,
-          "totalAmount": 332,
-          "invoiceNumber": "F2026/0869"
-        },
-        "uncertainFields": []
-      },
-      "usage": {
-        "inputTokens": 2887,
-        "outputTokens": 773
-      },
-      "latencyMs": 7859
     }
   }
 }

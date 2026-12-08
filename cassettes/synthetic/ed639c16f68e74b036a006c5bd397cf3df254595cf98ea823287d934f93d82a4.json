@@ -157,51 +157,6 @@
         "outputTokens": 751
       },
       "latencyMs": 4696
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:ed639c16f68e74b0:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "ed639c16f68e74b036a006c5bd397cf3df254595cf98ea823287d934f93d82a4",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Hannah Morgan",
-          "submitterCompany": "Brussels Heat Solutions SRL",
-          "submitterEmail": "hannah@brusselsheat.example",
-          "submitterPhone": "02 200 68 17",
-          "submitterLanguage": "en",
-          "siteAddress": "Square du Ruisseau 154, 1060 Saint-Gilles",
-          "brand": "Noordwind",
-          "model": "NW-AQ9",
-          "serialNumber": "NW-2249-23023-4",
-          "installDate": "2023-02-27",
-          "failureDate": "2026-10-24",
-          "errorCode": "E47",
-          "faultDescription": "Error E47 at start-up, no flow measured although pressure is fine. Flow sensor faulty.",
-          "installerName": "Brussels Heat Solutions SRL",
-          "installerVat": "BE0978991009",
-          "parts": [
-            {
-              "partNumber": "NW-P-FLOW",
-              "description": "Flow sens",
-              "amount": 92
-            }
-          ],
-          "labourHours": 1,
-          "totalAmount": 160,
-          "invoiceNumber": "INV-20260484"
-        },
-        "uncertainFields": []
-      },
-      "usage": {
-        "inputTokens": 2928,
-        "outputTokens": 801
-      },
-      "latencyMs": 6440
     }
   }
 }

@@ -191,61 +191,6 @@
         "outputTokens": 761
       },
       "latencyMs": 6881
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:e3cb5639c39d7c1d:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "e3cb5639c39d7c1d0e8fe93dfc6ea1896b6a70f6cf194e20f3c0fedab4e8ef16",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Bart Claes",
-          "submitterCompany": "Vercammen Warmtetechniek BV",
-          "submitterEmail": "bart@vercammen-warmte.example",
-          "submitterPhone": "09 495 23 94",
-          "submitterLanguage": "nl",
-          "siteAddress": "Boomgaardstraat 121A, 3200 Aarschot",
-          "brand": "Ardenne Thermique",
-          "model": "AT-CONDENSA-30",
-          "serialNumber": "AT-LG-24077770-D",
-          "installDate": "2025-01-20",
-          "failureDate": "2026-11-03",
-          "errorCode": "F61",
-          "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
-          "installerName": "Vercammen Warmtetechniek BV",
-          "installerVat": "BE0475441045",
-          "parts": [
-            {
-              "partNumber": "AT-P-HEX24",
-              "description": "Warmtewisselaar 24-30 kW",
-              "amount": 675
-            },
-            {
-              "partNumber": "AT-P-GASV",
-              "description": "Gasklep",
-              "amount": 232
-            },
-            {
-              "partNumber": "AT-P-PCB",
-              "description": "Hoofdprintplaat",
-              "amount": 368
-            }
-          ],
-          "labourHours": 5,
-          "totalAmount": 1615,
-          "invoiceNumber": "F2026/2043"
-        },
-        "uncertainFields": []
-      },
-      "usage": {
-        "inputTokens": 4562,
-        "outputTokens": 561
-      },
-      "latencyMs": 7938
     }
   }
 }

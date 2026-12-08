@@ -157,51 +157,6 @@
         "outputTokens": 768
       },
       "latencyMs": 5506
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:bb39c6fc6d0fd299:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "bb39c6fc6d0fd299d5015730dea5452fe055507d7819f9d65199a4a6ed7f6023",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Marco Novak",
-          "submitterCompany": "GreenLoop HVAC BV",
-          "submitterEmail": "marco@greenloop-hvac.example",
-          "submitterPhone": "016 44 93 41",
-          "submitterLanguage": "en",
-          "siteAddress": "Square du Vieux Moulin 47, 1060 Saint-Gilles",
-          "brand": "Noordwind",
-          "model": "NW-AQ12",
-          "serialNumber": "NW-2310-15586-1",
-          "installDate": "2023-05-16",
-          "failureDate": "2026-11-12",
-          "errorCode": "E21",
-          "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much",
-          "installerName": "GreenLoop HVAC BV",
-          "installerVat": "BE0985877019",
-          "parts": [
-            {
-              "partNumber": "NW-P-EEV",
-              "description": "Electronic expansion valve",
-              "amount": 285
-            }
-          ],
-          "labourHours": 2,
-          "totalAmount": 421,
-          "invoiceNumber": "INV-20262245"
-        },
-        "uncertainFields": []
-      },
-      "usage": {
-        "inputTokens": 2824,
-        "outputTokens": 893
-      },
-      "latencyMs": 5504
     }
   }
 }

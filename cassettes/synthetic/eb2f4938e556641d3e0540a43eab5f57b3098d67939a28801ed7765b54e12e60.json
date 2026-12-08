@@ -166,54 +166,6 @@
         "outputTokens": 728
       },
       "latencyMs": 6408
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:eb2f4938e556641d:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Griet De Smet",
-          "submitterCompany": null,
-          "submitterEmail": "griet.desmet@skynet.example",
-          "submitterPhone": "+32 490 47 12 79",
-          "submitterLanguage": "nl",
-          "siteAddress": "Wilgendreef 84, 2440 Geel",
-          "brand": "Noordwind",
-          "model": "NW-AQ9",
-          "serialNumber": "NW-1933-28633-4",
-          "installDate": "2019-09-16",
-          "failureDate": "2026-10-15",
-          "errorCode": "E52",
-          "faultDescription": null,
-          "installerName": null,
-          "installerVat": null,
-          "parts": [
-            {
-              "partNumber": null,
-              "description": "Circulatiepomp",
-              "amount": 298
-            }
-          ],
-          "labourHours": 2,
-          "totalAmount": 434,
-          "invoiceNumber": "F2026/1590"
-        },
-        "uncertainFields": [
-          "faultDescription",
-          "model"
-        ]
-      },
-      "usage": {
-        "inputTokens": 2824,
-        "outputTokens": 783
-      },
-      "latencyMs": 5611
     }
   }
 }

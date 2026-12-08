@@ -166,54 +166,6 @@
         "outputTokens": 683
       },
       "latencyMs": 6638
-    },
-    "D": {
-      "kind": "synthetic",
-      "key": "synthetic:0b743ada1690fd9a:extract:D",
-      "step": "extract",
-      "model": "google/gemini-3-flash",
-      "promptVersion": "extract-v1",
-      "documentSha256": "0b743ada1690fd9a3e721e32093c929b4f901840d9b7a81ab369d17b27f93f9f",
-      "strategy": "D",
-      "recordedAt": "synthetic",
-      "output": {
-        "claim": {
-          "submitterName": "Hannah Morgan",
-          "submitterCompany": "Brussels Heat Solutions SRL",
-          "submitterEmail": "hannah@brusselsheat.example",
-          "submitterPhone": "02 200 68 17",
-          "submitterLanguage": "en",
-          "siteAddress": "Esdoornpad 13, 3080 Tervuren",
-          "brand": "Ardenne Thermique",
-          "model": "AT-COMBI-28",
-          "serialNumber": "AT-NM-21045385-Y",
-          "installDate": null,
-          "failureDate": "2026-10-05",
-          "errorCode": "F29",
-          "faultDescription": "Flame lost during operation; heat exchanger leaking at the back.",
-          "installerName": "Brussels Heat Solutions SRL",
-          "installerVat": "BE0978991009",
-          "parts": [
-            {
-              "partNumber": "AT-P-HEXC",
-              "description": "Heat exchanger combi",
-              "amount": 740
-            }
-          ],
-          "labourHours": 4,
-          "totalAmount": 1012,
-          "invoiceNumber": "INV-20260764"
-        },
-        "uncertainFields": [
-          "installDate",
-          "submitterName"
-        ]
-      },
-      "usage": {
-        "inputTokens": 2905,
-        "outputTokens": 808
-      },
-      "latencyMs": 4444
     }
   }
 }
