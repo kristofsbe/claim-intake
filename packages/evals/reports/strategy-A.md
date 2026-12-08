@@ -1,6 +1,6 @@
 # Eval report: strategy A (Sonnet vision on page images)
 
-Run 2026-12-08T11:08:45.996Z · LLM mode `replay` · subset `all` · 40 documents
+Run 2026-12-08T11:15:49.278Z · LLM mode `replay` · subset `all` · 40 documents
 
 | Metric | Value |
 |---|---|

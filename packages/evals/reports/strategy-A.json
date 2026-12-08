@@ -2,9 +2,8 @@
   "kind": "strategy",
   "strategy": "A",
   "label": "Sonnet vision on page images",
-  "runAt": "2026-12-08T11:08:45.996Z",
+  "runAt": "2026-12-08T11:15:49.278Z",
   "llmMode": "replay",
-  "synthetic": false,
   "subset": "all",
   "documents": 40,
   "metrics": {

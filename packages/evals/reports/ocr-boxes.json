@@ -4,7 +4,6 @@
   "label": "OCR + SourceLocator box hit rate (ground-truth values)",
   "runAt": "2026-12-08T09:08:56.125Z",
   "llmMode": "none",
-  "synthetic": false,
   "subset": "all claim documents",
   "documents": 34,
   "metrics": {

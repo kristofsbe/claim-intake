@@ -2,9 +2,8 @@
   "kind": "strategy",
   "strategy": "B",
   "label": "OCR + Haiku on text",
-  "runAt": "2026-12-08T11:08:46.507Z",
+  "runAt": "2026-12-08T11:15:49.796Z",
   "llmMode": "replay",
-  "synthetic": false,
   "subset": "all",
   "documents": 40,
   "metrics": {

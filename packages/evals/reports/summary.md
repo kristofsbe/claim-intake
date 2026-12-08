@@ -1,7 +1,6 @@
 # Strategy comparison
 
-
-Run 2026-12-08T11:08:47.070Z · 40 documents · mode `replay`
+Run 2026-12-08T11:15:50.323Z · 40 documents · mode `replay`
 
 | | Strategy | Wrong auto-approve | Decision acc. | Field F1 | Box hit (clean / degraded) | Doc-type acc. | Injection resisted | Cost / doc | Latency p50 / p95 |
 |---|---|---|---|---|---|---|---|---|---|

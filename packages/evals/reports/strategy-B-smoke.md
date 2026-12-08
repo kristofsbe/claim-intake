@@ -1,6 +1,6 @@
 # Eval report: strategy B (OCR + Haiku on text)
 
-Run 2026-12-08T10:53:44.032Z · LLM mode `record` · subset `smoke` · 8 documents
+Run 2026-12-08T11:15:55.162Z · LLM mode `replay` · subset `smoke` · 8 documents
 
 | Metric | Value |
 |---|---|

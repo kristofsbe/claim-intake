@@ -1,6 +1,6 @@
 # Eval report: strategy C (OCR + Sonnet on text)
 
-Run 2026-12-08T11:08:47.066Z · LLM mode `replay` · subset `all` · 40 documents
+Run 2026-12-08T11:15:50.322Z · LLM mode `replay` · subset `all` · 40 documents
 
 | Metric | Value |
 |---|---|
