@@ -4,16 +4,22 @@
  *
  * - `layerPostgres` (default): a `crm_cases` table keyed by claim id.
  * - `layerDataverse`: upsert of an `incident` by alternate key
- *   `calora_claimid`, plus an annotation carrying the document.
+ *   `cal_claimid` (publisher `calora`, prefix `cal`), linked to the account
+ *   "Calora warranty intake (claim-intake)", plus a note carrying the document.
  * - `layerSalesforce`: upsert of a `Case` by external id `Calora_Claim_Id__c`,
  *   plus a ContentVersion linked to the case.
  *
- * The Dataverse and Salesforce adapters are tested against recorded request
- * fixtures only; they have not run against real tenants.
+ * The live adapters authenticate with client credentials (CrmAuth.ts).
+ * `pnpm crm:setup` creates the fields they need and `pnpm crm:verify` checks
+ * them against the trial orgs; the unit tests use recorded request shapes.
  */
-import { Config, Context, Effect, Layer, Redacted, Schema } from "effect"
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
+import { Context, Effect, Layer, Schema } from "effect"
+import { HttpClientRequest, HttpClientResponse } from "effect/http"
 import { SqlClient } from "effect/sql"
+import { dataverseClient, salesforceClient } from "./CrmAuth.ts"
+
+/** The account every Dataverse case is linked to (`incident` requires a customer). */
+export const DATAVERSE_INTAKE_ACCOUNT = "Calora warranty intake (claim-intake)"
 
 export class CrmUnavailable extends Schema.TaggedError<CrmUnavailable>()("CrmUnavailable", {
   adapter: Schema.String,
@@ -95,38 +101,40 @@ export class Crm extends Context.Service<
       })
     )
 
-  /** Microsoft Dataverse (Dynamics 365 Customer Service) Web API. */
+  /** Microsoft Dataverse (Dynamics 365 Customer Service) Web API, as the `ai-demos-crm` application user. */
   static readonly layerDataverse = Layer.effect(
     Crm,
     Effect.gen(function* () {
-      const baseUrl = yield* Config.String("DATAVERSE_URL")
-      const token = yield* Config.Redacted("DATAVERSE_TOKEN")
-      const http = (yield* HttpClient.HttpClient).pipe(
-        HttpClient.mapRequest((r) =>
-          r.pipe(
-            HttpClientRequest.prependUrl(`${baseUrl}/api/data/v9.2`),
-            HttpClientRequest.bearerToken(Redacted.value(token)),
-            HttpClientRequest.setHeaders({
-              "OData-Version": "4.0",
-              "OData-MaxVersion": "4.0",
-              Accept: "application/json"
+      const { http, assertEnvironment } = yield* dataverseClient
+      const intakeAccount = yield* Effect.cached(
+        http
+          .get(`/accounts?$select=accountid&$top=1&$filter=name eq '${DATAVERSE_INTAKE_ACCOUNT.replace(/'/g, "''")}'`)
+          .pipe(
+            Effect.flatMap((r) => r.json),
+            Effect.flatMap((body) => {
+              const id = (body as { value: ReadonlyArray<{ accountid: string }> }).value[0]?.accountid
+              return id
+                ? Effect.succeed(id)
+                : Effect.fail(new Error(`Account "${DATAVERSE_INTAKE_ACCOUNT}" is missing; run pnpm crm:setup`))
             })
           )
-        ),
-        HttpClient.filterStatusOk
       )
       const createCase = Effect.fn("Crm.dataverse.createCase")(
         function* (input: CaseInput) {
-          const key = `incidents(calora_claimid='${encodeURIComponent(input.claimId)}')`
-          // PATCH on an alternate key is an upsert; `Prefer: return=representation` returns the row.
+          yield* assertEnvironment
+          const accountId = yield* intakeAccount
+          const key = `incidents(cal_claimid='${encodeURIComponent(input.claimId.replace(/'/g, "''"))}')`
+          // PATCH on an alternate key is an upsert: 201 when created, 200 when it existed.
           const response = yield* HttpClientRequest.patch(`/${key}`).pipe(
             HttpClientRequest.setHeader("Prefer", "return=representation"),
             HttpClientRequest.bodyJsonUnsafe({
               title: input.title,
               description: input.description,
-              calora_outcome: input.outcome,
-              calora_amount: input.amount,
-              calora_serialnumber: input.serialNumber
+              caseorigincode: 3, // Web
+              "customerid_account@odata.bind": `/accounts(${accountId})`,
+              cal_outcome: input.outcome,
+              cal_amount: input.amount,
+              cal_serialnumber: input.serialNumber
             }),
             http.execute
           )
@@ -160,22 +168,11 @@ export class Crm extends Context.Service<
     })
   )
 
-  /** Salesforce Service Cloud REST API. */
+  /** Salesforce REST API, as the integration user behind the `ai-demos` External Client App. */
   static readonly layerSalesforce = Layer.effect(
     Crm,
     Effect.gen(function* () {
-      const instanceUrl = yield* Config.String("SALESFORCE_INSTANCE_URL")
-      const token = yield* Config.Redacted("SALESFORCE_TOKEN")
-      const http = (yield* HttpClient.HttpClient).pipe(
-        HttpClient.mapRequest((r) =>
-          r.pipe(
-            HttpClientRequest.prependUrl(`${instanceUrl}/services/data/v62.0`),
-            HttpClientRequest.bearerToken(Redacted.value(token)),
-            HttpClientRequest.acceptJson
-          )
-        ),
-        HttpClient.filterStatusOk
-      )
+      const http = yield* salesforceClient
       const createCase = Effect.fn("Crm.salesforce.createCase")(
         function* (input: CaseInput) {
           // Upsert by external id: 201 when created, 200 when it already existed.
@@ -186,7 +183,10 @@ export class Crm extends Context.Service<
               Subject: input.title,
               Description: input.description,
               Origin: "Web",
-              Status: input.outcome === "approved" ? "Approved" : "Rejected",
+              // The decision is final when the case is written; the outcome has its own field
+              // because the standard Status picklist has no approved/rejected values.
+              Status: "Closed",
+              Calora_Outcome__c: input.outcome,
               SuppliedEmail: input.customerEmail,
               Calora_Amount__c: input.amount,
               Calora_Serial__c: input.serialNumber
