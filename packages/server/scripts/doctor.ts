@@ -2,17 +2,18 @@
  * `pnpm doctor`: checks that everything the morning session needs is in
  * place, without spending money. It
  *
- * 1. copies ANTHROPIC_API_KEY / OPENROUTER_API_KEY from ~/.config/ai-demos/.env
+ * 1. copies ANTHROPIC_API_KEY from ~/.config/ai-demos/.env
  *    into the repo's git-ignored .env (never printing them),
  * 2. validates the Anthropic key with a free GET /v1/models call and checks
- *    the two models the app uses are available (OpenRouter likewise, if set),
- * 3. checks the OCR tools, the dataset, the cassettes, Postgres, Mailpit and
- *    Langfuse, and prints what `pnpm record` will cost.
+ *    the two models the app uses are available,
+ * 3. checks the OCR tools, the dataset, the cassettes, Postgres and Mailpit,
+ *    shows which LLM mode the app will run in, and prints what `pnpm record`
+ *    will cost.
  *
  * Exit code 0 when everything needed for recording is OK.
  * Flags: --no-copy (don't touch .env), --source <path> (other key file),
  * --dotenv <path> (the repo .env to read and write).
- * ANTHROPIC_BASE_URL / OPENROUTER_BASE_URL override the API hosts (tests).
+ * ANTHROPIC_BASE_URL overrides the API host (tests).
  */
 import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -86,13 +87,9 @@ const main = async () => {
   const repoEnv = parseEnv(repoEnvText)
   if (!existsSync(source)) report("warn", "key source", `${source} not found`, false)
   const anthropicKey = process.env.ANTHROPIC_API_KEY || sourceEnv.ANTHROPIC_API_KEY || repoEnv.ANTHROPIC_API_KEY || ""
-  const openrouterKey =
-    process.env.OPENROUTER_API_KEY || sourceEnv.OPENROUTER_API_KEY || repoEnv.OPENROUTER_API_KEY || ""
 
-  if (!flag("no-copy") && (sourceEnv.ANTHROPIC_API_KEY || sourceEnv.OPENROUTER_API_KEY)) {
-    const updates: Record<string, string> = {}
-    if (sourceEnv.ANTHROPIC_API_KEY) updates.ANTHROPIC_API_KEY = sourceEnv.ANTHROPIC_API_KEY
-    if (sourceEnv.OPENROUTER_API_KEY) updates.OPENROUTER_API_KEY = sourceEnv.OPENROUTER_API_KEY
+  if (!flag("no-copy") && sourceEnv.ANTHROPIC_API_KEY) {
+    const updates: Record<string, string> = { ANTHROPIC_API_KEY: sourceEnv.ANTHROPIC_API_KEY }
     const base =
       repoEnvText ||
       (existsSync(join(repoRoot, ".env.example")) ? readFileSync(join(repoRoot, ".env.example"), "utf8") : "")
@@ -129,23 +126,6 @@ const main = async () => {
       report("fail", "Anthropic key", `could not reach ${base}: ${(e as Error).message}`)
     }
   }
-  if (openrouterKey === "") {
-    report("warn", "OpenRouter key", "not set; strategy D (Gemini) will be skipped", false)
-  } else {
-    const base = process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai"
-    try {
-      const res = await fetch(`${base}/api/v1/key`, { headers: { authorization: `Bearer ${openrouterKey}` } })
-      report(
-        res.ok ? "ok" : "warn",
-        "OpenRouter key",
-        res.ok ? `valid ${mask(openrouterKey)}` : `rejected (${res.status}); strategy D will fail`,
-        false
-      )
-    } catch (e) {
-      report("warn", "OpenRouter key", `could not reach ${base}: ${(e as Error).message}`, false)
-    }
-  }
-
   // 3. Tools ------------------------------------------------------------------
   try {
     const langs = execFileSync("tesseract", ["--list-langs"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
@@ -208,10 +188,17 @@ const main = async () => {
   // 5. Services -------------------------------------------------------------
   report((await tcp("localhost", 5442)) ? "ok" : "warn", "postgres :5442", "docker compose up -d", false)
   report((await tcp("localhost", 1225)) ? "ok" : "warn", "mailpit :1225", "docker compose up -d", false)
+
+  // 6. LLM mode the app will use (what "Play demo" runs on).
+  const mode = process.env.LLM_MODE || repoEnv.LLM_MODE || (recorded > 0 ? "replay" : "fake")
   report(
-    (await tcp("localhost", 3201)) ? "ok" : "warn",
-    "langfuse :3201",
-    "optional: docker compose -f docker-compose.yml -f docker-compose.observability.yml up -d",
+    "ok",
+    "app LLM mode",
+    mode === "fake"
+      ? "fake: synthetic outputs from cassettes/synthetic (no key needed; not real results)"
+      : mode === "replay"
+        ? `replay: recorded outputs from cassettes/recorded (${recorded} recordings)`
+        : `${mode}: calls the Anthropic API`,
     false
   )
 

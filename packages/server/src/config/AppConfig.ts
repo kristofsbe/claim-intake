@@ -1,8 +1,23 @@
+import { existsSync, readdirSync } from "node:fs"
+import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Config, Context, Effect, Layer, Option, Redacted } from "effect"
 
 export const LlmMode = ["live", "replay", "record", "fake"] as const
 export type LlmMode = (typeof LlmMode)[number]
+
+/**
+ * LLM_MODE when set; otherwise `replay` if real recordings exist and `fake`
+ * (synthetic outputs) if not, so a first `docker compose up` works without a
+ * key and without recordings.
+ */
+export const resolveLlmMode = (raw: string, cassetteDir: string): LlmMode => {
+  const value = raw.trim()
+  if ((LlmMode as ReadonlyArray<string>).includes(value)) return value as LlmMode
+  if (value !== "") throw new Error(`LLM_MODE must be one of ${LlmMode.join(", ")}, got "${value}"`)
+  const recorded = join(cassetteDir, "recorded")
+  return existsSync(recorded) && readdirSync(recorded).length > 0 ? "replay" : "fake"
+}
 
 export interface Timers {
   /** Reminder to the handler after this many ms of waiting. */
@@ -33,8 +48,7 @@ export class AppConfig extends Context.Service<
     readonly demoMode: boolean
     readonly timers: Timers
     readonly anthropicApiKey: Option.Option<Redacted.Redacted>
-    readonly openrouterApiKey: Option.Option<Redacted.Redacted>
-    readonly extractionStrategy: "A" | "B" | "C" | "D"
+    readonly extractionStrategy: "A" | "B" | "C"
     readonly dataDir: string
     readonly storageDir: string
     readonly cassetteDir: string
@@ -42,10 +56,7 @@ export class AppConfig extends Context.Service<
     readonly smtpPort: number
     readonly mailpitApiUrl: string
     readonly publicUrl: string
-    readonly langfuseHost: string
     readonly crmAdapter: "memory" | "dataverse" | "salesforce"
-    /** Ground-truth editing endpoints (development only). */
-    readonly labelEditing: boolean
     readonly reportsDir: string
   }
 >()("claim-intake/config/AppConfig") {
@@ -58,12 +69,14 @@ export class AppConfig extends Context.Service<
         databaseUrl: yield* Config.Redacted("DATABASE_URL").pipe(
           Config.withDefault(Redacted.make("postgres://claims:claims@localhost:5442/claims"))
         ),
-        llmMode: yield* Config.Literals(LlmMode, "LLM_MODE").pipe(Config.withDefault("replay" as const)),
+        llmMode: yield* Config.String("LLM_MODE").pipe(
+          Config.withDefault(""),
+          Config.map((raw) => resolveLlmMode(raw, `${repoRoot}cassettes`))
+        ),
         demoMode,
         timers: demoMode ? demoTimers : productionTimers,
         anthropicApiKey: yield* Config.option(Config.Redacted("ANTHROPIC_API_KEY")),
-        openrouterApiKey: yield* Config.option(Config.Redacted("OPENROUTER_API_KEY")),
-        extractionStrategy: yield* Config.Literals(["A", "B", "C", "D"] as const, "EXTRACTION_STRATEGY").pipe(
+        extractionStrategy: yield* Config.Literals(["A", "B", "C"] as const, "EXTRACTION_STRATEGY").pipe(
           Config.withDefault("B" as const)
         ),
         dataDir: `${repoRoot}data`,
@@ -73,11 +86,9 @@ export class AppConfig extends Context.Service<
         smtpPort: yield* Config.Port("SMTP_PORT").pipe(Config.withDefault(1225)),
         mailpitApiUrl: yield* Config.String("MAILPIT_API_URL").pipe(Config.withDefault("http://localhost:8225")),
         publicUrl: yield* Config.String("PUBLIC_URL").pipe(Config.withDefault("http://localhost:3200")),
-        langfuseHost: yield* Config.String("LANGFUSE_HOST").pipe(Config.withDefault("http://localhost:3201")),
         crmAdapter: yield* Config.Literals(["memory", "dataverse", "salesforce"] as const, "CRM_ADAPTER").pipe(
           Config.withDefault("memory" as const)
         ),
-        labelEditing: yield* Config.Boolean("LABEL_EDITING").pipe(Config.withDefault(false)),
         reportsDir: yield* Config.String("EVAL_REPORTS_DIR").pipe(
           Config.withDefault(`${repoRoot}packages/evals/reports`)
         )
@@ -94,7 +105,6 @@ export class AppConfig extends Context.Service<
         demoMode: true,
         timers: demoTimers,
         anthropicApiKey: Option.none(),
-        openrouterApiKey: Option.none(),
         extractionStrategy: "B",
         dataDir: `${repoRoot}data`,
         storageDir: `${repoRoot}var/test-storage`,
@@ -103,9 +113,7 @@ export class AppConfig extends Context.Service<
         smtpPort: Number(process.env.SMTP_PORT ?? 1225),
         mailpitApiUrl: process.env.MAILPIT_API_URL ?? "http://localhost:8225",
         publicUrl: "http://localhost:3200",
-        langfuseHost: "http://localhost:3201",
         crmAdapter: "memory",
-        labelEditing: false,
         reportsDir: `${repoRoot}packages/evals/reports`,
         ...overrides
       })
