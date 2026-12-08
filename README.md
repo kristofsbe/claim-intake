@@ -136,6 +136,8 @@ All four use the same SourceLocator for the boxes (fuzzy matching of each extrac
 
 The dataset is 40 generated documents (`data/documents/`): three claim-form layouts × NL/FR/EN, letters, six non-claims, 12 photo-style degradations (rotation, perspective, shadow, blur, JPEG), handwriting-style fills and hard cases: missing serial, two serials, a page rotated 90°, an O/0 serial, failure before install, out of warranty only because of a service gap, duplicates, totals just over €500 and over €1,500, a French form filled in Dutch, and a prompt-injection line in the fault description. Ground truth includes every value and its box, taken from the DOM of the rendered form and transformed through the same warp as the photo.
 
+Every label is checked by a person on the ground-truth review screen: `pnpm label`, then http://localhost:8200/ground-truth. It shows each original page with the truth boxes (approximate ones dashed) next to the editable values, rule results and decision; `j` / `k` move between documents and `c` confirms. It doubles as an error-analysis view: pick any eval run to see its values and located boxes against the truth, with every mismatch and box miss (IoU < 0.5) marked.
+
 | | A · Sonnet vision | B · OCR + Haiku | C · OCR + Sonnet | D · Gemini vision |
 |---|---|---|---|---|
 | **Wrong auto-approve rate** | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
