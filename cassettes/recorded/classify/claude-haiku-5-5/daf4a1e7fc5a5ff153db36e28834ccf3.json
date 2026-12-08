@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "daf4a1e7fc5a5ff153db36e28834ccf3",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "bb39c6fc6d0fd299d5015730dea5452fe055507d7819f9d65199a4a6ed7f6023",
+  "strategy": null,
+  "inputHash": "b0049756958f93e48d1b50705858648e676735bdcc127206b1ba185a01ff3b36",
+  "recordedAt": "2026-12-08T10:56:29.206Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Calora Services installer warranty claim form (CS-F12) with installer, appliance, fault and parts sections completed, and it is clearly legible."
+  },
+  "usage": {
+    "inputTokens": 6553,
+    "outputTokens": 83
+  },
+  "latencyMs": 1951
+}

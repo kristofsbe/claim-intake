@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "a5b061050eba3e5b24a054f5b26020f2",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "28aaa994ea4c2fab22efc21de5331d3d0b40cbc0958098e1beed37d93f77f305",
+  "strategy": "A",
+  "inputHash": "163474f8f81743c27207cd92b78cbdc78ded6e2ce875667542ea7e1e8496c1e1",
+  "recordedAt": "2026-12-08T10:56:55.379Z",
+  "output": {
+    "claim": {
+      "submitterName": "Hélène Mercier",
+      "submitterCompany": "",
+      "submitterEmail": "helene.mercier@webpost.example",
+      "submitterPhone": "+32 497 94 76 84",
+      "submitterLanguage": "fr",
+      "siteAddress": "Clos des Mésanges 5, 1060 Saint-Gilles",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-28",
+      "serialNumber": "AT-LG-24059764-H",
+      "installDate": "2024-12-15",
+      "failureDate": "2026-09-25",
+      "errorCode": "F22",
+      "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
+      "installerName": "Renard Climatisation SRL",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "AT-P-PUMP",
+          "description": "Circulateur chaudière",
+          "amount": "255.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "357.00",
+      "invoiceNumber": "FAC-20261624"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 364
+  },
+  "latencyMs": 3192
+}

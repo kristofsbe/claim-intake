@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "82ca3727cbc170d0a6f142ce33cc260d",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "b3f96617b07447d81f4db1f2f1623e85ed3057072e2da0a4df6cebdf0ec86e26",
+  "strategy": "C",
+  "inputHash": "bf89c02d1f7fc50751dd442f29472b6fdb90d69f08d9ec079e59fc90970011c8",
+  "recordedAt": "2026-12-08T11:02:05.530Z",
+  "output": {
+    "claim": {
+      "submitterName": "Bart Claes",
+      "submitterCompany": "Vercammen Warmtetechniek BV",
+      "submitterEmail": "bart@vercammen-warmte.example",
+      "submitterPhone": "09 495 23 94",
+      "submitterLanguage": "nl",
+      "siteAddress": "Weidelaan 146, 2000 Antwerpen",
+      "brand": "Noordwind",
+      "model": "NW-AQ9",
+      "serialNumber": "NW-2301-19772-7",
+      "installDate": "2023-04-18",
+      "failureDate": "2026-09-03",
+      "errorCode": "E47",
+      "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
+      "installerName": "Vercammen Warmtetechniek BV",
+      "installerVat": "BE0475441045",
+      "parts": [
+        {
+          "partNumber": "NW-P-FLOW",
+          "description": "Debietsensor",
+          "amount": "89.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "191.00",
+      "invoiceNumber": "F2026/2154"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 3063,
+    "outputTokens": 374
+  },
+  "latencyMs": 3069
+}

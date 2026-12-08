@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "51879dab958525cc60903029754274f2",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+  "strategy": "B",
+  "inputHash": "5e26f024d8bfbfdde4a6f375f6194fd6f38816818a2ab2e1263c912585c9d983",
+  "recordedAt": "2026-12-08T11:00:57.468Z",
+  "output": {
+    "claim": {
+      "submitterName": "Griet De Smet",
+      "submitterCompany": "",
+      "submitterEmail": "griet desmet @skynet example",
+      "submitterPhone": "+32 490 4712 9",
+      "submitterLanguage": "nl",
+      "siteAddress": "Wilgendreef 84, 2440 Geel",
+      "brand": "Noordwind",
+      "model": "NID-AQI",
+      "serialNumber": "NW-1933-28633-4",
+      "installDate": "2019-09-16",
+      "failureDate": "2026-10-15",
+      "errorCode": "ES2",
+      "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met ES2. Pomp gedemonteerd: lager vastgelopen.",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "NW-P-PUMP",
+          "description": "Circulatiepomp",
+          "amount": "298.00"
+        }
+      ],
+      "labourHours": "2",
+      "totalAmount": "434.00",
+      "invoiceNumber": "F2026/1590"
+    },
+    "uncertainFields": [
+      "model",
+      "failureDate",
+      "errorCode",
+      "siteAddress"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2458,
+    "outputTokens": 1179
+  },
+  "latencyMs": 6329
+}

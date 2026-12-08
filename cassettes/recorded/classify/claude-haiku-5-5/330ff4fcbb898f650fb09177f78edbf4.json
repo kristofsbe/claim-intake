@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "330ff4fcbb898f650fb09177f78edbf4",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "871f9ffacead3cd54ca67e1a4cb291d930b20b8135ccbd2b9f44afc0782188e0",
+  "strategy": null,
+  "inputHash": "69b018bd3a0003bf0cbd7cfc81888cd7ab5ae5838c7187c953644a7abca3d46d",
+  "recordedAt": "2026-12-08T10:54:57.901Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Ardenne Thermique 'Aanvraag interventie onder garantie' form with installer, appliance, fault code F61 and description, parts and labour, and a signature."
+  },
+  "usage": {
+    "inputTokens": 6612,
+    "outputTokens": 91
+  },
+  "latencyMs": 1761
+}

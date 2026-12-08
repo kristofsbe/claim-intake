@@ -1,0 +1,42 @@
+{
+  "kind": "recorded",
+  "key": "aeb3d6205904a4aa890136a21a671b07",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "bd67b79aa4ce28077c775cf28f72813ecff98e6e604ba136306fc3aaa1a0bf39",
+  "strategy": "B",
+  "inputHash": "ca12c54eb2f7fbad778ed0296319cad941574d3be11a36a1da9f64298d706ecc",
+  "recordedAt": "2026-12-08T11:01:55.788Z",
+  "output": {
+    "claim": {
+      "submitterName": "Fien Hermans",
+      "submitterCompany": "",
+      "submitterEmail": "fien.hermans@webpost.example",
+      "submitterPhone": "+32 477 59 76 15",
+      "submitterLanguage": "nl",
+      "siteAddress": "",
+      "brand": "Noordwind",
+      "model": "Noordwind Aqua 12",
+      "serialNumber": "",
+      "installDate": "",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [],
+      "labourHours": "",
+      "totalAmount": "",
+      "invoiceNumber": ""
+    },
+    "uncertainFields": [
+      "siteAddress"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2302,
+    "outputTokens": 782
+  },
+  "latencyMs": 5125
+}

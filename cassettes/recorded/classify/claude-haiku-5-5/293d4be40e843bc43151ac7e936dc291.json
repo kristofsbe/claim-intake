@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "293d4be40e843bc43151ac7e936dc291",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "e4ccc8ef2e93d2949e1b52e2bc162a844e258c48669153befb711712088e218a",
+  "strategy": null,
+  "inputHash": "52c025cc9c869ef23450d15a479683f590d91db9bc104638932712fe3f8a8e1d",
+  "recordedAt": "2026-12-08T10:57:12.717Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.95,
+    "reason": "A French free-form letter from installer Chauffage Lambert SRL to Calora Services requests warranty cover for a failed Noordwind heat pump, describing the fault and referencing an attached invoice."
+  },
+  "usage": {
+    "inputTokens": 6277,
+    "outputTokens": 96
+  },
+  "latencyMs": 1718
+}

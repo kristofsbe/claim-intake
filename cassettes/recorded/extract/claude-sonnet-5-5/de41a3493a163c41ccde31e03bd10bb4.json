@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "de41a3493a163c41ccde31e03bd10bb4",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "40b973d4ec2a9b0d51e95f1c015b2fe71acb8c8f822a49e40956b0d384f141cb",
+  "strategy": "C",
+  "inputHash": "517533730507301d2ccd50c3a043b45defcdaa747baa2a6a6cd359ed335dc456",
+  "recordedAt": "2026-12-08T11:02:25.179Z",
+  "output": {
+    "claim": {
+      "submitterName": "An Maes",
+      "submitterCompany": "Klimaatcomfort Maes BV",
+      "submitterEmail": "an@klimaatcomfort-maes.example",
+      "submitterPhone": "016 71 69 57",
+      "submitterLanguage": "nl",
+      "siteAddress": "Zilverberkweg 142, 2000 Antwerpen",
+      "brand": "Noordwind",
+      "model": "NW-AQ9",
+      "serialNumber": "NW-1911-06083-X",
+      "installDate": "2019-05-20",
+      "failureDate": "2026-09-27",
+      "errorCode": "E12",
+      "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+      "installerName": "Klimaatcomfort Maes BV",
+      "installerVat": "BE0805171561",
+      "parts": [
+        {
+          "partNumber": "NW-P-PCB-IU",
+          "description": "Printplaat binnenunit",
+          "amount": "405.00"
+        }
+      ],
+      "labourHours": "2",
+      "totalAmount": "541.00",
+      "invoiceNumber": "F2026/1366"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 3081,
+    "outputTokens": 391
+  },
+  "latencyMs": 3338
+}

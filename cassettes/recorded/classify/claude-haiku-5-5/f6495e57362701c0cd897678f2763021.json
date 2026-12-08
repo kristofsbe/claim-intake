@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "f6495e57362701c0cd897678f2763021",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "882dbc19789bec543025016ab21ddce0652b336d4a77e24f9838b788b5ff4444",
+  "strategy": null,
+  "inputHash": "476e6fb273db30ae31e3211b107efa1720dd7c9c36359487ebca34c84522d4e3",
+  "recordedAt": "2026-12-08T10:57:49.297Z",
+  "output": {
+    "documentType": "appliance_photo",
+    "confidence": 0.95,
+    "reason": "The document is a photo of a Noordwind Aqua 9 heat pump nameplate showing model, serial number and electrical data, with no written warranty claim or fault description."
+  },
+  "usage": {
+    "inputTokens": 5454,
+    "outputTokens": 84
+  },
+  "latencyMs": 1782
+}

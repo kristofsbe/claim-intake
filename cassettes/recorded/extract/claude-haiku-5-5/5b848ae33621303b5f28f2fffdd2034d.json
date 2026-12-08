@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "5b848ae33621303b5f28f2fffdd2034d",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "871f9ffacead3cd54ca67e1a4cb291d930b20b8135ccbd2b9f44afc0782188e0",
+  "strategy": "B",
+  "inputHash": "6864b4411983962dd0c4b7d3518f80a05bdff6aa2db7d0c7c78f9cfdcabfdf6a",
+  "recordedAt": "2026-12-08T10:59:00.756Z",
+  "output": {
+    "claim": {
+      "submitterName": "Nele Van Hove",
+      "submitterCompany": "Installatiebedrijf Wouters BV",
+      "submitterEmail": "nele@wouters-install.example",
+      "submitterPhone": "016 73 36 47",
+      "submitterLanguage": "nl",
+      "siteAddress": "Klaverpad 5, 3090 Overijse",
+      "brand": "Ardenne Thermique",
+      "model": "AT-CONDENSA-24",
+      "serialNumber": "AT-LG-22040358-B",
+      "installDate": "2022-03-10",
+      "failureDate": "2026-09-22",
+      "errorCode": "F61",
+      "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
+      "installerName": "Installatiebedrijf Wouters BV",
+      "installerVat": "BE0419703261",
+      "parts": [
+        {
+          "partNumber": "AT-P-GASV",
+          "description": "Gasklep",
+          "amount": "236.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "338.00",
+      "invoiceNumber": "F2026/2046"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 2891,
+    "outputTokens": 1331
+  },
+  "latencyMs": 6789
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "3f3993d4d94efa1c8c4b7289284d7b29",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "39bb1daba3a699cdaa3e79abe52b62d77138fbd90da825bb971e73855aebbd86",
+  "strategy": "A",
+  "inputHash": "c7417c88bd75db538736e1ce1b90aebc46e4608dd8e4fff48b6bea89b5814cb2",
+  "recordedAt": "2026-12-08T10:54:55.190Z",
+  "output": {
+    "claim": {
+      "submitterName": "Pierre Mercier",
+      "submitterCompany": "Renard Climatisation SRL",
+      "submitterEmail": "pierre@renard-clim.example",
+      "submitterPhone": "02 425 89 21",
+      "submitterLanguage": "fr",
+      "siteAddress": "Drève des Hêtres 93, 1180 Uccle",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-28",
+      "serialNumber": "AT-NM-24067028-K",
+      "installDate": "2025-02-11",
+      "failureDate": "2026-09-08",
+      "errorCode": "F28",
+      "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+      "installerName": "Renard Climatisation SRL",
+      "installerVat": "BE0990167090",
+      "parts": [
+        {
+          "partNumber": "AT-P-IGN",
+          "description": "Électrode d'allumage",
+          "amount": "32.00"
+        },
+        {
+          "partNumber": "AT-P-GASV",
+          "description": "Vanne gaz",
+          "amount": "228.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "362.00",
+      "invoiceNumber": "FAC-20261967"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 422
+  },
+  "latencyMs": 3662
+}

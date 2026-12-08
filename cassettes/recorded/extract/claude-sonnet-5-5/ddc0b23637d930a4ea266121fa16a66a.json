@@ -1,0 +1,48 @@
+{
+  "kind": "recorded",
+  "key": "ddc0b23637d930a4ea266121fa16a66a",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "48a818fb2b48101fe5f4c20d7c39c7d36dd4f5db1b87887d9f55d8ad1c89b39e",
+  "strategy": "C",
+  "inputHash": "3e5123fa9ac305e12120bb8423093108793d12327436b55fc39c02ac384d4166",
+  "recordedAt": "2026-12-08T11:07:45.427Z",
+  "output": {
+    "claim": {
+      "submitterName": "Quentin Dubois",
+      "submitterCompany": "",
+      "submitterEmail": "quentin.dubois@webpost.example",
+      "submitterPhone": "+32 475 96 35 35",
+      "submitterLanguage": "fr",
+      "siteAddress": "Rue des Sorbiers 108, 1080 Molenbeek-Saint-Jean",
+      "brand": "Polderlucht",
+      "model": "PL-D300",
+      "serialNumber": "PL-2021-007923-0",
+      "installDate": "2021-04-14",
+      "failureDate": "2026-10-03",
+      "errorCode": "P8",
+      "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "PL-P-BYPASS",
+          "description": "Moteur de bypass",
+          "amount": "118.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "220.00",
+      "invoiceNumber": "FAC-20260938"
+    },
+    "uncertainFields": [
+      "serialNumber"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2466,
+    "outputTokens": 353
+  },
+  "latencyMs": 3158
+}

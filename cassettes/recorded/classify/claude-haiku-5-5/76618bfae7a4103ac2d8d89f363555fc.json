@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "76618bfae7a4103ac2d8d89f363555fc",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "8ed691a750664c1d5d44f4ef6b9ee139b8d6fbc6bd798af0fcd78bf388483670",
+  "strategy": null,
+  "inputHash": "2083fbde037efdf09ce79e3a0cf5468a63ee3751436874f3ea19179907323d66",
+  "recordedAt": "2026-12-08T10:56:58.155Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.95,
+    "reason": "This is a free-form letter addressed to Calora's warranty department describing a failed Polderlucht ventilation unit and asking whether the repair is covered by warranty."
+  },
+  "usage": {
+    "inputTokens": 6134,
+    "outputTokens": 82
+  },
+  "latencyMs": 1909
+}

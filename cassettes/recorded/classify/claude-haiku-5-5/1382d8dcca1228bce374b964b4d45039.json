@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "1382d8dcca1228bce374b964b4d45039",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "b3f96617b07447d81f4db1f2f1623e85ed3057072e2da0a4df6cebdf0ec86e26",
+  "strategy": null,
+  "inputHash": "fb771d0d67e1ba4211d5a83c097bc5f4e5a36eba081541422b3884cfac9d54c2",
+  "recordedAt": "2026-12-08T10:47:56.336Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Noordwind GARANTIEAANVRAAG warranty claim form (NW-GA-07 v3.2) with installer, installation address, appliance serial, fault code E47 description, and parts/labour lines, so it is a claim form."
+  },
+  "usage": {
+    "inputTokens": 6784,
+    "outputTokens": 113
+  },
+  "latencyMs": 2634
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "7b1f5dd36beb070b6d67fc7e6feecaa6",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "f94f59c7c4b416d1938b2f3e7bc60743c5faaa97d51bf57cf9d71821c5e82475",
+  "strategy": "B",
+  "inputHash": "e49289e17e6548ab7838914477094ddb57cd151f851a35c5a578c871f558a76e",
+  "recordedAt": "2026-12-08T10:53:44.025Z",
+  "output": {
+    "claim": {
+      "submitterName": "",
+      "submitterCompany": "",
+      "submitterEmail": "",
+      "submitterPhone": "",
+      "submitterLanguage": "nl",
+      "siteAddress": "Hoevepad 138, 9100 Sint-Niklaas",
+      "brand": "Noordwind",
+      "model": "",
+      "serialNumber": "NW-2044-03098-5",
+      "installDate": "",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "Calora Services",
+      "installerVat": "BE0000000097",
+      "parts": [],
+      "labourHours": "",
+      "totalAmount": "200.00",
+      "invoiceNumber": "VF-2026-2439"
+    },
+    "uncertainFields": [
+      "model",
+      "installDate",
+      "failureDate",
+      "faultDescription",
+      "submitterName",
+      "submitterCompany",
+      "submitterEmail",
+      "submitterPhone",
+      "parts",
+      "labourHours"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2596,
+    "outputTokens": 1074
+  },
+  "latencyMs": 6045
+}

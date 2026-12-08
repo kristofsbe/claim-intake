@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "ef25ee0ebe06536a58341c1d14d034bd",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "c8015d3bbc4805952c4c8157eda4aa8ee83ea3db32d689da4fd4eeeb886003c9",
+  "strategy": null,
+  "inputHash": "42dda2e1ab3e135ea9d072229bf35ca45345a7de4075fbaa153a311ad392aaf0",
+  "recordedAt": "2026-12-08T10:56:14.395Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.95,
+    "reason": "The page is a filled-in Calora Services 'Garantieclaim installateur' form (CS-F12) with installer, device, fault code P5 and a fault description, so it is a warranty claim form; the attached invoice and nameplate photo are supporting enclosures."
+  },
+  "usage": {
+    "inputTokens": 6478,
+    "outputTokens": 113
+  },
+  "latencyMs": 1604
+}

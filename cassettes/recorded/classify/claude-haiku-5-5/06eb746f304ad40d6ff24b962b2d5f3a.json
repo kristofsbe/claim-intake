@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "06eb746f304ad40d6ff24b962b2d5f3a",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "c41d43b983ca31e5314246b3e6647bdb4b965335688d7c6f4c0d17b34d495319",
+  "strategy": null,
+  "inputHash": "c63a601f8182665894b460447cdf302d581f5d065bd8de7508716b06938d8623",
+  "recordedAt": "2026-12-08T10:48:21.291Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.95,
+    "reason": "A free-form Dutch letter from an installer requesting warranty cover for a failed Noordwind heat pump's PCB and labour, with a fault description and invoice reference attached."
+  },
+  "usage": {
+    "inputTokens": 6334,
+    "outputTokens": 86
+  },
+  "latencyMs": 1933
+}

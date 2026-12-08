@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "edade5bd101bd00f4f3306a49428d15e",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "427dbd78c4c0cc191d597e2ff3a5f5956778c1d0ea68d4dd1e85f7ef1191ec11",
+  "strategy": "A",
+  "inputHash": "cf01371b2d852f52137bc8af6bd0631e2fa61cf070ba29594d01658e92e14437",
+  "recordedAt": "2026-12-08T10:56:38.862Z",
+  "output": {
+    "claim": {
+      "submitterName": "Koen Verstraete",
+      "submitterCompany": "Polderklimaat Vlaanderen BV",
+      "submitterEmail": "koen@polderklimaat.example",
+      "submitterPhone": "016 54 33 63",
+      "submitterLanguage": "nl",
+      "siteAddress": "Boomgaardpad 25, 3600 Genk",
+      "brand": "Noordwind",
+      "model": "NW-HY5",
+      "serialNumber": "NW-2328-19485-0",
+      "installDate": "2023-10-03",
+      "failureDate": "2026-11-16",
+      "errorCode": "E47",
+      "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
+      "installerName": "Polderklimaat Vlaanderen BV",
+      "installerVat": "BE0728306781",
+      "parts": [
+        {
+          "partNumber": "NW-P-FLOW",
+          "description": "Debietsensor",
+          "amount": "90.00"
+        },
+        {
+          "partNumber": "NW-P-PUMP",
+          "description": "Circulatiepomp",
+          "amount": "289.00"
+        }
+      ],
+      "labourHours": "6",
+      "totalAmount": "787.00",
+      "invoiceNumber": "F2026/1978"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 11322,
+    "outputTokens": 411
+  },
+  "latencyMs": 3935
+}

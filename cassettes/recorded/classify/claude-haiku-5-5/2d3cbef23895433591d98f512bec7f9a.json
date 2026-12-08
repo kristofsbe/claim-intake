@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "2d3cbef23895433591d98f512bec7f9a",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "0358f24e406b6c045f39fb5a2d13025c1a8c6a0d31288399045d7ec3ee4d933e",
+  "strategy": null,
+  "inputHash": "2249fb6147aab5877be37a57f664534b79162cad252f2d2e8c9e762ff3270524",
+  "recordedAt": "2026-12-08T10:57:19.382Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.95,
+    "reason": "A free-form letter from installer GreenLoop HVAC requesting warranty cover for a failed Polderlucht PL-D300 ventilation fan, with parts and labour listed and an attached invoice."
+  },
+  "usage": {
+    "inputTokens": 6221,
+    "outputTokens": 97
+  },
+  "latencyMs": 1763
+}

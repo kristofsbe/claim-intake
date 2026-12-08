@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "41bf86e59440dc7b7ae7bd1c1d6f8544",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "dc3897c61a2b8a97f5ca17d6a7ae92b441ceda7c5ece42ecff8523a20dbfd089",
+  "strategy": null,
+  "inputHash": "d57eb91013ffee7943ec2ffb1100b96734bfb7725209ae975f3d5da55c6b5e3e",
+  "recordedAt": "2026-12-08T10:55:37.080Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "This is a filled-in Ardenne Thermique 'Demande d'intervention sous garantie' form with installer, appliance, fault description, and parts/labour sections completed."
+  },
+  "usage": {
+    "inputTokens": 6614,
+    "outputTokens": 84
+  },
+  "latencyMs": 1847
+}

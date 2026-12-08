@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "bfca3219e83f0bbe4655bcda018a2c64",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "1ebb47e8e0a77ee5952d24f338317223d9c4e651475ce69935477cd50c60cbb8",
+  "strategy": null,
+  "inputHash": "b65a45d7fdbd7299b65e22f5a769212434aba8d7c7bbc7050b4ecb119572f287",
+  "recordedAt": "2026-12-08T10:57:27.658Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.95,
+    "reason": "A free-form Dutch letter from a customer asking whether a failed Ardenne Thermique boiler is covered under warranty, describing the fault and repair costs."
+  },
+  "usage": {
+    "inputTokens": 6237,
+    "outputTokens": 81
+  },
+  "latencyMs": 1545
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "recorded",
+  "key": "3ecdbd341f42e68355e7596e188c2ade",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "882dbc19789bec543025016ab21ddce0652b336d4a77e24f9838b788b5ff4444",
+  "strategy": "B",
+  "inputHash": "eb991054fd0cf9d383197e816025e7055d631c74e4a6525680744e334f4aaa06",
+  "recordedAt": "2026-12-08T11:01:41.460Z",
+  "output": {
+    "claim": {
+      "submitterName": "",
+      "submitterCompany": "",
+      "submitterEmail": "",
+      "submitterPhone": "",
+      "submitterLanguage": "",
+      "siteAddress": "",
+      "brand": "Noordwind",
+      "model": "NW-AQ9",
+      "serialNumber": "",
+      "installDate": "",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [],
+      "labourHours": "",
+      "totalAmount": "",
+      "invoiceNumber": ""
+    },
+    "uncertainFields": [
+      "serialNumber",
+      "installDate",
+      "failureDate",
+      "errorCode",
+      "faultDescription",
+      "submitterName",
+      "submitterCompany",
+      "submitterEmail",
+      "submitterPhone",
+      "siteAddress",
+      "installerName",
+      "installerVat",
+      "parts",
+      "labourHours",
+      "totalAmount",
+      "invoiceNumber"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2229,
+    "outputTokens": 525
+  },
+  "latencyMs": 3330
+}

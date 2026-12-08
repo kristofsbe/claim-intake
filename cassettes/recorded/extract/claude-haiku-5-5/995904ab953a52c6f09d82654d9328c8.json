@@ -1,0 +1,40 @@
+{
+  "kind": "recorded",
+  "key": "995904ab953a52c6f09d82654d9328c8",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "bec977cac3eee03b8637bd22d0a23ddde7dc464e220db5cd28f93e0bd0a0bdcc",
+  "strategy": "B",
+  "inputHash": "b47c788e9ef5ea0f05d8c9c9f11555abfed35eaf286e65c04044d6332fd00565",
+  "recordedAt": "2026-12-08T11:02:01.543Z",
+  "output": {
+    "claim": {
+      "submitterName": "Emma Morgan",
+      "submitterCompany": "",
+      "submitterEmail": "emma.morgan@mail.example",
+      "submitterPhone": "",
+      "submitterLanguage": "en",
+      "siteAddress": "Drève des Bouleaux 143, 1150 Woluwe-Saint-Pierre",
+      "brand": "Polderlucht",
+      "model": "PL-C200",
+      "serialNumber": "",
+      "installDate": "2023-07-27",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [],
+      "labourHours": "",
+      "totalAmount": "",
+      "invoiceNumber": ""
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 2246,
+    "outputTokens": 755
+  },
+  "latencyMs": 4924
+}

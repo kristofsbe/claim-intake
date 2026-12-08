@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "37a6575b0b6c32674e4355016ca75e0a",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "83da1475eb1ca66fd6caa2b2753762642668d682f4a86dd61cd91b00213304a0",
+  "strategy": null,
+  "inputHash": "0266ee9f0f5fce9339081a4c8ae6848ec97ac9581cd8ebfa375bf8db94349888",
+  "recordedAt": "2026-12-08T10:54:39.144Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Noordwind warranty claim form (NW-GA-07 GARANTIEAANVRAAG) with installer, serial number, fault code E61 and fault description, clearly readable in the attached image and OCR text."
+  },
+  "usage": {
+    "inputTokens": 6556,
+    "outputTokens": 105
+  },
+  "latencyMs": 2143
+}

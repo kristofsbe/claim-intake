@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "5dbe9df8567e50349cea1844edfd3017",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "bd67b79aa4ce28077c775cf28f72813ecff98e6e604ba136306fc3aaa1a0bf39",
+  "strategy": null,
+  "inputHash": "a36f18d3ba94d197b8891f6359db11497e24b0f54238dd5c932fa8a50ce7111c",
+  "recordedAt": "2026-12-08T10:57:58.236Z",
+  "output": {
+    "documentType": "other",
+    "confidence": 0.9,
+    "reason": "The letter asks to reschedule an annual maintenance appointment and explicitly states the appliance has no fault, so it is not a warranty claim for a failed appliance."
+  },
+  "usage": {
+    "inputTokens": 6046,
+    "outputTokens": 78
+  },
+  "latencyMs": 1894
+}

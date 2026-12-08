@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "36dada27a50d0c108c914a2560b9b0f1",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "28aaa994ea4c2fab22efc21de5331d3d0b40cbc0958098e1beed37d93f77f305",
+  "strategy": null,
+  "inputHash": "ade4cb513882bf8839f08dcda6ce5ea1d3d40d34eb47023d81b58e3a83f28f69",
+  "recordedAt": "2026-12-08T10:56:52.187Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.97,
+    "reason": "This is a free-form French letter from a customer asking Calora Services to confirm warranty cover for a failed Ardenne Thermique boiler (pressure loss, code F22) and the circulator replacement, which matches the letter_claim type."
+  },
+  "usage": {
+    "inputTokens": 6224,
+    "outputTokens": 105
+  },
+  "latencyMs": 1946
+}

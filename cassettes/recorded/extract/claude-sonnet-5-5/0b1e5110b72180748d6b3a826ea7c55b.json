@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "0b1e5110b72180748d6b3a826ea7c55b",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "99a5fbd3c4e4f538c95a0b7a13ee231505abe4ff596a3af458c811114a5e87f5",
+  "strategy": "A",
+  "inputHash": "be9c9ac26244e89bd923f8787dff18215560df35a02bafd6fc76ab86ae75fa08",
+  "recordedAt": "2026-12-08T10:56:44.943Z",
+  "output": {
+    "claim": {
+      "submitterName": "Isabelle Lambert",
+      "submitterCompany": "Éco-Thermie Bruxelles SRL",
+      "submitterEmail": "isabelle@ecothermie.example",
+      "submitterPhone": "02 585 14 25",
+      "submitterLanguage": "fr",
+      "siteAddress": "Rue du Verger 72, 1180 Uccle",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-28",
+      "serialNumber": "AT-NM-25022941-A",
+      "installDate": "2025-06-10",
+      "failureDate": "2026-11-18",
+      "errorCode": "F22",
+      "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
+      "installerName": "Éco-Thermie Bruxelles SRL",
+      "installerVat": "BE0789069264",
+      "parts": [
+        {
+          "partNumber": "AT-P-PUMP",
+          "description": "Circulateur chaudière",
+          "amount": "252.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "354.00",
+      "invoiceNumber": "FAC-20260958"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 385
+  },
+  "latencyMs": 3463
+}

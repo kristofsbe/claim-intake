@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "78848ac50b016b0dcdaa18976603980a",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "8ed691a750664c1d5d44f4ef6b9ee139b8d6fbc6bd798af0fcd78bf388483670",
+  "strategy": "C",
+  "inputHash": "140d8fe5cc3d23b55685ae59117ed483f6e1b31acbde2b350dd53f1ab4cc51d1",
+  "recordedAt": "2026-12-08T11:07:17.236Z",
+  "output": {
+    "claim": {
+      "submitterName": "Patrick O'Connor",
+      "submitterCompany": "",
+      "submitterEmail": "patrick.oconnor@mail.example",
+      "submitterPhone": "+32 490 98 20 49",
+      "submitterLanguage": "en",
+      "siteAddress": "Rue des Pinsons 60, 1150 Woluwe-Saint-Pierre",
+      "brand": "Polderlucht",
+      "model": "PL-D450",
+      "serialNumber": "PL-2024-038785-0",
+      "installDate": "2024-06-12",
+      "failureDate": "2026-10-08",
+      "errorCode": "P5",
+      "faultDescription": "Exhaust fan faulty (P5), noisy bearings. Fan replaced.",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "PL-P-ECFAN",
+          "description": "EC fan",
+          "amount": "236.00"
+        }
+      ],
+      "labourHours": "1",
+      "totalAmount": "304.00",
+      "invoiceNumber": "INV-20260420"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 2413,
+    "outputTokens": 334
+  },
+  "latencyMs": 2191
+}

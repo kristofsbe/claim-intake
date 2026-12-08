@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "08f49a3b5d64e9e174c51aed25a536c2",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "f94f59c7c4b416d1938b2f3e7bc60743c5faaa97d51bf57cf9d71821c5e82475",
+  "strategy": null,
+  "inputHash": "fc3a4a5a85b07a21d277a2622ed38ba46104864572b375bb12e873ba3d7c75b2",
+  "recordedAt": "2026-12-08T10:48:24.082Z",
+  "output": {
+    "documentType": "invoice",
+    "confidence": 0.95,
+    "reason": "The document is a Calora Services invoice (FACTUUR) for annual maintenance and travel costs with no warranty claim or fault description."
+  },
+  "usage": {
+    "inputTokens": 6317,
+    "outputTokens": 71
+  },
+  "latencyMs": 1702
+}

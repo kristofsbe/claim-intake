@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "a0f56434bb4a899121b422207f901fa1",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "d35d5733f98e384b6eb66a17c4aaebbba4f5ed86722559ae8c1324f2fb1dc168",
+  "strategy": null,
+  "inputHash": "12355de1bbe43e0290a07eabf1d8fac7ec6e3d44b3821244c87d6bd751cde344",
+  "recordedAt": "2026-12-08T10:57:54.553Z",
+  "output": {
+    "documentType": "appliance_photo",
+    "confidence": 0.95,
+    "reason": "The page is a photo of an Ardenne Thermique appliance nameplate showing type, serial number and ratings, with no written warranty claim or fault description."
+  },
+  "usage": {
+    "inputTokens": 5666,
+    "outputTokens": 79
+  },
+  "latencyMs": 1793
+}

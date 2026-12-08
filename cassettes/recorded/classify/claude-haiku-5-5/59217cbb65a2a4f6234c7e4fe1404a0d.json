@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "59217cbb65a2a4f6234c7e4fe1404a0d",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+  "strategy": null,
+  "inputHash": "7c9e246565054d85c61bc64888c698f8eab3d0db815b1f273a811c246dc327ff",
+  "recordedAt": "2026-12-08T10:57:06.785Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.93,
+    "reason": "This is a handwritten free-form letter from a customer to Calora's warranty department describing a failed Noordwind heat pump and asking whether the circulation pump repair is covered under warranty."
+  },
+  "usage": {
+    "inputTokens": 4738,
+    "outputTokens": 89
+  },
+  "latencyMs": 1494
+}

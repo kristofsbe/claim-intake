@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "8f11aff2fa95f42cca647fd409686121",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "bb12fae8d82693829999f6ba8488a651d1bfb735732b168f380782401161081b",
+  "strategy": "C",
+  "inputHash": "11e23e76de5dbf27b0acd5afce89687f612df61a75bc27cdd1be4415932ad4fc",
+  "recordedAt": "2026-12-08T11:03:05.250Z",
+  "output": {
+    "claim": {
+      "submitterName": "Wim Coppens",
+      "submitterCompany": "Warmtehuis Antwerpen BV",
+      "submitterEmail": "joris@warmtehuis.example",
+      "submitterPhone": "03 586 24 34",
+      "submitterLanguage": "nl",
+      "siteAddress": "Boomgaardhof 83 bus 2, 8000 Brugge",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-35",
+      "serialNumber": "AT-LG-24085753-H",
+      "installDate": "2024-12-02",
+      "failureDate": "2026-10-14",
+      "errorCode": "F22",
+      "faultDescription": "Waterdruk zakt telkens onder 0,5 bar. Lekkende pomp gevonden en vervangen.",
+      "installerName": "Warmtehuis Antwerpen BV",
+      "installerVat": "BE0944696163",
+      "parts": [
+        {
+          "partNumber": "AT-P-PUMP",
+          "description": "Ketelpomp",
+          "amount": "248.00"
+        }
+      ],
+      "labourHours": "2",
+      "totalAmount": "384.00",
+      "invoiceNumber": "F2026/0234"
+    },
+    "uncertainFields": [
+      "submitterName",
+      "submitterEmail",
+      "siteAddress",
+      "totalAmount"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2880,
+    "outputTokens": 404
+  },
+  "latencyMs": 3413
+}

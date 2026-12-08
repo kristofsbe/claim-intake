@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "f3228e80c66e2d904e40bb09cd0bf0ba",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "e3cb5639c39d7c1d0e8fe93dfc6ea1896b6a70f6cf194e20f3c0fedab4e8ef16",
+  "strategy": null,
+  "inputHash": "ffca8a73dccf4fb7a778a475f8b3342643d2145e3e320f67c3e1e7217959d5a6",
+  "recordedAt": "2026-12-08T10:55:28.563Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "This is a filled-in Ardenne Thermique warranty claim form titled 'Aanvraag interventie onder garantie' with installer, customer, appliance, serial number and fault sections, continuing to page 2."
+  },
+  "usage": {
+    "inputTokens": 6279,
+    "outputTokens": 97
+  },
+  "latencyMs": 1716
+}

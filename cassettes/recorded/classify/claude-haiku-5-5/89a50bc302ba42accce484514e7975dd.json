@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "89a50bc302ba42accce484514e7975dd",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "bec977cac3eee03b8637bd22d0a23ddde7dc464e220db5cd28f93e0bd0a0bdcc",
+  "strategy": null,
+  "inputHash": "6649c4417d24a25efb4b9746769180c4c550830b2f72a971fd74ec592065489b",
+  "recordedAt": "2026-12-08T10:58:00.877Z",
+  "output": {
+    "documentType": "other",
+    "confidence": 0.9,
+    "reason": "The letter requests an installation certificate and invoice copy for a renovation premium application and explicitly states the unit is not faulty, so it is not a warranty claim for a failed appliance."
+  },
+  "usage": {
+    "inputTokens": 5967,
+    "outputTokens": 85
+  },
+  "latencyMs": 1803
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "174d2fc6af5a286df9600dcde6b315d1",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "eb2f4938e556641d3e0540a43eab5f57b3098d67939a28801ed7765b54e12e60",
+  "strategy": "A",
+  "inputHash": "74b6314d0059a4d891e9ece6715ba88c9ce0fc3a91a3f0ef319081931af92087",
+  "recordedAt": "2026-12-08T10:57:10.077Z",
+  "output": {
+    "claim": {
+      "submitterName": "Griet De Smet",
+      "submitterCompany": "",
+      "submitterEmail": "griet.desmet@skynet.example",
+      "submitterPhone": "+32 490 47 12 79",
+      "submitterLanguage": "nl",
+      "siteAddress": "Wilgendreef 84, 2440 Geel",
+      "brand": "Noordwind",
+      "model": "NW-AQ9",
+      "serialNumber": "NW-1933-28633-4",
+      "installDate": "2019-09-16",
+      "failureDate": "2026-10-15",
+      "errorCode": "ES2",
+      "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met ES2. Pomp gedemonteerd: lager vastgelopen.",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "NW-P-PUMP",
+          "description": "Circulatiepomp",
+          "amount": "298.00"
+        }
+      ],
+      "labourHours": "2",
+      "totalAmount": "434.00",
+      "invoiceNumber": "F2026/1590"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 5122,
+    "outputTokens": 348
+  },
+  "latencyMs": 3290
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "cccd7abd63f856e47397290e143238dc",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "6054d544ec5f18f9b4be95a6dc548d3baf29f39075e512cb16cecf8e31a24d94",
+  "strategy": null,
+  "inputHash": "5ea0bd418f0087a5d2e8c107dce79d35c3fc74e242090df28d02f608635da276",
+  "recordedAt": "2026-12-08T10:54:23.286Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Noordwind warranty claim form (DEMANDE DE GARANTIE, NW-GA-07) with installer, appliance, fault description, parts and labour sections completed and signed."
+  },
+  "usage": {
+    "inputTokens": 6857,
+    "outputTokens": 96
+  },
+  "latencyMs": 1746
+}

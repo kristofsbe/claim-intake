@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "18c5cd0c15f252ec4b775b4e02970540",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "dc3897c61a2b8a97f5ca17d6a7ae92b441ceda7c5ece42ecff8523a20dbfd089",
+  "strategy": "A",
+  "inputHash": "ff01bbd0a55420ebc7b19425f43f663314abb2afe19c729a73cc93d2d8256ffb",
+  "recordedAt": "2026-12-08T10:55:40.972Z",
+  "output": {
+    "claim": {
+      "submitterName": "Isabelle Lambert",
+      "submitterCompany": "Éco-Thermie Bruxelles SRL",
+      "submitterEmail": "isabelle@ecothermie.example",
+      "submitterPhone": "02 585 14 25",
+      "submitterLanguage": "fr",
+      "siteAddress": "Square du Bois Joli 72, 1060 Saint-Gilles",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-28",
+      "serialNumber": "AT-NM-24070028-B",
+      "installDate": "2025-03-14",
+      "failureDate": "2024-10-02",
+      "errorCode": "F33",
+      "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
+      "installerName": "Éco-Thermie Bruxelles SRL",
+      "installerVat": "BE0789069264",
+      "parts": [
+        {
+          "partNumber": "AT-P-FAN",
+          "description": "Ventilateur de combustion",
+          "amount": "196.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "298.00",
+      "invoiceNumber": "FAC-20261072"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 393
+  },
+  "latencyMs": 3891
+}

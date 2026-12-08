@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "f2275e01ff3d6bab4a4b6003f1f432f6",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "ed639c16f68e74b036a006c5bd397cf3df254595cf98ea823287d934f93d82a4",
+  "strategy": null,
+  "inputHash": "db7f8b254310d92d426c21b15ddaf18fd75b8852f22e6e746477915cd9db63b3",
+  "recordedAt": "2026-12-08T10:56:01.094Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.95,
+    "reason": "This is a filled-in Calora Services installer warranty claim (form CS-F12) with installer, customer, appliance, fault and parts sections completed for a Noordwind unit."
+  },
+  "usage": {
+    "inputTokens": 6542,
+    "outputTokens": 85
+  },
+  "latencyMs": 1649
+}

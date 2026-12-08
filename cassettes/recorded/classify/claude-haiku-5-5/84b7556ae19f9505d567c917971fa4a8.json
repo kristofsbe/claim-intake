@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "84b7556ae19f9505d567c917971fa4a8",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "0b033879e2d854d33de91747b083de3d0f85ff5c97e7489541e99839eb071b66",
+  "strategy": null,
+  "inputHash": "f0fadc0e388ac7fd2dce5892b6ba8fac23a915e7e244d0e4e722573caedc2241",
+  "recordedAt": "2026-12-08T10:55:47.774Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "This is a filled-in Calora Services installer warranty claim form (CS-F12) for a Polderlucht ventilator with fault code P4, parts and labour listed, and a signature block."
+  },
+  "usage": {
+    "inputTokens": 6635,
+    "outputTokens": 88
+  },
+  "latencyMs": 1448
+}

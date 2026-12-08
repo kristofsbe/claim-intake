@@ -1,0 +1,51 @@
+{
+  "kind": "recorded",
+  "key": "149ea4341f6e080327d535bba0e53561",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "1ebb47e8e0a77ee5952d24f338317223d9c4e651475ce69935477cd50c60cbb8",
+  "strategy": "A",
+  "inputHash": "9809c0dd1852dec78c0b53225f3896bc94b11f740972f7a91c8f6a94ccaee70b",
+  "recordedAt": "2026-12-08T10:57:31.369Z",
+  "output": {
+    "claim": {
+      "submitterName": "Nele Verbeke",
+      "submitterCompany": "",
+      "submitterEmail": "nele.verbeke@mail.example",
+      "submitterPhone": "+32 492 33 72 97",
+      "submitterLanguage": "nl",
+      "siteAddress": "Leeuwerikenhof 93B, 1700 Dilbeek",
+      "brand": "Ardenne Thermique",
+      "model": "AT-CONDENSA-24",
+      "serialNumber": "AT-LG-17066230-L",
+      "installDate": "2017-10-12",
+      "failureDate": "2026-09-11",
+      "errorCode": "F28",
+      "faultDescription": "Ketel gaat in storing F28 (geen vlam). Ontstekingselektrode versleten, gasklep geeft geen gas door.",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [
+        {
+          "partNumber": "AT-P-IGN",
+          "description": "Ontstekingselektrode",
+          "amount": "33.00"
+        },
+        {
+          "partNumber": "AT-P-PCB",
+          "description": "Hoofdprintplaat",
+          "amount": "375.00"
+        }
+      ],
+      "labourHours": "2",
+      "totalAmount": "544.00",
+      "invoiceNumber": "F2026/0430"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6586,
+    "outputTokens": 400
+  },
+  "latencyMs": 3709
+}

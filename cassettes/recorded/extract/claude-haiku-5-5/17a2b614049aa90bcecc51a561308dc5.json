@@ -1,0 +1,42 @@
+{
+  "kind": "recorded",
+  "key": "17a2b614049aa90bcecc51a561308dc5",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "d35d5733f98e384b6eb66a17c4aaebbba4f5ed86722559ae8c1324f2fb1dc168",
+  "strategy": "B",
+  "inputHash": "47724694b632aee219eb34a22c105b00a7bd19faf8c5a28cfde09d4482b3b1f3",
+  "recordedAt": "2026-12-08T11:01:48.872Z",
+  "output": {
+    "claim": {
+      "submitterName": "",
+      "submitterCompany": "",
+      "submitterEmail": "",
+      "submitterPhone": "",
+      "submitterLanguage": "",
+      "siteAddress": "",
+      "brand": "Ardenne Thermique",
+      "model": "AT-COMBI-28",
+      "serialNumber": "AT-LG-24071314-)",
+      "installDate": "",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "",
+      "installerVat": "",
+      "parts": [],
+      "labourHours": "",
+      "totalAmount": "",
+      "invoiceNumber": ""
+    },
+    "uncertainFields": [
+      "serialNumber"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2201,
+    "outputTokens": 665
+  },
+  "latencyMs": 3948
+}

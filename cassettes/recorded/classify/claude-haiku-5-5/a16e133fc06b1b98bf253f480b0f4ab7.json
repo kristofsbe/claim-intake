@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "a16e133fc06b1b98bf253f480b0f4ab7",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "03778a42063225c9a247c462073f22ae8af1fe88d310b656b8031fa8bfba165d",
+  "strategy": null,
+  "inputHash": "f2a749eda09cd5135d99f63cc2dc9bf5826281ab19bbf3e67b19d36a06ec27b2",
+  "recordedAt": "2026-12-08T10:57:43.621Z",
+  "output": {
+    "documentType": "invoice",
+    "confidence": 0.95,
+    "reason": "The document is a supplier invoice (FACTURE) from Thermo-Distri SRL to Renard Climatisation SRL listing spare parts with totals and payment terms, with no warranty claim or fault description."
+  },
+  "usage": {
+    "inputTokens": 6438,
+    "outputTokens": 95
+  },
+  "latencyMs": 1656
+}

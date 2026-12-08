@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "b0f2a1d89cf7d428b09ef77851ecdc76",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "48a818fb2b48101fe5f4c20d7c39c7d36dd4f5db1b87887d9f55d8ad1c89b39e",
+  "strategy": null,
+  "inputHash": "36f7b13c4ab9eb20f9df60021eb2072a605d2655affaa5efe50177338dd79ded",
+  "recordedAt": "2026-12-08T10:57:36.734Z",
+  "output": {
+    "documentType": "letter_claim",
+    "confidence": 0.93,
+    "reason": "A French free-form letter addressed to Calora's warranty service asks for warranty cover of a failed Polderlucht ventilation unit (bypass motor fault, code P8), with the invoice referenced as an attachment."
+  },
+  "usage": {
+    "inputTokens": 6151,
+    "outputTokens": 99
+  },
+  "latencyMs": 1838
+}

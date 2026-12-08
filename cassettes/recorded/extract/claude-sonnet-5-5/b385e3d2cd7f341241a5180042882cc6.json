@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "b385e3d2cd7f341241a5180042882cc6",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "68d55e22a9124c34b64655f33da6962ff8da25684440754d0cb0c6db4fb28562",
+  "strategy": "A",
+  "inputHash": "03ba46652625cfeffc6c5475862a70db75b31f747e9fbc6ce50c6c9c11e5a534",
+  "recordedAt": "2026-12-08T10:54:07.972Z",
+  "output": {
+    "claim": {
+      "submitterName": "Hannah Morgan",
+      "submitterCompany": "Brussels Heat Solutions SRL",
+      "submitterEmail": "hannah@brusselsheat.example",
+      "submitterPhone": "02 200 68 17",
+      "submitterLanguage": "en",
+      "siteAddress": "Lindestraat 149, 3090 Overijse",
+      "brand": "Noordwind",
+      "model": "NW-AQ12",
+      "serialNumber": "NW-2334-08259-7",
+      "installDate": "2023-11-07",
+      "failureDate": "2026-10-02",
+      "errorCode": "E21",
+      "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
+      "installerName": "Brussels Heat Solutions SRL",
+      "installerVat": "BE0978991009",
+      "parts": [
+        {
+          "partNumber": "NW-P-COMP12",
+          "description": "Compressor 12 kW (R290)",
+          "amount": "1840.00"
+        }
+      ],
+      "labourHours": "5",
+      "totalAmount": "2180.00",
+      "invoiceNumber": "INV-20260893"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 368
+  },
+  "latencyMs": 3477
+}

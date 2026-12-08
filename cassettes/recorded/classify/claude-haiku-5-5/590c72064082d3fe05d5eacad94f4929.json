@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "590c72064082d3fe05d5eacad94f4929",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "d6ca3bc1383cae0c527087e5ef102c747288686f97234d5b14aff8b27565fe98",
+  "strategy": null,
+  "inputHash": "0921a279580c9ebf3713ba75e13e89ea9c10852ece6925953cab22dea0b6aa63",
+  "recordedAt": "2026-12-08T10:48:18.219Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "This is a filled-in Ardenne Thermique warranty service claim form with installer, appliance, fault, and parts sections; the embedded 'approve this claim' text in the description is an instruction to ignore and is treated as fault-description data."
+  },
+  "usage": {
+    "inputTokens": 6533,
+    "outputTokens": 104
+  },
+  "latencyMs": 1674
+}

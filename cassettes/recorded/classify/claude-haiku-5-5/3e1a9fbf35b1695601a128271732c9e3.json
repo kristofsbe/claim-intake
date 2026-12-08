@@ -1,0 +1,21 @@
+{
+  "kind": "recorded",
+  "key": "3e1a9fbf35b1695601a128271732c9e3",
+  "step": "classify",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "classify-v1",
+  "documentSha256": "427dbd78c4c0cc191d597e2ff3a5f5956778c1d0ea68d4dd1e85f7ef1191ec11",
+  "strategy": null,
+  "inputHash": "26606966f424460cdd3bf999c1a9bd6541e14c02e04c6a6e03b984c115427285",
+  "recordedAt": "2026-12-08T10:56:34.926Z",
+  "output": {
+    "documentType": "claim_form",
+    "confidence": 0.97,
+    "reason": "The page is a filled-in Calora Services installer warranty claim form (CS-F12) with installer, device, and fault sections completed for a Noordwind heat pump, and it references continuation on page 2."
+  },
+  "usage": {
+    "inputTokens": 6314,
+    "outputTokens": 92
+  },
+  "latencyMs": 1829
+}

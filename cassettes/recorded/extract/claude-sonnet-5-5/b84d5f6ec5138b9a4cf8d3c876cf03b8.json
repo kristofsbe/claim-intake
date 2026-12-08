@@ -1,0 +1,46 @@
+{
+  "kind": "recorded",
+  "key": "b84d5f6ec5138b9a4cf8d3c876cf03b8",
+  "step": "extract",
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "0b033879e2d854d33de91747b083de3d0f85ff5c97e7489541e99839eb071b66",
+  "strategy": "A",
+  "inputHash": "47ac71db55897b01e2417fdd5b08c94886e583e06f586a2ad697a5f5c7b006ff",
+  "recordedAt": "2026-12-08T10:55:51.784Z",
+  "output": {
+    "claim": {
+      "submitterName": "Jens Peeters",
+      "submitterCompany": "Thermo Peeters & Zonen BV",
+      "submitterEmail": "jens@thermopeeters.example",
+      "submitterPhone": "03 590 80 59",
+      "submitterLanguage": "nl",
+      "siteAddress": "Hoevepad 166, 2800 Mechelen",
+      "brand": "Polderlucht",
+      "model": "PL-D300",
+      "serialNumber": "PL-2023-037481-9",
+      "installDate": "2023-08-08",
+      "failureDate": "2026-09-10",
+      "errorCode": "P4",
+      "faultDescription": "Toevoerventilator valt stil (P4), ook na herstart. Ventilator vervangen.",
+      "installerName": "Thermo Peeters & Zonen BV",
+      "installerVat": "BE0493274197",
+      "parts": [
+        {
+          "partNumber": "PL-P-ECFAN",
+          "description": "EC-ventilator",
+          "amount": "225.00"
+        }
+      ],
+      "labourHours": "1.5",
+      "totalAmount": "327.00",
+      "invoiceNumber": "F2026/0839"
+    },
+    "uncertainFields": []
+  },
+  "usage": {
+    "inputTokens": 6563,
+    "outputTokens": 362
+  },
+  "latencyMs": 4010
+}

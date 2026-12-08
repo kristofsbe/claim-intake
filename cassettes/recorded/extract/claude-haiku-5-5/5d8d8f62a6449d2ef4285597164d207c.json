@@ -1,0 +1,73 @@
+{
+  "kind": "recorded",
+  "key": "5d8d8f62a6449d2ef4285597164d207c",
+  "step": "extract",
+  "model": "claude-haiku-5-5",
+  "promptVersion": "extract-v2",
+  "documentSha256": "03778a42063225c9a247c462073f22ae8af1fe88d310b656b8031fa8bfba165d",
+  "strategy": "B",
+  "inputHash": "76f5880e37458556fbbd7c81f654b255e3d2e14264c8c1618451967ca43a3c42",
+  "recordedAt": "2026-12-08T11:01:34.221Z",
+  "output": {
+    "claim": {
+      "submitterName": "",
+      "submitterCompany": "",
+      "submitterEmail": "",
+      "submitterPhone": "",
+      "submitterLanguage": "fr",
+      "siteAddress": "",
+      "brand": "",
+      "model": "",
+      "serialNumber": "",
+      "installDate": "",
+      "failureDate": "",
+      "errorCode": "",
+      "faultDescription": "",
+      "installerName": "Renard Climatisation SRL",
+      "installerVat": "BE0990167090",
+      "parts": [
+        {
+          "partNumber": "AT-P-GASV",
+          "description": "Vanne gaz (Ardenne Thermique)",
+          "amount": "361.12"
+        },
+        {
+          "partNumber": "AT-P-IGN",
+          "description": "Électrode d'allumage",
+          "amount": "106.12"
+        },
+        {
+          "partNumber": "AT-P-PUMP",
+          "description": "Circulateur chaudière",
+          "amount": "383.64"
+        },
+        {
+          "partNumber": "AT-P-FAN",
+          "description": "Ventilateur de combustion",
+          "amount": "161.59"
+        }
+      ],
+      "labourHours": "",
+      "totalAmount": "1012.47",
+      "invoiceNumber": "TD-26-42241"
+    },
+    "uncertainFields": [
+      "submitterName",
+      "submitterCompany",
+      "failureDate",
+      "serialNumber",
+      "brand",
+      "model",
+      "siteAddress",
+      "installerName",
+      "installerVat",
+      "faultDescription",
+      "errorCode"
+    ]
+  },
+  "usage": {
+    "inputTokens": 2717,
+    "outputTokens": 1091
+  },
+  "latencyMs": 5927
+}
