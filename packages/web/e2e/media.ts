@@ -108,7 +108,10 @@ const main = async () => {
       .first()
       .waitFor({ timeout: 20_000 })
     // Hanne has no buttons now; the hint says a manager must give the second approval.
-    await page.locator(".action-hint").getByText(/needs a warranty manager/i).waitFor({ timeout: 20_000 })
+    await page
+      .locator(".action-hint")
+      .getByText(/needs a warranty manager/i)
+      .waitFor({ timeout: 20_000 })
     await page.locator(".action-hint").scrollIntoViewIfNeeded()
     await sleep(1800)
     await page.screenshot({ path: join(mediaDir, "four-eyes.png") })
