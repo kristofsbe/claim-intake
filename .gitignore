@@ -9,4 +9,4 @@ coverage/
 test-results/
 playwright-report/
 .vite/
-packages/evals/reports/synthetic/
+packages/evals/reports/*-smoke.*

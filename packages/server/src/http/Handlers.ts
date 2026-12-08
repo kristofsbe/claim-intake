@@ -47,10 +47,11 @@ export const ClaimsHandlers = HttpApiBuilder.group(ClaimsApi, "claims", (handler
 
 export const reportsDir = join(repoRoot, "packages", "evals", "reports")
 
+/** Full eval runs; the smoke subset (CI) is not a result to compare. */
 export const readReports = Effect.promise(async () => {
   const files = await readdir(reportsDir).catch(() => [] as Array<string>)
   const out: Array<EvalReport> = []
-  for (const f of files.filter((f) => f.endsWith(".json")).sort()) {
+  for (const f of files.filter((f) => f.endsWith(".json") && !f.endsWith("-smoke.json")).sort()) {
     try {
       const report = Schema.decodeUnknownSync(EvalReport)(JSON.parse(await readFile(join(reportsDir, f), "utf8")))
       out.push(report)
