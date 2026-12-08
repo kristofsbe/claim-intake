@@ -8,13 +8,20 @@ import { ClaimService } from "../claims/ClaimService.ts"
 import { Pipeline } from "../claims/Pipeline.ts"
 import { AppConfig, repoRoot } from "../config/AppConfig.ts"
 import { DemoPlayer } from "../demo/DemoPlayer.ts"
+import { GroundTruthStore } from "../groundtruth/GroundTruthStore.ts"
 
 export const SystemHandlers = HttpApiBuilder.group(ClaimsApi, "system", (handlers) =>
   Effect.gen(function* () {
     const config = yield* AppConfig
     return handlers
       .handle("health", () =>
-        Effect.succeed({ status: "ok" as const, version: "0.1.0", llmMode: config.llmMode, demoMode: config.demoMode })
+        Effect.succeed({
+          status: "ok" as const,
+          version: "0.1.0",
+          llmMode: config.llmMode,
+          demoMode: config.demoMode,
+          labelEditing: config.labelEditing
+        })
       )
       .handle("users", () => Effect.succeed(demoUsers))
   })
@@ -93,8 +100,6 @@ export const PageRoutes = HttpRouter.use((router) =>
   })
 )
 
-export const AllHandlers = Layer.mergeAll(SystemHandlers, ClaimsHandlers, EvalsHandlers, DemoHandlers)
-
 const contentTypes: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -140,4 +145,42 @@ export const StaticRoutes = HttpRouter.use((router) =>
       })
     )
   })
+)
+
+export const GroundTruthHandlers = HttpApiBuilder.group(ClaimsApi, "groundTruth", (handlers) =>
+  Effect.gen(function* () {
+    const store = yield* GroundTruthStore
+    return handlers
+      .handle("list", () => store.list)
+      .handle("get", ({ params }) => store.get(params.id))
+      .handle("save", ({ params, payload }) => store.save(params.id, payload))
+      .handle("confirm", ({ params }) => store.confirm(params.id))
+  })
+)
+
+/** Original page images of dataset documents, for the ground-truth screen. */
+export const GroundTruthPageRoutes = HttpRouter.use((router) =>
+  Effect.gen(function* () {
+    const store = yield* GroundTruthStore
+    yield* router.add("GET", "/v1/ground-truth/:id/pages/:file", (_request) =>
+      Effect.gen(function* () {
+        const params = yield* HttpRouter.params
+        const page = Number(/^(\d+)\.png$/.exec(params.file ?? "")?.[1] ?? Number.NaN)
+        const bytes = yield* store.pageImage(params.id ?? "", page)
+        if (!bytes) return HttpServerResponse.empty({ status: 404 })
+        return HttpServerResponse.uint8Array(bytes, {
+          contentType: "image/png",
+          headers: { "cache-control": "private, max-age=3600" }
+        })
+      })
+    )
+  })
+)
+
+export const AllHandlers = Layer.mergeAll(
+  SystemHandlers,
+  ClaimsHandlers,
+  EvalsHandlers,
+  DemoHandlers,
+  GroundTruthHandlers
 )

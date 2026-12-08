@@ -44,6 +44,9 @@ export class AppConfig extends Context.Service<
     readonly publicUrl: string
     readonly langfuseHost: string
     readonly crmAdapter: "memory" | "dataverse" | "salesforce"
+    /** Ground-truth editing endpoints (development only). */
+    readonly labelEditing: boolean
+    readonly reportsDir: string
   }
 >()("claim-intake/config/AppConfig") {
   static readonly layer = Layer.effect(
@@ -73,6 +76,10 @@ export class AppConfig extends Context.Service<
         langfuseHost: yield* Config.String("LANGFUSE_HOST").pipe(Config.withDefault("http://localhost:3201")),
         crmAdapter: yield* Config.Literals(["memory", "dataverse", "salesforce"] as const, "CRM_ADAPTER").pipe(
           Config.withDefault("memory" as const)
+        ),
+        labelEditing: yield* Config.Boolean("LABEL_EDITING").pipe(Config.withDefault(false)),
+        reportsDir: yield* Config.String("EVAL_REPORTS_DIR").pipe(
+          Config.withDefault(`${repoRoot}packages/evals/reports`)
         )
       })
     })
@@ -98,6 +105,8 @@ export class AppConfig extends Context.Service<
         publicUrl: "http://localhost:3200",
         langfuseHost: "http://localhost:3201",
         crmAdapter: "memory",
+        labelEditing: false,
+        reportsDir: `${repoRoot}packages/evals/reports`,
         ...overrides
       })
     )

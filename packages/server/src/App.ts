@@ -21,7 +21,8 @@ import { DemoPlayer } from "./demo/DemoPlayer.ts"
 import { Ocr } from "./document/Ocr.ts"
 import { Prepare } from "./document/Prepare.ts"
 import { SourceLocator } from "./document/SourceLocator.ts"
-import { AllHandlers, PageRoutes, StaticRoutes } from "./http/Handlers.ts"
+import { GroundTruthStore } from "./groundtruth/GroundTruthStore.ts"
+import { AllHandlers, GroundTruthPageRoutes, PageRoutes, StaticRoutes } from "./http/Handlers.ts"
 import { DocumentClassifier, Extractor } from "./llm/DocumentAi.ts"
 import { LlmGateway } from "./llm/LlmGateway.ts"
 import { Mailer } from "./mail/Mailer.ts"
@@ -51,7 +52,7 @@ export const CrmLive = Layer.unwrap(
 )
 
 /** Everything the workflow and the API need, minus HTTP. */
-export const ServicesLive = DemoPlayer.layer.pipe(
+export const ServicesLive = Layer.merge(DemoPlayer.layer, GroundTruthStore.layer).pipe(
   Layer.provideMerge(ClaimService.layer),
   Layer.provideMerge(ClaimWorkflowLive),
   Layer.provideMerge(ClaimActivities.layer),
@@ -82,7 +83,7 @@ export const ApiLive = HttpApiBuilder.layer(ClaimsApi, { openapiPath: "/openapi.
 
 export const HttpLive = Layer.unwrap(
   Effect.map(AppConfig, (config) =>
-    HttpRouter.serve(Layer.mergeAll(ApiLive, PageRoutes, StaticRoutes)).pipe(
+    HttpRouter.serve(Layer.mergeAll(ApiLive, PageRoutes, GroundTruthPageRoutes, StaticRoutes)).pipe(
       Layer.provide(NodeHttpServer.layer(createServer, { port: config.port }))
     )
   )

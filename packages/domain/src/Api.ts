@@ -19,12 +19,15 @@ import {
   UserId
 } from "./Claim.ts"
 import { EvalReport } from "./EvalReport.ts"
+import { GroundTruthGroup } from "./GroundTruthReview.ts"
 
 export const Health = Schema.Struct({
   status: Schema.Literal("ok"),
   version: Schema.String,
   llmMode: Schema.String,
-  demoMode: Schema.Boolean
+  demoMode: Schema.Boolean,
+  /** Ground-truth editing endpoints enabled (LABEL_EDITING=true, development only). */
+  labelEditing: Schema.Boolean
 })
 export type Health = typeof Health.Type
 
@@ -107,6 +110,7 @@ export class ClaimsApi extends HttpApi.make("claim-intake")
   .add(ClaimsGroup)
   .add(EvalsGroup)
   .add(DemoGroup)
+  .add(GroundTruthGroup)
   .annotateMerge(OpenApi.annotations({ title: "Calora claim intake API" })) {}
 
 /** Page images are served outside the typed API, as plain PNG routes. */
