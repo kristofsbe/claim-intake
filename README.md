@@ -16,7 +16,7 @@ pnpm install && pnpm seed      # load the asset registry (customers, sites, appl
 open http://localhost:8200     # press "Play demo"
 ```
 
-Runs **without an API key**: `LLM_MODE=replay` plays recorded model outputs from `cassettes/recorded/`. Until those are recorded, use `LLM_MODE=fake` (synthetic outputs from `cassettes/synthetic/`, generated from the ground truth with injected errors; clearly not results). Outbound mail lands in Mailpit at <http://localhost:8225>.
+Runs **without an API key**: `LLM_MODE=replay` plays recorded model outputs from `cassettes/recorded/`. Until those are recorded, use `LLM_MODE=fake` (synthetic outputs from `cassettes/synthetic/`, generated from the ground truth with injected errors; clearly not results). Outbound mail lands in Mailpit at <http://localhost:8225>. The user switcher (top right) acts as Hanne (claims handler) or Mathieu / Sofie (warranty managers), to show four-eyes.
 
 ---
 
