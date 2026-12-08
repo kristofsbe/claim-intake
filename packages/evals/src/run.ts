@@ -344,7 +344,8 @@ const main = Effect.gen(function* () {
 const fmt = (n: number | null) => (n === null ? "n/a" : n.toFixed(3))
 
 if (import.meta.main) {
-  const mode = arg("mode", process.env.LLM_MODE ?? "replay")
+  // Evals replay by default whatever the app's LLM_MODE is; fake or record only when asked.
+  const mode = arg("mode", "replay")
   process.env.LLM_MODE = mode
   main.pipe(Effect.provide(EvalLayer), NodeRuntime.runMain)
 }
