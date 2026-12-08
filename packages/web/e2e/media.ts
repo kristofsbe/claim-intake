@@ -12,28 +12,18 @@
  * Playwright's Chromium.
  */
 
-import { type ChildProcess, spawn, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs"
 import { join } from "node:path"
-import { fileURLToPath } from "node:url"
 import { chromium, type Page } from "@playwright/test"
-import { Effect } from "effect"
-import { databaseUrl, ensureFreshDatabase } from "../../server/test/support/TestDb.ts"
+import { repoRoot, sh, startServer } from "./server.ts"
 
-const repoRoot = fileURLToPath(new URL("../../../", import.meta.url))
 const mediaDir = join(repoRoot, "media")
 const work = join(repoRoot, "var", "media")
 const PORT = 8296
 const base = `http://localhost:${PORT}`
-const DB = "claims_media"
 
 const recorded = existsSync(join(repoRoot, "cassettes", "recorded"))
 const llmMode = process.env.LLM_MODE ?? (recorded ? "replay" : "fake")
-
-const sh = (cmd: string, args: Array<string>, env: NodeJS.ProcessEnv = process.env) => {
-  const r = spawnSync(cmd, args, { cwd: repoRoot, env, stdio: "inherit" })
-  if (r.status !== 0) throw new Error(`${cmd} ${args.join(" ")} failed`)
-}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -53,25 +43,6 @@ const claims = async () =>
     flags: { reminded: boolean; escalated: boolean }
   }>
 
-const startServer = (): ChildProcess => {
-  const child = spawn(process.execPath, [join(repoRoot, "packages/server/src/main.ts")], {
-    cwd: repoRoot,
-    env: {
-      ...process.env,
-      PORT: String(PORT),
-      DATABASE_URL: databaseUrl(DB),
-      LLM_MODE: llmMode,
-      DEMO_MODE: "true",
-      STATIC_DIR: join(repoRoot, "packages/web/dist"),
-      STORAGE_DIR: join(work, "storage"),
-      PUBLIC_URL: base,
-      OTEL_TRACES_EXPORTER: "none"
-    },
-    stdio: ["ignore", "ignore", "inherit"]
-  })
-  return child
-}
-
 /** Clicks a field and pauses so the zoom is visible in the recording. */
 const focusField = async (page: Page, path: string, pause = 1400) => {
   const field = page.locator(`.field[data-path="${path}"]`)
@@ -85,19 +56,13 @@ const main = async () => {
   rmSync(work, { recursive: true, force: true })
   mkdirSync(join(work, "video"), { recursive: true })
 
-  console.log(`Building the web app…`)
-  sh("pnpm", ["--filter", "@claim-intake/web", "build"])
-
-  console.log(`Fresh database ${DB}, seeding…`)
-  await Effect.runPromise(ensureFreshDatabase(DB))
-  const server = startServer()
+  const stopServer = await startServer({
+    port: PORT,
+    database: "claims_media",
+    storageDir: join(work, "storage"),
+    llmMode
+  })
   try {
-    await until(async () => (await fetch(`${base}/health`)).ok, 60_000, "server")
-    sh(process.execPath, [join(repoRoot, "packages/server/scripts/seed.ts")], {
-      ...process.env,
-      DATABASE_URL: databaseUrl(DB)
-    })
-
     const browser = await chromium.launch()
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
@@ -204,7 +169,7 @@ const main = async () => {
       `Wrote ${gif} (${(statSync(gif).size / 1024 / 1024).toFixed(1)} MB) and screenshots in media/ (LLM_MODE=${llmMode})`
     )
   } finally {
-    server.kill("SIGTERM")
+    await stopServer()
   }
 }
 

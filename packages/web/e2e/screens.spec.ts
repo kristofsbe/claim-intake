@@ -1,83 +1,81 @@
 /**
- * Screenshots of every page in both themes, for review and the README:
- * /tmp/claim-intake-ui-full/<page>-<theme>.png. Stub only (fixture claims).
+ * The shell (LLM-mode badge, theme, not-found), screenshots of every screen
+ * in both themes (/tmp/claim-intake-e2e/<screen>-<theme>.png), and Play demo.
  */
 import { expect, test } from "@playwright/test"
-import { chooseFiles, collectErrors, documentFile, onStub, resetStub, shots, usePreferences } from "./support.ts"
+import { collectErrors, shots, uploadAndOpen, usePreferences } from "./support.ts"
 
-test.skip(!onStub, "Screenshots use the stub's fixture claims")
+test("the header says the LLM is fake; the theme persists; unknown addresses", async ({ page }) => {
+  const errors = collectErrors(page)
+  await usePreferences(page, { user: "hanne", theme: "light" })
+  await page.goto("/")
+  await expect(page.getByTestId("llm-mode")).toHaveText("fake LLM · synthetic outputs")
 
-for (const theme of ["light", "dark"] as const) {
-  test(`every page, ${theme} theme`, async ({ page }) => {
-    const errors = collectErrors(page)
-    await resetStub(page, "sample")
-    await usePreferences(page, { user: "hanne", theme })
-    const shot = async (name: string, fullPage = false) => {
-      await page.waitForTimeout(350)
-      await page.screenshot({ path: `${shots}/${name}-${theme}.png`, fullPage })
+  await page.getByRole("button", { name: "Dark theme" }).click()
+  await expect(page.locator(".app")).toHaveAttribute("data-theme", "dark")
+  await page.reload()
+  await expect(page.locator(".app")).toHaveAttribute("data-theme", "dark")
+
+  await page.goto("/nope/nothing")
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible()
+  await page.getByRole("button", { name: "Back to all claims" }).click()
+  await expect(page).toHaveURL(/\/$/)
+  await page.goto("/claims/clm-missing")
+  await expect(page.getByRole("alert")).toContainText("This claim doesn't exist.")
+  expect(errors.filter((e) => !/404/.test(e))).toEqual([])
+})
+
+test("every screen in the light and the dark theme", async ({ page }) => {
+  const errors = collectErrors(page)
+  await usePreferences(page, { user: "hanne", theme: "light" })
+  // doc-019: a serial number that isn't registered: a review.
+  await uploadAndOpen(page, "doc-019.pdf")
+  const claim = page.url()
+
+  for (const theme of ["light", "dark"] as const) {
+    await page.evaluate(
+      (t) => localStorage.setItem("claim-intake/preferences", JSON.stringify({ user: "hanne", theme: t })),
+      theme
+    )
+    const shot = async (name: string) => {
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: `${shots}/${name}-${theme}.png` })
     }
-
     await page.goto("/")
-    await expect(page.locator("table.claims tbody tr")).toHaveCount(7)
+    await expect(page.locator(".app")).toHaveAttribute("data-theme", theme)
+    await expect(page.locator("table.claims tbody tr").first()).toBeVisible()
     await shot("01-claims")
 
-    await page.goto("/claims/clm-26-0412")
+    await page.goto(claim)
     await expect(page.locator(".page-frame img")).toBeVisible()
     await page.locator('.field[data-path="serialNumber"]').click()
-    await page.waitForTimeout(500)
     await shot("02-review")
-    await shot("02-review-full", true)
-
-    await page.goto("/claims/clm-26-0409")
-    await expect(page.getByTestId("four-eyes")).toBeVisible()
-    await shot("03-four-eyes")
-
-    await page.goto("/claims/clm-26-0405")
-    await expect(page.locator(".page-frame img")).toBeVisible()
-    await page.getByRole("button", { name: "Edit Installer VAT" }).click()
-    await shot("04-edit-field")
-
-    await page.goto("/claims/clm-26-0398")
-    await expect(page.getByTestId("state")).toHaveText("Approved")
-    await shot("05-closed-approved")
-
-    await page.goto("/claims/clm-26-0396")
-    await shot("06-not-a-claim")
+    await page.getByRole("button", { name: "Reject" }).click()
+    await page.getByTestId("reason").fill("The serial number isn't registered to this site.")
+    await shot("03-reject-dialog")
+    await page.keyboard.press("Escape")
 
     await page.goto("/upload")
-    await shot("07-upload-empty")
-    await chooseFiles(page, [
-      documentFile("doc-003.pdf"),
-      documentFile("doc-001.pdf", false),
-      documentFile("doc-035.pdf")
-    ])
-    await page.waitForTimeout(2600)
-    await shot("08-upload-progress")
-    const cards = page.getByTestId("upload")
-    for (const card of await cards.all()) {
-      await expect(card.getByTestId("open-claim")).toBeVisible({ timeout: 30_000 })
-    }
-    await chooseFiles(page, [documentFile("doc-001.pdf", false)])
-    await expect(cards.first().getByTestId("duplicate")).toBeVisible()
-    await shot("09-upload-done", true)
-
+    await shot("04-upload")
     await page.goto("/evals")
-    await expect(page.locator(".kpi")).toHaveCount(4)
-    await shot("10-evals")
-    await shot("10-evals-full", true)
+    await expect(page.getByTestId("ocr-report")).toBeVisible()
+    await shot("05-evals")
+    await page.goto("/ground-truth")
+    await expect(page.locator("table.gt-table tbody tr").first()).toBeVisible()
+    await shot("06-ground-truth")
+    await page.goto("/ground-truth/doc-004")
+    await expect(page.locator(".page-frame img")).toBeVisible()
+    await shot("07-ground-truth-document")
+  }
+  expect(errors).toEqual([])
+})
 
-    await resetStub(page, "empty")
-    await page.reload()
-    await expect(page.getByTestId("evals-empty")).toBeVisible()
-    await shot("11-evals-empty")
-
-    await page.goto("/claims/clm-26-0412")
-    await page.getByRole("button", { name: "Reject" }).click()
-    await page.getByTestId("reason").fill("The appliance was installed by an uncertified installer.")
-    await shot("12-reject-dialog")
-
-    await page.goto("/nope")
-    await shot("13-not-found")
-    expect(errors).toEqual([])
-  })
-}
+test("Play demo queues the demo documents and shows them arriving in the list", async ({ page }) => {
+  await usePreferences(page, { user: "hanne", theme: "light" })
+  await page.goto("/evals")
+  const before = (await (await page.request.get("/v1/claims")).json()).length
+  await page.getByRole("button", { name: "Play demo" }).click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole("status")).toContainText("Demo started")
+  await expect.poll(() => page.locator("table.claims tbody tr").count(), { timeout: 60_000 }).toBeGreaterThan(before)
+})

@@ -1,8 +1,8 @@
 import { defineConfig } from "vite"
 
-// The API runs separately: the stub on 8280 (`pnpm stub`) or the real server
-// on 8200 (`API_URL=http://localhost:8200 pnpm dev`).
-const target = process.env.API_URL ?? "http://localhost:8280"
+// The API runs separately (`pnpm dev` at the repo root, port 8200); set
+// API_URL to proxy elsewhere.
+const target = process.env.API_URL ?? "http://localhost:8200"
 
 export default defineConfig({
   server: {
