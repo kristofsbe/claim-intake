@@ -1178,15 +1178,6 @@ a.button:hover {
   color: var(--accent);
   background: var(--accent-soft);
 }
-.chip-synthetic {
-  color: var(--warn);
-  background: transparent;
-  border: 1px dashed var(--warn);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 10.5px;
-  font-weight: 700;
-}
 .tone-text-ok {
   color: var(--ok);
 }
@@ -2447,10 +2438,6 @@ a.button:hover {
 }
 .gt-run p {
   margin: 0;
-}
-.gt-synthetic {
-  margin: 0;
-  font-size: 13px;
 }
 .gt-summary {
   display: flex;

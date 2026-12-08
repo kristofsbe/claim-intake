@@ -4,8 +4,6 @@
 
 ![Demo: claims arrive, the review screen highlights the source of each field, a reminder and an escalation fire, a manager gives the second approval](media/demo.gif)
 
-> _The GIF and screenshots are a first draft recorded from synthetic model outputs; they get re-recorded from real model runs._
-
 **First recorded run, 40 documents** (34 claims, 6 non-claims; [docs/evals.md](docs/evals.md)):
 
 | Strategy | Wrong auto-approve | Decision acc. | Field F1 | Box hit clean / photos and scans | Cost / doc |
@@ -24,7 +22,7 @@ pnpm install && pnpm seed      # load the asset registry
 open http://localhost:8200     # press "Play demo"
 ```
 
-No API key needed: without recordings the app runs in `fake` mode (synthetic model outputs from `cassettes/synthetic/`, generated from the ground truth with injected errors; not results), and the header says so. With recordings in `cassettes/recorded/` it replays real model outputs. Mail lands in Mailpit at <http://localhost:8225>. The user switcher acts as Hanne (claims handler) or Mathieu / Sofie (warranty managers).
+No API key needed: the app replays the recorded model outputs in `cassettes/recorded/` for the 40 dataset documents (the header says `replay`). To process your own documents, set `ANTHROPIC_API_KEY` and `LLM_MODE=live`. Mail lands in Mailpit at <http://localhost:8225>. The user switcher acts as Hanne (claims handler) or Mathieu / Sofie (warranty managers).
 
 ## What it does
 
@@ -78,14 +76,14 @@ More in [docs/architecture.md](docs/architecture.md): the state diagram, how the
 ```bash
 docker compose up -d postgres mailpit
 pnpm test                                # unit, property, workflow, kill and model-based tests
-pnpm --filter @claim-intake/web e2e      # Playwright against a real server in fake mode
+pnpm --filter @claim-intake/web e2e      # Playwright against a real server, replaying recordings
 ```
 
 - **Property tests** (fast-check): `decide` never auto-rejects, > €1,500 always needs a second approval, any failing rule blocks auto-approval; warranty never covers past base + extension; check digits catch every single-digit change; SourceLocator finds a value at its known box.
 - **Workflow tests** on the real engine with second-scale timers: triage, reminder, escalation, stale, four-eyes, request info, concurrent decisions, restart while waiting.
 - **`kill -9` tests** against a real server process, Postgres and SMTP: one CRM case and one email after a crash while waiting, between the CRM case and the email, and right after the SMTP send.
 - **Model-based test** of the lifecycle (submit, decide, triage, let time pass, restart) against a small state machine.
-- **Playwright** runs the main flows against the real server in `fake` mode.
+- **Playwright** runs the main flows against the real server, replaying the recorded model outputs.
 
 ## What I'd do in production
 
@@ -97,7 +95,7 @@ Real photos in the eval set; corrections fed back into it; authentication and ro
 packages/domain     Schemas, HttpApi contract, rules R1–R7, decide, permissions (pure)
 packages/server     API, ClaimWorkflow, document processing, OCR, LLM gateway, CRM, mail
 packages/web        Effect UI app: claims, upload, review screen, evals, prediction vs truth
-packages/evals      eval runner, metrics, OCR box report, synthetic cassettes
+packages/evals      eval runner, metrics, OCR box report
 packages/generator  the 40 documents and their ground truth
 data/               brands, models, parts, registry, documents + ground truth
 ```

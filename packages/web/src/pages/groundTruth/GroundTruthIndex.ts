@@ -144,9 +144,7 @@ export const GroundTruthIndexNoDeps = Html.component({
               h.span
                 .class("muted")
                 .attr("data-testid", "sources")
-                .children(
-                  `Compared with: ${value.sources.map((s) => `${s.label}${s.synthetic ? " (synthetic)" : ""}`).join(", ")}`
-                ),
+                .children(`Compared with: ${value.sources.map((s) => s.label).join(", ")}`),
               value.reviewedByHuman && h.span.class("chip", "chip-ok").children("labels spot-checked by a person")
             ),
             rows.length === 0

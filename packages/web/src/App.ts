@@ -56,15 +56,11 @@ const navItems = [
   { tag: "GroundTruth", label: "Ground truth", href: AppRoute.GroundTruth.href() }
 ] as const
 
-/** How the server answers model calls (`LLM_MODE`), shown so nobody mistakes fake output for a model's. */
+/** How the server answers model calls (`LLM_MODE`), so it's clear whether a model is being called. */
 const llmModes: Record<string, { readonly text: string; readonly title: string }> = {
   live: { text: "live LLM", title: "Model calls go to the providers" },
   replay: { text: "replay", title: "Model calls are answered from recorded outputs" },
-  record: { text: "record", title: "Model calls go to the providers and are recorded" },
-  fake: {
-    text: "fake LLM · synthetic outputs",
-    title: "No model is called: outputs are generated from the ground truth"
-  }
+  record: { text: "record", title: "Model calls go to the providers and are recorded" }
 }
 
 const isActive = (route: AppRoute, tag: (typeof navItems)[number]["tag"]) =>
@@ -168,7 +164,7 @@ const AppNoProviders = Html.component({
           h.div.class("topbar-right").children(
             mode !== null &&
               h.span
-                .class("chip", llmMode === "fake" ? "chip-warn" : "chip-muted", "llm-mode")
+                .class("chip", "chip-muted", "llm-mode")
                 .attrs({ title: mode.title, "data-testid": "llm-mode" })
                 .children(mode.text),
             demoMode &&

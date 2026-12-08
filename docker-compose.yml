@@ -40,7 +40,7 @@ services:
       SMTP_PORT: "1025"
       MAILPIT_API_URL: http://mailpit:8025
       PUBLIC_URL: http://localhost:8200
-      # Empty = replay when cassettes/recorded exists, else fake (synthetic outputs, no key).
+      # Empty = replay (recorded model outputs, no key); live or record need ANTHROPIC_API_KEY.
       LLM_MODE: ${LLM_MODE:-}
       DEMO_MODE: ${DEMO_MODE:-true}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

@@ -1,7 +1,7 @@
 /**
  * The evals page against whatever reports the repo holds: the key-free OCR
  * report always exists; strategy reports only after `pnpm record` and
- * `pnpm eval:all` (synthetic ones are never served).
+ * `pnpm eval:all`.
  */
 import type { EvalReport } from "@claim-intake/domain"
 import { expect, test } from "@playwright/test"

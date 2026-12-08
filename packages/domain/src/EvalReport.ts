@@ -45,8 +45,6 @@ export const EvalReport = Schema.Struct({
   label: Schema.String,
   runAt: Schema.String,
   llmMode: Schema.String,
-  /** True when the run used synthetic (fake) model outputs; never a real result. */
-  synthetic: Schema.Boolean,
   subset: Schema.String,
   documents: Schema.Int,
   metrics: EvalMetrics,

@@ -5,14 +5,11 @@
  * - `live`   calls the provider.
  * - `record` calls the provider and writes the response to cassettes/recorded.
  * - `replay` answers from cassettes/recorded only (no key needed); a miss is a
- *            typed `CassetteMiss`.
- * - `fake`   answers from cassettes/synthetic (outputs derived from the
- *            generator's ground truth with injected imperfections). Never real
- *            results; used before any recording exists.
+ *            typed `CassetteMiss` and the step fails.
  *
- * Recorded cassettes are keyed by model + prompt version + a hash of the exact
- * input (system prompt, text and image bytes). Synthetic ones are keyed by the
- * document's SHA-256.
+ * Cassettes are keyed by model + prompt version + step + strategy + the
+ * document's SHA-256; a hash of the exact rendered input is stored alongside
+ * to warn when OCR or rendering changed since the recording.
  */
 
 import { createHash } from "node:crypto"
@@ -41,9 +38,9 @@ export interface LlmRequest<S extends Schema.Top> {
   readonly objectName: string
   readonly maxTokens: number
   readonly effort?: "low" | "medium" | "high"
-  /** For synthetic lookups (fake mode) and logs. */
+  /** Part of the cassette key. */
   readonly documentSha256: string
-  /** Extraction strategy, for synthetic lookups. */
+  /** Extraction strategy; part of the cassette key. */
   readonly strategy?: string
 }
 
@@ -87,7 +84,7 @@ export class ExtractionSchemaError extends Schema.TaggedError<ExtractionSchemaEr
 export type LlmFailure = LlmError | CassetteMiss | NoApiKey | ExtractionSchemaError
 
 export const CassetteEntry = Schema.Struct({
-  kind: Schema.Literals(["recorded", "synthetic"]),
+  kind: Schema.Literal("recorded"),
   key: Schema.String,
   step: Schema.String,
   model: Schema.String,
@@ -102,15 +99,6 @@ export const CassetteEntry = Schema.Struct({
   latencyMs: Schema.Number
 })
 export type CassetteEntry = typeof CassetteEntry.Type
-
-export const SyntheticFile = Schema.Struct({
-  documentSha256: Schema.String,
-  documentId: Schema.String,
-  note: Schema.String,
-  classify: CassetteEntry,
-  extract: Schema.Record(Schema.String, CassetteEntry)
-})
-export type SyntheticFile = typeof SyntheticFile.Type
 
 /**
  * Hash of an image's content. For PNGs only the header and pixel data count
@@ -159,8 +147,6 @@ export const cassetteKey = (req: LlmRequest<Schema.Top>) =>
 
 export const recordedPath = (dir: string, req: LlmRequest<Schema.Top>) =>
   join(dir, "recorded", req.step, req.model.replace(/[^a-z0-9.-]/gi, "_"), `${cassetteKey(req)}.json`)
-
-export const syntheticPath = (dir: string, documentSha256: string) => join(dir, "synthetic", `${documentSha256}.json`)
 
 const toPrompt = (req: LlmRequest<Schema.Top>): Prompt.Prompt =>
   Prompt.make([
@@ -252,17 +238,6 @@ export class LlmGateway extends Context.Service<
           Effect.option
         )
 
-      const readSynthetic = (req: LlmRequest<Schema.Top>) =>
-        Effect.tryPromise({
-          try: () => readFile(syntheticPath(config.cassetteDir, req.documentSha256), "utf8"),
-          catch: () => "missing" as const
-        }).pipe(
-          Effect.flatMap((text) => Schema.decodeUnknownEffect(Schema.fromJsonString(SyntheticFile))(text)),
-          Effect.map((file) => (req.step === "classify" ? file.classify : file.extract[req.strategy ?? "B"])),
-          Effect.option,
-          Effect.map(Option.flatMap(Option.fromNullishOr))
-        )
-
       const generate = <S extends Schema.Top>(req: LlmRequest<S>) =>
         Effect.gen(function* () {
           const key = cassetteKey(req)
@@ -308,19 +283,15 @@ export class LlmGateway extends Context.Service<
               })
             }
           } else {
-            const entry =
-              mode === "replay" ? yield* readEntry(recordedPath(config.cassetteDir, req)) : yield* readSynthetic(req)
+            const entry = yield* readEntry(recordedPath(config.cassetteDir, req))
             if (Option.isNone(entry)) {
               return yield* new CassetteMiss({
                 mode,
                 key,
-                message:
-                  mode === "replay"
-                    ? `No recorded cassette for ${req.step} (${req.model}, ${req.promptVersion}). Record with LLM_MODE=record.`
-                    : `No synthetic output for document ${req.documentSha256.slice(0, 12)}. Fake mode only knows the generated dataset.`
+                message: `No recording of ${req.step} (${req.model}, ${req.promptVersion}) for this document. Replay only knows the recorded dataset; for new documents set ANTHROPIC_API_KEY and LLM_MODE=live (or record).`
               })
             }
-            if (mode === "replay" && entry.value.inputHash !== undefined && entry.value.inputHash !== inputHash(req)) {
+            if (entry.value.inputHash !== undefined && entry.value.inputHash !== inputHash(req)) {
               yield* Effect.logWarning(
                 `Replaying ${req.step} for ${req.documentSha256.slice(0, 12)}: the rendered input differs from the recording (OCR or rendering tools changed). Using the recording.`
               )

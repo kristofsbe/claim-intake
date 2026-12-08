@@ -17,7 +17,6 @@
     "seed": "node --env-file-if-exists=.env packages/server/scripts/seed.ts",
     "db:reset": "node --env-file-if-exists=.env packages/server/scripts/db-reset.ts",
     "generate": "pnpm --filter @claim-intake/generator generate",
-    "synthetic": "node packages/evals/src/synthetic.ts",
     "doctor": "node packages/server/scripts/doctor.ts",
     "record": "node --env-file-if-exists=.env packages/evals/src/run.ts --mode record --strategy A,B,C",
     "eval": "node --env-file-if-exists=.env packages/evals/src/run.ts",

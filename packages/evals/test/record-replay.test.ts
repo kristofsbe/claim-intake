@@ -51,7 +51,6 @@ describe("record → replay", () => {
     expect(rec.status, rec.stderr + rec.stdout).toBe(0)
     const recorded = JSON.parse(readFileSync(join(tmp, "reports", "strategy-B-smoke.json"), "utf8"))
     expect(recorded.llmMode).toBe("record")
-    expect(recorded.synthetic).toBe(false)
     const files = readdirSync(join(tmp, "cassettes", "recorded", "extract", "claude-haiku-5-5"))
     // The mock classifies every page as a claim form, so all 8 smoke documents get extracted.
     expect(files.length).toBe(8)

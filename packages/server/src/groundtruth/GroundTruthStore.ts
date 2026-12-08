@@ -122,7 +122,6 @@ export class GroundTruthStore extends Context.Service<
                 source: "ocr",
                 label: `OCR + SourceLocator, no model (${doc.method === "pdf_text" ? "PDF text layer" : "tesseract"})`,
                 kind: "ocr_boxes",
-                synthetic: false,
                 runAt: d.runAt,
                 values: null,
                 boxes: Object.fromEntries(
@@ -138,37 +137,30 @@ export class GroundTruthStore extends Context.Service<
               })
             }
           }
-          for (const [folder, synthetic] of [
-            [dir, false],
-            [join(dir, "synthetic"), true]
-          ] as const) {
-            const files = existsSync(folder)
-              ? (await readdir(folder)).filter((f) => /^strategy-[A-D]\.json$/.test(f)).sort()
-              : []
-            for (const f of files) {
-              const report = JSON.parse(await readFile(join(folder, f), "utf8")) as {
-                strategy: string
-                label: string
-                runAt: string
-                synthetic: boolean
-                documentsDetail?: ReadonlyArray<StrategyDoc>
-              }
-              const doc = report.documentsDetail?.find((x) => x.id === id)
-              if (!doc) continue
-              out.push({
-                source: `${synthetic ? "synthetic-" : ""}strategy-${report.strategy}`,
-                label: `Strategy ${report.strategy}: ${report.label}${report.synthetic ? " (synthetic, not a result)" : ""}`,
-                kind: "strategy",
-                synthetic: report.synthetic,
-                runAt: report.runAt,
-                values: doc.values ?? null,
-                boxes: doc.boxes ?? {},
-                predictedType: doc.predictedType ?? null,
-                decision: doc.actualDecision ?? null,
-                rules: doc.rules ?? null,
-                error: doc.error ?? null
-              })
+          const files = existsSync(dir)
+            ? (await readdir(dir)).filter((f) => /^strategy-[A-C]\.json$/.test(f)).sort()
+            : []
+          for (const f of files) {
+            const report = JSON.parse(await readFile(join(dir, f), "utf8")) as {
+              strategy: string
+              label: string
+              runAt: string
+              documentsDetail?: ReadonlyArray<StrategyDoc>
             }
+            const doc = report.documentsDetail?.find((x) => x.id === id)
+            if (!doc) continue
+            out.push({
+              source: `strategy-${report.strategy}`,
+              label: `Strategy ${report.strategy}: ${report.label}`,
+              kind: "strategy",
+              runAt: report.runAt,
+              values: doc.values ?? null,
+              boxes: doc.boxes ?? {},
+              predictedType: doc.predictedType ?? null,
+              decision: doc.actualDecision ?? null,
+              rules: doc.rules ?? null,
+              error: doc.error ?? null
+            })
           }
           return out
         })
@@ -194,11 +186,10 @@ export class GroundTruthStore extends Context.Service<
             }
           })
         )
-        const sources = new Map<string, { source: string; label: string; synthetic: boolean }>()
+        const sources = new Map<string, { source: string; label: string }>()
         for (const d of documents) {
           for (const c of yield* comparisonsFor(d.id)) {
-            if (!sources.has(c.source))
-              sources.set(c.source, { source: c.source, label: c.label, synthetic: c.synthetic })
+            if (!sources.has(c.source)) sources.set(c.source, { source: c.source, label: c.label })
           }
         }
         return {

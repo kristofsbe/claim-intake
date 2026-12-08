@@ -4,9 +4,8 @@
  * which serves the built app itself. Needs Postgres and Mailpit (docker
  * compose).
  *
- * As the suite's `globalSetup` it runs in fake LLM mode: no keys, no model
- * calls; the server answers each dataset document (known by its SHA-256)
- * with synthetic outputs derived from its ground truth.
+ * As the suite's `globalSetup` it replays the recorded model outputs: no
+ * keys, no model calls.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process"
 import { mkdirSync, openSync, readFileSync, rmSync } from "node:fs"
@@ -100,5 +99,5 @@ export default () =>
     port: E2E_PORT,
     database: "claims_e2e",
     storageDir: join(repoRoot, "var", "e2e-storage"),
-    llmMode: "fake"
+    llmMode: "replay"
   })

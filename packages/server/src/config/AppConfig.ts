@@ -1,22 +1,15 @@
-import { existsSync, readdirSync } from "node:fs"
-import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Config, Context, Effect, Layer, Option, Redacted } from "effect"
 
-export const LlmMode = ["live", "replay", "record", "fake"] as const
+export const LlmMode = ["replay", "live", "record"] as const
 export type LlmMode = (typeof LlmMode)[number]
 
-/**
- * LLM_MODE when set; otherwise `replay` if real recordings exist and `fake`
- * (synthetic outputs) if not, so a first `docker compose up` works without a
- * key and without recordings.
- */
-export const resolveLlmMode = (raw: string, cassetteDir: string): LlmMode => {
+/** LLM_MODE, defaulting to `replay` (the recorded outputs; no key needed) when unset or empty. */
+export const resolveLlmMode = (raw: string): LlmMode => {
   const value = raw.trim()
+  if (value === "") return "replay"
   if ((LlmMode as ReadonlyArray<string>).includes(value)) return value as LlmMode
-  if (value !== "") throw new Error(`LLM_MODE must be one of ${LlmMode.join(", ")}, got "${value}"`)
-  const recorded = join(cassetteDir, "recorded")
-  return existsSync(recorded) && readdirSync(recorded).length > 0 ? "replay" : "fake"
+  throw new Error(`LLM_MODE must be one of ${LlmMode.join(", ")}, got "${value}"`)
 }
 
 export interface Timers {
@@ -69,10 +62,7 @@ export class AppConfig extends Context.Service<
         databaseUrl: yield* Config.Redacted("DATABASE_URL").pipe(
           Config.withDefault(Redacted.make("postgres://claims:claims@localhost:5442/claims"))
         ),
-        llmMode: yield* Config.String("LLM_MODE").pipe(
-          Config.withDefault(""),
-          Config.map((raw) => resolveLlmMode(raw, `${repoRoot}cassettes`))
-        ),
+        llmMode: yield* Config.String("LLM_MODE").pipe(Config.withDefault(""), Config.map(resolveLlmMode)),
         demoMode,
         timers: demoMode ? demoTimers : productionTimers,
         anthropicApiKey: yield* Config.option(Config.Redacted("ANTHROPIC_API_KEY")),
@@ -101,7 +91,7 @@ export class AppConfig extends Context.Service<
       AppConfig.of({
         port: 0,
         databaseUrl: Redacted.make("postgres://claims:claims@localhost:5442/claims_test"),
-        llmMode: "fake",
+        llmMode: "replay",
         demoMode: true,
         timers: demoTimers,
         anthropicApiKey: Option.none(),

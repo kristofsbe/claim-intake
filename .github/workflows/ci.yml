@@ -22,7 +22,7 @@ jobs:
       mailpit:
         image: axllent/mailpit:latest
     env:
-      LLM_MODE: fake
+      LLM_MODE: replay
       TEST_DATABASE_URL: postgres://claims:claims@postgres:5432/claims_test
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
@@ -38,8 +38,7 @@ jobs:
       - run: pnpm check
       - run: pnpm lint
       - run: pnpm test
-      # Synthetic outputs until real cassettes are recorded; switch to --mode replay then.
-      - name: Eval smoke subset
-        run: pnpm eval --strategy B --subset smoke --mode fake
+      - name: Eval smoke subset (replays the recordings)
+        run: pnpm eval --strategy B --subset smoke
       - name: Web build
         run: pnpm --filter @claim-intake/web build

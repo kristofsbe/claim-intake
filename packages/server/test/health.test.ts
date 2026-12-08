@@ -14,7 +14,7 @@ layer(Layer.mergeAll(SystemHandlers.pipe(Layer.provide(AppConfig.test())), HttpS
         const client = yield* HttpApiTest.groups(ClaimsApi, ["system"])
         const health = yield* client.health()
         assert.strictEqual(health.status, "ok")
-        assert.strictEqual(health.llmMode, "fake")
+        assert.strictEqual(health.llmMode, "replay")
         const users = yield* client.users()
         assert.deepStrictEqual(
           users.map((u) => u.id),

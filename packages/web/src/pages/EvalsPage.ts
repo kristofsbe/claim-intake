@@ -42,13 +42,11 @@ const scoreTone = (n: number | null) => (n === null ? "muted" : n >= 0.9 ? "ok" 
 
 /**
  * The strategy to recommend: fewest wrong auto-approvals, then best decision
- * accuracy. Only real (non-synthetic) reports with a rate count; otherwise none.
+ * accuracy. Only reports with a rate count; otherwise none.
  */
 const safest = (reports: ReadonlyArray<EvalReport>): string | undefined =>
   reports
-    .flatMap((r) =>
-      r.synthetic || r.metrics.wrongAutoApproveRate === null ? [] : [{ r, rate: r.metrics.wrongAutoApproveRate }]
-    )
+    .flatMap((r) => (r.metrics.wrongAutoApproveRate === null ? [] : [{ r, rate: r.metrics.wrongAutoApproveRate }]))
     .sort((a, b) => a.rate - b.rate || (b.r.metrics.decisionAccuracy ?? 0) - (a.r.metrics.decisionAccuracy ?? 0))[0]?.r
     .strategy
 
@@ -100,13 +98,6 @@ export const EvalsPageNoDeps = Html.component({
         .attr("aria-hidden", "true")
         .children(h.span.class("bar-fill").style({ width: `${((value ?? 0) * 100).toFixed(1)}%` }))
 
-    const SyntheticTag = (r: EvalReport) =>
-      r.synthetic &&
-      h.span
-        .class("chip", "chip-synthetic")
-        .attr("title", "Generated from the ground truth with injected errors: not a real result")
-        .children("synthetic")
-
     const strategyTiles = (reports: ReadonlyArray<EvalReport>) => {
       const best = safest(reports)
       return h.div.class("kpi-row").children(
@@ -122,8 +113,7 @@ export const EvalsPageNoDeps = Html.component({
                 .children(
                   h.span.class("strategy-letter").children(r.strategy),
                   h.span.class("kpi-label").children(r.label),
-                  r.strategy === best && h.span.class("chip", "chip-ok").children("safest"),
-                  SyntheticTag(r)
+                  r.strategy === best && h.span.class("chip", "chip-ok").children("safest")
                 ),
               h.div
                 .class("kpi-value", `tone-text-${rateTone(m.wrongAutoApproveRate)}`)
@@ -188,8 +178,7 @@ export const EvalsPageNoDeps = Html.component({
                           .class("strategy-cell")
                           .children(
                             h.span.class("strategy-letter").children(r.strategy),
-                            h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode)),
-                            SyntheticTag(r)
+                            h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode))
                           )
                       ),
                     h.td.class("num").children(String(r.documents)),
@@ -337,7 +326,7 @@ export const EvalsPageNoDeps = Html.component({
                 h.h2.id("ocr-title").children("Evidence boxes without a model"),
                 h.p.class("sub").children(r.label)
               ),
-              h.div.class("card-head-meta").children(SyntheticTag(r), h.span.class("muted").children(when(r.runAt)))
+              h.div.class("card-head-meta").children(h.span.class("muted").children(when(r.runAt)))
             ),
           h.p
             .class("card-hint")
@@ -399,20 +388,8 @@ export const EvalsPageNoDeps = Html.component({
           const ocr = value.find((r) => r.kind === "ocr_boxes")
           const wanted = h.props.route.search.strategy
           const selected = strategies.find((r) => r.strategy === wanted) ?? strategies[0]
-          const anySynthetic = value.some((r) => r.synthetic)
           const latest = [...value].sort((a, b) => b.runAt.localeCompare(a.runAt))[0]
           return h.div.class("evals-body").children(
-            anySynthetic &&
-              h.div
-                .class("banner", "banner-warn")
-                .attrs({ role: "note", "data-testid": "synthetic-banner" })
-                .children(
-                  Icon(h, "alert"),
-                  h.div(
-                    h.strong("Synthetic data, not results."),
-                    " Reports marked synthetic were generated from the ground truth with injected errors (or are UI sample data). Run the evals against recorded model outputs for real numbers."
-                  )
-                ),
             strategies.length === 0
               ? h.div
                   .class("card", "empty-state")

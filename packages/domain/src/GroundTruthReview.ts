@@ -32,7 +32,7 @@ export const GroundTruthList = Schema.Struct({
   /** `reviewed_by_human` in data/documents/meta.json (set by hand after a spot-check). */
   reviewedByHuman: Schema.Boolean,
   /** Evaluation runs available for comparison (the key-free OCR report and strategy runs). */
-  sources: Schema.Array(Schema.Struct({ source: Schema.String, label: Schema.String, synthetic: Schema.Boolean }))
+  sources: Schema.Array(Schema.Struct({ source: Schema.String, label: Schema.String }))
 })
 export type GroundTruthList = typeof GroundTruthList.Type
 
@@ -48,7 +48,6 @@ export const Comparison = Schema.Struct({
   source: Schema.String,
   label: Schema.String,
   kind: Schema.Literals(["ocr_boxes", "strategy"]),
-  synthetic: Schema.Boolean,
   runAt: Schema.String,
   /** Extracted values; null for the OCR report (it locates the true values). */
   values: Schema.NullOr(WarrantyClaim),

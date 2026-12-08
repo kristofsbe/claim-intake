@@ -509,17 +509,6 @@ const compareCard = GroundTruthPageDef.fragment(
         run !== null &&
           analysis !== null &&
           h.div.class("gt-run").children(
-            run.synthetic &&
-              h.div
-                .class("banner", "banner-warn", "gt-synthetic")
-                .attrs({ role: "note", "data-testid": "synthetic-run" })
-                .children(
-                  Icon(h, "alert"),
-                  h.span(
-                    h.strong("Synthetic, not a result. "),
-                    "These values were generated from the ground truth with injected errors, to exercise this view."
-                  )
-                ),
             h.p
               .class("sub")
               .children(

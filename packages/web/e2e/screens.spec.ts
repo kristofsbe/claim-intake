@@ -5,11 +5,11 @@
 import { expect, test } from "@playwright/test"
 import { collectErrors, shots, uploadAndOpen, usePreferences } from "./support.ts"
 
-test("the header says the LLM is fake; the theme persists; unknown addresses", async ({ page }) => {
+test("the header shows the LLM mode; the theme persists; unknown addresses", async ({ page }) => {
   const errors = collectErrors(page)
   await usePreferences(page, { user: "hanne", theme: "light" })
   await page.goto("/")
-  await expect(page.getByTestId("llm-mode")).toHaveText("fake LLM · synthetic outputs")
+  await expect(page.getByTestId("llm-mode")).toHaveText("replay")
 
   await page.getByRole("button", { name: "Dark theme" }).click()
   await expect(page.locator(".app")).toHaveAttribute("data-theme", "dark")

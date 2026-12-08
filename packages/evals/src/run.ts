@@ -1,7 +1,7 @@
 /**
  * Eval runner.
  *
- *   pnpm eval --strategy A|B|C|D [--subset smoke|all] [--mode fake|replay|live|record] [--max-cost 8]
+ *   pnpm eval --strategy A|B|C [--subset smoke|all] [--mode replay|live|record] [--max-cost 8]
  *   pnpm eval:all            (every strategy with recordings)
  *
  * Runs the production pipeline in-process on the generated dataset: real
@@ -9,9 +9,7 @@
  * the LLM gateway (cassettes per mode), SourceLocator, rules R1–R7 and decide,
  * then scores everything against the ground truth.
  *
- * Reports go to packages/evals/reports/strategy-<X>.{json,md}. Runs in `fake`
- * mode use synthetic outputs; they go to reports/synthetic/ and are marked as
- * such, because they are not results.
+ * Reports go to packages/evals/reports/strategy-<X>.{json,md}.
  */
 
 import { existsSync } from "node:fs"
@@ -293,18 +291,12 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
       notes.push(`${errors.length} document(s) failed: ${errors.map((e) => `${e.id} (${e.error})`).join("; ")}`)
     if (wrongAuto.length)
       notes.push(`Wrong auto-approvals: ${wrongAuto.map((o) => `${o.id} (expected ${o.expectedDecision})`).join(", ")}`)
-    const synthetic = config.llmMode === "fake"
-    if (synthetic)
-      notes.unshift(
-        "SYNTHETIC RUN: model outputs are generated from the ground truth with injected errors. Not a result."
-      )
     const report: EvalReport = {
       kind: "strategy",
       strategy,
       label: strategyLabels[strategy],
       runAt: new Date().toISOString(),
       llmMode: config.llmMode,
-      synthetic,
       subset,
       documents: outcomes.length,
       metrics,
@@ -315,9 +307,8 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
 
 export const writeReport = (report: EvalReport, outcomes: ReadonlyArray<DocOutcome>) =>
   Effect.promise(async () => {
-    const dir = report.synthetic ? join(reportsDir, "synthetic") : reportsDir
-    await mkdir(dir, { recursive: true })
-    const base = join(dir, `strategy-${report.strategy}${report.subset === "smoke" ? "-smoke" : ""}`)
+    await mkdir(reportsDir, { recursive: true })
+    const base = join(reportsDir, `strategy-${report.strategy}${report.subset === "smoke" ? "-smoke" : ""}`)
     await writeFile(`${base}.json`, `${JSON.stringify({ ...report, documentsDetail: outcomes }, null, 2)}\n`)
     await writeFile(`${base}.md`, renderMarkdown(report, outcomes))
     return base
@@ -344,7 +335,7 @@ const main = Effect.gen(function* () {
     const base = yield* writeReport(report, outcomes)
     const m = report.metrics
     yield* Console.log(
-      `→ ${base}.md  docs=${report.documents} decision=${fmt(m.decisionAccuracy)} wrongAuto=${m.wrongAutoApproveCount} microF1=${fmt(m.microF1)} box(clean)=${fmt(m.boxHitRate.clean)} cost=$${(m.totalCostUsd ?? 0).toFixed(4)}${report.synthetic ? "  [SYNTHETIC]" : ""}`
+      `→ ${base}.md  docs=${report.documents} decision=${fmt(m.decisionAccuracy)} wrongAuto=${m.wrongAutoApproveCount} microF1=${fmt(m.microF1)} box(clean)=${fmt(m.boxHitRate.clean)} cost=$${(m.totalCostUsd ?? 0).toFixed(4)}`
     )
   }
 })
@@ -352,7 +343,7 @@ const main = Effect.gen(function* () {
 const fmt = (n: number | null) => (n === null ? "n/a" : n.toFixed(3))
 
 if (import.meta.main) {
-  // Evals replay by default whatever the app's LLM_MODE is; fake or record only when asked.
+  // Evals replay by default whatever the app's LLM_MODE is; record or live only when asked.
   const mode = arg("mode", "replay")
   process.env.LLM_MODE = mode
   main.pipe(Effect.provide(EvalLayer), NodeRuntime.runMain)

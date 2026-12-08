@@ -17,12 +17,6 @@ export interface OutcomeRow {
 export const renderMarkdown = (r: EvalReport, outcomes: ReadonlyArray<OutcomeRow>) => {
   const m = r.metrics
   const lines: Array<string> = [`# Eval report: strategy ${r.strategy} (${r.label})`, ""]
-  if (r.synthetic) {
-    lines.push(
-      "> **SYNTHETIC RUN**: model outputs were generated from the ground truth with injected errors. These numbers are not results.",
-      ""
-    )
-  }
   lines.push(
     `Run ${r.runAt} · LLM mode \`${r.llmMode}\` · subset \`${r.subset}\` · ${r.documents} documents`,
     "",

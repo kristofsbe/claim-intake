@@ -6,13 +6,12 @@
  * built app, drives "Play demo" and a four-eyes approval with Playwright
  * (video on), then converts the video to `media/demo.gif` with ffmpeg.
  *
- * LLM mode: `replay` when recorded cassettes exist, otherwise `fake`
- * (synthetic outputs; the README says so). Override with LLM_MODE.
+ * LLM mode: `replay` (the recorded model outputs). Override with LLM_MODE.
  * Needs: Postgres on :5442 and Mailpit on :1225 (docker compose), ffmpeg,
  * Playwright's Chromium.
  */
 
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs"
+import { mkdirSync, readdirSync, rmSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { chromium, type Page } from "@playwright/test"
 import { repoRoot, sh, startServer } from "./server.ts"
@@ -22,8 +21,7 @@ const work = join(repoRoot, "var", "media")
 const PORT = 8296
 const base = `http://localhost:${PORT}`
 
-const recorded = existsSync(join(repoRoot, "cassettes", "recorded"))
-const llmMode = process.env.LLM_MODE ?? (recorded ? "replay" : "fake")
+const llmMode = process.env.LLM_MODE || "replay"
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 

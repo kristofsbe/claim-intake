@@ -191,7 +191,6 @@ const main = Effect.gen(function* () {
     label: "OCR + SourceLocator box hit rate (ground-truth values)",
     runAt: new Date().toISOString(),
     llmMode: "none",
-    synthetic: false,
     subset: only
       ? `only: ${only.join(",")}`
       : Number.isFinite(limit)

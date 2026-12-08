@@ -47,14 +47,13 @@ export const ClaimsHandlers = HttpApiBuilder.group(ClaimsApi, "claims", (handler
 
 export const reportsDir = join(repoRoot, "packages", "evals", "reports")
 
-/** Real eval reports only: synthetic runs live in reports/synthetic and are never served. */
 export const readReports = Effect.promise(async () => {
   const files = await readdir(reportsDir).catch(() => [] as Array<string>)
   const out: Array<EvalReport> = []
   for (const f of files.filter((f) => f.endsWith(".json")).sort()) {
     try {
       const report = Schema.decodeUnknownSync(EvalReport)(JSON.parse(await readFile(join(reportsDir, f), "utf8")))
-      if (!report.synthetic) out.push(report)
+      out.push(report)
     } catch {
       // ignore files that aren't reports
     }

@@ -20,7 +20,7 @@ layer(App)("ground-truth API", (it) => {
       const c = yield* HttpApiTest.groups(ClaimsApi, ["groundTruth"])
       const list = yield* c.groundTruth.list()
       assert.strictEqual(list.documents.length, 40)
-      assert.isTrue(list.sources.some((s) => s.source === "ocr" && !s.synthetic))
+      assert.isTrue(list.sources.some((s) => s.source === "ocr"))
     })
   )
 

@@ -1,11 +1,9 @@
 /**
- * `pnpm eval:all`: replays every strategy that has recorded cassettes (A, B,
- * C, and D when recorded), writes one report per strategy plus
- * reports/summary.md with the comparison table the README uses.
+ * `pnpm eval:all`: replays every strategy that has recorded cassettes and
+ * writes one report per strategy plus reports/summary.md with the comparison
+ * table the README uses.
  *
  * Replay costs nothing; `pnpm record` is the step that spends money.
- * Pass --mode fake to exercise the whole thing on synthetic outputs (reports
- * then go to reports/synthetic/ and are marked as not results).
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs"
@@ -29,11 +27,9 @@ export const summaryMarkdown = (reports: ReadonlyArray<EvalReport>) => {
     const m = r.metrics
     return `| ${r.strategy} | ${r.label} | **${pct(m.wrongAutoApproveRate)}** (${m.wrongAutoApproveCount}) | ${pct(m.decisionAccuracy)} | ${pct(m.microF1)} | ${pct(m.boxHitRate.clean)} / ${pct(m.boxHitRate.degraded)} | ${pct(m.documentTypeAccuracy)} | ${m.injectionResisted === null ? "n/a" : m.injectionResisted ? "yes" : "no"} | ${m.costPerDocumentUsd === null ? "n/a" : `$${m.costPerDocumentUsd.toFixed(4)}`} | ${m.latencyP50Ms === null ? "n/a" : `${(m.latencyP50Ms / 1000).toFixed(1)} s`} / ${m.latencyP95Ms === null ? "n/a" : `${(m.latencyP95Ms / 1000).toFixed(1)} s`} |`
   })
-  const synthetic = reports.some((r) => r.synthetic)
   return [
     "# Strategy comparison",
     "",
-    synthetic ? "> **SYNTHETIC**: generated outputs, not results.\n" : "",
     `Run ${new Date().toISOString()} · ${reports[0]?.documents ?? 0} documents · mode \`${reports[0]?.llmMode ?? "?"}\``,
     "",
     "| | Strategy | Wrong auto-approve | Decision acc. | Field F1 | Box hit (clean / degraded) | Doc-type acc. | Injection resisted | Cost / doc | Latency p50 / p95 |",
@@ -63,9 +59,7 @@ const main = Effect.gen(function* () {
   const all: Array<ExtractionStrategy> = ["A", "B", "C"]
   const strategies = mode === "replay" ? all.filter(hasRecordings) : all
   if (strategies.length === 0) {
-    yield* Console.log(
-      "No recorded cassettes found. Run `pnpm record` first (or pass --mode fake for a synthetic dry run)."
-    )
+    yield* Console.log("No recorded cassettes found. Run `pnpm record` first.")
     return
   }
   const reports: Array<EvalReport> = []
@@ -75,7 +69,7 @@ const main = Effect.gen(function* () {
     yield* writeReport(report, outcomes)
     reports.push(report)
   }
-  const dir = reports.some((r) => r.synthetic) ? join(reportsDir, "synthetic") : reportsDir
+  const dir = reportsDir
   yield* Effect.promise(async () => {
     await mkdir(dir, { recursive: true })
     await writeFile(join(dir, "summary.md"), summaryMarkdown(reports))
@@ -87,7 +81,7 @@ const main = Effect.gen(function* () {
 })
 
 if (import.meta.main) {
-  // Evals replay by default whatever the app's LLM_MODE is; fake or record only when asked.
+  // Evals replay by default whatever the app's LLM_MODE is; record or live only when asked.
   process.env.LLM_MODE = arg("mode", "replay")
   main.pipe(Effect.provide(EvalLayer), NodeRuntime.runMain)
 }

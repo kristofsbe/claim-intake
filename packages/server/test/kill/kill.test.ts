@@ -7,7 +7,7 @@
  * 2. between "create CRM case" and "email the submitter";
  * 3. after the SMTP server accepted the email but before it was recorded.
  *
- * Uses fake LLM outputs (synthetic cassettes) and its own database and port.
+ * Replays recorded model outputs and uses its own database and port.
  */
 
 import { type ChildProcess, spawn } from "node:child_process"
@@ -34,7 +34,7 @@ const startServer = async (extraEnv: Record<string, string> = {}) => {
       ...process.env,
       PORT: String(PORT),
       DATABASE_URL: databaseUrl(DB),
-      LLM_MODE: "fake",
+      LLM_MODE: "replay",
       DEMO_MODE: "true",
       STORAGE_DIR: storageDir,
       ...extraEnv

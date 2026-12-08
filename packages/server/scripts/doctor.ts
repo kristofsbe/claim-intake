@@ -182,23 +182,20 @@ const main = async () => {
         )
       : 0
   const recorded = count(join(repoRoot, "cassettes", "recorded"))
-  const synthetic = count(join(repoRoot, "cassettes", "synthetic"))
-  report(recorded > 0 ? "ok" : "warn", "cassettes", `${recorded} recorded, ${synthetic} synthetic`, false)
+  report(recorded > 0 ? "ok" : "fail", "cassettes", `${recorded} recorded (replay needs them; pnpm record)`)
 
   // 5. Services -------------------------------------------------------------
   report((await tcp("localhost", 5442)) ? "ok" : "warn", "postgres :5442", "docker compose up -d", false)
   report((await tcp("localhost", 1225)) ? "ok" : "warn", "mailpit :1225", "docker compose up -d", false)
 
   // 6. LLM mode the app will use (what "Play demo" runs on).
-  const mode = process.env.LLM_MODE || repoEnv.LLM_MODE || (recorded > 0 ? "replay" : "fake")
+  const mode = process.env.LLM_MODE || repoEnv.LLM_MODE || "replay"
   report(
     "ok",
     "app LLM mode",
-    mode === "fake"
-      ? "fake: synthetic outputs from cassettes/synthetic (no key needed; not real results)"
-      : mode === "replay"
-        ? `replay: recorded outputs from cassettes/recorded (${recorded} recordings)`
-        : `${mode}: calls the Anthropic API`,
+    mode === "replay"
+      ? `replay: recorded outputs from cassettes/recorded (no key needed; only the dataset's documents)`
+      : `${mode}: calls the Anthropic API`,
     false
   )
 

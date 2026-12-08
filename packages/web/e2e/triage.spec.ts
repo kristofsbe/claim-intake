@@ -51,9 +51,8 @@ test("“Process as claim” sends a non-claim on to extraction", async ({ page 
   await uploadNonClaim(page, "doc-040.pdf")
   await page.getByRole("button", { name: "Process as claim" }).click()
   await expect(page.getByTestId("notice")).toContainText("Processed as a claim by Hanne")
-  // The workflow continues past triage to extraction. (Fake LLM mode has no
-  // synthetic extraction for documents that aren't claims, so in this mode
-  // the claim then fails at the extract step.)
+  // The workflow continues past triage to extraction (the recording includes
+  // an extraction of every non-claim for this).
   await expect(page.locator(".timeline")).toContainText("Hanne sent it on as a claim")
   await expect(page.getByTestId("state")).not.toContainText("Waiting for triage")
   await expect(page.locator(".timeline")).toContainText(/extract/i)
