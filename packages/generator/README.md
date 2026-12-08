@@ -126,4 +126,4 @@ the `*-OFL.txt` files) and embedded as data URLs. The renderer fails if Chromium
 | `non_claim`                                         | Invoices, appliance nameplate photos, unrelated letters: `values`, `expectedRules` and `expectedDecision` are `null`.                                  |
 | `demo`                                              | Eight documents that make a good live demo.                                                                                                            |
 
-`meta.json` has `"reviewed_by_human": false`: the ground truth is generated, not hand-checked.
+The generator writes `"reviewed_by_human": false`. The committed set was spot-checked by hand on 2026-12-08 (`true`); regenerating resets it.

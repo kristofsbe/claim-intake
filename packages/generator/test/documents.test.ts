@@ -51,7 +51,7 @@ describe("documents", () => {
   })
 
   it("meta.json lists every document and exactly 8 smoke documents", () => {
-    expect(meta.reviewed_by_human).toBe(false)
+    expect(typeof meta.reviewed_by_human).toBe("boolean")
     expect(meta.documents.map((d) => d.truth).sort()).toEqual(truthFiles)
     for (const d of meta.documents) {
       expect(existsSync(join(docsDir, d.file)), d.file).toBe(true)
