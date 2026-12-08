@@ -1,0 +1,31 @@
+{
+  "id": "doc-038",
+  "file": "doc-038.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "appliance_photo",
+  "layout": "appliance_photo",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": -88,
+    "perspective": true,
+    "shadow": true,
+    "blur": 1,
+    "jpegQuality": 74,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-11-19",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "appliance_photo",
+    "has_serial",
+    "rotated_90"
+  ],
+  "notes": "Sideways photo of an Ardenne Thermique boiler data plate. Not a claim."
+}

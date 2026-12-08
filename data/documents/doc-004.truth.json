@@ -1,0 +1,265 @@
+{
+  "id": "doc-004",
+  "file": "doc-004.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": -4.5,
+    "perspective": true,
+    "shadow": true,
+    "blur": 0.9,
+    "jpegQuality": 74,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-09-24",
+  "values": {
+    "submitterName": "Jens Peeters",
+    "submitterCompany": "Thermo Peeters & Zonen BV",
+    "submitterEmail": "jens@thermopeeters.example",
+    "submitterPhone": "03 590 80 59",
+    "submitterLanguage": "nl",
+    "siteAddress": "Leeuwerikenhof 76, 2800 Mechelen",
+    "brand": "Noordwind",
+    "model": "NW-HY5",
+    "serialNumber": "NW-2347-23856-6",
+    "installDate": "2024-03-22",
+    "failureDate": "2026-09-19",
+    "errorCode": "E52",
+    "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
+    "installerName": "Thermo Peeters & Zonen BV",
+    "installerVat": "BE0493274197",
+    "parts": [
+      {
+        "partNumber": "NW-P-PUMP",
+        "description": "Circulatiepomp",
+        "amount": 295
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 431,
+    "invoiceNumber": "F2026/0635"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.2781,
+        "y": 0.08066,
+        "width": 0.16595,
+        "height": 0.02822
+      },
+      "approximate": true
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.20736,
+        "y": 0.21606,
+        "width": 0.16511,
+        "height": 0.01802
+      },
+      "approximate": true
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.20736,
+        "y": 0.21606,
+        "width": 0.16511,
+        "height": 0.01802
+      },
+      "approximate": true
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.70086,
+        "y": 0.24616,
+        "width": 0.09544,
+        "height": 0.01314
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.2027,
+        "y": 0.24783,
+        "width": 0.18106,
+        "height": 0.02121
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.53287,
+        "y": 0.2681,
+        "width": 0.08211,
+        "height": 0.01236
+      },
+      "approximate": true
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.69707,
+        "y": 0.27782,
+        "width": 0.07674,
+        "height": 0.01205
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.19518,
+        "y": 0.31104,
+        "width": 0.21452,
+        "height": 0.02244
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.18665,
+        "y": 0.37576,
+        "width": 0.11864,
+        "height": 0.01457
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.52066,
+        "y": 0.39513,
+        "width": 0.05165,
+        "height": 0.01069
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.68589,
+        "y": 0.40472,
+        "width": 0.0767,
+        "height": 0.01214
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.17677,
+        "y": 0.44045,
+        "width": 0.07724,
+        "height": 0.01222
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.51392,
+        "y": 0.45981,
+        "width": 0.02436,
+        "height": 0.00919
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.17191,
+        "y": 0.47285,
+        "width": 0.61187,
+        "height": 0.04592
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.15984,
+        "y": 0.57198,
+        "width": 0.07928,
+        "height": 0.01244
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30823,
+        "y": 0.57954,
+        "width": 0.09492,
+        "height": 0.01652
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.79782,
+        "y": 0.60785,
+        "width": 0.05844,
+        "height": 0.01288
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.64474,
+        "y": 0.6668,
+        "width": 0.00794,
+        "height": 0.00772
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.79098,
+        "y": 0.69811,
+        "width": 0.05895,
+        "height": 0.01302
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.76836,
+        "y": 0.71931,
+        "width": 0.07897,
+        "height": 0.01497
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "degraded_photo"
+  ],
+  "notes": "Phone photo of a clean Noordwind form (rotation, keystone, shadow). Total EUR 431."
+}

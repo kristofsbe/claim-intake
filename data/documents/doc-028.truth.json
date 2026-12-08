@@ -1,0 +1,237 @@
+{
+  "id": "doc-028",
+  "file": "doc-028.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-02",
+  "values": {
+    "submitterName": "Hélène Mercier",
+    "submitterCompany": null,
+    "submitterEmail": "helene.mercier@webpost.example",
+    "submitterPhone": "+32 497 94 76 84",
+    "submitterLanguage": "fr",
+    "siteAddress": "Clos des Mésanges 5, 1060 Saint-Gilles",
+    "brand": "Ardenne Thermique",
+    "model": "AT-COMBI-28",
+    "serialNumber": "AT-LG-24059764-H",
+    "installDate": "2024-12-15",
+    "failureDate": "2026-09-25",
+    "errorCode": "F22",
+    "faultDescription": "La pression d'eau descend sans cesse sous 0,5 bar. Fuite au circulateur, remplacé.",
+    "installerName": "Renard Climatisation SRL",
+    "installerVat": null,
+    "parts": [
+      {
+        "partNumber": "AT-P-PUMP",
+        "description": "Circulateur chaudière",
+        "amount": 255
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 357,
+    "invoiceNumber": "FAC-20261624"
+  },
+  "boxes": {
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.0561,
+        "width": 0.12221,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.07355,
+        "width": 0.16631,
+        "height": 0.03082
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.10935,
+        "width": 0.13733,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.12681,
+        "width": 0.27971,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.23642,
+        "y": 0.37763,
+        "width": 0.16001,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.46951,
+        "y": 0.37763,
+        "width": 0.11213,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.67992,
+        "y": 0.37763,
+        "width": 0.15623,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.1961,
+        "y": 0.39482,
+        "width": 0.14993,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.43171,
+        "y": 0.39571,
+        "width": 0.15623,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.14822,
+        "y": 0.41379,
+        "width": 0.03024,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.2528,
+        "y": 0.44264,
+        "width": 0.20033,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.46151,
+        "width": 0.64635,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.13269,
+        "y": 0.52213,
+        "width": 0.08568,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.25378,
+        "y": 0.52034,
+        "width": 0.16001,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.43787,
+        "y": 0.52213,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.25378,
+        "y": 0.54337,
+        "width": 0.0252,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.2276,
+        "y": 0.57605,
+        "width": 0.07182,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.41785,
+        "y": 0.57605,
+        "width": 0.11969,
+        "height": 0.0098
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "unknown"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "letter",
+    "installer_vat_missing"
+  ],
+  "notes": "Customer letter that names the installer company but not its VAT number: R7 unknown."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "doc-037",
+  "file": "doc-037.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "appliance_photo",
+  "layout": "appliance_photo",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": 5.5,
+    "perspective": true,
+    "shadow": true,
+    "blur": 1.1,
+    "jpegQuality": 72,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-10-07",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "appliance_photo",
+    "has_serial"
+  ],
+  "notes": "Photo of a Noordwind outdoor-unit nameplate (model, serial, refrigerant). Not a claim."
+}

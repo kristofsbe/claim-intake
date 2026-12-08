@@ -1,0 +1,228 @@
+{
+  "id": "doc-029",
+  "file": "doc-029.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-13",
+  "values": {
+    "submitterName": "Patrick O'Connor",
+    "submitterCompany": null,
+    "submitterEmail": "patrick.oconnor@mail.example",
+    "submitterPhone": "+32 490 98 20 49",
+    "submitterLanguage": "en",
+    "siteAddress": "Rue des Pinsons 60, 1150 Woluwe-Saint-Pierre",
+    "brand": "Polderlucht",
+    "model": "PL-D450",
+    "serialNumber": "PL-2024-038785-0",
+    "installDate": "2024-06-12",
+    "failureDate": "2026-10-08",
+    "errorCode": "P5",
+    "faultDescription": "Exhaust fan faulty (P5), noisy bearings. Fan replaced.",
+    "installerName": null,
+    "installerVat": null,
+    "parts": [
+      {
+        "partNumber": "PL-P-ECFAN",
+        "description": "EC fan",
+        "amount": 236
+      }
+    ],
+    "labourHours": 1,
+    "totalAmount": 304,
+    "invoiceNumber": "INV-20260420"
+  },
+  "boxes": {
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.05699,
+        "width": 0.13229,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.07444,
+        "width": 0.21293,
+        "height": 0.02725
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.10935,
+        "width": 0.13733,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.12681,
+        "width": 0.24695,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.13814,
+        "y": 0.37763,
+        "width": 0.09198,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.41911,
+        "y": 0.37763,
+        "width": 0.06678,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.6081,
+        "y": 0.37763,
+        "width": 0.15119,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.39571,
+        "width": 0.10835,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.26791,
+        "y": 0.39571,
+        "width": 0.12347,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.75173,
+        "y": 0.39571,
+        "width": 0.02016,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.44342,
+        "width": 0.41452,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.13395,
+        "y": 0.50404,
+        "width": 0.0882,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.24244,
+        "y": 0.50315,
+        "width": 0.04662,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.39755,
+        "y": 0.50404,
+        "width": 0.06678,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.24118,
+        "y": 0.52529,
+        "width": 0.01134,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.22004,
+        "y": 0.55797,
+        "width": 0.06804,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.49344,
+        "y": 0.55797,
+        "width": 0.12095,
+        "height": 0.0098
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "letter"
+  ],
+  "notes": "Customer letter in English, no installer involved (R7 passes). Clean, total EUR 304."
+}

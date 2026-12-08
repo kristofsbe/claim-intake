@@ -1,0 +1,247 @@
+{
+  "generator_version": "1.0.0",
+  "generated_at": "2026-12-08T02:43:00.604Z",
+  "reviewed_by_human": false,
+  "documents": [
+    {
+      "id": "doc-001",
+      "file": "doc-001.pdf",
+      "truth": "doc-001.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-002",
+      "file": "doc-002.pdf",
+      "truth": "doc-002.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-003",
+      "file": "doc-003.pdf",
+      "truth": "doc-003.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-004",
+      "file": "doc-004.jpg",
+      "truth": "doc-004.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-005",
+      "file": "doc-005.pdf",
+      "truth": "doc-005.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-006",
+      "file": "doc-006.pdf",
+      "truth": "doc-006.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-007",
+      "file": "doc-007.pdf",
+      "truth": "doc-007.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-008",
+      "file": "doc-008.jpg",
+      "truth": "doc-008.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-009",
+      "file": "doc-009.pdf",
+      "truth": "doc-009.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-010",
+      "file": "doc-010.pdf",
+      "truth": "doc-010.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-011",
+      "file": "doc-011.pdf",
+      "truth": "doc-011.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-012",
+      "file": "doc-012.jpg",
+      "truth": "doc-012.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-013",
+      "file": "doc-013.pdf",
+      "truth": "doc-013.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-014",
+      "file": "doc-014.jpg",
+      "truth": "doc-014.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-015",
+      "file": "doc-015.pdf",
+      "truth": "doc-015.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-016",
+      "file": "doc-016.pdf",
+      "truth": "doc-016.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-017",
+      "file": "doc-017.pdf",
+      "truth": "doc-017.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-018",
+      "file": "doc-018.pdf",
+      "truth": "doc-018.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-019",
+      "file": "doc-019.pdf",
+      "truth": "doc-019.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-020",
+      "file": "doc-020.pdf",
+      "truth": "doc-020.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-021",
+      "file": "doc-021.pdf",
+      "truth": "doc-021.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-022",
+      "file": "doc-022.png",
+      "truth": "doc-022.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-023",
+      "file": "doc-023.jpg",
+      "truth": "doc-023.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-024",
+      "file": "doc-024.pdf",
+      "truth": "doc-024.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-025",
+      "file": "doc-025.pdf",
+      "truth": "doc-025.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-026",
+      "file": "doc-026.pdf",
+      "truth": "doc-026.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-027",
+      "file": "doc-027.pdf",
+      "truth": "doc-027.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-028",
+      "file": "doc-028.pdf",
+      "truth": "doc-028.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-029",
+      "file": "doc-029.pdf",
+      "truth": "doc-029.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-030",
+      "file": "doc-030.jpg",
+      "truth": "doc-030.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-031",
+      "file": "doc-031.pdf",
+      "truth": "doc-031.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-032",
+      "file": "doc-032.pdf",
+      "truth": "doc-032.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-033",
+      "file": "doc-033.jpg",
+      "truth": "doc-033.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-034",
+      "file": "doc-034.jpg",
+      "truth": "doc-034.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-035",
+      "file": "doc-035.pdf",
+      "truth": "doc-035.truth.json",
+      "smoke": true
+    },
+    {
+      "id": "doc-036",
+      "file": "doc-036.pdf",
+      "truth": "doc-036.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-037",
+      "file": "doc-037.jpg",
+      "truth": "doc-037.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-038",
+      "file": "doc-038.jpg",
+      "truth": "doc-038.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-039",
+      "file": "doc-039.png",
+      "truth": "doc-039.truth.json",
+      "smoke": false
+    },
+    {
+      "id": "doc-040",
+      "file": "doc-040.pdf",
+      "truth": "doc-040.truth.json",
+      "smoke": false
+    }
+  ]
+}

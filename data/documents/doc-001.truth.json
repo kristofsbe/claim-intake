@@ -1,0 +1,258 @@
+{
+  "id": "doc-001",
+  "file": "doc-001.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-09-08",
+  "values": {
+    "submitterName": "Bart Claes",
+    "submitterCompany": "Vercammen Warmtetechniek BV",
+    "submitterEmail": "bart@vercammen-warmte.example",
+    "submitterPhone": "09 495 23 94",
+    "submitterLanguage": "nl",
+    "siteAddress": "Weidelaan 146, 2000 Antwerpen",
+    "brand": "Noordwind",
+    "model": "NW-AQ9",
+    "serialNumber": "NW-2301-19772-7",
+    "installDate": "2023-04-18",
+    "failureDate": "2026-09-03",
+    "errorCode": "E47",
+    "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
+    "installerName": "Vercammen Warmtetechniek BV",
+    "installerVat": "BE0475441045",
+    "parts": [
+      {
+        "partNumber": "NW-P-FLOW",
+        "description": "Debietsensor",
+        "amount": 89
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 191,
+    "invoiceNumber": "F2026/2154"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14415,
+        "y": 0.04806,
+        "width": 0.20789,
+        "height": 0.02227
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.21491,
+        "width": 0.23939,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.21491,
+        "width": 0.23939,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.2158,
+        "width": 0.11969,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.2525,
+        "width": 0.26459,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.4889,
+        "y": 0.25339,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.2525,
+        "width": 0.0756,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.32655,
+        "width": 0.24695,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.4015,
+        "width": 0.14489,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.4015,
+        "width": 0.063,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.4015,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.47555,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.47555,
+        "width": 0.02898,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.51226,
+        "width": 0.68793,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.6231,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.259,
+        "y": 0.62221,
+        "width": 0.09702,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.86273,
+        "y": 0.6231,
+        "width": 0.06048,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.6605,
+        "y": 0.69728,
+        "width": 0.02142,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.85265,
+        "y": 0.72253,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.82745,
+        "y": 0.74689,
+        "width": 0.09576,
+        "height": 0.01158
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "demo"
+  ],
+  "notes": "Clean Noordwind form, flow sensor replaced, total EUR 191. Everything passes."
+}

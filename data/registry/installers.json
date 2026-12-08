@@ -1,0 +1,110 @@
+[
+  {
+    "id": "INS-001",
+    "company": "Vercammen Warmtetechniek BV",
+    "contact_name": "Bart Claes",
+    "vat": "BE0475441045",
+    "email": "bart@vercammen-warmte.example",
+    "phone": "09 495 23 94",
+    "language": "nl"
+  },
+  {
+    "id": "INS-002",
+    "company": "Thermo Peeters & Zonen BV",
+    "contact_name": "Jens Peeters",
+    "vat": "BE0493274197",
+    "email": "jens@thermopeeters.example",
+    "phone": "03 590 80 59",
+    "language": "nl"
+  },
+  {
+    "id": "INS-003",
+    "company": "Klimaatcomfort Maes BV",
+    "contact_name": "An Maes",
+    "vat": "BE0805171561",
+    "email": "an@klimaatcomfort-maes.example",
+    "phone": "016 71 69 57",
+    "language": "nl"
+  },
+  {
+    "id": "INS-004",
+    "company": "De Smet Installaties BV",
+    "contact_name": "Lien Aerts",
+    "vat": "BE0400124109",
+    "email": "lien@desmet-installaties.example",
+    "phone": "016 24 30 50",
+    "language": "nl"
+  },
+  {
+    "id": "INS-005",
+    "company": "Polderklimaat Vlaanderen BV",
+    "contact_name": "Koen Verstraete",
+    "vat": "BE0728306781",
+    "email": "koen@polderklimaat.example",
+    "phone": "016 54 33 63",
+    "language": "nl"
+  },
+  {
+    "id": "INS-006",
+    "company": "Installatiebedrijf Wouters BV",
+    "contact_name": "Nele Van Hove",
+    "vat": "BE0419703261",
+    "email": "nele@wouters-install.example",
+    "phone": "016 73 36 47",
+    "language": "nl"
+  },
+  {
+    "id": "INS-007",
+    "company": "Warmtehuis Antwerpen BV",
+    "contact_name": "Joris Van Hove",
+    "vat": "BE0944696163",
+    "email": "joris@warmtehuis.example",
+    "phone": "03 586 24 34",
+    "language": "nl"
+  },
+  {
+    "id": "INS-008",
+    "company": "Chauffage Lambert SRL",
+    "contact_name": "Thibault Fontaine",
+    "vat": "BE0534959453",
+    "email": "thibault@chauffage-lambert.example",
+    "phone": "02 348 16 64",
+    "language": "fr"
+  },
+  {
+    "id": "INS-009",
+    "company": "Éco-Thermie Bruxelles SRL",
+    "contact_name": "Isabelle Lambert",
+    "vat": "BE0789069264",
+    "email": "isabelle@ecothermie.example",
+    "phone": "02 585 14 25",
+    "language": "fr"
+  },
+  {
+    "id": "INS-010",
+    "company": "Renard Climatisation SRL",
+    "contact_name": "Pierre Mercier",
+    "vat": "BE0990167090",
+    "email": "pierre@renard-clim.example",
+    "phone": "02 425 89 21",
+    "language": "fr"
+  },
+  {
+    "id": "INS-011",
+    "company": "Brussels Heat Solutions SRL",
+    "contact_name": "Hannah Morgan",
+    "vat": "BE0978991009",
+    "email": "hannah@brusselsheat.example",
+    "phone": "02 200 68 17",
+    "language": "en"
+  },
+  {
+    "id": "INS-012",
+    "company": "GreenLoop HVAC BV",
+    "contact_name": "Marco Novak",
+    "vat": "BE0985877019",
+    "email": "marco@greenloop-hvac.example",
+    "phone": "016 44 93 41",
+    "language": "en"
+  }
+]

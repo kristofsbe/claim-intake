@@ -1,0 +1,256 @@
+{
+  "id": "doc-024",
+  "file": "doc-024.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-11-17",
+  "values": {
+    "submitterName": "Marco Novak",
+    "submitterCompany": "GreenLoop HVAC BV",
+    "submitterEmail": "marco@greenloop-hvac.example",
+    "submitterPhone": "016 44 93 41",
+    "submitterLanguage": "en",
+    "siteAddress": "Square du Vieux Moulin 47, 1060 Saint-Gilles",
+    "brand": "Noordwind",
+    "model": "NW-AQ12",
+    "serialNumber": "NW-2310-15586-1",
+    "installDate": "2023-05-16",
+    "failureDate": "2026-11-12",
+    "errorCode": "E21",
+    "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
+    "installerName": "GreenLoop HVAC BV",
+    "installerVat": "BE0985877019",
+    "parts": [
+      {
+        "partNumber": "NW-P-EEV",
+        "description": "Electronic expansion valve",
+        "amount": 285
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 421,
+    "invoiceNumber": "INV-20262245"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.16346,
+        "width": 0.14993,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.16346,
+        "width": 0.14993,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.18971,
+        "width": 0.11969,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.21507,
+        "width": 0.09576,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.24132,
+        "width": 0.24569,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.50904,
+        "y": 0.24222,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.31985,
+        "width": 0.3364,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.37211,
+        "width": 0.07938,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.39926,
+        "width": 0.07308,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.42551,
+        "width": 0.14615,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.45087,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.50314,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.53028,
+        "width": 0.03024,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.55479,
+        "width": 0.66021,
+        "height": 0.02673
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.11615,
+        "y": 0.66011,
+        "width": 0.07938,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30662,
+        "y": 0.65922,
+        "width": 0.19529,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85643,
+        "y": 0.66011,
+        "width": 0.06678,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.64454,
+        "y": 0.73824,
+        "width": 0.01008,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.86273,
+        "y": 0.76168,
+        "width": 0.06048,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.81989,
+        "y": 0.78535,
+        "width": 0.10332,
+        "height": 0.00802
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "fail",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "part_amount_over_cap"
+  ],
+  "notes": "Expansion valve claimed at EUR 285, above the EUR 230 cap for that part."
+}

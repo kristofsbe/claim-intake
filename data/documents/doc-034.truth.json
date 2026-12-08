@@ -1,0 +1,236 @@
+{
+  "id": "doc-034",
+  "file": "doc-034.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": -3.6,
+    "perspective": true,
+    "shadow": true,
+    "blur": 0.8,
+    "jpegQuality": 74,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-10-09",
+  "values": {
+    "submitterName": "Quentin Dubois",
+    "submitterCompany": null,
+    "submitterEmail": "quentin.dubois@webpost.example",
+    "submitterPhone": "+32 475 96 35 35",
+    "submitterLanguage": "fr",
+    "siteAddress": "Rue des Sorbiers 108, 1080 Molenbeek-Saint-Jean",
+    "brand": "Polderlucht",
+    "model": "PL-D300",
+    "serialNumber": "PL-2021-007923-0",
+    "installDate": "2021-04-14",
+    "failureDate": "2026-10-03",
+    "errorCode": "P8",
+    "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
+    "installerName": null,
+    "installerVat": null,
+    "parts": [
+      {
+        "partNumber": "PL-P-BYPASS",
+        "description": "Moteur de bypass",
+        "amount": 118
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 220,
+    "invoiceNumber": "FAC-20260938"
+  },
+  "boxes": {
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.22942,
+        "y": 0.08676,
+        "width": 0.10205,
+        "height": 0.01521
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.22632,
+        "y": 0.10141,
+        "width": 0.18516,
+        "height": 0.03283
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.22468,
+        "y": 0.13081,
+        "width": 0.11247,
+        "height": 0.0143
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.22279,
+        "y": 0.14557,
+        "width": 0.22835,
+        "height": 0.02278
+      },
+      "approximate": true
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.38351,
+        "y": 0.3709,
+        "width": 0.07665,
+        "height": 0.01247
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.52061,
+        "y": 0.37795,
+        "width": 0.05563,
+        "height": 0.01138
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.65728,
+        "y": 0.38498,
+        "width": 0.12446,
+        "height": 0.01492
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.26519,
+        "y": 0.38074,
+        "width": 0.08639,
+        "height": 0.01298
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.42154,
+        "y": 0.38875,
+        "width": 0.10052,
+        "height": 0.0137
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.78014,
+        "y": 0.40713,
+        "width": 0.01707,
+        "height": 0.00941
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.1933,
+        "y": 0.41932,
+        "width": 0.47481,
+        "height": 0.03583
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.21164,
+        "y": 0.47428,
+        "width": 0.08287,
+        "height": 0.01205
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.31248,
+        "y": 0.47856,
+        "width": 0.11018,
+        "height": 0.01657
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.46478,
+        "y": 0.48699,
+        "width": 0.05941,
+        "height": 0.01244
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.30959,
+        "y": 0.49823,
+        "width": 0.02199,
+        "height": 0.0106
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.28462,
+        "y": 0.52637,
+        "width": 0.06113,
+        "height": 0.01337
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.44383,
+        "y": 0.53427,
+        "width": 0.10051,
+        "height": 0.01373
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "fail",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "suggest_reject",
+  "tags": [
+    "letter",
+    "degraded_photo",
+    "out_of_warranty",
+    "service_gap"
+  ],
+  "notes": "Past the 3-year base warranty; the extension fails because the filter service has a gap of over 15 months."
+}

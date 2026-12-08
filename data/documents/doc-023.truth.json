@@ -1,0 +1,266 @@
+{
+  "id": "doc-023",
+  "file": "doc-023.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": true,
+  "degradation": {
+    "rotationDeg": 6.5,
+    "perspective": true,
+    "shadow": true,
+    "blur": 1,
+    "jpegQuality": 74,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-11-02",
+  "values": {
+    "submitterName": "Thibault Fontaine",
+    "submitterCompany": "Chauffage Lambert SRL",
+    "submitterEmail": "thibault@chauffage-lambert.example",
+    "submitterPhone": "02 348 16 64",
+    "submitterLanguage": "fr",
+    "siteAddress": "Drève des Pinsons 115A, 1060 Saint-Gilles",
+    "brand": "Ardenne Thermique",
+    "model": "AT-CONDENSA-30",
+    "serialNumber": "AT-LG-24056914-S",
+    "installDate": "2024-11-26",
+    "failureDate": "2026-10-27",
+    "errorCode": "F33",
+    "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
+    "installerName": "Chauffage Lambert SRL",
+    "installerVat": "BE0534959453",
+    "parts": [
+      {
+        "partNumber": "AT-P-FAN",
+        "description": "Ventilateur de combustion",
+        "amount": 198
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 334,
+    "invoiceNumber": "FAC-20261170"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24775,
+        "y": 0.20044,
+        "width": 0.14986,
+        "height": 0.02549
+      },
+      "approximate": true
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24775,
+        "y": 0.20044,
+        "width": 0.14986,
+        "height": 0.02549
+      },
+      "approximate": true
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.25084,
+        "y": 0.22762,
+        "width": 0.09705,
+        "height": 0.01798
+      },
+      "approximate": true
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.25374,
+        "y": 0.24761,
+        "width": 0.11067,
+        "height": 0.01921
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.25676,
+        "y": 0.25921,
+        "width": 0.2296,
+        "height": 0.03262
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.49506,
+        "y": 0.25134,
+        "width": 0.08904,
+        "height": 0.01731
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.26678,
+        "y": 0.32277,
+        "width": 0.2579,
+        "height": 0.03448
+      },
+      "approximate": true
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.27189,
+        "y": 0.37923,
+        "width": 0.12114,
+        "height": 0.02332
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.27507,
+        "y": 0.40248,
+        "width": 0.12083,
+        "height": 0.01959
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.27817,
+        "y": 0.4249,
+        "width": 0.12324,
+        "height": 0.02133
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.28107,
+        "y": 0.45058,
+        "width": 0.07184,
+        "height": 0.01762
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.28726,
+        "y": 0.49561,
+        "width": 0.07409,
+        "height": 0.0179
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.29062,
+        "y": 0.52413,
+        "width": 0.02777,
+        "height": 0.0116
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.29345,
+        "y": 0.50174,
+        "width": 0.52441,
+        "height": 0.07435
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.20144,
+        "y": 0.6438,
+        "width": 0.0676,
+        "height": 0.01527
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.35202,
+        "y": 0.62119,
+        "width": 0.16702,
+        "height": 0.0247
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.78362,
+        "y": 0.59406,
+        "width": 0.05571,
+        "height": 0.01648
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.62537,
+        "y": 0.68298,
+        "width": 0.01041,
+        "height": 0.00955
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.79796,
+        "y": 0.68594,
+        "width": 0.05816,
+        "height": 0.01687
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.77516,
+        "y": 0.70979,
+        "width": 0.08473,
+        "height": 0.01607
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "handwritten",
+    "degraded_photo"
+  ],
+  "notes": "Handwritten generic form, photographed at an angle. Clean, total EUR 334."
+}

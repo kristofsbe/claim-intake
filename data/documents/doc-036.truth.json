@@ -1,0 +1,23 @@
+{
+  "id": "doc-036",
+  "file": "doc-036.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "invoice",
+  "layout": "invoice",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-21",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "invoice",
+    "has_part_numbers"
+  ],
+  "notes": "Wholesaler invoice to an installer with Ardenne part numbers and amounts, but no claim."
+}

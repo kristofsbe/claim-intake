@@ -1,0 +1,258 @@
+{
+  "id": "doc-003",
+  "file": "doc-003.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-06",
+  "values": {
+    "submitterName": "Hannah Morgan",
+    "submitterCompany": "Brussels Heat Solutions SRL",
+    "submitterEmail": "hannah@brusselsheat.example",
+    "submitterPhone": "02 200 68 17",
+    "submitterLanguage": "en",
+    "siteAddress": "Lindestraat 149, 3090 Overijse",
+    "brand": "Noordwind",
+    "model": "NW-AQ12",
+    "serialNumber": "NW-2334-08259-7",
+    "installDate": "2023-11-07",
+    "failureDate": "2026-10-02",
+    "errorCode": "E21",
+    "faultDescription": "Low refrigerant pressure. No leak found; compressor makes an abnormal noise and draws too much current.",
+    "installerName": "Brussels Heat Solutions SRL",
+    "installerVat": "BE0978991009",
+    "parts": [
+      {
+        "partNumber": "NW-P-COMP12",
+        "description": "Compressor 12 kW (R290)",
+        "amount": 1840
+      }
+    ],
+    "labourHours": 5,
+    "totalAmount": 2180,
+    "invoiceNumber": "INV-20260893"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14415,
+        "y": 0.04806,
+        "width": 0.20789,
+        "height": 0.02227
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.21491,
+        "width": 0.20537,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.21491,
+        "width": 0.20537,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.2158,
+        "width": 0.11969,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.2525,
+        "width": 0.23183,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.4889,
+        "y": 0.25339,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.2525,
+        "width": 0.11465,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.32655,
+        "width": 0.22931,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.4015,
+        "width": 0.14489,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.4015,
+        "width": 0.07308,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.40061,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.47466,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.47555,
+        "width": 0.03024,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.51226,
+        "width": 0.78872,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.6231,
+        "width": 0.11339,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.25774,
+        "y": 0.62221,
+        "width": 0.19529,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.84131,
+        "y": 0.6231,
+        "width": 0.0819,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.67688,
+        "y": 0.69728,
+        "width": 0.00882,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.84131,
+        "y": 0.72253,
+        "width": 0.0819,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.80729,
+        "y": 0.74778,
+        "width": 0.11465,
+        "height": 0.00891
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "four_eyes",
+    "over_1500",
+    "demo"
+  ],
+  "notes": "Compressor replacement, total EUR 2,180: all rules pass but the amount needs a second approval (four-eyes)."
+}

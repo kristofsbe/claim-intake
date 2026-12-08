@@ -1,0 +1,257 @@
+{
+  "id": "doc-016",
+  "file": "doc-016.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "ardenne_form",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": true,
+  "degradation": null,
+  "receivedDate": "2026-10-08",
+  "values": {
+    "submitterName": "Isabelle Lambert",
+    "submitterCompany": "Éco-Thermie Bruxelles SRL",
+    "submitterEmail": "isabelle@ecothermie.example",
+    "submitterPhone": "02 585 14 25",
+    "submitterLanguage": "fr",
+    "siteAddress": "Square du Bois Joli 72, 1060 Saint-Gilles",
+    "brand": "Ardenne Thermique",
+    "model": "AT-COMBI-28",
+    "serialNumber": "AT-NM-24070028-B",
+    "installDate": "2025-03-14",
+    "failureDate": "2024-10-02",
+    "errorCode": "F33",
+    "faultDescription": "Le pressostat air ne commute pas ; le ventilateur est bruyant et n'atteint pas sa vitesse.",
+    "installerName": "Éco-Thermie Bruxelles SRL",
+    "installerVat": "BE0789069264",
+    "parts": [
+      {
+        "partNumber": "AT-P-FAN",
+        "description": "Ventilateur de combustion",
+        "amount": 196
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 298,
+    "invoiceNumber": "FAC-20261072"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14779,
+        "y": 0.04811,
+        "width": 0.29987,
+        "height": 0.02316
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.14048,
+        "y": 0.17741,
+        "width": 0.22805,
+        "height": 0.01425
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.14048,
+        "y": 0.17741,
+        "width": 0.22805,
+        "height": 0.01425
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.63796,
+        "y": 0.18097,
+        "width": 0.13229,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.22238,
+        "y": 0.206,
+        "width": 0.14111,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.6556,
+        "y": 0.20689,
+        "width": 0.12095,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.13292,
+        "y": 0.23191,
+        "width": 0.24569,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.14174,
+        "y": 0.31088,
+        "width": 0.349,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.13796,
+        "y": 0.36482,
+        "width": 0.12725,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.60237,
+        "y": 0.36482,
+        "width": 0.18017,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.20726,
+        "y": 0.38896,
+        "width": 0.09828,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.19718,
+        "y": 0.442,
+        "width": 0.09828,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.60615,
+        "y": 0.44379,
+        "width": 0.03402,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.08156,
+        "y": 0.489,
+        "width": 0.76478,
+        "height": 0.01693
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.1184,
+        "y": 0.58898,
+        "width": 0.08442,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.31012,
+        "y": 0.58809,
+        "width": 0.21041,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85292,
+        "y": 0.58898,
+        "width": 0.06678,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.88694,
+        "y": 0.67237,
+        "width": 0.02016,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.79748,
+        "y": 0.69821,
+        "width": 0.12095,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.84536,
+        "y": 0.72315,
+        "width": 0.07434,
+        "height": 0.01514
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "fail",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "handwritten",
+    "failure_before_install"
+  ],
+  "notes": "Handwritten failure date 2024-10-02 is before the install date 2025-03-14 (wrong year written). R2 fails; the truth value is what is written."
+}

@@ -1,0 +1,247 @@
+{
+  "id": "doc-021",
+  "file": "doc-021.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": true,
+  "degradation": null,
+  "receivedDate": "2026-11-10",
+  "values": {
+    "submitterName": "An Maes",
+    "submitterCompany": "Klimaatcomfort Maes BV",
+    "submitterEmail": "an@klimaatcomfort-maes.example",
+    "submitterPhone": "016 71 69 57",
+    "submitterLanguage": "nl",
+    "siteAddress": "Leeuwerikendreef 82, 9800 Deinze",
+    "brand": "Noordwind",
+    "model": "NW-AQ6",
+    "serialNumber": null,
+    "installDate": "2024-07-09",
+    "failureDate": "2026-11-04",
+    "errorCode": "E33",
+    "faultDescription": "Buitenvoeler geeft onrealistische waarden (-40 °C). Voeler vervangen, werking terug normaal.",
+    "installerName": "Klimaatcomfort Maes BV",
+    "installerVat": "BE0805171561",
+    "parts": [
+      {
+        "partNumber": "NW-P-OATS",
+        "description": "Buitenvoeler",
+        "amount": 44
+      }
+    ],
+    "labourHours": 1,
+    "totalAmount": 112,
+    "invoiceNumber": "F2026/0948"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.15994,
+        "width": 0.20411,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.15994,
+        "width": 0.20411,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.18733,
+        "width": 0.11465,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.21383,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.23945,
+        "width": 0.27719,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.53927,
+        "y": 0.24034,
+        "width": 0.10332,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.31847,
+        "width": 0.28223,
+        "height": 0.01425
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.37099,
+        "width": 0.08316,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.39838,
+        "width": 0.07182,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.45114,
+        "width": 0.09954,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.50365,
+        "width": 0.0945,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.53016,
+        "width": 0.03528,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.55399,
+        "width": 0.64131,
+        "height": 0.03313
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.11489,
+        "y": 0.66024,
+        "width": 0.09954,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30536,
+        "y": 0.65934,
+        "width": 0.09954,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.86021,
+        "y": 0.66024,
+        "width": 0.063,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.64454,
+        "y": 0.73924,
+        "width": 0.0063,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.86147,
+        "y": 0.76359,
+        "width": 0.06174,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.82997,
+        "y": 0.78838,
+        "width": 0.09324,
+        "height": 0.01247
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "unknown",
+    "R2": "pass",
+    "R3": "unknown",
+    "R4": "pass",
+    "R5": "unknown",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "handwritten",
+    "missing_serial"
+  ],
+  "notes": "Serial number box left empty. Serial-based rules are unknown."
+}

@@ -1,0 +1,292 @@
+{
+  "id": "doc-025",
+  "file": "doc-025.pdf",
+  "mediaType": "application/pdf",
+  "pages": 2,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-11-20",
+  "values": {
+    "submitterName": "Koen Verstraete",
+    "submitterCompany": "Polderklimaat Vlaanderen BV",
+    "submitterEmail": "koen@polderklimaat.example",
+    "submitterPhone": "016 54 33 63",
+    "submitterLanguage": "nl",
+    "siteAddress": "Boomgaardpad 25, 3600 Genk",
+    "brand": "Noordwind",
+    "model": "NW-HY5",
+    "serialNumber": "NW-2328-19485-0",
+    "installDate": "2023-10-03",
+    "failureDate": "2026-11-16",
+    "errorCode": "E47",
+    "faultDescription": "Foutcode E47 bij opstart, geen debiet gemeten terwijl de druk in orde is. Debietsensor defect.",
+    "installerName": "Polderklimaat Vlaanderen BV",
+    "installerVat": "BE0728306781",
+    "parts": [
+      {
+        "partNumber": "NW-P-FLOW",
+        "description": "Debietsensor",
+        "amount": 90
+      },
+      {
+        "partNumber": "NW-P-PUMP",
+        "description": "Circulatiepomp",
+        "amount": 289
+      }
+    ],
+    "labourHours": 6,
+    "totalAmount": 787,
+    "invoiceNumber": "F2026/1978"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.16257,
+        "width": 0.21671,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.16257,
+        "width": 0.21671,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.18971,
+        "width": 0.12095,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.21596,
+        "width": 0.11843,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.24132,
+        "width": 0.22427,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.48762,
+        "y": 0.24222,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.31985,
+        "width": 0.22805,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.37211,
+        "width": 0.07938,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.39926,
+        "width": 0.063,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.42551,
+        "width": 0.14615,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.45176,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.50403,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.53028,
+        "width": 0.02898,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.55479,
+        "width": 0.63753,
+        "height": 0.02673
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.11615,
+        "y": 0.16548,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 2,
+      "box": {
+        "x": 0.30662,
+        "y": 0.16459,
+        "width": 0.09702,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.86273,
+        "y": 0.16548,
+        "width": 0.06048,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.1.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.11615,
+        "y": 0.19173,
+        "width": 0.0945,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.1.description": {
+      "page": 2,
+      "box": {
+        "x": 0.30536,
+        "y": 0.19084,
+        "width": 0.11339,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.1.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.85265,
+        "y": 0.19173,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 2,
+      "box": {
+        "x": 0.64076,
+        "y": 0.32236,
+        "width": 0.01008,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 2,
+      "box": {
+        "x": 0.85895,
+        "y": 0.34581,
+        "width": 0.06426,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.83753,
+        "y": 0.36858,
+        "width": 0.08568,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "fail",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "labour_over_max",
+    "two_pages"
+  ],
+  "notes": "Two pages. Six labour hours claimed for E47, which allows at most four."
+}

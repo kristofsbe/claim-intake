@@ -1,0 +1,30 @@
+{
+  "id": "doc-039",
+  "file": "doc-039.png",
+  "mediaType": "image/png",
+  "pages": 1,
+  "documentType": "other",
+  "layout": "unrelated_letter",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": -0.8,
+    "perspective": false,
+    "shadow": false,
+    "blur": 0.5,
+    "jpegQuality": null,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-09-29",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "letter",
+    "degraded_scan"
+  ],
+  "notes": "Customer asks to move the annual maintenance appointment. Mentions the appliance but claims nothing."
+}

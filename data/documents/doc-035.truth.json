@@ -1,0 +1,23 @@
+{
+  "id": "doc-035",
+  "file": "doc-035.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "invoice",
+  "layout": "invoice",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-09-18",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "invoice",
+    "demo"
+  ],
+  "notes": "Calora Services invoice for an annual maintenance visit, sent to the claims inbox by mistake."
+}

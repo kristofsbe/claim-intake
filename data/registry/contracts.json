@@ -1,0 +1,475 @@
+[
+  {
+    "id": "CON-0001",
+    "asset_id": "AST-0001",
+    "start_date": "2018-08-14",
+    "end_date": null,
+    "service_visits": ["2019-07-19", "2021-02-19", "2022-02-11", "2023-02-06", "2024-01-07", "2025-01-08", "2025-12-31"]
+  },
+  {
+    "id": "CON-0002",
+    "asset_id": "AST-0005",
+    "start_date": "2021-12-25",
+    "end_date": null,
+    "service_visits": ["2022-11-22", "2023-11-16", "2024-12-03", "2025-11-13", "2026-11-21"]
+  },
+  {
+    "id": "CON-0003",
+    "asset_id": "AST-0006",
+    "start_date": "2022-11-12",
+    "end_date": null,
+    "service_visits": ["2023-11-02", "2024-10-14", "2025-10-07", "2026-10-06"]
+  },
+  {
+    "id": "CON-0004",
+    "asset_id": "AST-0009",
+    "start_date": "2023-07-04",
+    "end_date": "2026-05-15",
+    "service_visits": ["2024-05-14", "2025-05-15"]
+  },
+  {
+    "id": "CON-0005",
+    "asset_id": "AST-0011",
+    "start_date": "2021-05-30",
+    "end_date": null,
+    "service_visits": ["2022-03-12", "2023-02-28", "2024-10-28", "2025-09-28", "2026-09-28"]
+  },
+  {
+    "id": "CON-0006",
+    "asset_id": "AST-0012",
+    "start_date": "2022-11-05",
+    "end_date": null,
+    "service_visits": ["2023-08-29", "2024-09-19", "2025-09-17", "2026-10-03"]
+  },
+  {
+    "id": "CON-0007",
+    "asset_id": "AST-0013",
+    "start_date": "2023-11-15",
+    "end_date": null,
+    "service_visits": ["2024-09-29", "2025-09-05"]
+  },
+  {
+    "id": "CON-0008",
+    "asset_id": "AST-0014",
+    "start_date": "2023-12-07",
+    "end_date": null,
+    "service_visits": ["2024-10-08", "2025-09-27", "2026-10-02"]
+  },
+  {
+    "id": "CON-0009",
+    "asset_id": "AST-0016",
+    "start_date": "2022-01-23",
+    "end_date": null,
+    "service_visits": ["2022-12-16", "2023-12-27", "2025-01-19", "2026-01-05"]
+  },
+  {
+    "id": "CON-0010",
+    "asset_id": "AST-0017",
+    "start_date": "2022-03-19",
+    "end_date": null,
+    "service_visits": ["2023-03-07", "2024-03-07", "2025-03-13", "2026-03-05"]
+  },
+  {
+    "id": "CON-0011",
+    "asset_id": "AST-0018",
+    "start_date": "2022-09-23",
+    "end_date": null,
+    "service_visits": ["2023-09-02", "2024-08-09", "2025-07-21", "2026-07-26"]
+  },
+  {
+    "id": "CON-0012",
+    "asset_id": "AST-0019",
+    "start_date": "2023-11-09",
+    "end_date": null,
+    "service_visits": ["2024-11-04", "2025-10-23"]
+  },
+  {
+    "id": "CON-0013",
+    "asset_id": "AST-0021",
+    "start_date": "2021-05-17",
+    "end_date": null,
+    "service_visits": ["2022-03-07", "2023-02-10", "2024-01-25", "2025-01-05", "2025-12-06", "2026-11-10"]
+  },
+  {
+    "id": "CON-0014",
+    "asset_id": "AST-0023",
+    "start_date": "2025-04-29",
+    "end_date": null,
+    "service_visits": ["2026-01-22"]
+  },
+  {
+    "id": "CON-0015",
+    "asset_id": "AST-0026",
+    "start_date": "2021-08-10",
+    "end_date": null,
+    "service_visits": ["2022-08-07", "2023-07-29", "2024-07-27", "2026-03-27"]
+  },
+  {
+    "id": "CON-0016",
+    "asset_id": "AST-0029",
+    "start_date": "2022-05-19",
+    "end_date": "2025-02-20",
+    "service_visits": ["2023-02-24", "2024-02-21"]
+  },
+  {
+    "id": "CON-0017",
+    "asset_id": "AST-0036",
+    "start_date": "2021-04-17",
+    "end_date": null,
+    "service_visits": ["2022-03-15", "2023-03-23", "2024-12-23", "2025-12-23"]
+  },
+  {
+    "id": "CON-0018",
+    "asset_id": "AST-0037",
+    "start_date": "2019-09-20",
+    "end_date": null,
+    "service_visits": ["2020-08-25", "2021-08-01", "2022-07-06", "2023-07-17", "2024-06-22", "2025-05-24", "2026-05-25"]
+  },
+  {
+    "id": "CON-0019",
+    "asset_id": "AST-0038",
+    "start_date": "2020-08-06",
+    "end_date": null,
+    "service_visits": ["2021-06-03", "2022-06-23", "2023-06-15", "2024-05-17", "2025-04-30", "2026-04-26"]
+  },
+  {
+    "id": "CON-0020",
+    "asset_id": "AST-0039",
+    "start_date": "2018-05-29",
+    "end_date": null,
+    "service_visits": [
+      "2019-03-02",
+      "2020-03-21",
+      "2021-03-23",
+      "2022-03-06",
+      "2023-03-31",
+      "2024-04-07",
+      "2025-04-23",
+      "2026-04-17"
+    ]
+  },
+  {
+    "id": "CON-0021",
+    "asset_id": "AST-0040",
+    "start_date": "2025-07-20",
+    "end_date": null,
+    "service_visits": ["2026-07-02"]
+  },
+  {
+    "id": "CON-0022",
+    "asset_id": "AST-0041",
+    "start_date": "2021-06-07",
+    "end_date": null,
+    "service_visits": ["2022-04-21", "2023-04-25", "2024-04-01", "2025-04-15", "2026-03-26"]
+  },
+  {
+    "id": "CON-0023",
+    "asset_id": "AST-0044",
+    "start_date": "2022-03-23",
+    "end_date": null,
+    "service_visits": ["2023-03-03", "2024-11-03", "2025-11-15", "2026-11-20"]
+  },
+  {
+    "id": "CON-0024",
+    "asset_id": "AST-0046",
+    "start_date": "2025-07-06",
+    "end_date": "2027-04-15",
+    "service_visits": ["2026-04-15"]
+  },
+  {
+    "id": "CON-0025",
+    "asset_id": "AST-0049",
+    "start_date": "2023-06-28",
+    "end_date": null,
+    "service_visits": ["2024-03-29", "2025-04-23", "2026-04-30"]
+  },
+  {
+    "id": "CON-0026",
+    "asset_id": "AST-0050",
+    "start_date": "2023-03-21",
+    "end_date": null,
+    "service_visits": ["2024-01-01", "2025-01-19", "2026-02-01"]
+  },
+  {
+    "id": "CON-0027",
+    "asset_id": "AST-0051",
+    "start_date": "2025-08-27",
+    "end_date": null,
+    "service_visits": ["2026-07-06"]
+  },
+  {
+    "id": "CON-0028",
+    "asset_id": "AST-0052",
+    "start_date": "2023-08-27",
+    "end_date": "2027-06-03",
+    "service_visits": ["2024-06-11", "2025-06-15", "2026-06-03"]
+  },
+  {
+    "id": "CON-0029",
+    "asset_id": "AST-0053",
+    "start_date": "2021-11-02",
+    "end_date": null,
+    "service_visits": ["2022-10-05", "2023-09-12", "2024-09-21", "2025-09-27", "2026-08-29"]
+  },
+  {
+    "id": "CON-0030",
+    "asset_id": "AST-0055",
+    "start_date": "2021-11-09",
+    "end_date": null,
+    "service_visits": ["2022-09-12", "2023-08-29", "2024-09-10", "2025-10-04", "2026-09-15"]
+  },
+  {
+    "id": "CON-0031",
+    "asset_id": "AST-0056",
+    "start_date": "2022-04-27",
+    "end_date": null,
+    "service_visits": ["2023-04-06", "2024-04-26", "2025-05-06", "2026-04-27"]
+  },
+  {
+    "id": "CON-0032",
+    "asset_id": "AST-0064",
+    "start_date": "2024-02-26",
+    "end_date": null,
+    "service_visits": ["2025-01-08", "2026-01-04"]
+  },
+  {
+    "id": "CON-0033",
+    "asset_id": "AST-0065",
+    "start_date": "2024-05-14",
+    "end_date": null,
+    "service_visits": ["2025-05-03", "2026-04-26"]
+  },
+  {
+    "id": "CON-0034",
+    "asset_id": "AST-0066",
+    "start_date": "2023-04-05",
+    "end_date": "2025-01-22",
+    "service_visits": ["2024-01-23"]
+  },
+  {
+    "id": "CON-0035",
+    "asset_id": "AST-0068",
+    "start_date": "2018-07-14",
+    "end_date": null,
+    "service_visits": ["2019-06-29", "2020-07-14", "2021-06-25", "2023-01-25", "2024-01-14", "2025-02-02", "2026-01-11"]
+  },
+  {
+    "id": "CON-0036",
+    "asset_id": "AST-0069",
+    "start_date": "2023-09-08",
+    "end_date": null,
+    "service_visits": ["2024-06-25", "2025-06-09", "2026-05-28"]
+  },
+  {
+    "id": "CON-0037",
+    "asset_id": "AST-0072",
+    "start_date": "2025-05-25",
+    "end_date": null,
+    "service_visits": ["2026-04-03"]
+  },
+  {
+    "id": "CON-0038",
+    "asset_id": "AST-0073",
+    "start_date": "2025-10-07",
+    "end_date": "2027-07-21",
+    "service_visits": ["2026-07-21"]
+  },
+  {
+    "id": "CON-0039",
+    "asset_id": "AST-0075",
+    "start_date": "2019-06-02",
+    "end_date": null,
+    "service_visits": ["2020-05-13", "2021-05-03", "2023-02-03", "2024-02-16", "2025-02-21", "2026-01-29"]
+  },
+  {
+    "id": "CON-0040",
+    "asset_id": "AST-0076",
+    "start_date": "2022-04-03",
+    "end_date": null,
+    "service_visits": ["2023-02-26", "2024-02-24", "2025-03-01", "2026-02-02"]
+  },
+  {
+    "id": "CON-0041",
+    "asset_id": "AST-0077",
+    "start_date": "2025-02-04",
+    "end_date": null,
+    "service_visits": ["2025-12-12", "2026-11-15"]
+  },
+  {
+    "id": "CON-0042",
+    "asset_id": "AST-0078",
+    "start_date": "2021-03-17",
+    "end_date": null,
+    "service_visits": ["2022-02-02", "2023-01-28", "2024-01-28", "2025-01-11", "2025-12-29"]
+  },
+  {
+    "id": "CON-0043",
+    "asset_id": "AST-0083",
+    "start_date": "2024-10-06",
+    "end_date": null,
+    "service_visits": ["2025-08-27", "2026-08-31"]
+  },
+  {
+    "id": "CON-0044",
+    "asset_id": "AST-0084",
+    "start_date": "2020-09-30",
+    "end_date": null,
+    "service_visits": ["2021-07-05", "2022-06-07", "2023-05-08", "2024-05-30", "2025-05-26", "2026-06-14"]
+  },
+  {
+    "id": "CON-0045",
+    "asset_id": "AST-0085",
+    "start_date": "2023-08-29",
+    "end_date": null,
+    "service_visits": ["2024-07-12", "2025-06-16", "2026-06-01"]
+  },
+  {
+    "id": "CON-0046",
+    "asset_id": "AST-0086",
+    "start_date": "2021-01-12",
+    "end_date": null,
+    "service_visits": ["2022-01-08", "2023-01-28", "2024-01-07", "2024-12-24", "2025-12-19", "2026-11-29"]
+  },
+  {
+    "id": "CON-0047",
+    "asset_id": "AST-0087",
+    "start_date": "2022-12-11",
+    "end_date": null,
+    "service_visits": ["2023-11-19", "2024-12-13", "2026-09-13"]
+  },
+  {
+    "id": "CON-0048",
+    "asset_id": "AST-0089",
+    "start_date": "2020-02-17",
+    "end_date": null,
+    "service_visits": ["2020-12-24", "2022-01-04", "2022-12-25", "2023-12-13", "2024-11-24", "2025-12-04", "2026-11-19"]
+  },
+  {
+    "id": "CON-0049",
+    "asset_id": "AST-0093",
+    "start_date": "2022-02-27",
+    "end_date": null,
+    "service_visits": ["2023-02-04", "2024-01-05", "2024-12-17", "2026-01-05"]
+  },
+  {
+    "id": "CON-0050",
+    "asset_id": "AST-0095",
+    "start_date": "2021-03-25",
+    "end_date": "2025-11-22",
+    "service_visits": ["2021-12-24", "2023-01-09", "2023-12-22", "2024-11-22"]
+  },
+  {
+    "id": "CON-0051",
+    "asset_id": "AST-0096",
+    "start_date": "2025-10-18",
+    "end_date": null,
+    "service_visits": ["2026-07-13"]
+  },
+  {
+    "id": "CON-0052",
+    "asset_id": "AST-0097",
+    "start_date": "2023-05-05",
+    "end_date": null,
+    "service_visits": ["2024-04-26", "2025-04-14", "2026-04-10"]
+  },
+  {
+    "id": "CON-0053",
+    "asset_id": "AST-0098",
+    "start_date": "2023-05-18",
+    "end_date": "2027-03-16",
+    "service_visits": ["2024-02-28", "2025-03-23", "2026-03-16"]
+  },
+  {
+    "id": "CON-0054",
+    "asset_id": "AST-0100",
+    "start_date": "2017-10-15",
+    "end_date": null,
+    "service_visits": [
+      "2018-09-23",
+      "2019-10-14",
+      "2020-09-24",
+      "2021-09-18",
+      "2022-09-20",
+      "2023-10-11",
+      "2024-10-01",
+      "2025-09-06"
+    ]
+  },
+  {
+    "id": "CON-0055",
+    "asset_id": "AST-0103",
+    "start_date": "2024-09-10",
+    "end_date": null,
+    "service_visits": ["2025-06-21", "2026-06-16"]
+  },
+  {
+    "id": "CON-0056",
+    "asset_id": "AST-0104",
+    "start_date": "2023-04-29",
+    "end_date": null,
+    "service_visits": ["2024-04-25", "2025-03-30", "2026-04-17"]
+  },
+  {
+    "id": "CON-0057",
+    "asset_id": "AST-0105",
+    "start_date": "2025-02-27",
+    "end_date": null,
+    "service_visits": ["2025-12-15"]
+  },
+  {
+    "id": "CON-0058",
+    "asset_id": "AST-0107",
+    "start_date": "2025-02-06",
+    "end_date": null,
+    "service_visits": ["2025-12-13"]
+  },
+  {
+    "id": "CON-0059",
+    "asset_id": "AST-0109",
+    "start_date": "2023-10-15",
+    "end_date": null,
+    "service_visits": ["2024-08-23", "2025-07-26"]
+  },
+  {
+    "id": "CON-0060",
+    "asset_id": "AST-0110",
+    "start_date": "2022-03-09",
+    "end_date": "2025-02-10",
+    "service_visits": ["2023-01-22", "2024-02-11"]
+  },
+  {
+    "id": "CON-0061",
+    "asset_id": "AST-0114",
+    "start_date": "2024-06-25",
+    "end_date": null,
+    "service_visits": ["2025-05-10", "2026-06-03"]
+  },
+  {
+    "id": "CON-0062",
+    "asset_id": "AST-0115",
+    "start_date": "2022-06-30",
+    "end_date": null,
+    "service_visits": ["2023-06-06", "2024-05-30", "2025-06-10", "2026-06-11"]
+  },
+  {
+    "id": "CON-0063",
+    "asset_id": "AST-0116",
+    "start_date": "2025-10-28",
+    "end_date": null,
+    "service_visits": ["2026-08-31"]
+  },
+  {
+    "id": "CON-0064",
+    "asset_id": "AST-0118",
+    "start_date": "2022-03-07",
+    "end_date": null,
+    "service_visits": ["2022-12-19", "2023-11-23", "2024-11-17", "2025-10-22", "2026-10-02"]
+  },
+  {
+    "id": "CON-0065",
+    "asset_id": "AST-0120",
+    "start_date": "2022-03-18",
+    "end_date": "2024-01-26",
+    "service_visits": ["2023-01-26"]
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "id": "doc-018",
+  "file": "doc-018.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-09-14",
+  "values": {
+    "submitterName": "Jens Peeters",
+    "submitterCompany": "Thermo Peeters & Zonen BV",
+    "submitterEmail": "jens@thermopeeters.example",
+    "submitterPhone": "03 590 80 59",
+    "submitterLanguage": "nl",
+    "siteAddress": "Hoevepad 166, 2800 Mechelen",
+    "brand": "Polderlucht",
+    "model": "PL-D300",
+    "serialNumber": "PL-2023-037481-9",
+    "installDate": "2023-08-08",
+    "failureDate": "2026-09-10",
+    "errorCode": "P4",
+    "faultDescription": "Toevoerventilator valt stil (P4), ook na herstart. Ventilator vervangen.",
+    "installerName": "Thermo Peeters & Zonen BV",
+    "installerVat": "BE0493274197",
+    "parts": [
+      {
+        "partNumber": "PL-P-ECFAN",
+        "description": "EC-ventilator",
+        "amount": 225
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 327,
+    "invoiceNumber": "F2026/0839"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.16257,
+        "width": 0.20537,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.16257,
+        "width": 0.20537,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.18971,
+        "width": 0.11969,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.21596,
+        "width": 0.09576,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.24132,
+        "width": 0.22427,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.48636,
+        "y": 0.24222,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.31985,
+        "width": 0.23309,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.37211,
+        "width": 0.08568,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.39926,
+        "width": 0.06552,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.42551,
+        "width": 0.14615,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.45176,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.50403,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.53028,
+        "width": 0.02016,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.55479,
+        "width": 0.50398,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.11615,
+        "y": 0.66011,
+        "width": 0.0882,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30662,
+        "y": 0.65922,
+        "width": 0.09702,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85265,
+        "y": 0.66011,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.62816,
+        "y": 0.73824,
+        "width": 0.02268,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.85895,
+        "y": 0.76168,
+        "width": 0.06426,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.83753,
+        "y": 0.78445,
+        "width": 0.08568,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "extended_warranty"
+  ],
+  "notes": "Ventilation unit just past the 3-year base warranty, covered by the extension (regular filter service). Total EUR 327."
+}

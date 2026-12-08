@@ -1,0 +1,256 @@
+{
+  "id": "doc-019",
+  "file": "doc-019.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-16",
+  "values": {
+    "submitterName": "Pierre Mercier",
+    "submitterCompany": "Renard Climatisation SRL",
+    "submitterEmail": "pierre@renard-clim.example",
+    "submitterPhone": "02 425 89 21",
+    "submitterLanguage": "fr",
+    "siteAddress": "Drève des Tilleuls 57, 1200 Woluwe-Saint-Lambert",
+    "brand": "Polderlucht",
+    "model": "PL-D450",
+    "serialNumber": "PL-2025-028525-9",
+    "installDate": "2025-04-02",
+    "failureDate": "2026-10-12",
+    "errorCode": "P8",
+    "faultDescription": "Le bypass été reste fermé (P8). Moteur de bypass défectueux, remplacé.",
+    "installerName": "Renard Climatisation SRL",
+    "installerVat": "BE0990167090",
+    "parts": [
+      {
+        "partNumber": "PL-P-BYPASS",
+        "description": "Moteur de bypass",
+        "amount": 115
+      }
+    ],
+    "labourHours": 1,
+    "totalAmount": 183,
+    "invoiceNumber": "FAC-20261013"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.16257,
+        "width": 0.18521,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.16257,
+        "width": 0.18521,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.18971,
+        "width": 0.12095,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.21507,
+        "width": 0.10458,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.24132,
+        "width": 0.21545,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.4788,
+        "y": 0.24222,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.31895,
+        "width": 0.37798,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.37211,
+        "width": 0.08568,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.39926,
+        "width": 0.06552,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.42551,
+        "width": 0.14615,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.45087,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.24823,
+        "y": 0.50314,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.53028,
+        "width": 0.02016,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.24949,
+        "y": 0.5539,
+        "width": 0.53296,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.11615,
+        "y": 0.66011,
+        "width": 0.09828,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30662,
+        "y": 0.65922,
+        "width": 0.13103,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85265,
+        "y": 0.66011,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.64076,
+        "y": 0.73824,
+        "width": 0.01008,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.85895,
+        "y": 0.76168,
+        "width": 0.06426,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.81989,
+        "y": 0.78535,
+        "width": 0.10332,
+        "height": 0.00802
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "fail",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "unregistered_serial"
+  ],
+  "notes": "Valid serial (check digit correct) that is not in the asset registry."
+}

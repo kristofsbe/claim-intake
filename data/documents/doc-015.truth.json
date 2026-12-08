@@ -1,0 +1,328 @@
+{
+  "id": "doc-015",
+  "file": "doc-015.pdf",
+  "mediaType": "application/pdf",
+  "pages": 2,
+  "documentType": "claim_form",
+  "layout": "ardenne_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-11-09",
+  "values": {
+    "submitterName": "Bart Claes",
+    "submitterCompany": "Vercammen Warmtetechniek BV",
+    "submitterEmail": "bart@vercammen-warmte.example",
+    "submitterPhone": "09 495 23 94",
+    "submitterLanguage": "nl",
+    "siteAddress": "Boomgaardstraat 121A, 3200 Aarschot",
+    "brand": "Ardenne Thermique",
+    "model": "AT-CONDENSA-30",
+    "serialNumber": "AT-LG-24077770-D",
+    "installDate": "2025-01-20",
+    "failureDate": "2026-11-03",
+    "errorCode": "F61",
+    "faultDescription": "Storing gasklepsturing F61, ketel blijft in veiligheid. Gasklep vervangen.",
+    "installerName": "Vercammen Warmtetechniek BV",
+    "installerVat": "BE0475441045",
+    "parts": [
+      {
+        "partNumber": "AT-P-HEX24",
+        "description": "Warmtewisselaar 24-30 kW",
+        "amount": 675
+      },
+      {
+        "partNumber": "AT-P-GASV",
+        "description": "Gasklep",
+        "amount": 232
+      },
+      {
+        "partNumber": "AT-P-PCB",
+        "description": "Hoofdprintplaat",
+        "amount": 368
+      }
+    ],
+    "labourHours": 5,
+    "totalAmount": 1615,
+    "invoiceNumber": "F2026/2043"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14779,
+        "y": 0.04811,
+        "width": 0.29987,
+        "height": 0.02316
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.12914,
+        "y": 0.18186,
+        "width": 0.23939,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.12914,
+        "y": 0.18186,
+        "width": 0.23939,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.67576,
+        "y": 0.18275,
+        "width": 0.11969,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.19214,
+        "y": 0.20778,
+        "width": 0.0756,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.64552,
+        "y": 0.20867,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.13418,
+        "y": 0.2337,
+        "width": 0.26459,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.12914,
+        "y": 0.31266,
+        "width": 0.28979,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.1304,
+        "y": 0.3666,
+        "width": 0.13607,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.61749,
+        "y": 0.3666,
+        "width": 0.14741,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.19592,
+        "y": 0.39252,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.1808,
+        "y": 0.44557,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.59229,
+        "y": 0.44557,
+        "width": 0.02898,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.08156,
+        "y": 0.49256,
+        "width": 0.52414,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.1184,
+        "y": 0.14997,
+        "width": 0.09198,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 2,
+      "box": {
+        "x": 0.30886,
+        "y": 0.14908,
+        "width": 0.20789,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.84914,
+        "y": 0.14997,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.1.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.1184,
+        "y": 0.17544,
+        "width": 0.0819,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.1.description": {
+      "page": 2,
+      "box": {
+        "x": 0.30886,
+        "y": 0.17455,
+        "width": 0.06048,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.1.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.84914,
+        "y": 0.17544,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.2.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.1184,
+        "y": 0.20069,
+        "width": 0.07056,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.2.description": {
+      "page": 2,
+      "box": {
+        "x": 0.31012,
+        "y": 0.1998,
+        "width": 0.11717,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.2.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.84914,
+        "y": 0.20069,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 2,
+      "box": {
+        "x": 0.89702,
+        "y": 0.28248,
+        "width": 0.00882,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.82394,
+        "y": 0.30548,
+        "width": 0.0945,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 2,
+      "box": {
+        "x": 0.83402,
+        "y": 0.33026,
+        "width": 0.08568,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "four_eyes",
+    "over_1500",
+    "two_pages"
+  ],
+  "notes": "Two-page form (parts on page 2), three part lines, total EUR 1,615: four-eyes."
+}

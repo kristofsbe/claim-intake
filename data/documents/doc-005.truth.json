@@ -1,0 +1,258 @@
+{
+  "id": "doc-005",
+  "file": "doc-005.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-10-01",
+  "values": {
+    "submitterName": "An Maes",
+    "submitterCompany": "Klimaatcomfort Maes BV",
+    "submitterEmail": "an@klimaatcomfort-maes.example",
+    "submitterPhone": "016 71 69 57",
+    "submitterLanguage": "nl",
+    "siteAddress": "Zilverberkweg 142, 2000 Antwerpen",
+    "brand": "Noordwind",
+    "model": "NW-AQ9",
+    "serialNumber": "NW-1911-06083-X",
+    "installDate": "2019-05-20",
+    "failureDate": "2026-09-27",
+    "errorCode": "E12",
+    "faultDescription": "Hogedrukbeveiliging valt telkens uit. Kranen en druk gecontroleerd (1,6 bar); circulatiepomp loopt niet meer.",
+    "installerName": "Klimaatcomfort Maes BV",
+    "installerVat": "BE0805171561",
+    "parts": [
+      {
+        "partNumber": "NW-P-PCB-IU",
+        "description": "Printplaat binnenunit",
+        "amount": 405
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 541,
+    "invoiceNumber": "F2026/1366"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14415,
+        "y": 0.04806,
+        "width": 0.20789,
+        "height": 0.02227
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.21491,
+        "width": 0.18143,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.21491,
+        "width": 0.18143,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.2158,
+        "width": 0.12095,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.2525,
+        "width": 0.26207,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.4889,
+        "y": 0.25339,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.25339,
+        "width": 0.063,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.32655,
+        "width": 0.27467,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.4015,
+        "width": 0.14489,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.4015,
+        "width": 0.063,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.4015,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.47555,
+        "width": 0.09324,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.47555,
+        "width": 0.02898,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.51226,
+        "width": 0.79754,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.07806,
+        "y": 0.6231,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.259,
+        "y": 0.62221,
+        "width": 0.15371,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85265,
+        "y": 0.6231,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.6731,
+        "y": 0.69728,
+        "width": 0.00882,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.85265,
+        "y": 0.72253,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.82745,
+        "y": 0.74689,
+        "width": 0.0945,
+        "height": 0.01158
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "fail",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "suggest_reject",
+  "tags": [
+    "out_of_warranty",
+    "service_gap",
+    "demo"
+  ],
+  "notes": "Installed 2019, so past the 5-year base warranty; the 10-year extension needs annual service, but the contract has a gap of more than 15 months. Out of warranty only because of the service gap."
+}

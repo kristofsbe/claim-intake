@@ -1,0 +1,22 @@
+{
+  "id": "doc-040",
+  "file": "doc-040.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "other",
+  "layout": "unrelated_letter",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-11-25",
+  "values": null,
+  "boxes": {},
+  "expectedRules": null,
+  "expectedDecision": null,
+  "tags": [
+    "non_claim",
+    "letter"
+  ],
+  "notes": "Customer asks for an installation certificate for an energy-premium application. Not a claim."
+}

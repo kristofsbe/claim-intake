@@ -1,0 +1,265 @@
+{
+  "id": "doc-014",
+  "file": "doc-014.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "ardenne_form",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": -2.4,
+    "perspective": true,
+    "shadow": true,
+    "blur": 0.8,
+    "jpegQuality": 74,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-10-22",
+  "values": {
+    "submitterName": "Thibault Fontaine",
+    "submitterCompany": "Chauffage Lambert SRL",
+    "submitterEmail": "thibault@chauffage-lambert.example",
+    "submitterPhone": "02 348 16 64",
+    "submitterLanguage": "fr",
+    "siteAddress": "Drève des Bouleaux 77, 1190 Forest",
+    "brand": "Ardenne Thermique",
+    "model": "AT-CONDENSA-30",
+    "serialNumber": "AT-LG-24053013-H",
+    "installDate": "2025-02-04",
+    "failureDate": "2026-10-18",
+    "errorCode": "F28",
+    "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+    "installerName": "Chauffage Lambert SRL",
+    "installerVat": "BE0534959453",
+    "parts": [
+      {
+        "partNumber": "AT-P-IGN",
+        "description": "Électrode d'allumage",
+        "amount": 34
+      }
+    ],
+    "labourHours": 1,
+    "totalAmount": 102,
+    "invoiceNumber": "FAC-20261141"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.24262,
+        "y": 0.07985,
+        "width": 0.25022,
+        "height": 0.02846
+      },
+      "approximate": true
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.22746,
+        "y": 0.19355,
+        "width": 0.14637,
+        "height": 0.0159
+      },
+      "approximate": true
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.22746,
+        "y": 0.19355,
+        "width": 0.14637,
+        "height": 0.0159
+      },
+      "approximate": true
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.64637,
+        "y": 0.20918,
+        "width": 0.10046,
+        "height": 0.01123
+      },
+      "approximate": true
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.29466,
+        "y": 0.21831,
+        "width": 0.10836,
+        "height": 0.01229
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.65914,
+        "y": 0.232,
+        "width": 0.0869,
+        "height": 0.01077
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.21873,
+        "y": 0.23808,
+        "width": 0.23685,
+        "height": 0.01918
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.22202,
+        "y": 0.30634,
+        "width": 0.22641,
+        "height": 0.01892
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.21431,
+        "y": 0.35436,
+        "width": 0.11597,
+        "height": 0.01194
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.60818,
+        "y": 0.36827,
+        "width": 0.12524,
+        "height": 0.01228
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.27026,
+        "y": 0.3785,
+        "width": 0.07992,
+        "height": 0.01306
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.25934,
+        "y": 0.42535,
+        "width": 0.08022,
+        "height": 0.01314
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.60927,
+        "y": 0.43848,
+        "width": 0.02505,
+        "height": 0.00882
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.15826,
+        "y": 0.46233,
+        "width": 0.68061,
+        "height": 0.03757
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.18201,
+        "y": 0.55504,
+        "width": 0.05923,
+        "height": 0.01017
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.34706,
+        "y": 0.5576,
+        "width": 0.13754,
+        "height": 0.0186
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.82005,
+        "y": 0.57746,
+        "width": 0.0523,
+        "height": 0.01157
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.84956,
+        "y": 0.65369,
+        "width": 0.01003,
+        "height": 0.00856
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.77031,
+        "y": 0.67298,
+        "width": 0.09963,
+        "height": 0.01173
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.80785,
+        "y": 0.69643,
+        "width": 0.06154,
+        "height": 0.01207
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "fail",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "duplicate",
+    "degraded_photo",
+    "demo"
+  ],
+  "notes": "Same serial as open claim with failure date 2026-10-04 (14 days earlier): a duplicate."
+}

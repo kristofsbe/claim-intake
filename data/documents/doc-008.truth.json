@@ -1,0 +1,266 @@
+{
+  "id": "doc-008",
+  "file": "doc-008.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": 91.5,
+    "perspective": true,
+    "shadow": true,
+    "blur": 0.7,
+    "jpegQuality": 74,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-11-06",
+  "values": {
+    "submitterName": "Lien Aerts",
+    "submitterCompany": "De Smet Installaties BV",
+    "submitterEmail": "lien@desmet-installaties.example",
+    "submitterPhone": "016 24 30 50",
+    "submitterLanguage": "nl",
+    "siteAddress": "Wilgendreef 127, 3080 Tervuren",
+    "brand": "Noordwind",
+    "model": "NW-AQ6",
+    "serialNumber": "NW-2319-05388-3",
+    "installDate": "2023-06-01",
+    "failureDate": "2026-11-02",
+    "errorCode": "E61",
+    "faultDescription": "Ontdooicyclus mislukt, ventilator buitenunit draait niet meer. Ventilatormotor vervangen.",
+    "installerName": "De Smet Installaties BV",
+    "installerVat": "BE0400124109",
+    "parts": [
+      {
+        "partNumber": "NW-P-FAN",
+        "description": "Ventilatormotor buitenunit",
+        "amount": 265
+      }
+    ],
+    "labourHours": 2.5,
+    "totalAmount": 435,
+    "invoiceNumber": "F2026/1558"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.08854,
+        "y": 0.64937,
+        "width": 0.0231,
+        "height": 0.17813
+      },
+      "approximate": true
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.23813,
+        "y": 0.73112,
+        "width": 0.01164,
+        "height": 0.14962
+      },
+      "approximate": true
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.23813,
+        "y": 0.73112,
+        "width": 0.01164,
+        "height": 0.14962
+      },
+      "approximate": true
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.22955,
+        "y": 0.24609,
+        "width": 0.00994,
+        "height": 0.10333
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.27041,
+        "y": 0.66177,
+        "width": 0.01537,
+        "height": 0.21824
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.26686,
+        "y": 0.43717,
+        "width": 0.00969,
+        "height": 0.08927
+      },
+      "approximate": true
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.26312,
+        "y": 0.28463,
+        "width": 0.00999,
+        "height": 0.06334
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.33708,
+        "y": 0.6717,
+        "width": 0.01522,
+        "height": 0.20798
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.40628,
+        "y": 0.75156,
+        "width": 0.01047,
+        "height": 0.12558
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.40079,
+        "y": 0.46558,
+        "width": 0.01072,
+        "height": 0.05492
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.39689,
+        "y": 0.26203,
+        "width": 0.00961,
+        "height": 0.08114
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.47436,
+        "y": 0.79569,
+        "width": 0.00966,
+        "height": 0.0811
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.46854,
+        "y": 0.49149,
+        "width": 0.00861,
+        "height": 0.02656
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.49859,
+        "y": 0.31151,
+        "width": 0.02215,
+        "height": 0.56456
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.60965,
+        "y": 0.80554,
+        "width": 0.00947,
+        "height": 0.06726
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.60389,
+        "y": 0.54525,
+        "width": 0.01226,
+        "height": 0.17078
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.59691,
+        "y": 0.13436,
+        "width": 0.01101,
+        "height": 0.06216
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.66939,
+        "y": 0.34228,
+        "width": 0.00943,
+        "height": 0.01916
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.68879,
+        "y": 0.12955,
+        "width": 0.01109,
+        "height": 0.0624
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.71141,
+        "y": 0.12832,
+        "width": 0.01235,
+        "height": 0.08463
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "degraded_photo",
+    "rotated_90"
+  ],
+  "notes": "Photo taken sideways: the page is rotated about 90 degrees. Otherwise clean, total EUR 435."
+}

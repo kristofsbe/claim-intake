@@ -1,0 +1,292 @@
+{
+  "id": "doc-010",
+  "file": "doc-010.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "ardenne_form",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-09-15",
+  "values": {
+    "submitterName": "Pierre Mercier",
+    "submitterCompany": "Renard Climatisation SRL",
+    "submitterEmail": "pierre@renard-clim.example",
+    "submitterPhone": "02 425 89 21",
+    "submitterLanguage": "fr",
+    "siteAddress": "Drève des Hêtres 93, 1180 Uccle",
+    "brand": "Ardenne Thermique",
+    "model": "AT-COMBI-28",
+    "serialNumber": "AT-NM-24067028-K",
+    "installDate": "2025-02-11",
+    "failureDate": "2026-09-08",
+    "errorCode": "F28",
+    "faultDescription": "La chaudière se met en défaut F28 (pas de flamme). Électrode d'allumage usée, la vanne gaz ne s'ouvre plus.",
+    "installerName": "Renard Climatisation SRL",
+    "installerVat": "BE0990167090",
+    "parts": [
+      {
+        "partNumber": "AT-P-IGN",
+        "description": "Électrode d'allumage",
+        "amount": 32
+      },
+      {
+        "partNumber": "AT-P-GASV",
+        "description": "Vanne gaz",
+        "amount": 228
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 362,
+    "invoiceNumber": "FAC-20261967"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14779,
+        "y": 0.04811,
+        "width": 0.29987,
+        "height": 0.02316
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.14048,
+        "y": 0.18186,
+        "width": 0.18521,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.14048,
+        "y": 0.18186,
+        "width": 0.18521,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.63922,
+        "y": 0.18275,
+        "width": 0.12095,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.22238,
+        "y": 0.20778,
+        "width": 0.10458,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.6556,
+        "y": 0.20867,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.13418,
+        "y": 0.2337,
+        "width": 0.21545,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.143,
+        "y": 0.31177,
+        "width": 0.24569,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.13796,
+        "y": 0.3666,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.60237,
+        "y": 0.3666,
+        "width": 0.15245,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.206,
+        "y": 0.39163,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.19718,
+        "y": 0.44468,
+        "width": 0.09324,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.60741,
+        "y": 0.44557,
+        "width": 0.02898,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.08282,
+        "y": 0.48989,
+        "width": 0.79502,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.1184,
+        "y": 0.59133,
+        "width": 0.06804,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.31012,
+        "y": 0.58777,
+        "width": 0.15875,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85922,
+        "y": 0.59133,
+        "width": 0.06048,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.1.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.1184,
+        "y": 0.61681,
+        "width": 0.0819,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.1.description": {
+      "page": 1,
+      "box": {
+        "x": 0.30886,
+        "y": 0.61681,
+        "width": 0.0756,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "parts.1.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.84914,
+        "y": 0.61681,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.88064,
+        "y": 0.67335,
+        "width": 0.0252,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.80504,
+        "y": 0.69723,
+        "width": 0.11339,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.84914,
+        "y": 0.72112,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim"
+  ],
+  "notes": "Clean French Ardenne form, two part lines, total EUR 362."
+}

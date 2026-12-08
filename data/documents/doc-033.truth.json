@@ -1,0 +1,271 @@
+{
+  "id": "doc-033",
+  "file": "doc-033.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": 2.1,
+    "perspective": true,
+    "shadow": true,
+    "blur": 0.9,
+    "jpegQuality": 74,
+    "lowContrast": false
+  },
+  "receivedDate": "2026-09-16",
+  "values": {
+    "submitterName": "Nele Verbeke",
+    "submitterCompany": null,
+    "submitterEmail": "nele.verbeke@mail.example",
+    "submitterPhone": "+32 492 33 72 97",
+    "submitterLanguage": "nl",
+    "siteAddress": "Leeuwerikenhof 93B, 1700 Dilbeek",
+    "brand": "Ardenne Thermique",
+    "model": "AT-CONDENSA-24",
+    "serialNumber": "AT-LG-17066230-L",
+    "installDate": "2017-10-12",
+    "failureDate": "2026-09-11",
+    "errorCode": "F28",
+    "faultDescription": "Ketel gaat in storing F28 (geen vlam). Ontstekingselektrode versleten, gasklep geeft geen gas door.",
+    "installerName": null,
+    "installerVat": null,
+    "parts": [
+      {
+        "partNumber": "AT-P-IGN",
+        "description": "Ontstekingselektrode",
+        "amount": 33
+      },
+      {
+        "partNumber": "AT-P-PCB",
+        "description": "Hoofdprintplaat",
+        "amount": 375
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 544,
+    "invoiceNumber": "F2026/0430"
+  },
+  "boxes": {
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.13739,
+        "y": 0.09985,
+        "width": 0.09087,
+        "height": 0.01065
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.13681,
+        "y": 0.11376,
+        "width": 0.14004,
+        "height": 0.02697
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.13776,
+        "y": 0.14456,
+        "width": 0.11543,
+        "height": 0.01132
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.13929,
+        "y": 0.15787,
+        "width": 0.1896,
+        "height": 0.01549
+      },
+      "approximate": true
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.18378,
+        "y": 0.3793,
+        "width": 0.1366,
+        "height": 0.01468
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.4943,
+        "y": 0.37158,
+        "width": 0.12552,
+        "height": 0.01197
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.14566,
+        "y": 0.39662,
+        "width": 0.13131,
+        "height": 0.01218
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.40739,
+        "y": 0.39036,
+        "width": 0.11181,
+        "height": 0.01166
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.56576,
+        "y": 0.38571,
+        "width": 0.13323,
+        "height": 0.01459
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.36635,
+        "y": 0.40986,
+        "width": 0.02616,
+        "height": 0.00947
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.14859,
+        "y": 0.44181,
+        "width": 0.6659,
+        "height": 0.02951
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.17376,
+        "y": 0.51205,
+        "width": 0.0587,
+        "height": 0.00966
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.24955,
+        "y": 0.50714,
+        "width": 0.1377,
+        "height": 0.01499
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.41062,
+        "y": 0.50594,
+        "width": 0.05228,
+        "height": 0.01109
+      },
+      "approximate": true
+    },
+    "parts.1.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.1744,
+        "y": 0.53134,
+        "width": 0.06094,
+        "height": 0.00975
+      },
+      "approximate": true
+    },
+    "parts.1.description": {
+      "page": 1,
+      "box": {
+        "x": 0.25137,
+        "y": 0.52741,
+        "width": 0.1011,
+        "height": 0.01406
+      },
+      "approximate": true
+    },
+    "parts.1.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.40291,
+        "y": 0.52526,
+        "width": 0.06099,
+        "height": 0.01135
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.25105,
+        "y": 0.5501,
+        "width": 0.00898,
+        "height": 0.00838
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.21223,
+        "y": 0.57968,
+        "width": 0.06231,
+        "height": 0.0123
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.39996,
+        "y": 0.57405,
+        "width": 0.08399,
+        "height": 0.01287
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "fail",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "suggest_reject",
+  "tags": [
+    "letter",
+    "degraded_photo",
+    "out_of_warranty",
+    "beyond_extended"
+  ],
+  "notes": "Boiler from 2017: even with a regular service contract it is past the 5-year extended warranty."
+}

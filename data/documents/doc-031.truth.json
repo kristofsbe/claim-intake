@@ -1,0 +1,259 @@
+{
+  "id": "doc-031",
+  "file": "doc-031.pdf",
+  "mediaType": "application/pdf",
+  "pages": 2,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "fr",
+  "fillLanguage": "fr",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-11-04",
+  "values": {
+    "submitterName": "Thibault Fontaine",
+    "submitterCompany": "Chauffage Lambert SRL",
+    "submitterEmail": "thibault@chauffage-lambert.example",
+    "submitterPhone": "02 348 16 64",
+    "submitterLanguage": "fr",
+    "siteAddress": "Clos des Mésanges 29, 1180 Uccle",
+    "brand": "Noordwind",
+    "model": "NW-AQ9",
+    "serialNumber": "NW-2208-13870-8",
+    "installDate": "2022-06-21",
+    "failureDate": "2026-10-29",
+    "errorCode": "E21",
+    "faultDescription": "Basse pression de fluide frigorigène. Pas de fuite trouvée ; le compresseur fait un bruit anormal et consomme trop.",
+    "installerName": "Chauffage Lambert SRL",
+    "installerVat": "BE0534959453",
+    "parts": [
+      {
+        "partNumber": "NW-P-COMP6",
+        "description": "Compresseur 6-9 kW (R290)",
+        "amount": 1420
+      }
+    ],
+    "labourHours": 4,
+    "totalAmount": 1692,
+    "invoiceNumber": "FAC-20261805"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.05966,
+        "width": 0.32758,
+        "height": 0.02049
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.05966,
+        "width": 0.32758,
+        "height": 0.02049
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.81343,
+        "y": 0.0572,
+        "width": 0.09198,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.66854,
+        "y": 0.07148,
+        "width": 0.23687,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.80083,
+        "y": 0.08576,
+        "width": 0.10332,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.1268,
+        "y": 0.34191,
+        "width": 0.13103,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.3591,
+        "width": 0.27341,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.71141,
+        "y": 0.35999,
+        "width": 0.08694,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.37807,
+        "width": 0.0693,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.27547,
+        "y": 0.37807,
+        "width": 0.15119,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.64086,
+        "y": 0.37807,
+        "width": 0.09954,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.16712,
+        "y": 0.39615,
+        "width": 0.03024,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.44387,
+        "width": 0.77486,
+        "height": 0.03144
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.33721,
+        "y": 0.53863,
+        "width": 0.11969,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.68109,
+        "width": 0.14111,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 2,
+      "box": {
+        "x": 0.11489,
+        "y": 0.2063,
+        "width": 0.10332,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 2,
+      "box": {
+        "x": 0.33083,
+        "y": 0.20541,
+        "width": 0.21041,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 2,
+      "box": {
+        "x": 0.81022,
+        "y": 0.2063,
+        "width": 0.08568,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 2,
+      "box": {
+        "x": 0.33083,
+        "y": 0.23651,
+        "width": 0.01134,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 2,
+      "box": {
+        "x": 0.81022,
+        "y": 0.26671,
+        "width": 0.08568,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "letter",
+    "four_eyes",
+    "over_1500",
+    "two_pages"
+  ],
+  "notes": "Two-page installer letter, parts detail on page 2. Total EUR 1,692: four-eyes."
+}

@@ -7,7 +7,10 @@
     "./*": "./src/*.ts"
   },
   "scripts": {
-    "check": "tsc -p ."
+    "check": "tsc -p .",
+    "generate": "node src/main.ts",
+    "generate:registry": "node src/registry.ts",
+    "draw-boxes": "node scripts/draw-boxes.ts"
   },
   "dependencies": {
     "@claim-intake/domain": "workspace:*",

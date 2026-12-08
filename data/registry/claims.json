@@ -1,0 +1,177 @@
+[
+  {
+    "id": "CLM-2021-0101",
+    "serial": "PL-2020-013739-4",
+    "failure_date": "2021-01-25",
+    "received_date": "2021-01-28",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2022-0102",
+    "serial": "AT-LG-21038343-M",
+    "failure_date": "2022-07-30",
+    "received_date": "2022-08-13",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2023-0103",
+    "serial": "AT-LG-21011077-D",
+    "failure_date": "2023-01-25",
+    "received_date": "2023-01-29",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2023-0104",
+    "serial": "NW-2150-27105-2",
+    "failure_date": "2023-11-08",
+    "received_date": "2023-11-14",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2024-0105",
+    "serial": "AT-LG-22040358-B",
+    "failure_date": "2024-01-15",
+    "received_date": "2024-01-22",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2024-0106",
+    "serial": "NW-2144-25618-7",
+    "failure_date": "2024-03-22",
+    "received_date": "2024-04-01",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2024-0107",
+    "serial": "PL-2021-017021-1",
+    "failure_date": "2024-05-04",
+    "received_date": "2024-05-09",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2024-0108",
+    "serial": "NW-2136-27945-9",
+    "failure_date": "2024-05-15",
+    "received_date": "2024-05-18",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2024-0109",
+    "serial": "NW-2039-23148-X",
+    "failure_date": "2024-09-06",
+    "received_date": "2024-09-12",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2024-0110",
+    "serial": "NW-2413-22223-5",
+    "failure_date": "2024-10-11",
+    "received_date": "2024-10-25",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2024-0111",
+    "serial": "NW-2316-23766-5",
+    "failure_date": "2024-10-18",
+    "received_date": "2024-11-01",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2025-0112",
+    "serial": "NW-1947-14457-X",
+    "failure_date": "2025-02-16",
+    "received_date": "2025-02-27",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2025-0113",
+    "serial": "NW-2039-23148-X",
+    "failure_date": "2025-05-19",
+    "received_date": "2025-05-26",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2025-0114",
+    "serial": "NW-2318-26535-6",
+    "failure_date": "2025-07-18",
+    "received_date": "2025-07-25",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2025-0115",
+    "serial": "AT-LG-22088196-M",
+    "failure_date": "2025-08-17",
+    "received_date": "2025-08-21",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2025-0116",
+    "serial": "NW-2235-27823-X",
+    "failure_date": "2025-08-24",
+    "received_date": "2025-09-02",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2026-0117",
+    "serial": "AT-LG-25060432-F",
+    "failure_date": "2026-02-19",
+    "received_date": "2026-03-03",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2026-0118",
+    "serial": "NW-2538-01174-4",
+    "failure_date": "2026-03-19",
+    "received_date": "2026-03-21",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2026-0119",
+    "serial": "PL-2024-045576-4",
+    "failure_date": "2026-04-11",
+    "received_date": "2026-04-23",
+    "outcome": "rejected"
+  },
+  {
+    "id": "CLM-2026-0120",
+    "serial": "AT-LG-21038343-M",
+    "failure_date": "2026-05-08",
+    "received_date": "2026-05-20",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2026-0121",
+    "serial": "AT-LG-25060432-F",
+    "failure_date": "2026-05-26",
+    "received_date": "2026-05-30",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2026-0122",
+    "serial": "NW-2538-01174-4",
+    "failure_date": "2026-07-23",
+    "received_date": "2026-07-26",
+    "outcome": "approved"
+  },
+  {
+    "id": "CLM-2026-0123",
+    "serial": "NW-2536-02675-2",
+    "failure_date": "2026-08-10",
+    "received_date": "2026-08-22",
+    "outcome": "open"
+  },
+  {
+    "id": "CLM-2026-0124",
+    "serial": "AT-LG-24053013-H",
+    "failure_date": "2026-10-04",
+    "received_date": "2026-10-07",
+    "outcome": "open"
+  },
+  {
+    "id": "CLM-2026-0125",
+    "serial": "PL-2023-036038-8",
+    "failure_date": "2026-10-16",
+    "received_date": "2026-10-20",
+    "outcome": "approved"
+  }
+]

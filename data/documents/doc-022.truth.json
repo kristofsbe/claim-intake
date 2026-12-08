@@ -1,0 +1,264 @@
+{
+  "id": "doc-022",
+  "file": "doc-022.png",
+  "mediaType": "image/png",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "generic_installer_form",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": 1.2,
+    "perspective": false,
+    "shadow": false,
+    "blur": 0.5,
+    "jpegQuality": null,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-09-23",
+  "values": {
+    "submitterName": "Lien Aerts",
+    "submitterCompany": "De Smet Installaties BV",
+    "submitterEmail": "lien@desmet-installaties.example",
+    "submitterPhone": "016 24 30 50",
+    "submitterLanguage": "nl",
+    "siteAddress": "Vlinderstraat 156, 9800 Deinze",
+    "brand": "Polderlucht",
+    "model": "PL-C200",
+    "serialNumber": "PL-2024-027227-6",
+    "installDate": "2024-02-19",
+    "failureDate": "2026-09-17",
+    "errorCode": "P5",
+    "faultDescription": "Afvoerventilator defect (P5), lagers lawaaierig. Ventilator vervangen.",
+    "installerName": "De Smet Installaties BV",
+    "installerVat": "BE0400124190",
+    "parts": [
+      {
+        "partNumber": "PL-P-ECFAN",
+        "description": "EC-ventilator",
+        "amount": 230
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 332,
+    "invoiceNumber": "F2026/0869"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.25409,
+        "y": 0.17537,
+        "width": 0.16432,
+        "height": 0.01194
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.25409,
+        "y": 0.17537,
+        "width": 0.16432,
+        "height": 0.01194
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.25484,
+        "y": 0.20233,
+        "width": 0.11437,
+        "height": 0.01033
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.25555,
+        "y": 0.22749,
+        "width": 0.06922,
+        "height": 0.0105
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.25629,
+        "y": 0.25025,
+        "width": 0.23928,
+        "height": 0.01566
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.50832,
+        "y": 0.24943,
+        "width": 0.09772,
+        "height": 0.01007
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.25729,
+        "y": 0.32632,
+        "width": 0.22143,
+        "height": 0.01453
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.25994,
+        "y": 0.37887,
+        "width": 0.08111,
+        "height": 0.01068
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.2607,
+        "y": 0.40537,
+        "width": 0.06087,
+        "height": 0.00952
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.26144,
+        "y": 0.42954,
+        "width": 0.13814,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.26098,
+        "y": 0.45563,
+        "width": 0.0894,
+        "height": 0.00995
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.26244,
+        "y": 0.5061,
+        "width": 0.08821,
+        "height": 0.00993
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.26437,
+        "y": 0.53248,
+        "width": 0.01808,
+        "height": 0.00887
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.26386,
+        "y": 0.54926,
+        "width": 0.47346,
+        "height": 0.0192
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.14219,
+        "y": 0.65869,
+        "width": 0.08346,
+        "height": 0.00986
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.32187,
+        "y": 0.65498,
+        "width": 0.09181,
+        "height": 0.01084
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.83706,
+        "y": 0.64842,
+        "width": 0.06687,
+        "height": 0.01133
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.62745,
+        "y": 0.72772,
+        "width": 0.02167,
+        "height": 0.00978
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.84584,
+        "y": 0.74645,
+        "width": 0.0609,
+        "height": 0.01038
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.82627,
+        "y": 0.76842,
+        "width": 0.08113,
+        "height": 0.01154
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "fail"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "invalid_vat",
+    "degraded_scan"
+  ],
+  "notes": "Greyscale scan. The installer VAT number on the form fails the mod-97 check (digits swapped)."
+}

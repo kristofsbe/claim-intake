@@ -1,0 +1,265 @@
+{
+  "id": "doc-012",
+  "file": "doc-012.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "ardenne_form",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": false,
+  "degradation": {
+    "rotationDeg": 3.2,
+    "perspective": true,
+    "shadow": true,
+    "blur": 1.1,
+    "jpegQuality": 74,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-10-09",
+  "values": {
+    "submitterName": "Hannah Morgan",
+    "submitterCompany": "Brussels Heat Solutions SRL",
+    "submitterEmail": "hannah@brusselsheat.example",
+    "submitterPhone": "02 200 68 17",
+    "submitterLanguage": "en",
+    "siteAddress": "Esdoornpad 13, 3080 Tervuren",
+    "brand": "Ardenne Thermique",
+    "model": "AT-COMBI-28",
+    "serialNumber": "AT-NM-21045385-Y",
+    "installDate": "2021-06-17",
+    "failureDate": "2026-10-05",
+    "errorCode": "F29",
+    "faultDescription": "Flame lost during operation; heat exchanger leaking at the back.",
+    "installerName": "Brussels Heat Solutions SRL",
+    "installerVat": "BE0978991009",
+    "parts": [
+      {
+        "partNumber": "AT-P-HEXC",
+        "description": "Heat exchanger combi",
+        "amount": 740
+      }
+    ],
+    "labourHours": 4,
+    "totalAmount": 1012,
+    "invoiceNumber": "INV-20260764"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.16656,
+        "y": 0.0985,
+        "width": 0.2407,
+        "height": 0.03232
+      },
+      "approximate": true
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.17584,
+        "y": 0.21384,
+        "width": 0.16608,
+        "height": 0.01722
+      },
+      "approximate": true
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.17584,
+        "y": 0.21384,
+        "width": 0.16608,
+        "height": 0.01722
+      },
+      "approximate": true
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.59405,
+        "y": 0.19563,
+        "width": 0.09794,
+        "height": 0.01278
+      },
+      "approximate": true
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.2065,
+        "y": 0.23806,
+        "width": 0.09328,
+        "height": 0.01554
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.56541,
+        "y": 0.21995,
+        "width": 0.08371,
+        "height": 0.01202
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.15991,
+        "y": 0.25748,
+        "width": 0.18833,
+        "height": 0.02068
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.17474,
+        "y": 0.32442,
+        "width": 0.18755,
+        "height": 0.02066
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.16695,
+        "y": 0.37703,
+        "width": 0.08387,
+        "height": 0.01212
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.56825,
+        "y": 0.35369,
+        "width": 0.12533,
+        "height": 0.01431
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.22071,
+        "y": 0.39632,
+        "width": 0.07811,
+        "height": 0.01416
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.20059,
+        "y": 0.44394,
+        "width": 0.07736,
+        "height": 0.01417
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.55679,
+        "y": 0.42897,
+        "width": 0.02367,
+        "height": 0.00903
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.13354,
+        "y": 0.47355,
+        "width": 0.39088,
+        "height": 0.03121
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.16746,
+        "y": 0.57681,
+        "width": 0.06863,
+        "height": 0.01148
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.32712,
+        "y": 0.56433,
+        "width": 0.13875,
+        "height": 0.01825
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.78191,
+        "y": 0.54615,
+        "width": 0.05713,
+        "height": 0.0109
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.82635,
+        "y": 0.62115,
+        "width": 0.01054,
+        "height": 0.00863
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.75073,
+        "y": 0.6425,
+        "width": 0.09935,
+        "height": 0.0131
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.78197,
+        "y": 0.66447,
+        "width": 0.07082,
+        "height": 0.01333
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "fail",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "suggest_reject",
+  "tags": [
+    "out_of_warranty",
+    "no_contract",
+    "degraded_photo"
+  ],
+  "notes": "Boiler installed 2021 without a service contract: past the 2-year base warranty, no extension."
+}

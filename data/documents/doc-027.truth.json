@@ -1,0 +1,259 @@
+{
+  "id": "doc-027",
+  "file": "doc-027.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": false,
+  "degradation": null,
+  "receivedDate": "2026-09-10",
+  "values": {
+    "submitterName": "Nele Van Hove",
+    "submitterCompany": "Installatiebedrijf Wouters BV",
+    "submitterEmail": "nele@wouters-install.example",
+    "submitterPhone": "016 73 36 47",
+    "submitterLanguage": "nl",
+    "siteAddress": "Zonnedreef 97, 3080 Tervuren",
+    "brand": "Noordwind",
+    "model": "NW-AQ6",
+    "serialNumber": "NW-2150-27105-2",
+    "installDate": "2022-04-26",
+    "failureDate": "2026-09-05",
+    "errorCode": "E05",
+    "faultDescription": "Communicatiefout tussen binnen- en buitenunit, ook na herstart. Printplaat binnenunit defect bevonden en vervangen.",
+    "installerName": "Installatiebedrijf Wouters BV",
+    "installerVat": "BE0419703261",
+    "parts": [
+      {
+        "partNumber": "NW-P-PCB-IU",
+        "description": "Printplaat binnenunit",
+        "amount": 318
+      }
+    ],
+    "labourHours": 1.5,
+    "totalAmount": 420,
+    "invoiceNumber": "F2026/1012"
+  },
+  "boxes": {
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.05966,
+        "width": 0.40872,
+        "height": 0.02049
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.05966,
+        "width": 0.40872,
+        "height": 0.02049
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.81343,
+        "y": 0.0572,
+        "width": 0.09072,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.71515,
+        "y": 0.07148,
+        "width": 0.19025,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.80083,
+        "y": 0.08576,
+        "width": 0.10458,
+        "height": 0.00802
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.13184,
+        "y": 0.34191,
+        "width": 0.14489,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.35999,
+        "width": 0.24065,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.55266,
+        "y": 0.35999,
+        "width": 0.08694,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.37807,
+        "width": 0.0693,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.29563,
+        "y": 0.37807,
+        "width": 0.15119,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.63456,
+        "y": 0.37807,
+        "width": 0.10458,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.18098,
+        "y": 0.39615,
+        "width": 0.03024,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.10412,
+        "y": 0.44476,
+        "width": 0.74463,
+        "height": 0.03055
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.13395,
+        "y": 0.52257,
+        "width": 0.10206,
+        "height": 0.00891
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.2563,
+        "y": 0.52168,
+        "width": 0.15371,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.42905,
+        "y": 0.52257,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.25504,
+        "y": 0.54381,
+        "width": 0.0252,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.42905,
+        "y": 0.56728,
+        "width": 0.07056,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.21122,
+        "y": 0.59996,
+        "width": 0.09702,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.10538,
+        "y": 0.72434,
+        "width": 0.11717,
+        "height": 0.0098
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "auto_approve",
+  "tags": [
+    "clean",
+    "small_claim",
+    "letter",
+    "demo"
+  ],
+  "notes": "Installer letter on letterhead with all details in running text. Clean, total EUR 420."
+}

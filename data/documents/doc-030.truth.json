@@ -1,0 +1,236 @@
+{
+  "id": "doc-030",
+  "file": "doc-030.jpg",
+  "mediaType": "image/jpeg",
+  "pages": 1,
+  "documentType": "letter_claim",
+  "layout": "letter",
+  "templateLanguage": "nl",
+  "fillLanguage": "nl",
+  "handwritten": true,
+  "degradation": {
+    "rotationDeg": -6.8,
+    "perspective": true,
+    "shadow": true,
+    "blur": 1.2,
+    "jpegQuality": 74,
+    "lowContrast": true
+  },
+  "receivedDate": "2026-10-21",
+  "values": {
+    "submitterName": "Griet De Smet",
+    "submitterCompany": null,
+    "submitterEmail": "griet.desmet@skynet.example",
+    "submitterPhone": "+32 490 47 12 79",
+    "submitterLanguage": "nl",
+    "siteAddress": "Wilgendreef 84, 2440 Geel",
+    "brand": "Noordwind",
+    "model": "NW-AQ9",
+    "serialNumber": "NW-1933-28633-4",
+    "installDate": "2019-09-16",
+    "failureDate": "2026-10-15",
+    "errorCode": "E52",
+    "faultDescription": "Circulatiepomp geblokkeerd, warmtepomp valt uit met E52. Pomp gedemonteerd: lager vastgelopen.",
+    "installerName": null,
+    "installerVat": null,
+    "parts": [
+      {
+        "partNumber": "NW-P-PUMP",
+        "description": "Circulatiepomp",
+        "amount": 298
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 434,
+    "invoiceNumber": "F2026/1590"
+  },
+  "boxes": {
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.28216,
+        "y": 0.07892,
+        "width": 0.09331,
+        "height": 0.01789
+      },
+      "approximate": true
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.27403,
+        "y": 0.09978,
+        "width": 0.10444,
+        "height": 0.04244
+      },
+      "approximate": true
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.27047,
+        "y": 0.1439,
+        "width": 0.11843,
+        "height": 0.01955
+      },
+      "approximate": true
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.26516,
+        "y": 0.16492,
+        "width": 0.19445,
+        "height": 0.02911
+      },
+      "approximate": true
+    },
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.26795,
+        "y": 0.36879,
+        "width": 0.07048,
+        "height": 0.01591
+      },
+      "approximate": true
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.48204,
+        "y": 0.38866,
+        "width": 0.06013,
+        "height": 0.01653
+      },
+      "approximate": true
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.63812,
+        "y": 0.40255,
+        "width": 0.13023,
+        "height": 0.02135
+      },
+      "approximate": true
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.31287,
+        "y": 0.39596,
+        "width": 0.1227,
+        "height": 0.02364
+      },
+      "approximate": true
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.48559,
+        "y": 0.41134,
+        "width": 0.10682,
+        "height": 0.01928
+      },
+      "approximate": true
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.3104,
+        "y": 0.41966,
+        "width": 0.02784,
+        "height": 0.01146
+      },
+      "approximate": true
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.20855,
+        "y": 0.45833,
+        "width": 0.58095,
+        "height": 0.08828
+      },
+      "approximate": true
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.22291,
+        "y": 0.53073,
+        "width": 0.08906,
+        "height": 0.01723
+      },
+      "approximate": true
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.3247,
+        "y": 0.53924,
+        "width": 0.09965,
+        "height": 0.02204
+      },
+      "approximate": true
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.44711,
+        "y": 0.55111,
+        "width": 0.06398,
+        "height": 0.0173
+      },
+      "approximate": true
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.32024,
+        "y": 0.56337,
+        "width": 0.01144,
+        "height": 0.01023
+      },
+      "approximate": true
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.25581,
+        "y": 0.58145,
+        "width": 0.06421,
+        "height": 0.01739
+      },
+      "approximate": true
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.44985,
+        "y": 0.59756,
+        "width": 0.08108,
+        "height": 0.01899
+      },
+      "approximate": true
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "fail",
+    "R4": "unknown",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "letter",
+    "handwritten",
+    "degraded_photo",
+    "unregistered_serial"
+  ],
+  "notes": "Handwritten customer letter, photographed. The heat pump is not in the registry and is past the base warranty, so R4 cannot be decided (unknown)."
+}

@@ -1,0 +1,258 @@
+{
+  "id": "doc-007",
+  "file": "doc-007.pdf",
+  "mediaType": "application/pdf",
+  "pages": 1,
+  "documentType": "claim_form",
+  "layout": "noordwind_form",
+  "templateLanguage": "en",
+  "fillLanguage": "en",
+  "handwritten": true,
+  "degradation": null,
+  "receivedDate": "2026-10-26",
+  "values": {
+    "submitterName": "Marco Novak",
+    "submitterCompany": "GreenLoop HVAC BV",
+    "submitterEmail": "marco@greenloop-hvac.example",
+    "submitterPhone": "016 44 93 41",
+    "submitterLanguage": "en",
+    "siteAddress": "Square des Alouettes 24, 1030 Schaerbeek",
+    "brand": "Noordwind",
+    "model": "NW-GEO10",
+    "serialNumber": "NW-2216-21472-8",
+    "installDate": "2022-09-12",
+    "failureDate": "2026-10-20",
+    "errorCode": "E05",
+    "faultDescription": "Communication error between indoor and outdoor unit, also after a restart. Indoor control board found faulty and replaced.",
+    "installerName": "GreenLoop HVAC BV",
+    "installerVat": "BE0985877019",
+    "parts": [
+      {
+        "partNumber": "NW-P-PCB-IU",
+        "description": "Indoor unit control board",
+        "amount": 376
+      }
+    ],
+    "labourHours": 2,
+    "totalAmount": 512,
+    "invoiceNumber": "INV-20261715"
+  },
+  "boxes": {
+    "brand": {
+      "page": 1,
+      "box": {
+        "x": 0.14415,
+        "y": 0.04806,
+        "width": 0.20789,
+        "height": 0.02227
+      },
+      "approximate": false
+    },
+    "submitterCompany": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.21401,
+        "width": 0.17765,
+        "height": 0.01425
+      },
+      "approximate": false
+    },
+    "installerName": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.21401,
+        "width": 0.17765,
+        "height": 0.01425
+      },
+      "approximate": false
+    },
+    "installerVat": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.21401,
+        "width": 0.12599,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "submitterEmail": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.2509,
+        "width": 0.26963,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "submitterPhone": {
+      "page": 1,
+      "box": {
+        "x": 0.4889,
+        "y": 0.25179,
+        "width": 0.11339,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "submitterName": {
+      "page": 1,
+      "box": {
+        "x": 0.69496,
+        "y": 0.2509,
+        "width": 0.11087,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "siteAddress": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.32513,
+        "width": 0.3616,
+        "height": 0.01514
+      },
+      "approximate": false
+    },
+    "serialNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.40026,
+        "width": 0.16001,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "model": {
+      "page": 1,
+      "box": {
+        "x": 0.4889,
+        "y": 0.40026,
+        "width": 0.09324,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "installDate": {
+      "page": 1,
+      "box": {
+        "x": 0.69622,
+        "y": 0.39848,
+        "width": 0.09702,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "failureDate": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.47271,
+        "width": 0.09702,
+        "height": 0.01336
+      },
+      "approximate": false
+    },
+    "errorCode": {
+      "page": 1,
+      "box": {
+        "x": 0.49016,
+        "y": 0.47449,
+        "width": 0.03276,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "faultDescription": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.51138,
+        "width": 0.824,
+        "height": 0.03215
+      },
+      "approximate": false
+    },
+    "parts.0.partNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.0768,
+        "y": 0.62154,
+        "width": 0.11717,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "parts.0.description": {
+      "page": 1,
+      "box": {
+        "x": 0.259,
+        "y": 0.62065,
+        "width": 0.20159,
+        "height": 0.01158
+      },
+      "approximate": false
+    },
+    "parts.0.amount": {
+      "page": 1,
+      "box": {
+        "x": 0.85643,
+        "y": 0.62154,
+        "width": 0.06678,
+        "height": 0.01069
+      },
+      "approximate": false
+    },
+    "labourHours": {
+      "page": 1,
+      "box": {
+        "x": 0.67562,
+        "y": 0.69698,
+        "width": 0.01008,
+        "height": 0.0098
+      },
+      "approximate": false
+    },
+    "totalAmount": {
+      "page": 1,
+      "box": {
+        "x": 0.85769,
+        "y": 0.72134,
+        "width": 0.06552,
+        "height": 0.01247
+      },
+      "approximate": false
+    },
+    "invoiceNumber": {
+      "page": 1,
+      "box": {
+        "x": 0.81107,
+        "y": 0.74807,
+        "width": 0.11213,
+        "height": 0.01069
+      },
+      "approximate": false
+    }
+  },
+  "expectedRules": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pass"
+  },
+  "expectedDecision": "review",
+  "tags": [
+    "handwritten",
+    "total_just_over_500",
+    "demo"
+  ],
+  "notes": "Handwritten values. Everything passes but the total is EUR 512, just over the EUR 500 auto-approval limit."
+}
