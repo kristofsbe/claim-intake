@@ -87,7 +87,7 @@ pnpm --filter @claim-intake/web e2e      # Playwright against a real server, rep
 
 ## What I'd do in production
 
-Real photos in the eval set; corrections fed back into it; authentication and roles instead of the demo user switcher; retention for documents and workflow tables; several workflow runners; ingestion from a mailbox; the Dataverse and Salesforce adapters tested against real tenants (today they're tested against recorded request shapes only); an email provider's own delivery API instead of Mailpit's search for the crash-safe email check.
+Real photos in the eval set; corrections fed back into it; authentication and roles instead of the demo user switcher; retention for documents and workflow tables; several workflow runners; ingestion from a mailbox; the Dataverse and Salesforce adapters run against production tenants (today: unit tests on request shapes, plus `pnpm crm:verify` for the trial orgs, see [docs/crm.md](docs/crm.md)); an email provider's own delivery API instead of Mailpit's search for the crash-safe email check.
 
 ## Repo and commands
 
@@ -107,5 +107,6 @@ data/               brands, models, parts, registry, documents + ground truth
 | `pnpm run doctor` | check key, tools, data, services; show the LLM mode; estimate the recording cost |
 | `pnpm record` · `pnpm eval:all` | record real model outputs (about $1) · replay them and write the eval reports |
 | `pnpm eval:ocr` · `pnpm media` | key-free OCR box report · re-record screenshots and the GIF |
+| `pnpm crm:setup` · `pnpm crm:verify` | fields and roles in a Salesforce or Dataverse trial org · check the adapter there ([docs/crm.md](docs/crm.md)) |
 
 Ports: app/API 8200, web dev 3200, Postgres 5442, Mailpit 8225 (SMTP 1225). Everything in the data is fictional. MIT licence.

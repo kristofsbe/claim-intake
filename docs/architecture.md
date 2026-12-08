@@ -43,7 +43,7 @@ Who may decide what is a pure function in the domain, [`canDecide`](../packages/
 
 Workflow activities are at-least-once: after a crash an activity can run again. The two effects that must not repeat are handled explicitly:
 
-- **CRM case**: created in an activity that commits in the same Postgres transaction as the engine's record that the activity finished, so a replay never creates a second case. The Dataverse and Salesforce adapters can't share that transaction; they upsert by the claim id as external id instead.
+- **CRM case**: created in an activity that commits in the same Postgres transaction as the engine's record that the activity finished, so a replay never creates a second case. The Dataverse and Salesforce adapters can't share that transaction; they upsert by the claim id as external id instead ([crm.md](crm.md)).
 - **Email**: an outbox row per (claim, kind) with a deterministic Message-ID, marked before and after the SMTP send. If the process dies in between, the next attempt asks the mail server whether that Message-ID was accepted instead of sending again. In the demo that check uses Mailpit's search API; a production version would use the email provider's delivery API.
 
 The `kill -9` tests kill a real server process while a claim waits, between the CRM case and the email, and right after the SMTP server accepted the email; each time the claim ends with one case and one email.
