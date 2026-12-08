@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises"
-import { join } from "node:path"
+import { join, resolve, sep } from "node:path"
 import { ClaimsApi, demoUsers, EvalReport } from "@claim-intake/domain"
 import { Effect, Layer, Schema } from "effect"
 import { HttpRouter, HttpServerResponse } from "effect/http"
@@ -77,7 +77,13 @@ export const PageRoutes = HttpRouter.use((router) =>
         const page = Number(/^(\d+)\.png$/.exec(params.file ?? "")?.[1] ?? Number.NaN)
         const path = Number.isInteger(page) ? yield* pipeline.pagePath(params.id ?? "", page) : undefined
         if (!path) return HttpServerResponse.empty({ status: 404 })
-        const bytes = yield* Effect.promise(() => readFile(path).then((b) => new Uint8Array(b)))
+        const bytes = yield* Effect.promise(() =>
+          readFile(path).then(
+            (b) => new Uint8Array(b),
+            () => null
+          )
+        )
+        if (bytes === null) return HttpServerResponse.empty({ status: 404 })
         return HttpServerResponse.uint8Array(bytes, {
           contentType: "image/png",
           headers: { "cache-control": "private, max-age=3600" }
@@ -107,16 +113,23 @@ const contentTypes: Record<string, string> = {
  */
 export const StaticRoutes = HttpRouter.use((router) =>
   Effect.gen(function* () {
-    const dist = process.env.STATIC_DIR ?? join(repoRoot, "packages", "web", "dist")
+    const dist = resolve(process.env.STATIC_DIR ?? join(repoRoot, "packages", "web", "dist"))
     const index = yield* Effect.promise(() => readFile(join(dist, "index.html")).catch(() => null))
     if (index === null) return
     yield* router.add("GET", "/*", (request) =>
       Effect.gen(function* () {
-        const path = decodeURIComponent(new URL(request.url, "http://x").pathname)
-        const safe = join(dist, path.replace(/\.\.+/g, ""))
-        const ext = /\.[a-z0-9]+$/i.exec(safe)?.[0] ?? ""
-        const file =
-          ext !== "" && safe.startsWith(dist) ? yield* Effect.promise(() => readFile(safe).catch(() => null)) : null
+        let path: string
+        try {
+          path = decodeURIComponent(new URL(request.url, "http://x").pathname)
+        } catch {
+          return HttpServerResponse.empty({ status: 400 })
+        }
+        // Unknown API paths are a 404, not the app shell.
+        if (path.startsWith("/v1/") || path === "/v1") return HttpServerResponse.empty({ status: 404 })
+        const safe = resolve(dist, `.${path}`)
+        const ext = (/\.[a-z0-9]+$/i.exec(safe)?.[0] ?? "").toLowerCase()
+        const inside = safe.startsWith(dist + sep)
+        const file = ext !== "" && inside ? yield* Effect.promise(() => readFile(safe).catch(() => null)) : null
         if (file !== null) {
           return HttpServerResponse.uint8Array(new Uint8Array(file), {
             contentType: contentTypes[ext] ?? "application/octet-stream",

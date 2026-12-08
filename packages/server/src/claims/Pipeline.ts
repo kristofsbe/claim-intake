@@ -64,10 +64,27 @@ export type ClassifyStepResult = typeof ClassifyStepResult.Type
  * model may still be right, but nobody can point at it), and halved when the
  * model itself flagged the field as uncertain.
  */
-export const fieldConfidence = (source: FieldSource | null, uncertain: boolean): number => {
-  const base = source === null ? 0.55 : 0.6 + 0.4 * Math.min(source.matchScore, source.ocrConfidence)
+/** Fields where a near miss is a different value: an amount off by one digit is wrong, not close. */
+const exactFields =
+  /^(serialNumber|installerVat|invoiceNumber|installDate|failureDate|totalAmount|labourHours|errorCode|submitterEmail|parts\.\d+\.(partNumber|amount))$/
+
+export const fieldConfidence = (source: FieldSource | null, uncertain: boolean, path = ""): number => {
+  let base = source === null ? 0.55 : 0.6 + 0.4 * Math.min(source.matchScore, source.ocrConfidence)
+  // For IDs, dates and amounts only an exact match on the page is strong
+  // evidence: a fuzzy match (€ 900 found for a model's 500) stays below the
+  // auto-approval threshold.
+  if (source !== null && exactFields.test(path) && source.matchScore < 0.999) base = Math.min(base, 0.7)
   return Math.round((uncertain ? base * 0.6 : base) * 1000) / 1000
 }
+
+/** The calendar date in Belgium for an instant (claims received just after midnight count as that day). */
+export const brusselsDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Brussels",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(iso))
 
 export const buildEvidence = (
   claim: WarrantyClaim,
@@ -82,7 +99,11 @@ export const buildEvidence = (
     // The submitter's language is inferred from the text, never printed, so
     // there is nothing to locate; only the model's own doubt lowers it.
     const confidence =
-      path === "submitterLanguage" ? (uncertain.has(path) ? 0.5 : 0.9) : fieldConfidence(source, uncertain.has(path))
+      path === "submitterLanguage"
+        ? uncertain.has(path)
+          ? 0.5
+          : 0.9
+        : fieldConfidence(source, uncertain.has(path), path)
     evidence[path] = { confidence, source }
   }
   return evidence
@@ -270,7 +291,7 @@ export class Pipeline extends Context.Service<
         const rules = evaluateRules(extraction.values, {
           catalog: reference.catalog,
           registry,
-          receivedDate: row.received_at.slice(0, 10),
+          receivedDate: brusselsDate(row.received_at),
           otherClaims
         })
         yield* repo.patch(claimId, { rules })

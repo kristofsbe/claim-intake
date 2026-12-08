@@ -60,6 +60,7 @@ describe("Dataverse adapter", () => {
           exists = true
           return { status, body: { incidentid: "5a1c0000-0000-0000-0000-000000000001", ticketnumber: "CAS-01024-X7Q" } }
         }
+        if (r.method === "GET") return { status: 200, body: { value: [{ annotationid: "n1" }] } }
         return { status: 204, body: {} }
       })
       const layer = Crm.layerDataverse.pipe(
@@ -75,7 +76,9 @@ describe("Dataverse adapter", () => {
 
       assert.deepStrictEqual(first, { caseId: "CAS-01024-X7Q", adapter: "dataverse", created: true })
       assert.deepStrictEqual(second, { caseId: "CAS-01024-X7Q", adapter: "dataverse", created: false })
-      assert.strictEqual(recorded.length, 3, "upsert, annotation, upsert (no second annotation)")
+      assert.strictEqual(recorded.length, 4, "upsert, annotation, upsert, lookup (no second annotation)")
+      assert.strictEqual(recorded[3]!.method, "GET")
+      assert.match(recorded[3]!.url, /annotations\?/)
       const [upsert, note] = recorded
       assert.strictEqual(upsert!.method, "PATCH")
       assert.strictEqual(
@@ -93,6 +96,31 @@ describe("Dataverse adapter", () => {
         documentbody: "JVBERg==",
         "objectid_incident@odata.bind": "/incidents(5a1c0000-0000-0000-0000-000000000001)"
       })
+    })
+  )
+
+  it.effect("attaches the document on a retry when the first attempt crashed before attaching", () =>
+    Effect.gen(function* () {
+      const recorded: Array<Recorded> = []
+      const http = fakeHttp(recorded, (r) =>
+        r.method === "PATCH"
+          ? { status: 200, body: { incidentid: "5a1c0000-0000-0000-0000-000000000002", ticketnumber: "CAS-2" } }
+          : r.method === "GET"
+            ? { status: 200, body: { value: [] } }
+            : { status: 204, body: {} }
+      )
+      const layer = Crm.layerDataverse.pipe(
+        Layer.provide(http),
+        Layer.provide(config({ DATAVERSE_URL: "https://x.example", DATAVERSE_TOKEN: "t" }))
+      )
+      const ref = yield* Effect.gen(function* () {
+        return yield* (yield* Crm).createCase(input)
+      }).pipe(Effect.provide(layer))
+      assert.isFalse(ref.created)
+      assert.deepStrictEqual(
+        recorded.map((r) => r.method),
+        ["PATCH", "GET", "POST"]
+      )
     })
   )
 
@@ -122,6 +150,7 @@ describe("Salesforce adapter", () => {
           exists = true
           return { status, body: { id: "5003X00002abcDEF", success: true, errors: [], created: status === 201 } }
         }
+        if (r.method === "GET") return { status: 200, body: { totalSize: 1, records: [{ Id: "06A" }] } }
         return { status: 201, body: { id: "0683X00000xyz123", success: true, errors: [] } }
       })
       const layer = Crm.layerSalesforce.pipe(
@@ -138,7 +167,8 @@ describe("Salesforce adapter", () => {
       assert.isTrue(first.created)
       assert.isFalse(second.created)
       assert.strictEqual(first.caseId, "5003X00002abcDEF")
-      assert.strictEqual(recorded.length, 3)
+      assert.strictEqual(recorded.length, 4)
+      assert.strictEqual(recorded[3]!.method, "GET")
       assert.strictEqual(
         recorded[0]!.url,
         "https://calora.my.salesforce.com/services/data/v62.0/sobjects/Case/Calora_Claim_Id__c/0b9e2c4e-claim"

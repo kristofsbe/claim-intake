@@ -4,7 +4,7 @@
  */
 
 import { createHash } from "node:crypto"
-import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { Context, Effect, Layer, Schema } from "effect"
 import { AppConfig } from "../config/AppConfig.ts"
@@ -49,7 +49,18 @@ export class Storage extends Context.Service<
         yield* Effect.tryPromise({
           try: async () => {
             await mkdir(dirname(path), { recursive: true })
-            await writeFile(path, bytes)
+            // Content-addressed: an existing file already has these bytes. Write
+            // new ones to a temp file and rename, so readers never see a partial file.
+            if (
+              await stat(path).then(
+                () => true,
+                () => false
+              )
+            )
+              return
+            const tmp = `${path}.${process.pid}.${Date.now()}.tmp`
+            await writeFile(tmp, bytes)
+            await rename(tmp, path)
           },
           catch: (cause) => new StorageError({ message: `Could not store ${path}`, cause })
         })

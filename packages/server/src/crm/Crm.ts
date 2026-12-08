@@ -132,8 +132,14 @@ export class Crm extends Context.Service<
           )
           const created = response.status === 201
           const row = (yield* response.json) as { incidentid: string; ticketnumber?: string }
-          if (created) {
-            // Notes are only added the first time, so a replay doesn't duplicate them.
+          // Attach the document unless it's already there (a retry after a crash
+          // between the upsert and the attachment must still attach it).
+          const existing = created
+            ? { value: [] }
+            : ((yield* (yield* http.get(
+                `/annotations?$select=annotationid&$top=1&$filter=_objectid_value eq ${row.incidentid} and filename eq '${input.attachment.fileName.replace(/'/g, "''")}'`
+              )).json) as { value: ReadonlyArray<unknown> })
+          if (existing.value.length === 0) {
             yield* HttpClientRequest.post("/annotations").pipe(
               HttpClientRequest.bodyJsonUnsafe({
                 subject: "Claim document and extraction note",
@@ -189,7 +195,12 @@ export class Crm extends Context.Service<
           )
           const created = response.status === 201
           const body = (yield* response.json) as { id: string }
-          if (created) {
+          const existing = created
+            ? { totalSize: 0 }
+            : ((yield* (yield* http.get(
+                `/query?q=${encodeURIComponent(`SELECT Id FROM ContentDocumentLink WHERE LinkedEntityId = '${body.id}'`)}`
+              )).json) as { totalSize: number })
+          if (existing.totalSize === 0) {
             yield* HttpClientRequest.post("/sobjects/ContentVersion").pipe(
               HttpClientRequest.bodyJsonUnsafe({
                 Title: input.attachment.fileName,

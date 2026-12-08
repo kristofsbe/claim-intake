@@ -10,7 +10,8 @@
  *    Langfuse, and prints what `pnpm record` will cost.
  *
  * Exit code 0 when everything needed for recording is OK.
- * Flags: --no-copy (don't touch .env), --source <path> (other env file).
+ * Flags: --no-copy (don't touch .env), --source <path> (other key file),
+ * --dotenv <path> (the repo .env to read and write).
  * ANTHROPIC_BASE_URL / OPENROUTER_BASE_URL override the API hosts (tests).
  */
 import { execFileSync } from "node:child_process"
@@ -57,7 +58,7 @@ export const mergeEnv = (existing: string, updates: Record<string, string>): str
   return `${lines.join("\n")}\n`
 }
 
-const mask = (key: string) => (key.length < 12 ? "***" : `${key.slice(0, 7)}…${key.slice(-4)} (${key.length} chars)`)
+const mask = (key: string) => `…${key.slice(-4)} (${key.length} chars)`
 
 const tcp = (host: string, port: number) =>
   new Promise<boolean>((resolve) => {
@@ -79,7 +80,7 @@ const main = async () => {
 
   // 1. Keys -----------------------------------------------------------------
   const source = option("source") ?? join(homedir(), ".config", "ai-demos", ".env")
-  const repoEnvPath = join(repoRoot, ".env")
+  const repoEnvPath = option("dotenv") ?? join(repoRoot, ".env")
   const sourceEnv = existsSync(source) ? parseEnv(readFileSync(source, "utf8")) : {}
   const repoEnvText = existsSync(repoEnvPath) ? readFileSync(repoEnvPath, "utf8") : ""
   const repoEnv = parseEnv(repoEnvText)

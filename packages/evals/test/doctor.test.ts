@@ -40,8 +40,9 @@ const runAsync = (args: Array<string>, env: NodeJS.ProcessEnv) =>
     child.on("exit", (status) => resolve({ status, stdout, stderr }))
   })
 
+// Never read or write the real repo .env (it may hold real keys).
 const doctor = (env: Record<string, string>, args: Array<string>) =>
-  runAsync([join(repoRoot, "packages/server/scripts/doctor.ts"), ...args], {
+  runAsync([join(repoRoot, "packages/server/scripts/doctor.ts"), "--dotenv", join(tmp, "repo.env"), ...args], {
     PATH: process.env.PATH ?? "",
     HOME: tmp,
     ANTHROPIC_BASE_URL: "http://localhost:8294",

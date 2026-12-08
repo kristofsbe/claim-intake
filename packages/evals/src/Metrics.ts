@@ -48,6 +48,8 @@ export const matchKind = (path: string): MatchKind => {
 const exactNorm = (path: string, v: string) => {
   if (path === "serialNumber") return normaliseSerial(v)
   if (path === "installerVat") return normaliseVat(v)
+  // An address with a space in it is a different (invalid) address.
+  if (path === "submitterEmail") return v.trim().toLowerCase()
   if (path === "submitterPhone") return v.replace(/[^\d+]/g, "").replace(/^0032|^\+32/, "0")
   return v.trim().toUpperCase().replace(/\s+/g, "")
 }

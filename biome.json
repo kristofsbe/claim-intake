@@ -9,7 +9,8 @@
       "!**/dist",
       "!packages/evals/reports",
       "!media",
-      "!**/*.md"
+      "!**/*.md",
+      "!var"
     ]
   },
   "formatter": {

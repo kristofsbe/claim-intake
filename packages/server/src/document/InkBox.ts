@@ -82,5 +82,31 @@ export const inkBox = (img: GrayImage, box: BBox, threshold = INK_THRESHOLD): BB
 }
 
 /** Tighten every word box to its ink. */
+/** Share of pixels inside a box that are ink. */
+export const inkCoverage = (img: GrayImage, box: BBox, threshold = INK_THRESHOLD): number => {
+  const x0 = Math.max(0, Math.floor(box.x * img.width))
+  const y0 = Math.max(0, Math.floor(box.y * img.height))
+  const x1 = Math.min(img.width - 1, Math.ceil((box.x + box.width) * img.width))
+  const y1 = Math.min(img.height - 1, Math.ceil((box.y + box.height) * img.height))
+  let ink = 0
+  let total = 0
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      total++
+      if (img.pixels[y * img.width + x]! < threshold) ink++
+    }
+  }
+  return total === 0 ? 0 : ink / total
+}
+
+/**
+ * Tightens text-layer word boxes to the printed letters. A word with no ink
+ * under it (white or hidden text, or a bad OCR layer from a scanner) is not
+ * what a reviewer sees on the page, so its confidence drops to 0.2: it can
+ * still be located, but never counts as confident evidence.
+ */
 export const tightenToInk = (img: GrayImage, words: ReadonlyArray<RawWord>): ReadonlyArray<RawWord> =>
-  words.map((w) => ({ ...w, box: inkBox(img, w.box) }))
+  words.map((w) => {
+    const visible = inkCoverage(img, w.box) > 0.005
+    return { ...w, box: inkBox(img, w.box), confidence: visible ? w.confidence : Math.min(w.confidence, 0.2) }
+  })

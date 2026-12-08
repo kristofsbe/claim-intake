@@ -6,7 +6,7 @@
 
 > _The GIF and screenshots are a first draft recorded from synthetic model outputs (no API key yet); they get re-recorded from real model runs._
 
-- **Wrong auto-approve rate: _TBD after first eval run_**: share of claims approved without a human that should have gone to review (the headline safety number).
+- **Wrong auto-approve rate: _TBD after first eval run_**: of the documents that should have reached a human (or been closed as not a claim), the share that was approved automatically anyway (the headline safety number).
 - **Cost per document: _TBD after first eval run_**: measured per call (target under €0.03 on the default setup).
 - **Source boxes found: 99.8% on clean documents, 96.6% on photos and scans**: OCR + SourceLocator against the generator's ground-truth boxes (IoU ≥ 0.5, 680 boxes, no LLM involved; the photo number was tuned on the same 9 photos, so expect lower on new ones).
 

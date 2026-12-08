@@ -47,7 +47,7 @@ export class ReferenceData extends Context.Service<
   {
     readonly catalog: Catalog
     readonly registry: Effect.Effect<Registry>
-    /** Historical claims plus claims in the system, except `excludeClaimId`. */
+    /** Historical claims plus claims received before `excludeClaimId` (the later claim is the duplicate). */
     otherClaims(excludeClaimId: string | null): Effect.Effect<ReadonlyArray<OtherClaim>>
   }
 >()("claim-intake/registry/ReferenceData") {
@@ -103,7 +103,8 @@ export class ReferenceData extends Context.Service<
             SELECT id, serial, failure_date::text AS failure_date FROM registry_claims`
           const live = yield* sql<{ id: string; serial: string | null; failure_date: string | null }>`
             SELECT id, extraction->'values'->>'serialNumber' AS serial, extraction->'values'->>'failureDate' AS failure_date
-            FROM claims WHERE extraction IS NOT NULL AND id <> ${excludeClaimId ?? ""} AND final_outcome IS DISTINCT FROM 'not_a_claim'`
+            FROM claims WHERE extraction IS NOT NULL AND id <> ${excludeClaimId ?? ""} AND final_outcome IS DISTINCT FROM 'not_a_claim'
+              AND received_at < COALESCE((SELECT received_at FROM claims WHERE id = ${excludeClaimId ?? ""}), now())`
           return [
             ...historical.map((h) => ({ id: h.id, serial: h.serial, failureDate: h.failure_date })),
             ...live.flatMap((l) =>

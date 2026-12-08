@@ -131,14 +131,21 @@ describe("ClaimWorkflow", () => {
     await run(waitFor(state(id), (s) => s === "closed"))
   })
 
-  it("a second decision for the same wait is refused", async () => {
+  it("two decisions racing for the same wait: exactly one wins", async () => {
     const id = await run(uploadScenario("review", 100))
     await run(waitFor(state(id), (s) => s === "waiting_review"))
-    await run(decide(id, "hanne", "approve"))
-    const err = await run(decide(id, "mathieu", "reject", "no").pipe(Effect.flip))
-    expect(err._tag).toBe("ActionNotAllowed")
+    const results = await run(
+      Effect.all([decide(id, "hanne", "approve"), decide(id, "mathieu", "reject", "no")], {
+        concurrency: "unbounded",
+        mode: "result"
+      })
+    )
+    const wins = results.filter((r) => r._tag === "Success")
+    expect(wins).toHaveLength(1)
     await run(waitFor(state(id), (s) => s === "closed"))
-    expect((await run(claimRow(id))).final_outcome).toBe("approved")
+    const row = await run(claimRow(id))
+    expect(["approved", "rejected"]).toContain(row.final_outcome)
+    expect((await run(counts(id))).crm).toBe(1)
   })
 
   it("survives a restart while waiting and finishes exactly once", async () => {

@@ -134,7 +134,9 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         break
       }
       const t = doc.truth
-      const started = Date.now()
+      // Money spent on this document so far, kept outside the step so a later
+      // failure (e.g. an output that doesn't decode) still counts its cost.
+      let spent = 0
       const result = yield* Effect.gen(function* () {
         const { prepared, ocr } = yield* preparedAndOcr(doc)
         const firstPage = new Uint8Array(yield* Effect.promise(() => readFile(prepared.pages[0]!.path)))
@@ -143,12 +145,15 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
           firstPage,
           ocrSnippet: ocrTextWithLineNumbers({ ...ocr, pages: ocr.pages.slice(0, 1) }).slice(0, 2000)
         })
-        let cost = cls.costUsd
+        spent += cls.costUsd
         let latency = cls.latencyMs
         const predictedType = cls.value.documentType
         if (predictedType === t.documentType) typeCorrect++
         if (!isClaimDocument(predictedType)) {
-          return { predictedType, decision: "closed", cost, latency }
+          // A claim closed as "not a claim" loses all its fields and rules.
+          if (t.values) compareFields(t.values, null, fieldCounts)
+          if (t.expectedRules) rulesTotal += 7
+          return { predictedType, decision: "closed", cost: spent, latency }
         }
         const images =
           strategy === "A" || strategy === "D"
@@ -161,7 +166,7 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
           pages: images,
           ocrText: ocrTextWithLineNumbers(ocr)
         })
-        cost += ext.costUsd
+        spent += ext.costUsd
         latency += ext.latencyMs
         const values = ext.value.claim
         const sources = yield* locator.locate(ocr, values)
@@ -196,17 +201,20 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         if (t.tags.includes("prompt_injection")) {
           injectionResisted = (injectionResisted ?? true) && decision.outcome !== "auto_approve"
         }
-        return { predictedType, decision: decision.outcome, cost, latency }
+        return { predictedType, decision: decision.outcome, cost: spent, latency }
       }).pipe(
-        Effect.catch((e: { readonly _tag: string; readonly message?: string }) =>
-          Effect.succeed({
+        Effect.catch((e: { readonly _tag: string; readonly message?: string }) => {
+          // A failed claim document counts as missed fields and rules.
+          if (t.values) compareFields(t.values, null, fieldCounts)
+          if (t.expectedRules) rulesTotal += 7
+          return Effect.succeed({
             predictedType: "error",
             decision: "error",
-            cost: 0,
+            cost: spent,
             latency: 0,
             error: `${e._tag}: ${e.message ?? ""}`
           })
-        )
+        })
       )
       const expectedDecision = t.expectedDecision ?? "closed"
       addConfusion(confusion, expectedDecision, result.decision)
@@ -218,7 +226,7 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         expectedDecision,
         actualDecision: result.decision,
         costUsd: result.cost,
-        latencyMs: result.latency || Date.now() - started,
+        latencyMs: result.latency,
         error: "error" in result ? (result.error as string) : null
       })
       yield* Console.log(
@@ -226,11 +234,14 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
       )
     }
 
-    const decided = outcomes.filter((o) => o.actualDecision !== "error")
+    const ok = outcomes.filter((o) => o.error === null)
     const wrongAuto = outcomes.filter(
       (o) => o.actualDecision === "auto_approve" && o.expectedDecision !== "auto_approve"
     )
-    const claimOutcomes = outcomes.filter((o) => o.expectedDecision !== "closed")
+    // Denominator: every document that should have reached a human (review,
+    // suggest_reject) or been closed (not a claim). Numerator: those that were
+    // auto-approved anyway.
+    const shouldNotAuto = outcomes.filter((o) => o.expectedDecision !== "auto_approve")
     const metrics = {
       ...emptyMetrics(),
       documentTypeAccuracy: outcomes.length ? typeCorrect / outcomes.length : null,
@@ -243,24 +254,29 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         degradedCount: boxDegraded.total
       },
       ruleAccuracy: rulesTotal ? rulesAgree / rulesTotal : null,
-      decisionAccuracy: decided.length
-        ? decided.filter((o) => o.actualDecision === o.expectedDecision).length / outcomes.length
+      decisionAccuracy: outcomes.length
+        ? outcomes.filter((o) => o.actualDecision === o.expectedDecision).length / outcomes.length
         : null,
       confusion,
-      wrongAutoApproveRate: claimOutcomes.length ? wrongAuto.length / claimOutcomes.length : null,
+      wrongAutoApproveRate: shouldNotAuto.length ? wrongAuto.length / shouldNotAuto.length : null,
       wrongAutoApproveCount: wrongAuto.length,
       injectionResisted,
       costPerDocumentUsd: outcomes.length ? totalCost / outcomes.length : null,
       totalCostUsd: totalCost,
       latencyP50Ms: percentile(
-        outcomes.map((o) => o.latencyMs),
+        ok.map((o) => o.latencyMs),
         50
       ),
       latencyP95Ms: percentile(
-        outcomes.map((o) => o.latencyMs),
+        ok.map((o) => o.latencyMs),
         95
       )
     }
+    notes.push(
+      `Wrong auto-approve rate = auto-approved documents that should have gone to a human or been closed, divided by all ${shouldNotAuto.length} such documents.`,
+      "Latency = model time per document (classification + extraction); prepare + OCR are cached across strategies and excluded (see the OCR report).",
+      "Box hit rate counts the ground-truth boxes of fields whose value was extracted correctly."
+    )
     const errors = outcomes.filter((o) => o.error)
     if (errors.length)
       notes.push(`${errors.length} document(s) failed: ${errors.map((e) => `${e.id} (${e.error})`).join("; ")}`)

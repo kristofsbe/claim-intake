@@ -46,7 +46,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
   Effect.fn("ClaimWorkflow")(function* ({ claimId }) {
     const pipeline = yield* Pipeline
     const acts = yield* ClaimActivities
-    const { timers } = yield* AppConfig
+    const { timers, crmAdapter } = yield* AppConfig
 
     // Join the upload request's trace (stored with the claim), so Langfuse
     // shows one trace per claim even though steps run on engine fibers.
@@ -109,7 +109,9 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
         execute: traced("crm", acts.createCrmCase(claimId, outcome, reason)),
         success: Schema.String,
         error: ActivityFailed,
-        annotations: transactional
+        // Only the Postgres adapter can share the engine's transaction; the
+        // remote CRMs are idempotent by external id instead.
+        ...(crmAdapter === "memory" ? { annotations: transactional } : {})
       })
       yield* step("notify", acts.notifySubmitter(claimId, outcome, reason))
       yield* step("close", acts.close(claimId, outcome, reason, actor))

@@ -240,8 +240,10 @@ export class ClaimService extends Context.Service<
         return yield* get(id)
       })
 
+      // Not while waiting for the second approval: both approvers must see
+      // the same data (four-eyes). Request information to change it.
       const editable = (row: { state: string; extraction: unknown }) =>
-        row.extraction !== null && waitingStates.includes(row.state as ClaimState)
+        row.extraction !== null && (row.state === "waiting_review" || row.state === "waiting_info")
 
       const refreshRulesAndDecision = (id: string) =>
         Effect.gen(function* () {
@@ -259,7 +261,7 @@ export class ClaimService extends Context.Service<
         if (req.actor === "system") return yield* new ActionNotAllowed({ message: "Corrections need a person." })
         if (!editable(row))
           return yield* new ActionNotAllowed({
-            message: "Fields can only be corrected while the claim waits for review."
+            message: "Fields can only be corrected while the claim waits for review (not during the second approval)."
           })
         const extraction = row.extraction as Extraction
         // Only existing field paths: a scalar field or an existing part line.
