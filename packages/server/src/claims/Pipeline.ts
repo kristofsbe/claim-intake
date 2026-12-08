@@ -36,20 +36,16 @@ import { DocumentClassifier, Extractor } from "../llm/DocumentAi.ts"
 import type { LlmFailure, LlmResult } from "../llm/LlmGateway.ts"
 import { ReferenceData } from "../registry/ReferenceData.ts"
 import { Storage } from "../storage/Storage.ts"
-import { ClaimRepo } from "./ClaimRepo.ts"
+import { ClaimRepo, type ClaimRow, type StoredPage } from "./ClaimRepo.ts"
 
 export class StepFailed extends Schema.TaggedError<StepFailed>()("StepFailed", {
   step: Schema.String,
   message: Schema.String
 }) {}
 
-export interface StoredPage {
-  readonly page: number
-  readonly width: number
-  readonly height: number
-  /** Prepared (straightened) page image, the one OCR boxes refer to. */
-  readonly path: string
-}
+/** The stored OCR result. It has no schema (it never crosses the API), so this is the one place it is cast. */
+const ocrOf = (row: ClaimRow): OcrDocument | null => row.ocr as OcrDocument | null
+const emptyOcr: OcrDocument = { method: "tesseract", pages: [] }
 
 export const ClassifyStepResult = Schema.Struct({
   isClaim: Schema.Boolean,
@@ -212,8 +208,8 @@ export class Pipeline extends Context.Service<
       const classify = Effect.fn("Pipeline.classify")(function* (claimId: string) {
         const row = yield* load(claimId, "classify")
         yield* repo.patch(claimId, { state: "classifying" })
-        const pages = (row.pages ?? []) as ReadonlyArray<StoredPage>
-        const ocr = row.ocr as OcrDocument | null
+        const pages = row.pages
+        const ocr = ocrOf(row)
         const [first] = yield* readPages(pages.slice(0, 1))
         const result = yield* classifier
           .classify({
@@ -249,8 +245,8 @@ export class Pipeline extends Context.Service<
         const row = yield* load(claimId, "extract")
         yield* repo.patch(claimId, { state: "extracting" })
         const chosen = strategy ?? config.extractionStrategy
-        const pages = (row.pages ?? []) as ReadonlyArray<StoredPage>
-        const ocr = (row.ocr as OcrDocument | null) ?? { method: "tesseract" as const, pages: [] }
+        const pages = row.pages
+        const ocr = ocrOf(row) ?? emptyOcr
         const images = chosen === "A" ? yield* readPages(pages) : []
         const result = yield* extractor
           .extract(chosen, { documentSha256: row.sha256, pages: images, ocrText: ocrTextWithLineNumbers(ocr) })
@@ -285,7 +281,7 @@ export class Pipeline extends Context.Service<
       ) {
         const row = yield* load(claimId, "validate")
         if (!options?.keepState) yield* repo.patch(claimId, { state: "validating" })
-        const extraction = row.extraction as Extraction | null
+        const extraction = row.extraction
         if (!extraction) return yield* new StepFailed({ step: "validate", message: "No extraction to validate" })
         const registry = yield* reference.registry
         const otherClaims = yield* reference.otherClaims(claimId)
@@ -311,13 +307,13 @@ export class Pipeline extends Context.Service<
 
       const decideStep = Effect.fn("Pipeline.decide")(function* (claimId: string) {
         const row = yield* load(claimId, "decide")
-        const extraction = row.extraction as Extraction | null
+        const extraction = row.extraction
         if (!extraction) return yield* new StepFailed({ step: "decide", message: "No extraction" })
-        const classification = row.classification as { confidence: number } | null
+        const classification = row.classification
         const decision = decide({
           values: extraction.values,
           evidence: extraction.evidence,
-          rules: (row.rules ?? []) as ReadonlyArray<RuleResult>,
+          rules: row.rules,
           documentConfidence: classification?.confidence ?? 0,
           policy: defaultPolicy
         })
@@ -331,8 +327,8 @@ export class Pipeline extends Context.Service<
         uncertain: ReadonlyArray<string>
       ) {
         const row = yield* load(claimId, "relocate")
-        const ocr = (row.ocr as OcrDocument | null) ?? { method: "tesseract" as const, pages: [] }
-        const previous = row.extraction as Extraction | null
+        const ocr = ocrOf(row) ?? emptyOcr
+        const previous = row.extraction
         const sources = yield* locator.locate(ocr, values)
         return {
           strategy: previous?.strategy ?? config.extractionStrategy,
@@ -342,11 +338,7 @@ export class Pipeline extends Context.Service<
       })
 
       const pagePath = (claimId: string, page: number) =>
-        repo
-          .find(claimId)
-          .pipe(
-            Effect.map((row) => ((row?.pages ?? []) as ReadonlyArray<StoredPage>).find((p) => p.page === page)?.path)
-          )
+        repo.find(claimId).pipe(Effect.map((row) => row?.pages.find((p) => p.page === page)?.path))
 
       return Pipeline.of({ prepare, classify, extract, validate, decide: decideStep, relocate, pagePath })
     })

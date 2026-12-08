@@ -17,7 +17,6 @@ import {
   canEdit,
   type DecideRequest,
   displayName,
-  type Extraction,
   fieldPaths,
   getFieldValue,
   InvalidUpload,
@@ -32,7 +31,7 @@ import { DurableDeferred, WorkflowEngine } from "effect/workflow"
 import { isSupportedMediaType, MAX_PAGES, parsePdfInfoPages } from "../document/Prepare.ts"
 import { Storage } from "../storage/Storage.ts"
 import { ClaimWorkflow, decisionDeferred } from "../workflow/ClaimWorkflow.ts"
-import { ClaimRepo, pgTime } from "./ClaimRepo.ts"
+import { ClaimRepo, type ClaimRow, pgTime } from "./ClaimRepo.ts"
 import { Pipeline } from "./Pipeline.ts"
 
 /** The media type from the file's magic bytes; the declared type is never trusted. */
@@ -181,11 +180,11 @@ export class ClaimService extends Context.Service<
         if (!row) return yield* new ClaimNotFound({ id })
         const wait = row.pending_wait
         const permission = canDecide({
-          state: row.state as ClaimState,
+          state: row.state,
           action: req.action,
           actor: req.actor,
           reason: req.reason,
-          firstApprovalBy: row.first_approval_by as UserId | null
+          firstApprovalBy: row.first_approval_by
         })
         if (permission._tag === "Denied") return yield* new ActionNotAllowed({ message: permission.message })
         if (wait === null) return yield* new ActionNotAllowed({ message: "This claim is not waiting for a decision." })
@@ -233,10 +232,7 @@ export class ClaimService extends Context.Service<
         return yield* get(id)
       })
 
-      // Not while waiting for the second approval: both approvers must see
-      // the same data (four-eyes). Request information to change it.
-      const editable = (row: { state: string; extraction: unknown }) =>
-        row.extraction !== null && canEdit(row.state as ClaimState)
+      const editable = (row: ClaimRow) => row.extraction !== null && canEdit(row.state)
 
       const refreshRulesAndDecision = (id: string) =>
         Effect.gen(function* () {
@@ -256,7 +252,7 @@ export class ClaimService extends Context.Service<
           return yield* new ActionNotAllowed({
             message: "Fields can only be corrected while the claim waits for review (not during the second approval)."
           })
-        const extraction = row.extraction as Extraction
+        const extraction = row.extraction!
         // Only existing field paths: a scalar field or an existing part line.
         if (!(fieldPaths(extraction.values) as ReadonlyArray<string>).includes(req.path)) {
           return yield* new ActionNotAllowed({ message: `Unknown field ${req.path}.` })

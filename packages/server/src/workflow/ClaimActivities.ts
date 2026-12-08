@@ -10,7 +10,6 @@ import {
   type Decision,
   defaultPolicy,
   displayName,
-  type Extraction,
   findAsset,
   type Language,
   requiresSecondApproval,
@@ -93,7 +92,7 @@ export class ClaimActivities extends Context.Service<
       const submitter = (claimId: string) =>
         Effect.gen(function* () {
           const row = yield* load(claimId)
-          const values = (row.extraction as Extraction | null)?.values
+          const values = row.extraction?.values
           const registry = yield* refData.registry
           const asset = findAsset(registry, values?.serialNumber ?? null)
           const site = asset ? registry.sites.find((s) => s.id === asset.site_id) : undefined
@@ -266,9 +265,7 @@ export class ClaimActivities extends Context.Service<
 
       const needsSecondApproval = (claimId: string) =>
         load(claimId).pipe(
-          Effect.map((row) =>
-            requiresSecondApproval((row.extraction as Extraction | null)?.values.totalAmount ?? null, defaultPolicy)
-          )
+          Effect.map((row) => requiresSecondApproval(row.extraction?.values.totalAmount ?? null, defaultPolicy))
         )
 
       const recordFirstApproval = (claimId: string, actor: UserId) => repo.patch(claimId, { first_approval_by: actor })
@@ -317,7 +314,7 @@ export class ClaimActivities extends Context.Service<
             try: () => readFile(s.row.storage_path).then((b) => new Uint8Array(b)),
             catch: (e) => new ActivityFailed({ step: "crm", message: String(e) })
           })
-          const extraction = s.row.extraction as Extraction | null
+          const extraction = s.row.extraction
           const ref = yield* crm
             .createCase({
               claimId,

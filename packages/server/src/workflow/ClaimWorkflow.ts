@@ -19,7 +19,7 @@
  * races come back from storage. Anything with side effects or that reads the
  * database is therefore inside an activity.
  */
-import { Decision, ReviewDecision, type UserId } from "@claim-intake/domain"
+import { Decision, ReviewDecision, RuleResult, type UserId } from "@claim-intake/domain"
 import { Context, Effect, Schema } from "effect"
 import { ClusterSchema } from "effect/cluster"
 import { Activity, DurableClock, DurableDeferred, Workflow } from "effect/workflow"
@@ -40,19 +40,29 @@ const transactional = Context.make(ClusterSchema.WithTransaction, true)
 
 const Timeout = Schema.Literal("timeout")
 
+type StepError = StepFailed | ActivityFailed
+const StepErrors = Schema.Union([StepFailed, ActivityFailed])
+
 export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
   Effect.fn("ClaimWorkflow")(function* ({ claimId }) {
     const pipeline = yield* Pipeline
     const acts = yield* ClaimActivities
     const { timers, crmAdapter } = yield* AppConfig
 
-    const step = <A, E, R>(name: string, execute: Effect.Effect<A, E, R>, success?: Schema.Top) =>
-      Activity.make({
-        name,
-        execute: execute as unknown as Effect.Effect<unknown, StepFailed | ActivityFailed, R>,
-        success: (success ?? Schema.Void) as Schema.Top,
-        error: Schema.Union([StepFailed, ActivityFailed])
-      }) as unknown as Effect.Effect<A, E, R>
+    /** An activity with no result to keep. */
+    const step = <R>(name: string, execute: Effect.Effect<void, StepError, R>) =>
+      Activity.make({ name, execute, error: StepErrors })
+
+    // Recording the failure can't itself fail (acts.fail has no error channel).
+    const markFailed = (at: string, message: string) =>
+      Activity.make({ name: "fail", execute: acts.fail(claimId, at, message) }).pipe(Effect.as("failed" as const))
+
+    /** An activity whose result is stored and replayed through `success`. */
+    const stepWith = <S extends Schema.Top, R>(
+      name: string,
+      success: S,
+      execute: Effect.Effect<S["Type"], StepError, R>
+    ) => Activity.make({ name, success, execute, error: StepErrors })
 
     // Races the human decision against one timer. Short demo timers must stay
     // durable too, hence inMemoryThreshold 0.
@@ -103,7 +113,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
 
     const body = Effect.gen(function* () {
       yield* step("prepare", pipeline.prepare(claimId))
-      const cls = (yield* step("classify", pipeline.classify(claimId), ClassifyStepResult)) as ClassifyStepResult
+      const cls = yield* stepWith("classify", ClassifyStepResult, pipeline.classify(claimId))
       if (!cls.isClaim) {
         // Never close on the model's word: a person confirms "not a claim" or
         // sends it on as a claim (same reminder and escalation timers).
@@ -123,8 +133,8 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
         }
       }
       yield* step("extract", pipeline.extract(claimId))
-      yield* step("validate", pipeline.validate(claimId), Schema.Array(Schema.Unknown))
-      const decision = (yield* step("decide", pipeline.decide(claimId), Decision)) as Decision
+      yield* stepWith("validate", Schema.Array(RuleResult), pipeline.validate(claimId))
+      const decision = yield* stepWith("decide", Decision, pipeline.decide(claimId))
       yield* step("record-decision", acts.recordDecision(claimId, decision))
 
       if (decision.outcome === "auto_approve") {
@@ -142,11 +152,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
           continue
         }
         // Approved. Four-eyes above the limit: a second, sequential wait.
-        const fourEyes = (yield* step(
-          `four-eyes/${round}`,
-          acts.needsSecondApproval(claimId),
-          Schema.Boolean
-        )) as boolean
+        const fourEyes = yield* stepWith(`four-eyes/${round}`, Schema.Boolean, acts.needsSecondApproval(claimId))
         if (!fourEyes) return yield* finalise("approved", null, d.actor)
         yield* step(`first-approval/${round}`, acts.recordFirstApproval(claimId, d.actor))
         const d2 = yield* awaitDecision(`second/${round}`, "second")
@@ -161,8 +167,8 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
 
     return yield* body.pipe(
       Effect.catchTags({
-        StepFailed: (e) => step("fail", acts.fail(claimId, e.step, e.message)).pipe(Effect.as("failed" as const)),
-        ActivityFailed: (e) => step("fail", acts.fail(claimId, e.step, e.message)).pipe(Effect.as("failed" as const))
+        StepFailed: (e) => markFailed(e.step, e.message),
+        ActivityFailed: (e) => markFailed(e.step, e.message)
       })
     )
   })

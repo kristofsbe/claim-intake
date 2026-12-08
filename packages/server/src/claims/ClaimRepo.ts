@@ -9,22 +9,39 @@ import {
   type AiCallInfo,
   type ClaimDetail,
   ClaimId,
-  type ClaimState,
+  ClaimState,
   type ClaimSummary,
-  type Classification,
+  Classification,
   type Correction,
-  type Decision,
-  type Extraction,
-  type FinalOutcome,
-  type PageInfo,
-  type RuleResult,
+  Decision,
+  Extraction,
+  FinalOutcome,
+  RuleResult,
   type TimelineEvent,
   type TimelineKind,
-  type UserId
+  UserId
 } from "@claim-intake/domain"
 import { Context, Effect, Layer, Schema } from "effect"
 import { SqlClient } from "effect/sql"
 
+/** A rendered, straightened page as stored with the claim (the image OCR boxes refer to). */
+export const StoredPage = Schema.Struct({
+  page: Schema.Int,
+  width: Schema.Int,
+  height: Schema.Int,
+  path: Schema.String
+})
+export type StoredPage = typeof StoredPage.Type
+
+/**
+ * One row of `claims`, decoded with the domain schemas: the API, the
+ * workflow activities and the UI all read the same types.
+ *
+ * Why this table mirrors workflow state (state, pending_wait, deadlines,
+ * first_approval_by): the workflow engine's own state is opaque (it can only
+ * say "suspended" or "complete"), so anything the UI lists, filters or shows
+ * lives here, written by the workflow's activities.
+ */
 export class ClaimRow extends Schema.Class<ClaimRow>("ClaimRow")({
   id: Schema.String,
   sha256: Schema.String,
@@ -32,23 +49,24 @@ export class ClaimRow extends Schema.Class<ClaimRow>("ClaimRow")({
   media_type: Schema.String,
   storage_path: Schema.String,
   received_at: Schema.String,
-  state: Schema.String,
+  state: ClaimState,
   reminded: Schema.Boolean,
   escalated: Schema.Boolean,
   stale: Schema.Boolean,
-  assignee: Schema.NullOr(Schema.String),
+  assignee: Schema.NullOr(UserId),
   waiting_since: Schema.NullOr(Schema.String),
   next_deadline: Schema.NullOr(Schema.String),
-  next_deadline_kind: Schema.NullOr(Schema.String),
+  next_deadline_kind: Schema.NullOr(Schema.Literals(["reminder", "escalation", "stale"])),
   review_round: Schema.Number,
-  pages: Schema.Unknown,
+  pages: Schema.Array(StoredPage),
+  /** An `OcrDocument` (see document/OcrDocument.ts); written and read only by the pipeline. */
   ocr: Schema.Unknown,
-  classification: Schema.Unknown,
-  extraction: Schema.Unknown,
-  rules: Schema.Unknown,
-  decision: Schema.Unknown,
-  first_approval_by: Schema.NullOr(Schema.String),
-  final_outcome: Schema.NullOr(Schema.String),
+  classification: Schema.NullOr(Classification),
+  extraction: Schema.NullOr(Extraction),
+  rules: Schema.Array(RuleResult),
+  decision: Schema.NullOr(Decision),
+  first_approval_by: Schema.NullOr(UserId),
+  final_outcome: Schema.NullOr(FinalOutcome),
   close_reason: Schema.NullOr(Schema.String),
   crm_case_id: Schema.NullOr(Schema.String),
   pending_wait: Schema.NullOr(Schema.String)
@@ -65,7 +83,7 @@ export interface ClaimPatch {
   readonly next_deadline?: string | null
   readonly next_deadline_kind?: "reminder" | "escalation" | "stale" | null
   readonly review_round?: number
-  readonly pages?: ReadonlyArray<PageInfo>
+  readonly pages?: ReadonlyArray<StoredPage>
   readonly ocr?: unknown
   readonly classification?: Classification | null
   readonly extraction?: Extraction | null
@@ -91,13 +109,12 @@ export interface NewEvent {
   readonly dedupeKey?: string
 }
 
-const parseJson = <A>(v: unknown): A => (typeof v === "string" ? (JSON.parse(v) as A) : (v as A))
+const parseJson = <A = unknown>(v: unknown): A => (typeof v === "string" ? (JSON.parse(v) as A) : (v as A))
 const iso = (v: unknown): string => (v instanceof Date ? v.toISOString() : String(v))
 const isoOrNull = (v: unknown): string | null => (v === null || v === undefined ? null : iso(v))
 
 export const toSummary = (row: ClaimRow): ClaimSummary => {
-  const extraction = parseJson<Extraction | null>(row.extraction)
-  const decision = parseJson<Decision | null>(row.decision)
+  const { extraction, decision } = row
   return {
     id: ClaimId.make(row.id),
     receivedAt: iso(row.received_at),
@@ -107,13 +124,13 @@ export const toSummary = (row: ClaimRow): ClaimSummary => {
     model: extraction?.values.model ?? null,
     totalAmount: extraction?.values.totalAmount ?? null,
     decision: decision?.outcome ?? null,
-    state: row.state as ClaimState,
+    state: row.state,
     flags: { reminded: row.reminded, escalated: row.escalated, stale: row.stale },
     waitingSince: isoOrNull(row.waiting_since),
     nextDeadline: isoOrNull(row.next_deadline),
-    nextDeadlineKind: row.next_deadline_kind as ClaimSummary["nextDeadlineKind"],
-    assignee: row.assignee as UserId | null,
-    finalOutcome: row.final_outcome as FinalOutcome | null
+    nextDeadlineKind: row.next_deadline_kind,
+    assignee: row.assignee,
+    finalOutcome: row.final_outcome
   }
 }
 
@@ -148,7 +165,7 @@ export class ClaimRepo extends Context.Service<
       )
       const selectRow = (id: string) =>
         sql`SELECT ${columns} FROM claims WHERE id = ${id}`.pipe(
-          Effect.map((rows) => (rows[0] ? decodeRow(normaliseTimes(rows[0])) : undefined))
+          Effect.map((rows) => (rows[0] ? decodeRow(normaliseRow(rows[0])) : undefined))
         )
 
       const insert: ClaimRepo["Service"]["insert"] = (input) =>
@@ -170,7 +187,7 @@ export class ClaimRepo extends Context.Service<
           const rows = yield* state === undefined
             ? sql`SELECT ${columns} FROM claims ORDER BY claims.received_at DESC LIMIT 500`
             : sql`SELECT ${columns} FROM claims WHERE state = ${state} ORDER BY claims.received_at DESC LIMIT 500`
-          return rows.map((r) => toSummary(decodeRow(normaliseTimes(r))))
+          return rows.map((r) => toSummary(decodeRow(normaliseRow(r))))
         }).pipe(Effect.orDie)
 
       const detail = (id: string) =>
@@ -209,12 +226,12 @@ export class ClaimRepo extends Context.Service<
             summary: toSummary(row),
             mediaType: row.media_type,
             sha256: row.sha256,
-            pages: parseJson<ReadonlyArray<PageInfo>>(row.pages) ?? [],
-            classification: parseJson<Classification | null>(row.classification),
-            extraction: parseJson<Extraction | null>(row.extraction),
-            rules: parseJson<ReadonlyArray<RuleResult>>(row.rules) ?? [],
-            decision: parseJson<Decision | null>(row.decision),
-            firstApprovalBy: row.first_approval_by as UserId | null,
+            pages: row.pages.map(({ page, width, height }) => ({ page, width, height })),
+            classification: row.classification,
+            extraction: row.extraction,
+            rules: row.rules,
+            decision: row.decision,
+            firstApprovalBy: row.first_approval_by,
             closeReason: row.close_reason,
             crmCaseId: row.crm_case_id,
             corrections: corrections.map((c) => ({
@@ -274,8 +291,10 @@ export const pgTime = (v: string): string => {
   return Number.isNaN(d.getTime()) ? v : d.toISOString()
 }
 
-const normaliseTimes = (row: Record<string, unknown>) => ({
+/** JSON columns as values (the driver may hand jsonb over as text), times as ISO. */
+const normaliseRow = (row: Record<string, unknown>) => ({
   ...row,
+  ...Object.fromEntries([...jsonColumns].map((k) => [k, parseJson(row[k])])),
   received_at: pgTime(String(row.received_at)),
   waiting_since: row.waiting_since === null ? null : pgTime(String(row.waiting_since)),
   next_deadline: row.next_deadline === null ? null : pgTime(String(row.next_deadline))
