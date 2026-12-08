@@ -8,6 +8,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Same base as the Docker image: Node 26, ImageMagick 7, tesseract 5.
+    container: node:26-trixie-slim
     services:
       postgres:
         image: postgres:17-alpine
@@ -15,24 +17,29 @@ jobs:
           POSTGRES_USER: claims
           POSTGRES_PASSWORD: claims
           POSTGRES_DB: claims_test
-        ports: ["5442:5432"]
         options: >-
           --health-cmd "pg_isready -U claims" --health-interval 2s --health-timeout 3s --health-retries 30
+      mailpit:
+        image: axllent/mailpit:latest
     env:
-      LLM_MODE: replay
-      TEST_DATABASE_URL: postgres://claims:claims@localhost:5442/claims_test
+      LLM_MODE: fake
+      TEST_DATABASE_URL: postgres://claims:claims@postgres:5432/claims_test
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAILPIT_API_URL: http://mailpit:8025
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: pnpm
       - name: System packages (OCR)
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-nld tesseract-ocr-fra tesseract-ocr-eng poppler-utils imagemagick
-      - run: pnpm install --frozen-lockfile
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates tesseract-ocr tesseract-ocr-nld tesseract-ocr-fra tesseract-ocr-eng poppler-utils imagemagick psmisc
+      - uses: actions/checkout@v5
+      - run: npm install -g pnpm@12.26.0
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm lint
       - run: pnpm test
-      - name: Eval smoke subset (replay)
-        run: pnpm eval --strategy B --subset smoke --mode replay
+      # Synthetic outputs until real cassettes are recorded; switch to --mode replay then.
+      - name: Eval smoke subset
+        run: pnpm eval --strategy B --subset smoke --mode fake
+      - name: Web build
+        run: pnpm --filter @claim-intake/web build

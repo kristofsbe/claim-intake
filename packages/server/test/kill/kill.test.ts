@@ -104,7 +104,7 @@ const facts = async (id: string) => {
   const delivered = await Promise.all(
     emails.map(async (e) => {
       const res = await fetch(
-        `http://localhost:8225/api/v1/search?query=${encodeURIComponent(`message-id:"${e.message_id}"`)}`
+        `${process.env.MAILPIT_API_URL ?? "http://localhost:8225"}/api/v1/search?query=${encodeURIComponent(`message-id:"${e.message_id}"`)}`
       )
       return ((await res.json()) as { messages_count: number }).messages_count
     })
