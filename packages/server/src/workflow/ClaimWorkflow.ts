@@ -36,8 +36,6 @@ export const ClaimWorkflow = Workflow.make("ClaimWorkflow", {
 /** The deferred a human decision completes for a given wait ("review/1", "second/1", …). */
 export const decisionDeferred = (wait: string) => DurableDeferred.make(`decision:${wait}`, { success: ReviewDecision })
 
-export const executionIdFor = (claimId: string) => ClaimWorkflow.executionId({ claimId })
-
 const transactional = Context.make(ClusterSchema.WithTransaction, true)
 
 const Timeout = Schema.Literal("timeout")
@@ -96,7 +94,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
         error: ActivityFailed,
         // Only the Postgres adapter can share the engine's transaction; the
         // remote CRMs are idempotent by external id instead.
-        ...(crmAdapter === "memory" ? { annotations: transactional } : {})
+        ...(crmAdapter === "postgres" ? { annotations: transactional } : {})
       })
       yield* step("notify", acts.notifySubmitter(claimId, outcome, reason))
       yield* step("close", acts.close(claimId, outcome, reason, actor))
@@ -169,5 +167,3 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
     )
   })
 )
-
-export type ClaimWorkflowLayer = Layer.Layer<never>

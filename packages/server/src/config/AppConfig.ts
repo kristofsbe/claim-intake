@@ -56,7 +56,7 @@ export class AppConfig extends Context.Service<
     readonly smtpPort: number
     readonly mailpitApiUrl: string
     readonly publicUrl: string
-    readonly crmAdapter: "memory" | "dataverse" | "salesforce"
+    readonly crmAdapter: "postgres" | "dataverse" | "salesforce"
     readonly reportsDir: string
   }
 >()("claim-intake/config/AppConfig") {
@@ -86,8 +86,8 @@ export class AppConfig extends Context.Service<
         smtpPort: yield* Config.Port("SMTP_PORT").pipe(Config.withDefault(1225)),
         mailpitApiUrl: yield* Config.String("MAILPIT_API_URL").pipe(Config.withDefault("http://localhost:8225")),
         publicUrl: yield* Config.String("PUBLIC_URL").pipe(Config.withDefault("http://localhost:3200")),
-        crmAdapter: yield* Config.Literals(["memory", "dataverse", "salesforce"] as const, "CRM_ADAPTER").pipe(
-          Config.withDefault("memory" as const)
+        crmAdapter: yield* Config.Literals(["postgres", "dataverse", "salesforce"] as const, "CRM_ADAPTER").pipe(
+          Config.withDefault("postgres" as const)
         ),
         reportsDir: yield* Config.String("EVAL_REPORTS_DIR").pipe(
           Config.withDefault(`${repoRoot}packages/evals/reports`)
@@ -113,7 +113,7 @@ export class AppConfig extends Context.Service<
         smtpPort: Number(process.env.SMTP_PORT ?? 1225),
         mailpitApiUrl: process.env.MAILPIT_API_URL ?? "http://localhost:8225",
         publicUrl: "http://localhost:3200",
-        crmAdapter: "memory",
+        crmAdapter: "postgres",
         reportsDir: `${repoRoot}packages/evals/reports`,
         ...overrides
       })
