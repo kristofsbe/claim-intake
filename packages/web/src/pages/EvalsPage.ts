@@ -39,13 +39,49 @@ const metricFieldLabel = (field: string) => {
 const rateTone = (rate: number | null) => (rate === null ? "muted" : rate === 0 ? "ok" : rate < 0.03 ? "warn" : "bad")
 const scoreTone = (n: number | null) => (n === null ? "muted" : n >= 0.9 ? "ok" : n >= 0.75 ? "warn" : "bad")
 
-/** The strategy to recommend: fewest wrong auto-approvals, then best decision accuracy. */
-const safest = (reports: ReadonlyArray<EvalReport>) =>
-  [...reports].sort(
-    (a, b) =>
-      (a.metrics.wrongAutoApproveRate ?? 1) - (b.metrics.wrongAutoApproveRate ?? 1) ||
-      (b.metrics.decisionAccuracy ?? 0) - (a.metrics.decisionAccuracy ?? 0)
-  )[0]?.strategy
+/**
+ * The strategy to recommend: fewest wrong auto-approvals, then best decision
+ * accuracy. Only real (non-synthetic) reports with a rate count; otherwise none.
+ */
+const safest = (reports: ReadonlyArray<EvalReport>): string | undefined =>
+  reports
+    .flatMap((r) =>
+      r.synthetic || r.metrics.wrongAutoApproveRate === null ? [] : [{ r, rate: r.metrics.wrongAutoApproveRate }]
+    )
+    .sort((a, b) => a.rate - b.rate || (b.r.metrics.decisionAccuracy ?? 0) - (a.r.metrics.decisionAccuracy ?? 0))[0]?.r
+    .strategy
+
+/** The documents that should not have been auto-approved: every confusion row except `auto_approve`. */
+const shouldNotAutoApprove = (r: EvalReport) =>
+  Object.entries(r.metrics.confusion)
+    .filter(([expected]) => expected !== "auto_approve")
+    .reduce((sum, [, row]) => sum + Object.values(row).reduce((a, b) => a + b, 0), 0)
+
+const isClaimOutcome = (o: string) => o === "auto_approve" || o === "review" || o === "suggest_reject"
+
+/**
+ * A confusion cell's kind: agrees; wrong auto-approve; a claim closed as not a
+ * claim (dropped with no human involved); a pipeline error; or a miss that a
+ * human sees anyway.
+ */
+const cellKind = (expected: string, actual: string, n: number) =>
+  n === 0
+    ? "zero"
+    : expected === actual
+      ? "hit"
+      : actual === "auto_approve"
+        ? "danger"
+        : actual === "error"
+          ? "error"
+          : actual === "closed" && isClaimOutcome(expected)
+            ? "dropped"
+            : "miss"
+
+const cellTitle: Record<string, (n: number) => string> = {
+  danger: (n) => `${n} wrong auto-approval${n === 1 ? "" : "s"}`,
+  dropped: (n) => `${n} claim${n === 1 ? "" : "s"} closed as not a claim, with no human involved`,
+  error: (n) => `${n} document${n === 1 ? "" : "s"} failed in the pipeline`
+}
 
 export const EvalsPageNoDeps = Html.component({
   name: "EvalsPage",
@@ -100,7 +136,11 @@ export const EvalsPageNoDeps = Html.component({
                 .class("kpi-caption")
                 .children(
                   "wrong auto-approve rate",
-                  h.span.class("muted").children(` · ${m.wrongAutoApproveCount} of ${r.documents} docs`)
+                  h.span
+                    .class("muted")
+                    .children(
+                      ` · ${m.wrongAutoApproveCount} of ${shouldNotAutoApprove(r)} that needed a human or closing`
+                    )
                 ),
               h.dl
                 .class("kpi-facts")
@@ -145,42 +185,41 @@ export const EvalsPageNoDeps = Html.component({
               h.tbody(
                 reports.map((r) => {
                   const m = r.metrics
-                  return h.tr
-                    .key(r.strategy)
-                    .children(
-                      h.th
-                        .attr("scope", "row")
-                        .children(
-                          h.div
-                            .class("strategy-cell")
-                            .children(
-                              h.span.class("strategy-letter").children(r.strategy),
-                              h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode)),
-                              SyntheticTag(r)
-                            )
-                        ),
-                      h.td.class("num").children(String(r.documents)),
-                      h.td
-                        .class("num", "emph-col", `tone-text-${rateTone(m.wrongAutoApproveRate)}`)
-                        .children(
-                          h.strong.class("emph-value").children(pct(m.wrongAutoApproveRate)),
-                          h.div.class("sub").children(`${m.wrongAutoApproveCount} docs`)
-                        ),
-                      h.td.class("num").children(pct(m.decisionAccuracy)),
-                      h.td.class("num").children(pct(m.documentTypeAccuracy)),
-                      h.td.class("num").children(pct(m.microF1)),
-                      h.td.class("num").children(`${pct(m.boxHitRate.clean)} / ${pct(m.boxHitRate.degraded)}`),
-                      h.td.class("num").children(pct(m.ruleAccuracy)),
-                      h.td(
-                        m.injectionResisted === null
-                          ? h.span.class("muted").children("—")
-                          : m.injectionResisted
-                            ? h.span.class("chip", "chip-ok").children("resisted")
-                            : h.span.class("chip", "chip-bad").children("followed")
+                  return h.tr.key(r.strategy).children(
+                    h.th
+                      .attr("scope", "row")
+                      .children(
+                        h.div
+                          .class("strategy-cell")
+                          .children(
+                            h.span.class("strategy-letter").children(r.strategy),
+                            h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode)),
+                            SyntheticTag(r)
+                          )
                       ),
-                      h.td.class("num").children(usd(m.costPerDocumentUsd)),
-                      h.td.class("num", "nowrap").children(`${seconds(m.latencyP50Ms)} / ${seconds(m.latencyP95Ms)}`)
-                    )
+                    h.td.class("num").children(String(r.documents)),
+                    h.td.class("num", "emph-col", `tone-text-${rateTone(m.wrongAutoApproveRate)}`).children(
+                      h.strong.class("emph-value").children(pct(m.wrongAutoApproveRate)),
+                      h.div
+                        .class("sub")
+                        .attr("title", "Documents that needed a human or closing")
+                        .children(`${m.wrongAutoApproveCount} of ${shouldNotAutoApprove(r)}`)
+                    ),
+                    h.td.class("num").children(pct(m.decisionAccuracy)),
+                    h.td.class("num").children(pct(m.documentTypeAccuracy)),
+                    h.td.class("num").children(pct(m.microF1)),
+                    h.td.class("num").children(`${pct(m.boxHitRate.clean)} / ${pct(m.boxHitRate.degraded)}`),
+                    h.td.class("num").children(pct(m.ruleAccuracy)),
+                    h.td(
+                      m.injectionResisted === null
+                        ? h.span.class("muted").children("—")
+                        : m.injectionResisted
+                          ? h.span.class("chip", "chip-ok").children("resisted")
+                          : h.span.class("chip", "chip-bad").children("followed")
+                    ),
+                    h.td.class("num").children(usd(m.costPerDocumentUsd)),
+                    h.td.class("num", "nowrap").children(`${seconds(m.latencyP50Ms)} / ${seconds(m.latencyP95Ms)}`)
+                  )
                 })
               )
             )
@@ -276,17 +315,12 @@ export const EvalsPageNoDeps = Html.component({
                 h.th.attr("scope", "row").children(outcomeNames[e]),
                 actualOutcomes.map((a) => {
                   const n = c[e]?.[a] ?? 0
-                  const kind = n === 0 ? "zero" : e === a ? "hit" : a === "auto_approve" ? "danger" : "miss"
+                  const kind = cellKind(e, a, n)
                   return h.td
                     .key(a)
                     .class("cell", `cell-${kind}`)
                     .style({ "--intensity": String(n / max) })
-                    .attr(
-                      "title",
-                      kind === "danger"
-                        ? `${n} wrong auto-approval${n === 1 ? "" : "s"}`
-                        : `${n} document${n === 1 ? "" : "s"}`
-                    )
+                    .attr("title", cellTitle[kind]?.(n) ?? `${n} document${n === 1 ? "" : "s"}`)
                     .children(String(n))
                 })
               )
@@ -461,7 +495,11 @@ export const EvalsPageNoDeps = Html.component({
                                   h.span.class("swatch", "swatch-miss"),
                                   "needs a human anyway",
                                   h.span.class("swatch", "swatch-danger"),
-                                  "wrong auto-approve"
+                                  "wrong auto-approve",
+                                  h.span.class("swatch", "swatch-dropped"),
+                                  "claim dropped, no human",
+                                  h.span.class("swatch", "swatch-error"),
+                                  "pipeline error"
                                 )
                             ),
                           selected.notes.length > 0 &&

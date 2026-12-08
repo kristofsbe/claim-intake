@@ -146,6 +146,9 @@ const syncSummary = (claim: ClaimDetail): ClaimDetail => {
 const waiting = (state: ClaimState) =>
   state === "waiting_review" || state === "waiting_second_approval" || state === "waiting_info"
 
+/** As the server: no corrections or re-validation in the second approval (both approvers see the same data). */
+const editable = (state: ClaimState) => state === "waiting_review" || state === "waiting_info"
+
 /** Deterministic pseudo-random in [0, 1). */
 const noise = (s: string) => {
   let h = 2166136261
@@ -292,13 +295,15 @@ export const ingest = (upload: Upload): { readonly id: string; readonly duplicat
   })
 
   const prepared = preparePages(id, upload.bytes, mediaType)
-  simulate(id, known, prepared)
+  if (known === undefined && /^corrupt/i.test(upload.fileName)) simulateFailure(id, prepared)
+  else simulate(id, known, prepared)
   return { id, duplicate: false }
 }
 
-const simulate = (id: string, known: KnownDocument | undefined, prepared: Promise<ReadonlyArray<Page>>) => {
+/** Runs `f` on the claim after `seconds` (scaled by STUB_SPEED), unless the store was reset meanwhile. */
+const later = (id: string) => {
   const gen = generation
-  const at = (seconds: number, f: (claim: ClaimDetail) => ClaimDetail | Promise<ClaimDetail>) =>
+  return (seconds: number, f: (claim: ClaimDetail) => ClaimDetail | Promise<ClaimDetail>) =>
     setTimeout(
       async () => {
         const claim = store.get(id)
@@ -307,6 +312,51 @@ const simulate = (id: string, known: KnownDocument | undefined, prepared: Promis
       },
       seconds * 1000 * speed
     )
+}
+
+/** Uploads named `corrupt*`: classified as a claim form, then extraction fails ("Failed at extract"). */
+const simulateFailure = (id: string, prepared: Promise<ReadonlyArray<Page>>) => {
+  const at = later(id)
+  at(0.5, (c) => withState(c, "preparing"))
+  at(1.3, async (c) => {
+    const ps = await prepared
+    pages.set(id, ps)
+    return withState(
+      append(
+        { ...c, pages: ps.map((p, i) => ({ page: i + 1, width: p.width, height: p.height })) },
+        event("step", "Pages prepared", `${ps.length} page${ps.length === 1 ? "" : "s"} · 110 dpi`)
+      ),
+      "classifying"
+    )
+  })
+  at(2.2, (c) =>
+    withState(
+      append(
+        {
+          ...c,
+          classification: { documentType: "claim_form", confidence: 0.81, reason: "Looks like a claim form" }
+        },
+        event(
+          "ai_call",
+          "Classified as claim form",
+          "confidence 0.81",
+          "system",
+          aiCall("claude-haiku-5-5", "classify-v2", 2210, 96, 1480)
+        )
+      ),
+      "extracting"
+    )
+  )
+  at(3, (c) =>
+    append(
+      withState(c, "failed"),
+      event("error", "Failed at extract", "The model's answer didn't match the extraction schema after 2 attempts")
+    )
+  )
+}
+
+const simulate = (id: string, known: KnownDocument | undefined, prepared: Promise<ReadonlyArray<Page>>) => {
+  const at = later(id)
 
   const truth = known?.truth
   const documentType: DocumentType = truth?.documentType ?? "other"
@@ -461,7 +511,7 @@ const extractionFrom = (id: string, truth: KnownDocument["truth"], values: Warra
 // ---------------------------------------------------------------------------
 // Review decisions
 
-const close = (claim: ClaimDetail, outcome: "approved" | "rejected", reason: string, actor: UserId): ClaimDetail =>
+const close = (claim: ClaimDetail, outcome: "approved" | "rejected", reason: string): ClaimDetail =>
   append(
     {
       ...claim,
@@ -477,12 +527,6 @@ const close = (claim: ClaimDetail, outcome: "approved" | "rejected", reason: str
       closeReason: reason,
       crmCaseId: outcome === "approved" ? `CRM-${104_900 + Math.floor(noise(claim.summary.id) * 99)}` : claim.crmCaseId
     },
-    event(
-      "human_action",
-      `${outcome === "approved" ? "Approved" : "Rejected"} by ${names[actor]}`,
-      outcome === "approved" && claim.firstApprovalBy !== null ? "Second approval" : reason,
-      actor
-    ),
     ...(outcome === "approved" ? [event("crm_case", "CRM case created", "")] : []),
     event("email", "Outcome sent to claimant", ""),
     event("closed", `Closed as ${outcome}`, "")
@@ -519,15 +563,16 @@ export const decide = Effect.fn("decide")(function* (
       })
     }
   }
+  const who = names[actor]
   if (action === "approve") {
     if (state !== "waiting_second_approval" && claim.decision?.requiresSecondApproval === true) {
-      return save(
+      return finalise(claim, event("human_action", `Approved by ${who}`, "First approval (four-eyes)", actor), (c) =>
         append(
           {
-            ...claim,
+            ...c,
             firstApprovalBy: actor,
             summary: {
-              ...claim.summary,
+              ...c.summary,
               state: "waiting_second_approval",
               waitingSince: nowIso(),
               assignee: "mathieu",
@@ -536,20 +581,26 @@ export const decide = Effect.fn("decide")(function* (
               flags: { reminded: false, escalated: false, stale: false }
             }
           },
-          event("human_action", `Approved by ${names[actor]}`, "First approval (four-eyes)", actor),
           event("wait_started", "Waiting for second approval", "Assigned to Mathieu (manager)")
         )
       )
     }
-    return save(close(claim, "approved", reason ?? "Approved after review", actor))
+    const detail = claim.firstApprovalBy !== null ? "Second approval" : (reason ?? "Approved after review")
+    return finalise(claim, event("human_action", `Approved by ${who}`, detail, actor), (c) =>
+      close(c, "approved", reason ?? "Approved after review")
+    )
   }
-  if (action === "reject") return save(close(claim, "rejected", reason ?? "", actor))
-  return save(
+  if (action === "reject") {
+    return finalise(claim, event("human_action", `Rejected by ${who}`, reason ?? "", actor), (c) =>
+      close(c, "rejected", reason ?? "")
+    )
+  }
+  return finalise(claim, event("human_action", `Info requested by ${who}`, reason ?? "", actor), (c) =>
     append(
       {
-        ...claim,
+        ...c,
         summary: {
-          ...claim.summary,
+          ...c.summary,
           state: "waiting_info",
           waitingSince: nowIso(),
           nextDeadline: inHours(24),
@@ -557,12 +608,35 @@ export const decide = Effect.fn("decide")(function* (
           flags: { reminded: false, escalated: false, stale: false }
         }
       },
-      event("human_action", `Info requested by ${names[actor]}`, reason ?? "", actor),
       event("email", "Info request sent to claimant", ""),
       event("wait_started", "Waiting for the claimant", "Reminder after 24 hours")
     )
   )
 })
+
+/**
+ * As the server: a decision answers with the claim `finalising` (the pending
+ * wait cleared); the workflow then opens the next wait or closes the claim, a
+ * moment later (`then`).
+ */
+const finalise = (claim: ClaimDetail, decided: TimelineEvent, then: (claim: ClaimDetail) => ClaimDetail) => {
+  later(claim.summary.id)(1.5, (c) => (c.summary.state === "finalising" ? then(c) : c))
+  return save(
+    append(
+      {
+        ...claim,
+        summary: {
+          ...claim.summary,
+          state: "finalising",
+          waitingSince: null,
+          nextDeadline: null,
+          nextDeadlineKind: null
+        }
+      },
+      decided
+    )
+  )
+}
 
 // ---------------------------------------------------------------------------
 // Corrections and re-validation
@@ -574,8 +648,13 @@ export const correct = Effect.fn("correct")(function* (
   payload: { readonly actor: UserId; readonly path: string; readonly value: string | number | null }
 ) {
   const claim = yield* find(id)
-  if (!waiting(claim.summary.state)) {
-    return yield* new ActionNotAllowed({ message: "Fields can only be corrected while the claim waits for review." })
+  if (!editable(claim.summary.state)) {
+    return yield* new ActionNotAllowed({
+      message:
+        claim.summary.state === "waiting_second_approval"
+          ? "Fields can't change during the second approval: both approvers must see the same data."
+          : "Fields can only be corrected while the claim waits for review or information."
+    })
   }
   if (claim.extraction === null) return yield* new ActionNotAllowed({ message: "Nothing has been extracted yet." })
   if (!knownPath(claim.extraction.values, payload.path)) {
@@ -610,8 +689,10 @@ export const correct = Effect.fn("correct")(function* (
 
 export const revalidate = Effect.fn("revalidate")(function* (id: string) {
   const claim = yield* find(id)
-  if (!waiting(claim.summary.state)) {
-    return yield* new ActionNotAllowed({ message: "Only a claim waiting for review can be re-validated." })
+  if (!editable(claim.summary.state)) {
+    return yield* new ActionNotAllowed({
+      message: "Only a claim waiting for review or information can be re-validated."
+    })
   }
   if (claim.extraction === null) return yield* new ActionNotAllowed({ message: "Nothing has been extracted yet." })
   const next = revalidated(claim)

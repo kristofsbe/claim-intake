@@ -17,7 +17,7 @@ import {
   roleOf,
   ruleTitles,
   type ScalarField,
-  type UserId
+  UserId
 } from "@claim-intake/domain"
 import { Effect, Layer, Option, Schema, Stream } from "effect"
 import { AsyncResult } from "effect/reactivity"
@@ -32,6 +32,7 @@ import { Countdown } from "../../components/Countdown.ts"
 import {
   confidenceLevel,
   decisionLabels,
+  isEditable,
   isProcessing,
   isWaiting,
   longDate,
@@ -44,6 +45,7 @@ import {
 } from "../../components/format.ts"
 import { Icon } from "../../components/Icon.ts"
 import { Preferences } from "../../components/Preferences.ts"
+import { ConnectionLost, withPrevious } from "../../components/Stale.ts"
 import { AppRoute } from "../../routes.ts"
 import { Timeline } from "./Timeline.ts"
 
@@ -61,8 +63,14 @@ const ScrollToBox = Mount.make(
       Effect.sync(() => {
         const frame = node.firstElementChild
         if (seq === 0 || box === null || !(frame instanceof HTMLElement)) return
-        const cx = (box.x + box.width / 2) * frame.offsetWidth + frame.offsetLeft
-        const cy = (box.y + box.height / 2) * frame.offsetHeight + frame.offsetTop
+        // The frame's position in the scroll content: its on-screen offset from
+        // the scroll container's padding box, plus how far that is scrolled.
+        const f = frame.getBoundingClientRect()
+        const v = node.getBoundingClientRect()
+        const left = f.left - v.left - node.clientLeft + node.scrollLeft
+        const top = f.top - v.top - node.clientTop + node.scrollTop
+        const cx = left + (box.x + box.width / 2) * f.width
+        const cy = top + (box.y + box.height / 2) * f.height
         node.scrollTo({ left: cx - node.clientWidth / 2, top: cy - node.clientHeight / 2, behavior: "smooth" })
       })
     ).pipe(Effect.as(Component.noop))
@@ -83,6 +91,10 @@ const RevealField = Mount.make(
 
 /** The inline editor's input, focused and selected when editing starts. */
 const EditInput = Html.ref("ClaimPage.editInput", "input")
+/** The inline editor's language picker, focused when editing the language starts. */
+const EditSelect = Html.ref("ClaimPage.editSelect", "select")
+/** The success or error notice, focused after a decision removes the action buttons. */
+const NoticeBox = Html.ref("ClaimPage.notice", "div")
 /** The edit button of the field edited last, to give focus back to. */
 const EditButton = Html.ref("ClaimPage.editButton", "button")
 
@@ -105,7 +117,7 @@ export const ClaimPageMessage = UiSchema.TaggedEnum({
   SubmittedReasonForm: {},
   CancelledDialog: {},
   SucceededDecide: { text: Schema.String },
-  FailedDecide: { text: Schema.String },
+  FailedDecide: { user: UserId, text: Schema.String },
   ClickedEditField: { path: Schema.String, draft: Schema.String },
   UpdatedDraft: { draft: Schema.String },
   SubmittedFieldForm: {},
@@ -139,8 +151,8 @@ const ClaimPageDef = Html.component({
     dialog: Dialog,
     reason: Schema.String,
     notice: Notice,
-    /** A refused decision (four-eyes, wrong state), shown under the actions. */
-    actionError: Schema.NullOr(Schema.String),
+    /** A refused decision (four-eyes, wrong state), shown under the actions while the same user acts. */
+    actionError: Schema.NullOr(Schema.Struct({ user: UserId, text: Schema.String })),
     editing: Editing,
     returnFocus: Schema.NullOr(Schema.String),
     fieldError: Schema.NullOr(Schema.Struct({ path: Schema.String, text: Schema.String }))
@@ -322,9 +334,13 @@ const fieldEditor = ClaimPageDef.fragment((h, path: string, model: Model, busy: 
       h.label.class("field-label").attr("for", "field-edit-input").children(label),
       path === "submitterLanguage"
         ? h.select
+            .ref(EditSelect)
             .attrs({ id: "field-edit-input" })
             .value(editing.draft)
             .on("change", ({ value }) => ClaimPageMessage.UpdatedDraft({ draft: value }))
+            .on("keydown", ({ key }) => (key === "Escape" ? ClaimPageMessage.CancelledEdit() : undefined), {
+              preventDefault: true
+            })
             .children(
               h.option.attr("value", "").children("—"),
               h.option.attr("value", "nl").children("NL"),
@@ -381,6 +397,16 @@ const fieldRow = ClaimPageDef.fragment(
     const level = evidence === undefined ? null : confidenceLevel(evidence.confidence)
     const correction = corrections.filter((c) => c.path === path).at(-1)
     const label = fieldLabel(path)
+    // The dots and badges speak in colour; screen readers get the same in words.
+    const spoken = [
+      correction !== undefined && "corrected",
+      evidence === undefined
+        ? "not found on the page"
+        : `confidence ${evidence.confidence.toFixed(2)}, ${level}${evidence.source === null ? ", not located on the page" : ""}`,
+      ...related.map((r) => `${r.rule} ${ruleSpoken[r.status]}`)
+    ]
+      .filter(Boolean)
+      .join("; ")
     return h.li
       .key(path)
       .class("field-row")
@@ -403,6 +429,7 @@ const fieldRow = ClaimPageDef.fragment(
               correction !== undefined &&
                 h.span
                   .class("chip", "chip-accent")
+                  .attr("aria-hidden", "true")
                   .attr(
                     "title",
                     `Corrected by ${userNames[correction.actor]} ${when(correction.at)}: was ${correction.before ?? "empty"}`
@@ -412,18 +439,17 @@ const fieldRow = ClaimPageDef.fragment(
                 h.span
                   .key(r.rule)
                   .class("rule-badge", `rule-${r.status}`)
-                  .attr("title", `${r.rule} ${ruleTitles[r.rule]}: ${r.message}`)
+                  .attrs({ title: `${r.rule} ${ruleTitles[r.rule]}: ${r.message}`, "aria-hidden": "true" })
                   .children(r.rule)
               ),
               level === null
-                ? h.span
-                    .class("conf-dot", "conf-none")
-                    .attrs({ title: "Not found on the page", "aria-label": "Not found on the page" })
+                ? h.span.class("conf-dot", "conf-none").attrs({ title: "Not found on the page", "aria-hidden": "true" })
                 : h.span.class("conf-dot", `conf-${level}`).attrs({
                     title: `Confidence ${evidence!.confidence.toFixed(2)}${evidence!.source === null ? " · not located on the page" : ""}`,
-                    "aria-label": `Confidence ${evidence!.confidence.toFixed(2)}`
+                    "aria-hidden": "true"
                   })
-            )
+            ),
+            h.span.class("visually-hidden").children(`, ${spoken}`)
           ),
         editable &&
           (model.returnFocus === path ? h.button.ref(EditButton) : h.button)
@@ -435,8 +461,10 @@ const fieldRow = ClaimPageDef.fragment(
   }
 )
 
+const ruleSpoken = { pass: "passed", fail: "failed", unknown: "unknown" } as const
+
 const fieldsPanel = ClaimPageDef.fragment((h, claim: ClaimDetail, extraction: Extraction, model: Model) => {
-  const editable = isWaiting(claim.summary.state)
+  const editable = isEditable(claim.summary.state)
   const partPaths = extraction.values.parts.flatMap((line, i) =>
     line.partNumber === null && line.description === null && line.amount === null
       ? []
@@ -489,7 +517,7 @@ const ruleIcon = { pass: "check", fail: "x", unknown: "info" } as const
 
 const rulesPanel = ClaimPageDef.fragment((h, claim: ClaimDetail) => {
   const rules = claim.rules
-  const canRevalidate = isWaiting(claim.summary.state) && claim.extraction !== null
+  const canRevalidate = isEditable(claim.summary.state) && claim.extraction !== null
   const busy = h.isRunning(RevalidateClaim)
   return h.section
     .class("card")
@@ -679,7 +707,7 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
     waiting &&
       h.div
         .class("actions")
-        .attr("aria-label", "Review actions")
+        .attrs({ role: "group", "aria-label": "Review actions" })
         .children(
           h.div
             .class("action-buttons")
@@ -690,12 +718,13 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
             ),
           h.span.class("sub", "action-hint").children(actionHint(claim, user)),
           model.actionError !== null &&
+            model.actionError.user === user &&
             h.div
               .class("action-error")
               .attrs({ role: "alert", "data-testid": "action-error" })
               .children(
                 Icon(h, "alert"),
-                h.span(model.actionError),
+                h.span(model.actionError.text),
                 h.button
                   .class("icon-button", "icon-button-ghost")
                   .attrs({ type: "button", "aria-label": "Dismiss" })
@@ -744,21 +773,34 @@ const decideError = (error: { readonly _tag: string; readonly message?: string }
       ? "This claim no longer exists."
       : "The request didn't reach the server. Try again."
 
-const runDecide = (id: ClaimId, actor: UserId, action: ReviewAction, reason: string | null) =>
+/**
+ * What a decision did, from the request and the returned claim. The server
+ * answers with the claim `finalising` for every action; the workflow then opens
+ * the second-approval or info wait, or closes it.
+ */
+const decidedText = (claim: ClaimDetail, actor: UserId, action: ReviewAction, secondApproval: boolean): string => {
+  const who = userNames[actor]
+  if (action === "request_info") return `Information requested from the claimant by ${who}.`
+  if (action === "approve" && !secondApproval && claim.decision?.requiresSecondApproval === true)
+    return `Approved by ${who}. Waiting for a manager's second approval.`
+  const done = claim.summary.state === "closed"
+  return action === "approve"
+    ? `Claim approved by ${who}.${done ? "" : " Finalising: CRM case and email to the claimant."}`
+    : `Claim rejected by ${who}.${done ? "" : " Finalising: email to the claimant."}`
+}
+
+/** `secondApproval`: the claim was waiting for the second approval when the user decided. */
+const runDecide = (id: ClaimId, actor: UserId, action: ReviewAction, reason: string | null, secondApproval: boolean) =>
   DecideClaim.make({ params: { id }, payload: { actor, action, reason } }).pipe(
     Command.match({
       onSuccess: (claim) =>
-        ClaimPageMessage.SucceededDecide({
-          text:
-            action === "request_info"
-              ? "Information requested from the claimant."
-              : claim.summary.state === "waiting_second_approval"
-                ? `Approved by ${userNames[actor]}. Waiting for a manager's second approval.`
-                : `Claim ${action === "approve" ? "approved" : "rejected"} by ${userNames[actor]}.${claim.summary.state === "closed" ? "" : " Finalising: CRM case and email to the claimant."}`
-        }),
-      onFailure: (error) => ClaimPageMessage.FailedDecide({ text: decideError(error) })
+        ClaimPageMessage.SucceededDecide({ text: decidedText(claim, actor, action, secondApproval) }),
+      onFailure: (error) => ClaimPageMessage.FailedDecide({ user: actor, text: decideError(error) })
     })
   )
+
+const inSecondApproval = (claim: AsyncResult.AsyncResult<ClaimDetail, unknown>) =>
+  Option.exists(AsyncResult.value(claim), (c) => c.summary.state === "waiting_second_approval")
 
 export const ClaimPageNoDeps = ClaimPageDef.make({
   init: () => ({
@@ -799,7 +841,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
     ClickedAction: ($, { action }) =>
       action === "approve"
         ? $.evolve({ notice: null, actionError: null }).run(
-            runDecide($.props.id, $.reads.preferences.user, "approve", null)
+            runDecide($.props.id, $.reads.preferences.user, "approve", null, inSecondApproval($.queries.claim))
           )
         : $.evolve({ dialog: action, reason: "", notice: null, actionError: null }),
     UpdatedReason: ($, { reason }) => $.evolve({ reason }),
@@ -807,15 +849,30 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
       $.model.dialog === null || $.model.reason.trim() === ""
         ? $.model
         : $.evolve({ dialog: null }).run(
-            runDecide($.props.id, $.reads.preferences.user, $.model.dialog, $.model.reason.trim())
+            runDecide(
+              $.props.id,
+              $.reads.preferences.user,
+              $.model.dialog,
+              $.model.reason.trim(),
+              inSecondApproval($.queries.claim)
+            )
           ),
     CancelledDialog: ($) => $.evolve({ dialog: null }),
-    SucceededDecide: ($, { text }) => $.evolve({ notice: { tone: "ok", text }, actionError: null }),
-    FailedDecide: ($, { text }) => $.evolve({ actionError: text }),
+    // The action buttons go away with the decision: focus moves to the notice
+    // instead of dropping to the page.
+    SucceededDecide: ($, { text }) =>
+      $.evolve({ notice: { tone: "ok", text }, actionError: null }).run(
+        HtmlCommand.Focus.make({ ref: NoticeBox }).pipe(Command.asNoop)
+      ),
+    FailedDecide: ($, { user, text }) => $.evolve({ actionError: { user, text } }),
     ClickedEditField: ($, { path, draft }) =>
       $.evolve({ editing: { path, draft }, fieldError: null, notice: null }).run(
-        HtmlCommand.Focus.make({ ref: EditInput }).pipe(Command.asNoop),
-        HtmlCommand.Select.make({ ref: EditInput, options: { start: 0, end: draft.length } }).pipe(Command.asNoop)
+        ...(path === "submitterLanguage"
+          ? [HtmlCommand.Focus.make({ ref: EditSelect }).pipe(Command.asNoop)]
+          : [
+              HtmlCommand.Focus.make({ ref: EditInput }).pipe(Command.asNoop),
+              HtmlCommand.Select.make({ ref: EditInput, options: { start: 0, end: draft.length } }).pipe(Command.asNoop)
+            ])
       ),
     UpdatedDraft: ($, { draft }) => $.evolve({ editing: (e) => (e === null ? e : { ...e, draft }) }),
     SubmittedFieldForm: ($) => {
@@ -869,13 +926,31 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
   subscriptions: () => [clockSubscription((now) => ClaimPageMessage.Ticked({ now }))],
   head: ({ props, queries }) => [
     Head.title(
-      AsyncResult.isSuccess(queries.claim)
-        ? (queries.claim.value.summary.submitterName ?? queries.claim.value.summary.fileName)
-        : `Claim ${props.id}`
+      Option.match(AsyncResult.value(queries.claim), {
+        onNone: () => `Claim ${props.id}`,
+        onSome: (claim) => claim.summary.submitterName ?? claim.summary.fileName
+      })
     )
   ],
-  view: (h, model) =>
-    AsyncResult.match(h.queries.claim, {
+  view: (h, model) => {
+    // A failed re-fetch keeps the last claim on screen, with a banner.
+    const { result, stale } = withPrevious(h.queries.claim)
+    const notice = (tone: "ok" | "bad") =>
+      model.notice?.tone === tone &&
+      h.div
+        .ref(NoticeBox)
+        .class("notice", `notice-${tone}`)
+        .attrs({ tabindex: "-1", "data-testid": "notice" })
+        .children(
+          Icon(h, tone === "ok" ? "check" : "alert"),
+          h.span(model.notice.text),
+          h.button
+            .class("icon-button", "icon-button-ghost")
+            .attrs({ type: "button", "aria-label": "Dismiss" })
+            .on("click", ClaimPageMessage.ClickedDismissNotice())
+            .children(Icon(h, "x"))
+        )
+    return AsyncResult.match(result, {
       onInitial: () => h.section.class("page").children(h.div.class("card", "empty").children("Loading claim…")),
       onFailure: (failure) =>
         h.section.class("page").children(
@@ -892,21 +967,12 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
         ),
       onSuccess: ({ value: claim }) =>
         h.section.class("page", "claim-page").children(
+          stale && ConnectionLost(h),
           header(h, claim, model),
           fourEyesBanner(h, claim),
-          model.notice !== null &&
-            h.div
-              .class("notice", `notice-${model.notice.tone}`)
-              .attr("role", model.notice.tone === "bad" ? "alert" : "status")
-              .children(
-                Icon(h, model.notice.tone === "ok" ? "check" : "alert"),
-                h.span(model.notice.text),
-                h.button
-                  .class("icon-button", "icon-button-ghost")
-                  .attrs({ type: "button", "aria-label": "Dismiss" })
-                  .on("click", ClaimPageMessage.ClickedDismissNotice())
-                  .children(Icon(h, "x"))
-              ),
+          // Live regions that stay in the page, so a notice put into them is announced.
+          h.div.class("live-region").attr("role", "status").children(notice("ok")),
+          h.div.class("live-region").attr("role", "alert").children(notice("bad")),
           h.div.class("claim-grid").children(
             pageViewer(h, claim, model),
             h.div
@@ -935,6 +1001,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
           reasonDialog(h, model)
         )
     })
+  }
 })
 
 export const ClaimPage = ClaimPageNoDeps.pipe(

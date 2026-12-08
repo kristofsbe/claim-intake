@@ -1,5 +1,5 @@
 import { type ClaimDetail, ClaimId, type ClaimState } from "@claim-intake/domain"
-import { ByteSize, Layer, Schema, Stream } from "effect"
+import { ByteSize, Layer, Option, Predicate, Schema, Stream } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -19,6 +19,7 @@ import {
   stateTone
 } from "../components/format.ts"
 import { Icon } from "../components/Icon.ts"
+import { ConnectionLost, withPrevious } from "../components/Stale.ts"
 import { AppRoute } from "../routes.ts"
 
 const MAX_BYTES = 10 * 1024 * 1024
@@ -109,15 +110,35 @@ const stepIndex: Record<ClaimState, number> = {
 
 type StepStatus = "done" | "active" | "pending" | "skipped" | "failed"
 
+/** The workflow's step names (`Failed at <step>`) and the stepper step they belong to. */
+const failedStepIndex: Record<string, number> = { prepare: 1, ocr: 1, classify: 2, extract: 3, validate: 4 }
+
+/**
+ * Where a failed claim stopped: the step named by its `Failed at <step>` event
+ * (later steps, such as CRM or the email, count as the decision step), else the
+ * first step whose output is missing.
+ */
+const failedAt = (claim: ClaimDetail): number => {
+  const title = claim.timeline.findLast((e) => e.kind === "error")?.title
+  const step = title === undefined ? null : /^Failed at (\w+)/i.exec(title)?.[1]?.toLowerCase()
+  if (step != null) return failedStepIndex[step] ?? 5
+  if (claim.pages.length === 0) return 1
+  if (claim.classification === null) return 2
+  if (claim.extraction === null && claim.summary.finalOutcome !== "not_a_claim") return 3
+  if (claim.rules.length === 0 && claim.extraction !== null) return 4
+  return 5
+}
+
 const stepStatuses = (claim: ClaimDetail): ReadonlyArray<StepStatus> => {
   const s = claim.summary
-  const current = stepIndex[s.state]
+  const failed = s.state === "failed"
+  const current = failed ? failedAt(claim) : stepIndex[s.state]
   const notAClaim = s.finalOutcome === "not_a_claim"
   return steps.map((_, i) => {
     if (notAClaim && (i === 3 || i === 4)) return "skipped"
     if (i < current) return "done"
-    if (i > current) return "pending"
-    if (s.state === "failed") return "failed"
+    if (i > current) return failed ? "skipped" : "pending"
+    if (failed) return "failed"
     return isProcessing(s.state) ? "active" : "done"
   })
 }
@@ -144,11 +165,10 @@ const outcomeIcon = (claim: ClaimDetail) => {
   return s.state === "failed" ? "x" : isProcessing(s.state) ? "check" : "hourglass"
 }
 
+/** "12 s", "1 min 05 s": rounded to whole seconds first, so never "1 min 60 s". */
 const elapsed = (from: string, to: number) => {
-  const ms = Math.max(0, to - Date.parse(from))
-  return ms < 60_000
-    ? `${(ms / 1000).toFixed(0)} s`
-    : `${Math.floor(ms / 60_000)} min ${Math.round((ms % 60_000) / 1000)} s`
+  const total = Math.round(Math.max(0, to - Date.parse(from)) / 1000)
+  return total < 60 ? `${total} s` : `${Math.floor(total / 60)} min ${String(total % 60).padStart(2, "0")} s`
 }
 
 // ---------------------------------------------------------------------------
@@ -159,7 +179,8 @@ const UploadPageDef = Html.component({
   model: Schema.Struct({
     uploads: Schema.Array(Upload),
     nextKey: Schema.Number,
-    rejection: Schema.NullOr(Schema.String),
+    /** One message per rejection reason of the last pick or drop. */
+    rejections: Schema.Array(Schema.Struct({ reason: FileDropRejectReason, text: Schema.String })),
     now: Schema.Number
   }),
   message: UploadPageMessage,
@@ -176,7 +197,7 @@ const UploadPageDef = Html.component({
   // wait forever, so it shows as interrupted instead.
   restore: (model) => ({
     ...model,
-    rejection: null,
+    rejections: [],
     now: 0,
     uploads: model.uploads.map((u) =>
       u.status === "uploading" ? { ...u, status: "failed" as const, error: "Interrupted: you left the page." } : u
@@ -197,7 +218,12 @@ const stepper = UploadPageDef.fragment((h, claim: ClaimDetail) => {
     .children(
       steps.map((label, i) => {
         const status = statuses[i] ?? "pending"
-        const text = i === 5 && status !== "pending" ? outcomeText(claim) : label
+        const text =
+          status === "failed"
+            ? `${i === 5 ? "Decision" : label} failed`
+            : i === 5 && status !== "pending" && status !== "skipped"
+              ? outcomeText(claim)
+              : label
         return h.li
           .key(label)
           .class("step", `step-${status}`, i === 5 && status === "done" && `step-outcome-${stateTone(claim.summary)}`)
@@ -226,8 +252,12 @@ const stepper = UploadPageDef.fragment((h, claim: ClaimDetail) => {
                   : status === "active"
                     ? " (in progress)"
                     : status === "skipped"
-                      ? " (skipped)"
-                      : ""
+                      ? claim.summary.state === "failed"
+                        ? " (not reached)"
+                        : " (skipped)"
+                      : status === "failed"
+                        ? " (failed)"
+                        : ""
               )
           )
       })
@@ -297,6 +327,28 @@ const claimProgress = UploadPageDef.fragment((h, upload: Upload, claim: ClaimDet
   )
 })
 
+/** The claim behind an upload: its progress, the last progress seen with a banner, or why it can't be shown. */
+const claimState = UploadPageDef.fragment(
+  (h, upload: Upload, claim: AsyncResult.AsyncResult<ClaimDetail, unknown> | undefined, model: Model) => {
+    if (claim === undefined || AsyncResult.isInitial(claim))
+      return h.div.class("upload-activity").children(h.span.class("spinner", "spinner-small"), "Starting the workflow…")
+    const { result, stale } = withPrevious(claim)
+    if (AsyncResult.isSuccess(result))
+      return [stale && ConnectionLost(h), claimProgress(h, upload, result.value, model)]
+    const notFound = AsyncResult.isFailure(result) && Option.exists(AsyncResult.error(result), isNotFound)
+    return h.p
+      .class("upload-error")
+      .attrs({ role: "alert", "data-testid": "claim-error" })
+      .children(
+        notFound
+          ? "The server doesn't know this claim (any more)."
+          : "The claim's progress couldn't be loaded. Retrying…"
+      )
+  }
+)
+
+const isNotFound = (e: unknown) => Predicate.isTagged(e, "ClaimNotFound")
+
 const uploadCard = UploadPageDef.fragment(
   (h, upload: Upload, claim: AsyncResult.AsyncResult<ClaimDetail, unknown> | undefined, model: Model) => {
     const percent = upload.size === 0 ? 100 : Math.min(100, Math.round((upload.loaded / upload.size) * 100))
@@ -346,23 +398,18 @@ const uploadCard = UploadPageDef.fragment(
             .class("upload-error")
             .attr("role", "alert")
             .children(upload.error ?? "Failed."),
-        upload.status === "uploaded" &&
-          (claim === undefined || !AsyncResult.isSuccess(claim)
-            ? h.div
-                .class("upload-activity")
-                .children(h.span.class("spinner", "spinner-small"), "Starting the workflow…")
-            : claimProgress(h, upload, claim.value, model))
+        upload.status === "uploaded" && claimState(h, upload, claim, model)
       )
   }
 )
 
 export const UploadPageNoDeps = UploadPageDef.make({
-  init: () => ({ uploads: [], nextKey: 1, rejection: null, now: 0 }),
+  init: () => ({ uploads: [], nextKey: 1, rejections: [], now: 0 }),
   update: {
     PickedFiles: ($, { files }) => {
       const added = files.map((file, i) => ({ file, key: `u${$.model.nextKey + i}` }))
       return $.evolve({
-        rejection: null,
+        rejections: [],
         nextKey: (n) => n + files.length,
         uploads: (uploads) => [
           ...added
@@ -384,7 +431,12 @@ export const UploadPageNoDeps = UploadPageDef.make({
         ]
       }).run(...added.map(({ file, key }) => UploadClaim.make({ key, file })))
     },
-    RejectedFiles: ($, { names, reason }) => $.evolve({ rejection: rejectionText(names, reason) }),
+    // FileDrop emits one Rejected per reason, after Picked (which clears them):
+    // keep one message per reason, the latest.
+    RejectedFiles: ($, { names, reason }) =>
+      $.evolve({
+        rejections: (rs) => [...rs.filter((r) => r.reason !== reason), { reason, text: rejectionText(names, reason) }]
+      }),
     ProgressedUpload: ($, { key, loaded, total }) =>
       $.evolve({ uploads: (us) => patch(us, key, (u) => ({ ...u, loaded, size: total > 0 ? total : u.size })) }),
     SucceededUpload: ($, { duplicate, id, key }) =>
@@ -407,7 +459,7 @@ export const UploadPageNoDeps = UploadPageDef.make({
         uploads: (us) => us.filter((u) => u.status === "uploading" || (u.claimId !== null && !done.has(u.claimId)))
       })
     },
-    ClickedDismissRejection: ($) => $.evolve({ rejection: null }),
+    ClickedDismissRejection: ($) => $.evolve({ rejections: [] }),
     Ticked: ($, { now }) => $.evolve({ now })
   },
   subscriptions: () => [clockSubscription((now) => UploadPageMessage.Ticked({ now }), "1 second")],
@@ -450,13 +502,13 @@ export const UploadPageNoDeps = UploadPageDef.make({
                 .children("Try the generated documents in data/documents/: they come with ground truth.")
             )
       }),
-      model.rejection !== null &&
+      model.rejections.length > 0 &&
         h.div
           .class("notice", "notice-bad")
           .attr("role", "alert")
           .children(
             Icon(h, "alert"),
-            h.span(model.rejection),
+            h.span.class("rejections").children(model.rejections.map((r) => h.span.key(r.reason).children(r.text))),
             h.button
               .class("icon-button", "icon-button-ghost")
               .attrs({ type: "button", "aria-label": "Dismiss" })

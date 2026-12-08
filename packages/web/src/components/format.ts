@@ -50,6 +50,13 @@ export const isProcessing = (state: ClaimState) =>
 export const isWaiting = (state: ClaimState) =>
   state === "waiting_review" || state === "waiting_second_approval" || state === "waiting_info"
 
+/**
+ * Fields can be corrected and the rules re-run only while a handler reviews the
+ * claim or it waits for the claimant: not during the second approval, where both
+ * approvers must see the same data.
+ */
+export const isEditable = (state: ClaimState) => state === "waiting_review" || state === "waiting_info"
+
 /** "3h12m", "4m", "2d 3h". */
 export const duration = (ms: number): string => {
   const minutes = Math.max(0, Math.floor(ms / 60_000))

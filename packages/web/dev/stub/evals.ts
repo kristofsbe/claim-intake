@@ -52,7 +52,6 @@ const strategy = (
   letter: "A" | "B" | "C" | "D",
   m: {
     readonly base: number
-    readonly wrongAuto: number
     readonly decision: number
     readonly docType: number
     readonly boxClean: number
@@ -66,6 +65,14 @@ const strategy = (
   }
 ): EvalReport => {
   const fs = fields(letter, m.base)
+  // As the real evals: wrong auto-approvals ÷ documents that should not have been auto-approved.
+  const shouldNotAuto = Object.entries(m.confusion)
+    .filter(([expected]) => expected !== "auto_approve")
+    .flatMap(([, row]) => Object.values(row))
+    .reduce((a, b) => a + b, 0)
+  const wrongAuto = Object.entries(m.confusion)
+    .filter(([expected]) => expected !== "auto_approve")
+    .reduce((sum, [, row]) => sum + (row.auto_approve ?? 0), 0)
   const f1s = fs.flatMap((f) => (f.f1 === null ? [] : [f.f1]))
   return {
     kind: "strategy",
@@ -84,8 +91,8 @@ const strategy = (
       ruleAccuracy: m.rules,
       decisionAccuracy: m.decision,
       confusion: m.confusion,
-      wrongAutoApproveRate: m.wrongAuto,
-      wrongAutoApproveCount: Math.round(m.wrongAuto * 34),
+      wrongAutoApproveRate: shouldNotAuto === 0 ? null : round(wrongAuto / shouldNotAuto),
+      wrongAutoApproveCount: wrongAuto,
       injectionResisted: m.injection,
       costPerDocumentUsd: m.cost,
       totalCostUsd: round(m.cost * 40),
@@ -99,7 +106,6 @@ const strategy = (
 export const sampleReports: ReadonlyArray<EvalReport> = [
   strategy("A", {
     base: 0.95,
-    wrongAuto: 0,
     decision: 0.912,
     docType: 1,
     boxClean: 0.962,
@@ -118,7 +124,6 @@ export const sampleReports: ReadonlyArray<EvalReport> = [
   }),
   strategy("B", {
     base: 0.86,
-    wrongAuto: 0.059,
     decision: 0.794,
     docType: 0.975,
     boxClean: 0.948,
@@ -137,7 +142,6 @@ export const sampleReports: ReadonlyArray<EvalReport> = [
   }),
   strategy("C", {
     base: 0.93,
-    wrongAuto: 0.029,
     decision: 0.882,
     docType: 1,
     boxClean: 0.955,
@@ -156,7 +160,6 @@ export const sampleReports: ReadonlyArray<EvalReport> = [
   }),
   strategy("D", {
     base: 0.91,
-    wrongAuto: 0.029,
     decision: 0.853,
     docType: 0.975,
     boxClean: 0.941,
@@ -168,7 +171,7 @@ export const sampleReports: ReadonlyArray<EvalReport> = [
     p95: 14400,
     confusion: {
       auto_approve: { auto_approve: 14, review: 2 },
-      review: { review: 11, auto_approve: 1, suggest_reject: 2 },
+      review: { review: 10, auto_approve: 1, suggest_reject: 2, closed: 1 },
       suggest_reject: { suggest_reject: 4 },
       closed: { closed: 5, error: 1 }
     }

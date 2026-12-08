@@ -4,7 +4,7 @@
  * re-validation, the timeline, Play demo, theme and not-found.
  */
 import { expect, test } from "@playwright/test"
-import { collectErrors, onStub, resetStub, shots, usePreferences } from "./support.ts"
+import { apiUrl, collectErrors, onStub, resetStub, shots, usePreferences } from "./support.ts"
 
 test.skip(!onStub, "These tests use the stub's fixture claims")
 
@@ -68,6 +68,37 @@ test("clicking a field zooms and scrolls the viewer to its box; hovering links b
   await expect(page.locator(".zoom-level")).toHaveText("100%")
 })
 
+test("a second field click, after the viewer has scrolled, still centres the box", async ({ page }) => {
+  await page.goto("/claims/clm-26-0412")
+  const viewer = page.getByTestId("viewer")
+  await expect(page.locator(".page-frame img")).toBeVisible()
+  /** How far the box's centre is from the viewer's centre, in pixels. */
+  const offCentre = async (path: string) => {
+    const v = await viewer.boundingBox()
+    const b = await page.locator(`.box[data-path="${path}"]`).boundingBox()
+    if (v === null || b === null) return Number.POSITIVE_INFINITY
+    return Math.max(
+      Math.abs(b.x + b.width / 2 - (v.x + v.width / 2)),
+      Math.abs(b.y + b.height / 2 - (v.y + v.height / 2))
+    )
+  }
+  // Both boxes are far enough from the page's edges to be centred at 200%.
+  await page.locator('.field[data-path="totalAmount"]').click()
+  await expect.poll(() => offCentre("totalAmount")).toBeLessThan(8)
+  expect(await viewer.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+  await page.locator('.field[data-path="invoiceNumber"]').click()
+  await expect.poll(() => offCentre("invoiceNumber")).toBeLessThan(8)
+})
+
+test("field buttons say confidence and rule results in words", async ({ page }) => {
+  await page.goto("/claims/clm-26-0412")
+  const serial = page.locator('.field[data-path="serialNumber"]')
+  await expect(serial.locator(".visually-hidden")).toHaveText(
+    /confidence \d\.\d{2}, (high|medium|low); R1 \w+; R3 \w+; R5 \w+/
+  )
+  await expect(serial.locator(".conf-dot")).toHaveAttribute("aria-hidden", "true")
+})
+
 test("timeline: icons, AI calls, live countdown, cost", async ({ page }) => {
   await page.goto("/claims/clm-26-0412")
   const timeline = page.locator(".timeline-card")
@@ -82,6 +113,17 @@ test("timeline: icons, AI calls, live countdown, cost", async ({ page }) => {
   await expect(timeline.locator(".event-upcoming")).toContainText("Escalates in")
 })
 
+test("a lost connection keeps the claim on screen with a banner", async ({ page }) => {
+  await page.goto("/claims/clm-26-0412")
+  await expect(page.getByRole("heading", { level: 1, name: "Sofie Van den Broeck" })).toBeVisible()
+  await page.route("**/v1/claims/clm-26-0412", (route) => route.abort())
+  await expect(page.getByTestId("connection-lost")).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole("heading", { level: 1, name: "Sofie Van den Broeck" })).toBeVisible()
+  await expect(page.locator(".field-row").first()).toBeVisible()
+  await page.unroute("**/v1/claims/clm-26-0412")
+  await expect(page.getByTestId("connection-lost")).toHaveCount(0, { timeout: 20_000 })
+})
+
 test("request info needs a message, then the claim waits for the claimant", async ({ page }) => {
   await page.goto("/claims/clm-26-0412")
   await page.getByRole("button", { name: "Request info" }).click()
@@ -92,7 +134,10 @@ test("request info needs a message, then the claim waits for the claimant", asyn
   await page.screenshot({ path: `${shots}/request-info-dialog-light.png` })
   await dialog.getByRole("button", { name: "Send request" }).click()
   await expect(page.getByRole("status")).toContainText("Information requested")
+  await expect(page.getByTestId("notice")).toBeFocused()
   await expect(page.getByTestId("state")).toContainText("Waiting for info")
+  // Fields stay correctable while waiting for the claimant.
+  await expect(page.getByRole("button", { name: "Edit Serial number" })).toHaveCount(1)
 
   // Escape closes the reject dialog without deciding.
   await page.getByRole("button", { name: "Reject" }).click()
@@ -134,6 +179,27 @@ test("edit a field inline, then re-run validation", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("Validation re-run")
   await expect(page.locator(".timeline .event-rules").first()).toContainText("Rules re-evaluated")
   expect(errors).toEqual([])
+})
+
+test("the language field: focused when editing starts, Escape cancels", async ({ page }) => {
+  await page.goto("/claims/clm-26-0412")
+  await page.getByRole("button", { name: "Edit Language" }).click()
+  const select = page.getByRole("combobox", { name: "Language" })
+  await expect(select).toBeFocused()
+  await select.press("Escape")
+  await expect(select).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Edit Language" })).toBeFocused()
+})
+
+test("during the second approval fields can't be edited or re-validated", async ({ page }) => {
+  await page.goto("/claims/clm-26-0409")
+  await expect(page.getByTestId("state")).toContainText("Waiting for second approval")
+  await expect(page.locator(".field-row").first()).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Edit / })).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Re-run validation" })).toHaveCount(0)
+  // The server refuses too.
+  const response = await page.request.post(`${apiUrl}/v1/claims/clm-26-0409/revalidate`, { data: { actor: "mathieu" } })
+  expect(response.status()).toBe(409)
 })
 
 test("closed claims have no actions; wrong-state decisions are refused", async ({ page }) => {

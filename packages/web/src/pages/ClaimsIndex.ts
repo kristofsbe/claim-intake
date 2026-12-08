@@ -19,6 +19,7 @@ import {
   workflowLabel
 } from "../components/format.ts"
 import { Icon } from "../components/Icon.ts"
+import { ConnectionLost, withPrevious } from "../components/Stale.ts"
 import { AppRoute } from "../routes.ts"
 
 const ClaimsRoute = AppRoute.subset(["Claims"])
@@ -62,7 +63,10 @@ export const ClaimsIndexNoDeps = Html.component({
   subscriptions: () => [clockSubscription((now) => ClaimsIndexMessage.Ticked({ now }))],
   head: () => [Head.title("Claims")],
   view: (h, model) => {
-    const selected = h.props.route.search.state ?? "all"
+    const selected: ClaimState | "all" = h.props.route.search.state ?? "all"
+    // Any `?state=` the URL carries shows in the picker, even one not offered by default.
+    const options: ReadonlyArray<ClaimState | "all"> = filters.includes(selected) ? filters : [...filters, selected]
+    const { result, stale } = withPrevious(h.queries.claims)
     const row = (s: ClaimSummary) => {
       const deadline = isWaiting(s.state) ? deadlineLabel(s, model.now) : null
       return h.tr
@@ -137,7 +141,12 @@ export const ClaimsIndexNoDeps = Html.component({
                 })
               )
               .children(
-                filters.map((f) => h.option.attr("value", f).children(f === "all" ? "All states" : stateLabels[f]))
+                options.map((f) =>
+                  h.option
+                    .key(f)
+                    .attr("value", f)
+                    .children(f === "all" ? "All states" : stateLabels[f])
+                )
               )
           ),
           h.a
@@ -146,7 +155,8 @@ export const ClaimsIndexNoDeps = Html.component({
             .children(Icon(h, "upload"), "Upload")
         )
       ),
-      AsyncResult.match(h.queries.claims, {
+      stale && ConnectionLost(h),
+      AsyncResult.match(result, {
         onInitial: () => h.div.class("card", "empty").children("Loading claims…"),
         onFailure: () =>
           h.div
@@ -166,10 +176,15 @@ export const ClaimsIndexNoDeps = Html.component({
                   needsAction > 0 && ` · ${needsAction} waiting for a person`,
                   running > 0 && ` · ${running} in progress`
                 ),
-                h.span
-                  .class("live")
-                  .attr("title", "The list refreshes every few seconds")
-                  .children(h.span.class("dot", "tone-ok", "pulse"), "Live")
+                stale
+                  ? h.span
+                      .class("live")
+                      .attr("title", "The last refresh failed; retrying")
+                      .children(h.span.class("dot", "tone-warn", "pulse"), "Retrying")
+                  : h.span
+                      .class("live")
+                      .attr("title", "The list refreshes every few seconds")
+                      .children(h.span.class("dot", "tone-ok", "pulse"), "Live")
               ),
               value.length === 0
                 ? h.div

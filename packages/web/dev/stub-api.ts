@@ -13,6 +13,11 @@
  *   classifying → extracting → validating → decision over about six seconds
  *   (`STUB_SPEED` scales it). Files from `data/documents/` become claims with
  *   their ground-truth values and boxes and the real rules (see `stub/`).
+ *   Files named `corrupt*` fail at extraction ("Failed at extract").
+ * - Decisions answer with the claim `finalising`, as the server does; about
+ *   1.5 s later the "workflow" opens the second-approval or info wait, or
+ *   closes the claim. Corrections and re-validation are refused in the second
+ *   approval (both approvers must see the same data).
  * - `STUB_EVALS=sample` serves sample eval reports (marked synthetic).
  * - `STUB_DEMO=0` turns demo mode off.
  *

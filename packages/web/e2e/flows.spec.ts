@@ -90,11 +90,40 @@ test("several uploads in a row, a duplicate and a document that isn't a claim", 
   await expect(duplicate.getByTestId("open-claim")).toHaveText(/Open existing claim/)
   await page.screenshot({ path: `${shots}/upload-several-light.png`, fullPage: true })
 
-  // Wrong type: rejected before uploading.
+  // Wrong type and too large: rejected before uploading, one message per reason.
   const chooser = page.waitForEvent("filechooser")
   await page.getByRole("button", { name: "Choose files" }).click()
-  await (await chooser).setFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") })
-  await expect(page.getByRole("alert")).toContainText("only PDF, JPG and PNG")
+  await (await chooser).setFiles([
+    { name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") },
+    { name: "huge.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(11 * 1024 * 1024) }
+  ])
+  const alert = page.getByRole("alert")
+  await expect(alert).toContainText("notes.txt: only PDF, JPG and PNG")
+  await expect(alert).toContainText("huge.pdf: larger than 10 MB")
+})
+
+test("a failed claim shows where the workflow stopped", async ({ page }) => {
+  test.skip(!onStub, "The stub fails uploads named corrupt*")
+  await page.goto("/upload")
+  await chooseFiles(page, [{ ...documentFile("doc-006.pdf", true), name: "corrupt-scan.pdf" }])
+  const card = page.getByTestId("upload").first()
+  await expect(card.locator(".step-failed")).toHaveCount(1, { timeout: 20_000 })
+  await expect(card.locator('.step[data-step="extracting"]')).toHaveClass(/step-failed/)
+  await expect(card.locator('.step[data-step="extracting"] .step-label')).toHaveText("Extracting failed")
+  await expect(card.locator(".step-done")).toHaveCount(3)
+  await expect(card.locator('.step[data-step="validating"]')).toContainText("not reached")
+  await expect(card.locator('.step[data-step="decision"]')).toContainText("not reached")
+})
+
+test("the upload page says so when a claim can't be loaded, instead of spinning", async ({ page }) => {
+  test.skip(!onStub, "Needs a fresh claim")
+  await page.route(/\/v1\/claims\/clm-[^/]+$/, (route) => route.abort())
+  await page.goto("/upload")
+  await chooseFiles(page, [documentFile("doc-006.pdf", true)])
+  const card = page.getByTestId("upload").first()
+  await expect(card.getByTestId("claim-error")).toContainText("couldn't be loaded")
+  await page.unroute(/\/v1\/claims\/clm-[^/]+$/)
+  await expect(card.locator(".stepper")).toBeVisible({ timeout: 20_000 })
 })
 
 test("(b) four-eyes: Hanne approves, can't approve again, Mathieu gives the second approval", async ({ page }) => {
@@ -117,9 +146,20 @@ test("(b) four-eyes: Hanne approves, can't approve again, Mathieu gives the seco
 
   if (current.startsWith("Waiting for review")) {
     await expect(page.getByText("Four-eyes applies")).toBeVisible()
-    // First approval by Hanne (claims handler).
+    // First approval by Hanne (claims handler): the server answers "finalising",
+    // then the workflow opens the second-approval wait.
     await approve.click()
+    const notice = page.getByTestId("notice")
+    await expect(notice).toContainText("Approved by Hanne. Waiting for a manager's second approval.")
+    await expect(notice).toBeFocused()
+    if (onStub) {
+      await expect(state).toContainText("Finalising")
+      await expect(page.locator(".actions")).toHaveCount(0)
+    }
     await expect(state).toContainText("Waiting for second approval")
+    // Both approvers must see the same data: no corrections now.
+    await expect(page.getByRole("button", { name: /^Edit / })).toHaveCount(0)
+    await expect(page.getByRole("button", { name: "Re-run validation" })).toHaveCount(0)
   }
   await expect(page.getByTestId("four-eyes")).toContainText(
     /Approved by \w+, waiting for a manager's second approval\./
@@ -137,6 +177,7 @@ test("(b) four-eyes: Hanne approves, can't approve again, Mathieu gives the seco
   await page.getByLabel("Acting as").selectOption("mathieu")
   await expect(page.locator(".action-hint")).toContainText("Mathieu (manager)")
   await approve.click()
+  await expect(page.getByTestId("notice")).toContainText("Claim approved by Mathieu.")
   await expect(state).toHaveText("Approved")
   await expect(page.locator(".timeline")).toContainText("Mathieu")
   await expect(page.getByTestId("action-error")).toHaveCount(0)
@@ -159,6 +200,12 @@ test("(c) evals page: empty state, then the sample report", async ({ page }) => 
   await expect(page.getByTestId("synthetic-banner")).toContainText("Synthetic data, not results")
   await expect(page.locator(".kpi")).toHaveCount(4)
   await expect(page.getByTestId("wrong-auto-A")).toHaveText("0.0%")
+  // The rate's denominator: documents that should not have been auto-approved.
+  await expect(page.locator('.kpi[aria-label="Strategy B"] .kpi-caption')).toContainText(
+    "2 of 24 that needed a human or closing"
+  )
+  // Synthetic reports never get the "safest" recommendation.
+  await expect(page.locator(".kpi .chip-ok", { hasText: "safest" })).toHaveCount(0)
   await expect(page.locator("table.compare tbody tr")).toHaveCount(4)
   await expect(page.locator(".chip-synthetic").first()).toBeVisible()
   await expect(page.getByTestId("ocr-report")).toContainText("Degraded scans and photos")
@@ -168,6 +215,11 @@ test("(c) evals page: empty state, then the sample report", async ({ page }) => 
   await expect(page).toHaveURL(/\?strategy=B$/)
   await expect(page.getByRole("heading", { name: "Strategy B in detail" })).toBeVisible()
   await expect(page.locator(".confusion .cell-danger").first()).toBeVisible()
+  // A claim closed as "not a claim" is its own kind: dropped, no human involved.
+  await page.getByRole("button", { name: "Strategy D" }).click()
+  await expect(page.locator(".confusion .cell-dropped")).toHaveText("1")
+  await expect(page.locator(".confusion .cell-error")).toHaveText("1")
+  await expect(page.locator(".confusion-legend")).toContainText("claim dropped, no human")
   await expect(page.getByTestId("field-scores").locator("tbody tr")).toHaveCount(15)
 })
 

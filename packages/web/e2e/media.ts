@@ -104,8 +104,10 @@ const main = async () => {
       deviceScaleFactor: 1,
       recordVideo: { dir: join(work, "video"), size: { width: 1280, height: 800 } }
     })
+    // Seed only on the first start: the switch to dark below must survive navigation.
     await context.addInitScript(() => {
-      localStorage.setItem("claim-intake/preferences", JSON.stringify({ user: "hanne", theme: "light" }))
+      if (localStorage.getItem("claim-intake/preferences") === null)
+        localStorage.setItem("claim-intake/preferences", JSON.stringify({ user: "hanne", theme: "light" }))
     })
     const page = await context.newPage()
 

@@ -689,6 +689,8 @@ table.claims {
   color: var(--muted);
 }
 .viewer-scroll {
+  /* The page frame's offset parent: ScrollToBox measures inside this box. */
+  position: relative;
   flex: 1;
   overflow: auto;
   background: var(--viewer-bg);
@@ -1240,6 +1242,16 @@ a.button:hover {
 }
 .notice > span {
   flex: 1;
+}
+.rejections {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.connection-lost {
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 13px;
 }
 
 .toast {
@@ -2193,6 +2205,17 @@ a.button:hover {
   outline: 2px solid var(--bad);
   outline-offset: -2px;
 }
+/* A claim closed as "not a claim": dropped without a human ever seeing it. */
+.confusion .cell-dropped {
+  --tone: var(--bad);
+  outline: 2px dashed var(--bad);
+  outline-offset: -2px;
+}
+.confusion .cell-error {
+  --tone: var(--info);
+  outline: 2px dotted var(--info);
+  outline-offset: -2px;
+}
 .confusion-legend {
   margin: 10px 0 0;
   flex-wrap: wrap;
@@ -2215,6 +2238,14 @@ a.button:hover {
 }
 .swatch-danger {
   background: var(--bad);
+}
+.swatch-dropped {
+  background: transparent;
+  border: 2px dashed var(--bad);
+}
+.swatch-error {
+  background: transparent;
+  border: 2px dotted var(--info);
 }
 .notes {
   margin: 8px 0 0;
