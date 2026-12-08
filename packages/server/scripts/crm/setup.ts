@@ -333,7 +333,19 @@ const setupDataverse = Effect.gen(function* () {
     (yield* post<{ roleid: string }>("/roles", {
       name: ROLE,
       "businessunitid@odata.bind": `/businessunits(${rootBu})`
-    })).roleid
+    }).pipe(
+      // System Customizer may not create security roles (prvCreateRole). Everything before
+      // this step is done; the role needs a role that may, for one rerun.
+      Effect.catchTag("HttpClientError", (e) =>
+        e.response?.status === 403
+          ? Effect.die(
+              new Error(
+                `The application user may not create security roles. Give ai-demos-crm the System Administrator role for a moment (Power Platform admin center → the environment → Settings → Users + permissions → Application users → ai-demos-crm → Edit security roles), rerun pnpm crm:setup dataverse --live, then remove System Administrator again.`
+              )
+            )
+          : Effect.fail(e)
+      )
+    )).roleid
   yield* Console.log(roles[0] ? "  exists" : "  created")
   const names = Object.keys(PRIVILEGES)
   const privileges = yield* list<{ privilegeid: string; name: string }>(
