@@ -42,6 +42,8 @@ services:
       PUBLIC_URL: http://localhost:8200
       LLM_MODE: ${LLM_MODE:-replay}
       DEMO_MODE: ${DEMO_MODE:-true}
+      # Ground-truth editing is a development tool; never on in the container.
+      LABEL_EDITING: "false"
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OTEL_TRACES_EXPORTER: ${OTEL_TRACES_EXPORTER:-none}
