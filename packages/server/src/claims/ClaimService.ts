@@ -29,7 +29,6 @@ import {
 import { Context, Effect, Layer, Option, type Tracer } from "effect"
 import { SqlClient } from "effect/sql"
 import { DurableDeferred, WorkflowEngine } from "effect/workflow"
-import { AppConfig } from "../config/AppConfig.ts"
 import { isSupportedMediaType, MAX_PAGES, parsePdfInfoPages } from "../document/Prepare.ts"
 import { Storage } from "../storage/Storage.ts"
 import { ClaimWorkflow, decisionDeferred } from "../workflow/ClaimWorkflow.ts"
@@ -89,7 +88,6 @@ export class ClaimService extends Context.Service<
   static readonly layer = Layer.effect(
     ClaimService,
     Effect.gen(function* () {
-      const config = yield* AppConfig
       const repo = yield* ClaimRepo
       const storage = yield* Storage
       const pipeline = yield* Pipeline

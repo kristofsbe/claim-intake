@@ -20,7 +20,7 @@
  * database is therefore inside an activity.
  */
 import { Decision, ReviewDecision, type UserId } from "@claim-intake/domain"
-import { Context, Effect, type Layer, Schema } from "effect"
+import { Context, Effect, Schema } from "effect"
 import { ClusterSchema } from "effect/cluster"
 import { Activity, DurableClock, DurableDeferred, Workflow } from "effect/workflow"
 import { ClassifyStepResult, Pipeline, StepFailed } from "../claims/Pipeline.ts"
