@@ -224,7 +224,8 @@ export class Pipeline extends Context.Service<
           .pipe(Effect.mapError(llmStepError("classify")))
         const classification = {
           documentType: result.value.documentType,
-          confidence: result.value.confidence,
+          // Self-reported by the model; keep it in range whatever it says.
+          confidence: Math.min(1, Math.max(0, result.value.confidence)),
           reason: result.value.reason
         }
         const ai = aiInfo(result)

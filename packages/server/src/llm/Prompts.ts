@@ -38,9 +38,12 @@ ${safety}
 
 Return the type, your confidence between 0 and 1 (be honest: below 0.85 when the page is hard to read or ambiguous), and a one-sentence reason.`
 
+/** Document text goes between tags, so instructions inside it read as data. */
+const fence = (text: string) => `<document_text>\n${text.replaceAll("</document_text>", "")}\n</document_text>`
+
 export const classifyUser = (ocrSnippet: string) =>
   `Classify this document. The first page image is attached.${
-    ocrSnippet.trim() === "" ? "" : `\n\nOCR text of the first page (may contain errors):\n${ocrSnippet}`
+    ocrSnippet.trim() === "" ? "" : `\n\nOCR text of the first page (may contain errors):\n${fence(ocrSnippet)}`
   }`
 
 export const extractSystem = `You extract warranty claim data for Calora Services (Belgium). Brands and serial formats:
@@ -66,4 +69,4 @@ ${safety}`
 export const extractUserVision = `Extract the warranty claim from the attached page images.`
 
 export const extractUserText = (ocrText: string) =>
-  `Extract the warranty claim from this OCR text. Each line is prefixed with its page and line number; OCR may contain errors (letter/digit confusions, broken lines).\n\n${ocrText}`
+  `Extract the warranty claim from the OCR text between the document_text tags. Each line is prefixed with its page and line number; OCR may contain errors (letter/digit confusions, broken lines).\n\n${fence(ocrText)}`
