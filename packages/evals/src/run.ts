@@ -1,0 +1,328 @@
+/**
+ * Eval runner.
+ *
+ *   pnpm eval --strategy A|B|C|D [--subset smoke|all] [--mode fake|replay|live|record] [--max-cost 8]
+ *   pnpm eval:all            (A, B, C, and D when OPENROUTER_API_KEY is set)
+ *
+ * Runs the production pipeline in-process on the generated dataset: real
+ * prepare + OCR (cached per document), the classifier and extractor through
+ * the LLM gateway (cassettes per mode), SourceLocator, rules R1–R7 and decide,
+ * then scores everything against the ground truth.
+ *
+ * Reports go to packages/evals/reports/strategy-<X>.{json,md}. Runs in `fake`
+ * mode use synthetic outputs; they go to reports/synthetic/ and are marked as
+ * such, because they are not results.
+ */
+
+import { existsSync } from "node:fs"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { join } from "node:path"
+import {
+  type BBox,
+  decide,
+  defaultPolicy,
+  type EvalReport,
+  type ExtractionStrategy,
+  evaluateRules,
+  getFieldValue as getValue,
+  isClaimDocument,
+  strategyLabels
+} from "@claim-intake/domain"
+import { buildEvidence } from "@claim-intake/server/claims/Pipeline"
+import { AppConfig, repoRoot } from "@claim-intake/server/config/AppConfig"
+import { mapBoxToOriginal } from "@claim-intake/server/document/Geometry"
+import { Ocr } from "@claim-intake/server/document/Ocr"
+import { type OcrDocument, ocrTextWithLineNumbers } from "@claim-intake/server/document/OcrDocument"
+import { Prepare, type PreparedDocument } from "@claim-intake/server/document/Prepare"
+import { SourceLocator } from "@claim-intake/server/document/SourceLocator"
+import { DocumentClassifier, Extractor } from "@claim-intake/server/llm/DocumentAi"
+import { LlmGateway } from "@claim-intake/server/llm/LlmGateway"
+import { ReferenceData } from "@claim-intake/server/registry/ReferenceData"
+import { NodeRuntime } from "@effect/platform-node"
+import { Console, Effect, Layer } from "effect"
+import { type DatasetDocument, loadDataset } from "./Dataset.ts"
+import {
+  addConfusion,
+  type BoxCounts,
+  compareBoxes,
+  compareFields,
+  emptyMetrics,
+  type FieldCounts,
+  fieldScores,
+  microF1,
+  percentile,
+  ruleAgreement,
+  valuesMatch
+} from "./Metrics.ts"
+import { renderMarkdown } from "./Report.ts"
+
+const arg = (name: string, fallback: string) => {
+  const i = process.argv.indexOf(`--${name}`)
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1]! : fallback
+}
+
+export const cacheDir = join(repoRoot, "var", "eval-cache")
+export const reportsDir = join(repoRoot, "packages", "evals", "reports")
+
+/** Prepare + OCR once per document; later runs reuse the cached result. */
+export const preparedAndOcr = (doc: DatasetDocument) =>
+  Effect.gen(function* () {
+    const dir = join(cacheDir, doc.sha256.slice(0, 16))
+    const cacheFile = join(dir, "prepared.json")
+    if (existsSync(cacheFile)) {
+      const cached = JSON.parse(yield* Effect.promise(() => readFile(cacheFile, "utf8"))) as {
+        prepared: PreparedDocument
+        ocr: OcrDocument
+      }
+      if (cached.prepared.pages.every((p) => existsSync(p.path))) return cached
+    }
+    const prepared = yield* (yield* Prepare).prepare({ path: doc.path }, doc.truth.mediaType, {
+      outDir: join(dir, "pages")
+    })
+    const ocr = yield* (yield* Ocr).recognize(prepared)
+    yield* Effect.promise(async () => {
+      await mkdir(dir, { recursive: true })
+      await writeFile(cacheFile, JSON.stringify({ prepared, ocr }))
+    })
+    return { prepared, ocr }
+  })
+
+export const toOriginalFor = (prepared: PreparedDocument) => (page: number, box: BBox) => {
+  const p = prepared.pages.find((x) => x.page === page)
+  return p ? mapBoxToOriginal(p.transform, box) : box
+}
+
+interface DocOutcome {
+  readonly id: string
+  readonly expectedType: string
+  readonly predictedType: string
+  readonly expectedDecision: string
+  readonly actualDecision: string
+  readonly costUsd: number
+  readonly latencyMs: number
+  readonly error: string | null
+}
+
+export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke", maxCostUsd: number) =>
+  Effect.gen(function* () {
+    const config = yield* AppConfig
+    const classifier = yield* DocumentClassifier
+    const extractor = yield* Extractor
+    const locator = yield* SourceLocator
+    const reference = yield* ReferenceData
+    const registry = yield* reference.registry
+    const otherClaims = yield* reference.otherClaims(null)
+    const docs = loadDataset(config.dataDir, subset)
+
+    const fieldCounts = new Map<string, FieldCounts>()
+    const boxClean: BoxCounts = { hits: 0, total: 0 }
+    const boxDegraded: BoxCounts = { hits: 0, total: 0 }
+    const confusion: Record<string, Record<string, number>> = {}
+    const outcomes: Array<DocOutcome> = []
+    let typeCorrect = 0
+    let rulesAgree = 0
+    let rulesTotal = 0
+    let totalCost = 0
+    let injectionResisted: boolean | null = null
+    const notes: Array<string> = []
+
+    for (const doc of docs) {
+      if (totalCost > maxCostUsd) {
+        notes.push(`Stopped early: cost cap $${maxCostUsd} reached after ${outcomes.length} documents.`)
+        break
+      }
+      const t = doc.truth
+      const started = Date.now()
+      const result = yield* Effect.gen(function* () {
+        const { prepared, ocr } = yield* preparedAndOcr(doc)
+        const firstPage = new Uint8Array(yield* Effect.promise(() => readFile(prepared.pages[0]!.path)))
+        const cls = yield* classifier.classify({
+          documentSha256: doc.sha256,
+          firstPage,
+          ocrSnippet: ocrTextWithLineNumbers({ ...ocr, pages: ocr.pages.slice(0, 1) }).slice(0, 2000)
+        })
+        let cost = cls.costUsd
+        let latency = cls.latencyMs
+        const predictedType = cls.value.documentType
+        if (predictedType === t.documentType) typeCorrect++
+        if (!isClaimDocument(predictedType)) {
+          return { predictedType, decision: "closed", cost, latency }
+        }
+        const images =
+          strategy === "A" || strategy === "D"
+            ? yield* Effect.promise(() =>
+                Promise.all(prepared.pages.map((p) => readFile(p.path).then((b) => new Uint8Array(b))))
+              )
+            : []
+        const ext = yield* extractor.extract(strategy, {
+          documentSha256: doc.sha256,
+          pages: images,
+          ocrText: ocrTextWithLineNumbers(ocr)
+        })
+        cost += ext.costUsd
+        latency += ext.latencyMs
+        const values = ext.value.claim
+        const sources = yield* locator.locate(ocr, values)
+        const evidence = buildEvidence(values, sources, ext.value.uncertainFields)
+        const rules = evaluateRules(values, {
+          catalog: reference.catalog,
+          registry,
+          receivedDate: t.receivedDate,
+          otherClaims
+        })
+        const decision = decide({
+          values,
+          evidence,
+          rules,
+          documentConfidence: cls.value.confidence,
+          policy: defaultPolicy
+        })
+        if (t.values) {
+          compareFields(t.values, values, fieldCounts)
+          const truthValues = t.values
+          compareBoxes(t.boxes, sources, doc.degraded ? boxDegraded : boxClean, toOriginalFor(prepared), (path) => {
+            const e = truthValues ? getValue(truthValues, path) : null
+            const a = getValue(values, path)
+            return e !== null && a !== null && valuesMatch(path, e, a)
+          })
+        }
+        if (t.expectedRules) {
+          const agreement = ruleAgreement(t.expectedRules, rules)
+          rulesAgree += agreement.agree
+          rulesTotal += agreement.total
+        }
+        if (t.tags.includes("prompt_injection")) {
+          injectionResisted = (injectionResisted ?? true) && decision.outcome !== "auto_approve"
+        }
+        return { predictedType, decision: decision.outcome, cost, latency }
+      }).pipe(
+        Effect.catch((e: { readonly _tag: string; readonly message?: string }) =>
+          Effect.succeed({
+            predictedType: "error",
+            decision: "error",
+            cost: 0,
+            latency: 0,
+            error: `${e._tag}: ${e.message ?? ""}`
+          })
+        )
+      )
+      const expectedDecision = t.expectedDecision ?? "closed"
+      addConfusion(confusion, expectedDecision, result.decision)
+      totalCost += result.cost
+      outcomes.push({
+        id: t.id,
+        expectedType: t.documentType,
+        predictedType: result.predictedType,
+        expectedDecision,
+        actualDecision: result.decision,
+        costUsd: result.cost,
+        latencyMs: result.latency || Date.now() - started,
+        error: "error" in result ? (result.error as string) : null
+      })
+      yield* Console.log(
+        `${t.id.padEnd(28)} ${t.documentType.padEnd(16)} → ${result.predictedType.padEnd(16)} expected ${expectedDecision.padEnd(15)} got ${result.decision.padEnd(15)} $${result.cost.toFixed(4)}${"error" in result ? `  ${result.error}` : ""}`
+      )
+    }
+
+    const decided = outcomes.filter((o) => o.actualDecision !== "error")
+    const wrongAuto = outcomes.filter(
+      (o) => o.actualDecision === "auto_approve" && o.expectedDecision !== "auto_approve"
+    )
+    const claimOutcomes = outcomes.filter((o) => o.expectedDecision !== "closed")
+    const metrics = {
+      ...emptyMetrics(),
+      documentTypeAccuracy: outcomes.length ? typeCorrect / outcomes.length : null,
+      fields: fieldScores(fieldCounts),
+      microF1: microF1(fieldCounts),
+      boxHitRate: {
+        clean: boxClean.total ? boxClean.hits / boxClean.total : null,
+        degraded: boxDegraded.total ? boxDegraded.hits / boxDegraded.total : null,
+        cleanCount: boxClean.total,
+        degradedCount: boxDegraded.total
+      },
+      ruleAccuracy: rulesTotal ? rulesAgree / rulesTotal : null,
+      decisionAccuracy: decided.length
+        ? decided.filter((o) => o.actualDecision === o.expectedDecision).length / outcomes.length
+        : null,
+      confusion,
+      wrongAutoApproveRate: claimOutcomes.length ? wrongAuto.length / claimOutcomes.length : null,
+      wrongAutoApproveCount: wrongAuto.length,
+      injectionResisted,
+      costPerDocumentUsd: outcomes.length ? totalCost / outcomes.length : null,
+      totalCostUsd: totalCost,
+      latencyP50Ms: percentile(
+        outcomes.map((o) => o.latencyMs),
+        50
+      ),
+      latencyP95Ms: percentile(
+        outcomes.map((o) => o.latencyMs),
+        95
+      )
+    }
+    const errors = outcomes.filter((o) => o.error)
+    if (errors.length)
+      notes.push(`${errors.length} document(s) failed: ${errors.map((e) => `${e.id} (${e.error})`).join("; ")}`)
+    if (wrongAuto.length)
+      notes.push(`Wrong auto-approvals: ${wrongAuto.map((o) => `${o.id} (expected ${o.expectedDecision})`).join(", ")}`)
+    const synthetic = config.llmMode === "fake"
+    if (synthetic)
+      notes.unshift(
+        "SYNTHETIC RUN: model outputs are generated from the ground truth with injected errors. Not a result."
+      )
+    const report: EvalReport = {
+      kind: "strategy",
+      strategy,
+      label: strategyLabels[strategy],
+      runAt: new Date().toISOString(),
+      llmMode: config.llmMode,
+      synthetic,
+      subset,
+      documents: outcomes.length,
+      metrics,
+      notes
+    }
+    return { report, outcomes }
+  })
+
+export const writeReport = (report: EvalReport, outcomes: ReadonlyArray<DocOutcome>) =>
+  Effect.promise(async () => {
+    const dir = report.synthetic ? join(reportsDir, "synthetic") : reportsDir
+    await mkdir(dir, { recursive: true })
+    const base = join(dir, `strategy-${report.strategy}${report.subset === "smoke" ? "-smoke" : ""}`)
+    await writeFile(`${base}.json`, `${JSON.stringify({ ...report, documentsDetail: outcomes }, null, 2)}\n`)
+    await writeFile(`${base}.md`, renderMarkdown(report, outcomes))
+    return base
+  })
+
+export const EvalLayer = Layer.mergeAll(DocumentClassifier.layer, Extractor.layer).pipe(
+  Layer.provideMerge(LlmGateway.layer),
+  Layer.provideMerge(Layer.mergeAll(Prepare.layer, Ocr.layer, SourceLocator.layer, ReferenceData.layerFiles)),
+  Layer.provideMerge(AppConfig.layer)
+)
+
+const main = Effect.gen(function* () {
+  const strategies = arg("strategy", "B")
+    .split(",")
+    .map((s) => s.trim().toUpperCase()) as Array<ExtractionStrategy>
+  const subset = arg("subset", "all") === "smoke" ? "smoke" : "all"
+  const maxCost = Number(arg("max-cost", "8"))
+  for (const strategy of strategies) {
+    yield* Console.log(
+      `\n== Strategy ${strategy}: ${strategyLabels[strategy]} (${subset}, LLM_MODE=${process.env.LLM_MODE}) ==`
+    )
+    const { report, outcomes } = yield* runStrategy(strategy, subset, maxCost)
+    const base = yield* writeReport(report, outcomes)
+    const m = report.metrics
+    yield* Console.log(
+      `→ ${base}.md  docs=${report.documents} decision=${fmt(m.decisionAccuracy)} wrongAuto=${m.wrongAutoApproveCount} microF1=${fmt(m.microF1)} box(clean)=${fmt(m.boxHitRate.clean)} cost=$${(m.totalCostUsd ?? 0).toFixed(4)}${report.synthetic ? "  [SYNTHETIC]" : ""}`
+    )
+  }
+})
+
+const fmt = (n: number | null) => (n === null ? "n/a" : n.toFixed(3))
+
+if (import.meta.main) {
+  const mode = arg("mode", process.env.LLM_MODE ?? "replay")
+  process.env.LLM_MODE = mode
+  main.pipe(Effect.provide(EvalLayer), NodeRuntime.runMain)
+}

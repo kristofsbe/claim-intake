@@ -116,6 +116,24 @@ const migrations = {
   })
 }
 
+const migration0003 = Effect.gen(function* () {
+  const sql = yield* SqlClient.SqlClient
+  // Human review decisions, one per (claim, wait). Also the audit trail of who decided what.
+  yield* sql`
+    CREATE TABLE review_decisions (
+      id bigserial PRIMARY KEY,
+      claim_id text NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+      wait text NOT NULL,
+      action text NOT NULL,
+      actor text NOT NULL,
+      reason text,
+      at timestamptz NOT NULL DEFAULT now(),
+      UNIQUE (claim_id, wait)
+    )`
+  yield* sql`ALTER TABLE claims ADD COLUMN span_id text`
+  yield* sql`ALTER TABLE claims ADD COLUMN pending_wait text`
+})
+
 export const PgLive = Layer.unwrap(
   Effect.gen(function* () {
     const config = yield* AppConfig
@@ -123,9 +141,9 @@ export const PgLive = Layer.unwrap(
   })
 )
 
-export const MigrationsLive = PgMigrator.layer({ loader: PgMigrator.fromRecord(migrations) }).pipe(
-  Layer.provide(NodeServices.layer)
-)
+export const MigrationsLive = PgMigrator.layer({
+  loader: PgMigrator.fromRecord({ ...migrations, "0003_review_decisions": migration0003 })
+}).pipe(Layer.provide(NodeServices.layer))
 
 /** A migrated database connection. */
 export const DatabaseLive = MigrationsLive.pipe(Layer.provideMerge(PgLive))

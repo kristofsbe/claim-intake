@@ -106,7 +106,7 @@ describe("Dataverse adapter", () => {
         return yield* (yield* Crm).createCase(input)
       }).pipe(Effect.provide(layer), Effect.flip)
       assert.strictEqual(error._tag, "CrmUnavailable")
-      assert.strictEqual(error.adapter, "dataverse")
+      assert.strictEqual(error._tag === "CrmUnavailable" ? error.adapter : null, "dataverse")
     })
   )
 })
