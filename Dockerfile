@@ -21,7 +21,7 @@ COPY . .
 RUN pnpm --filter @claim-intake/web build
 
 FROM base AS app
-ENV NODE_ENV=production PORT=8200 LLM_MODE=replay DEMO_MODE=true
+ENV NODE_ENV=production PORT=8200 DEMO_MODE=true
 COPY --from=build /app /app
 EXPOSE 8200
 CMD ["node", "packages/server/src/main.ts"]
