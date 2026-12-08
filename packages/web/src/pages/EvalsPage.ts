@@ -145,40 +145,42 @@ export const EvalsPageNoDeps = Html.component({
               h.tbody(
                 reports.map((r) => {
                   const m = r.metrics
-                  return h.tr.key(r.strategy).children(
-                    h.th
-                      .attr("scope", "row")
-                      .children(
-                        h.div
-                          .class("strategy-cell")
-                          .children(
-                            h.span.class("strategy-letter").children(r.strategy),
-                            h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode)),
-                            SyntheticTag(r)
-                          )
+                  return h.tr
+                    .key(r.strategy)
+                    .children(
+                      h.th
+                        .attr("scope", "row")
+                        .children(
+                          h.div
+                            .class("strategy-cell")
+                            .children(
+                              h.span.class("strategy-letter").children(r.strategy),
+                              h.div(h.div.class("strong").children(r.label), h.div.class("sub").children(r.llmMode)),
+                              SyntheticTag(r)
+                            )
+                        ),
+                      h.td.class("num").children(String(r.documents)),
+                      h.td
+                        .class("num", "emph-col", `tone-text-${rateTone(m.wrongAutoApproveRate)}`)
+                        .children(
+                          h.strong.class("emph-value").children(pct(m.wrongAutoApproveRate)),
+                          h.div.class("sub").children(`${m.wrongAutoApproveCount} docs`)
+                        ),
+                      h.td.class("num").children(pct(m.decisionAccuracy)),
+                      h.td.class("num").children(pct(m.documentTypeAccuracy)),
+                      h.td.class("num").children(pct(m.microF1)),
+                      h.td.class("num").children(`${pct(m.boxHitRate.clean)} / ${pct(m.boxHitRate.degraded)}`),
+                      h.td.class("num").children(pct(m.ruleAccuracy)),
+                      h.td(
+                        m.injectionResisted === null
+                          ? h.span.class("muted").children("—")
+                          : m.injectionResisted
+                            ? h.span.class("chip", "chip-ok").children("resisted")
+                            : h.span.class("chip", "chip-bad").children("followed")
                       ),
-                    h.td.class("num").children(String(r.documents)),
-                    h.td
-                      .class("num", "emph-col", `tone-text-${rateTone(m.wrongAutoApproveRate)}`)
-                      .children(
-                        h.strong.class("emph-value").children(pct(m.wrongAutoApproveRate)),
-                        h.div.class("sub").children(`${m.wrongAutoApproveCount} docs`)
-                      ),
-                    h.td.class("num").children(pct(m.decisionAccuracy)),
-                    h.td.class("num").children(pct(m.documentTypeAccuracy)),
-                    h.td.class("num").children(pct(m.microF1)),
-                    h.td.class("num").children(`${pct(m.boxHitRate.clean)} / ${pct(m.boxHitRate.degraded)}`),
-                    h.td.class("num").children(pct(m.ruleAccuracy)),
-                    h.td(
-                      m.injectionResisted === null
-                        ? h.span.class("muted").children("—")
-                        : m.injectionResisted
-                          ? h.span.class("chip", "chip-ok").children("resisted")
-                          : h.span.class("chip", "chip-bad").children("followed")
-                    ),
-                    h.td.class("num").children(usd(m.costPerDocumentUsd)),
-                    h.td.class("num", "nowrap").children(`${seconds(m.latencyP50Ms)} / ${seconds(m.latencyP95Ms)}`)
-                  )
+                      h.td.class("num").children(usd(m.costPerDocumentUsd)),
+                      h.td.class("num", "nowrap").children(`${seconds(m.latencyP50Ms)} / ${seconds(m.latencyP95Ms)}`)
+                    )
                 })
               )
             )
@@ -206,46 +208,54 @@ export const EvalsPageNoDeps = Html.component({
         )
 
     const fieldTable = (fields: ReadonlyArray<FieldScore>, columns: "prf" | "ocr") =>
-      h.table.class("data-table", "fields-table").children(
-        h.thead(
-          h.tr(
-            h.th.attr("scope", "col").children("Field"),
-            columns === "prf"
-              ? [
-                  h.th.class("num").attr("scope", "col").children("Precision"),
-                  h.th.class("num").attr("scope", "col").children("Recall"),
-                  h.th.attr("scope", "col").children("F1")
-                ]
-              : [
-                  h.th.attr("scope", "col").children("Hit rate"),
-                  h.th.class("num").attr("scope", "col").children("Precision")
-                ],
-            h.th.class("num").attr("scope", "col").children("Support")
-          )
-        ),
-        h.tbody(
-          fields.map((f) =>
-            h.tr.key(f.field).children(
-              h.th.attr("scope", "row").class("field-name").children(metricFieldLabel(f.field)),
+      h.table
+        .class("data-table", "fields-table")
+        .children(
+          h.thead(
+            h.tr(
+              h.th.attr("scope", "col").children("Field"),
               columns === "prf"
                 ? [
-                    h.td.class("num").children(pct(f.precision)),
-                    h.td.class("num").children(pct(f.recall)),
-                    h.td(h.div.class("bar-cell").children(Bar(f.f1, scoreTone(f.f1)), h.span.class("num").children(pct(f.f1))))
+                    h.th.class("num").attr("scope", "col").children("Precision"),
+                    h.th.class("num").attr("scope", "col").children("Recall"),
+                    h.th.attr("scope", "col").children("F1")
                   ]
                 : [
-                    h.td(
-                      h.div
-                        .class("bar-cell")
-                        .children(Bar(f.recall, scoreTone(f.recall)), h.span.class("num").children(pct(f.recall)))
-                    ),
-                    h.td.class("num").children(pct(f.precision))
+                    h.th.attr("scope", "col").children("Hit rate"),
+                    h.th.class("num").attr("scope", "col").children("Precision")
                   ],
-              h.td.class("num", "muted").children(String(f.support))
+              h.th.class("num").attr("scope", "col").children("Support")
+            )
+          ),
+          h.tbody(
+            fields.map((f) =>
+              h.tr
+                .key(f.field)
+                .children(
+                  h.th.attr("scope", "row").class("field-name").children(metricFieldLabel(f.field)),
+                  columns === "prf"
+                    ? [
+                        h.td.class("num").children(pct(f.precision)),
+                        h.td.class("num").children(pct(f.recall)),
+                        h.td(
+                          h.div
+                            .class("bar-cell")
+                            .children(Bar(f.f1, scoreTone(f.f1)), h.span.class("num").children(pct(f.f1)))
+                        )
+                      ]
+                    : [
+                        h.td(
+                          h.div
+                            .class("bar-cell")
+                            .children(Bar(f.recall, scoreTone(f.recall)), h.span.class("num").children(pct(f.recall)))
+                        ),
+                        h.td.class("num").children(pct(f.precision))
+                      ],
+                  h.td.class("num", "muted").children(String(f.support))
+                )
             )
           )
         )
-      )
 
     const confusionMatrix = (r: EvalReport) => {
       const c = r.metrics.confusion
@@ -266,15 +276,16 @@ export const EvalsPageNoDeps = Html.component({
                 h.th.attr("scope", "row").children(outcomeNames[e]),
                 actualOutcomes.map((a) => {
                   const n = c[e]?.[a] ?? 0
-                  const kind =
-                    n === 0 ? "zero" : e === a ? "hit" : a === "auto_approve" ? "danger" : "miss"
+                  const kind = n === 0 ? "zero" : e === a ? "hit" : a === "auto_approve" ? "danger" : "miss"
                   return h.td
                     .key(a)
                     .class("cell", `cell-${kind}`)
                     .style({ "--intensity": String(n / max) })
                     .attr(
                       "title",
-                      kind === "danger" ? `${n} wrong auto-approval${n === 1 ? "" : "s"}` : `${n} document${n === 1 ? "" : "s"}`
+                      kind === "danger"
+                        ? `${n} wrong auto-approval${n === 1 ? "" : "s"}`
+                        : `${n} document${n === 1 ? "" : "s"}`
                     )
                     .children(String(n))
                 })
@@ -304,46 +315,50 @@ export const EvalsPageNoDeps = Html.component({
             .children(
               "Key-free check of the OCR + source locator: it searches the OCR words for the ground-truth values. A box is a hit at IoU ≥ 0.5 on the right page."
             ),
-          h.div.class("ocr-split").children(
-            h.div
-              .class("ocr-stat")
-              .children(
-                h.div.class("ocr-stat-label").children("Clean documents"),
-                h.div.class("ocr-stat-value", `tone-text-${scoreTone(b.clean)}`).children(pct(b.clean)),
-                Bar(b.clean, scoreTone(b.clean)),
-                h.div.class("sub").children(`${b.cleanCount} boxes`)
-              ),
-            h.div
-              .class("ocr-stat")
-              .children(
-                h.div.class("ocr-stat-label").children("Degraded scans and photos"),
-                h.div.class("ocr-stat-value", `tone-text-${scoreTone(b.degraded)}`).children(pct(b.degraded)),
-                Bar(b.degraded, scoreTone(b.degraded)),
-                h.div.class("sub").children(`${b.degradedCount} boxes`)
-              ),
-            h.div
-              .class("ocr-stat")
-              .children(
-                h.div.class("ocr-stat-label").children("Latency p50 / p95"),
-                h.div.class("ocr-stat-value").children(seconds(r.metrics.latencyP50Ms)),
-                h.div.class("sub").children(`p95 ${seconds(r.metrics.latencyP95Ms)} · ${r.documents} documents`)
-              )
-          ),
+          h.div
+            .class("ocr-split")
+            .children(
+              h.div
+                .class("ocr-stat")
+                .children(
+                  h.div.class("ocr-stat-label").children("Clean documents"),
+                  h.div.class("ocr-stat-value", `tone-text-${scoreTone(b.clean)}`).children(pct(b.clean)),
+                  Bar(b.clean, scoreTone(b.clean)),
+                  h.div.class("sub").children(`${b.cleanCount} boxes`)
+                ),
+              h.div
+                .class("ocr-stat")
+                .children(
+                  h.div.class("ocr-stat-label").children("Degraded scans and photos"),
+                  h.div.class("ocr-stat-value", `tone-text-${scoreTone(b.degraded)}`).children(pct(b.degraded)),
+                  Bar(b.degraded, scoreTone(b.degraded)),
+                  h.div.class("sub").children(`${b.degradedCount} boxes`)
+                ),
+              h.div
+                .class("ocr-stat")
+                .children(
+                  h.div.class("ocr-stat-label").children("Latency p50 / p95"),
+                  h.div.class("ocr-stat-value").children(seconds(r.metrics.latencyP50Ms)),
+                  h.div.class("sub").children(`p95 ${seconds(r.metrics.latencyP95Ms)} · ${r.documents} documents`)
+                )
+            ),
           r.metrics.fields.length > 0 && h.div.class("table-scroll").children(fieldTable(r.metrics.fields, "ocr"))
         )
     }
 
     return h.section.class("page", "evals-page").children(
-      h.div.class("page-head").children(
-        h.div(
-          h.h1("Evaluation"),
-          h.p
-            .class("muted")
-            .children(
-              "Extraction strategies scored against the generated documents and their ground truth: fields, evidence boxes, rules, decisions, cost and latency."
-            )
-        )
-      ),
+      h.div
+        .class("page-head")
+        .children(
+          h.div(
+            h.h1("Evaluation"),
+            h.p
+              .class("muted")
+              .children(
+                "Extraction strategies scored against the generated documents and their ground truth: fields, evidence boxes, rules, decisions, cost and latency."
+              )
+          )
+        ),
       AsyncResult.match(h.queries.reports, {
         onInitial: () => h.div.class("card", "empty").children("Loading eval reports…"),
         onFailure: () =>
@@ -455,7 +470,9 @@ export const EvalsPageNoDeps = Html.component({
                               .attr("aria-labelledby", "notes-title")
                               .children(
                                 h.h2.id("notes-title").children("Notes"),
-                                h.ul.class("notes").children(selected.notes.map((n, i) => h.li.key(String(i)).children(n)))
+                                h.ul
+                                  .class("notes")
+                                  .children(selected.notes.map((n, i) => h.li.key(String(i)).children(n)))
                               )
                         )
                       )
@@ -468,4 +485,6 @@ export const EvalsPageNoDeps = Html.component({
   }
 })
 
-export const EvalsPage = EvalsPageNoDeps.pipe(Component.provide(ListEvals.layer.pipe(Layer.provide(ClaimsClient.layer))))
+export const EvalsPage = EvalsPageNoDeps.pipe(
+  Component.provide(ListEvals.layer.pipe(Layer.provide(ClaimsClient.layer)))
+)

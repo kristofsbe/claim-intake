@@ -125,28 +125,26 @@ export const ClaimsIndexNoDeps = Html.component({
           h.h1("Claims"),
           h.p.class("muted").children("Warranty claims received by email and upload, newest first.")
         ),
-        h.div
-          .class("page-actions")
-          .children(
-            h.label.class("filter").children(
-              h.span.class("filter-label").children("State"),
-              h.select
-                .attr("aria-label", "Filter by state")
-                .value(selected)
-                .on("change", ({ value }) =>
-                  ClaimsIndexMessage.SelectedStateFilter({
-                    state: Schema.is(ClaimStateSchema)(value) ? value : null
-                  })
-                )
-                .children(
-                  filters.map((f) => h.option.attr("value", f).children(f === "all" ? "All states" : stateLabels[f]))
-                )
-            ),
-            h.a
-              .class("button", "button-primary")
-              .attr("href", AppRoute.Upload.href())
-              .children(Icon(h, "upload"), "Upload")
-          )
+        h.div.class("page-actions").children(
+          h.label.class("filter").children(
+            h.span.class("filter-label").children("State"),
+            h.select
+              .attr("aria-label", "Filter by state")
+              .value(selected)
+              .on("change", ({ value }) =>
+                ClaimsIndexMessage.SelectedStateFilter({
+                  state: Schema.is(ClaimStateSchema)(value) ? value : null
+                })
+              )
+              .children(
+                filters.map((f) => h.option.attr("value", f).children(f === "all" ? "All states" : stateLabels[f]))
+              )
+          ),
+          h.a
+            .class("button", "button-primary")
+            .attr("href", AppRoute.Upload.href())
+            .children(Icon(h, "upload"), "Upload")
+        )
       ),
       AsyncResult.match(h.queries.claims, {
         onInitial: () => h.div.class("card", "empty").children("Loading claims…"),
@@ -162,19 +160,17 @@ export const ClaimsIndexNoDeps = Html.component({
             .class("card", "table-card")
             .attr("aria-busy", `${waiting}`)
             .children(
-              h.div
-                .class("table-meta")
-                .children(
-                  h.span(
-                    `${value.length} claim${value.length === 1 ? "" : "s"}`,
-                    needsAction > 0 && ` · ${needsAction} waiting for a person`,
-                    running > 0 && ` · ${running} in progress`
-                  ),
-                  h.span
-                    .class("live")
-                    .attr("title", "The list refreshes every few seconds")
-                    .children(h.span.class("dot", "tone-ok", "pulse"), "Live")
+              h.div.class("table-meta").children(
+                h.span(
+                  `${value.length} claim${value.length === 1 ? "" : "s"}`,
+                  needsAction > 0 && ` · ${needsAction} waiting for a person`,
+                  running > 0 && ` · ${running} in progress`
                 ),
+                h.span
+                  .class("live")
+                  .attr("title", "The list refreshes every few seconds")
+                  .children(h.span.class("dot", "tone-ok", "pulse"), "Live")
+              ),
               value.length === 0
                 ? h.div
                     .class("empty")
@@ -182,24 +178,26 @@ export const ClaimsIndexNoDeps = Html.component({
                       h.p(selected === "all" ? "No claims yet." : "No claims in this state."),
                       h.a.attr("href", AppRoute.Upload.href()).children("Upload a document")
                     )
-                : h.div.class("table-scroll").children(
-                    h.table
-                      .class("claims")
-                      .children(
-                        h.thead(
-                          h.tr(
-                            h.th.attr("scope", "col").children("Received"),
-                            h.th.attr("scope", "col").children("Claimant"),
-                            h.th.attr("scope", "col").children("Appliance"),
-                            h.th.class("num").attr("scope", "col").children("Amount"),
-                            h.th.attr("scope", "col").children("Decision"),
-                            h.th.attr("scope", "col").children("Workflow"),
-                            h.th.attr("scope", "col").children("Assignee")
-                          )
-                        ),
-                        h.tbody(value.map(row))
-                      )
-                  )
+                : h.div
+                    .class("table-scroll")
+                    .children(
+                      h.table
+                        .class("claims")
+                        .children(
+                          h.thead(
+                            h.tr(
+                              h.th.attr("scope", "col").children("Received"),
+                              h.th.attr("scope", "col").children("Claimant"),
+                              h.th.attr("scope", "col").children("Appliance"),
+                              h.th.class("num").attr("scope", "col").children("Amount"),
+                              h.th.attr("scope", "col").children("Decision"),
+                              h.th.attr("scope", "col").children("Workflow"),
+                              h.th.attr("scope", "col").children("Assignee")
+                            )
+                          ),
+                          h.tbody(value.map(row))
+                        )
+                    )
             )
         }
       })

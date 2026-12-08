@@ -108,7 +108,11 @@ const upload = async (req: IncomingMessage, res: import("node:http").ServerRespo
     .catch(() => null)
   const file = form?.get("file")
   if (!(file instanceof File)) {
-    json(res, 400, Schema.encodeSync(InvalidUpload)(new InvalidUpload({ message: "Send the file as the multipart field `file`." })))
+    json(
+      res,
+      400,
+      Schema.encodeSync(InvalidUpload)(new InvalidUpload({ message: "Send the file as the multipart field `file`." }))
+    )
     return
   }
   const result = Store.ingest({
@@ -127,7 +131,8 @@ createServer(async (req, res) => {
     // Test hooks, outside the typed API: restore the fixtures, switch the evals.
     if (path === "/__reset" && req.method === "POST") {
       Store.reset()
-      evalsMode = url.searchParams.get("evals") === "sample" ? "sample" : process.env.STUB_EVALS === "sample" ? "sample" : "empty"
+      evalsMode =
+        url.searchParams.get("evals") === "sample" ? "sample" : process.env.STUB_EVALS === "sample" ? "sample" : "empty"
       res.writeHead(204).end()
       return
     }

@@ -121,7 +121,9 @@ test("(b) four-eyes: Hanne approves, can't approve again, Mathieu gives the seco
     await approve.click()
     await expect(state).toContainText("Waiting for second approval")
   }
-  await expect(page.getByTestId("four-eyes")).toContainText(/Approved by \w+, waiting for a manager's second approval\./)
+  await expect(page.getByTestId("four-eyes")).toContainText(
+    /Approved by \w+, waiting for a manager's second approval\./
+  )
 
   // Hanne can't give the second approval: the server refuses, shown inline.
   await approve.click()
@@ -149,9 +151,7 @@ test("(b) four-eyes: Hanne approves, can't approve again, Mathieu gives the seco
 test("(c) evals page: empty state, then the sample report", async ({ page }) => {
   test.skip(!onStub, "The real server serves whatever reports exist")
   await page.goto("/evals")
-  await expect(page.getByTestId("evals-empty")).toContainText(
-    "No eval runs yet — run pnpm record then pnpm eval:all"
-  )
+  await expect(page.getByTestId("evals-empty")).toContainText("No eval runs yet — run pnpm record then pnpm eval:all")
   await page.screenshot({ path: `${shots}/evals-empty-light.png` })
 
   await resetStub(page, "sample")

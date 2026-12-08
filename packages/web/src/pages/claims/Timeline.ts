@@ -55,24 +55,20 @@ export const Timeline = <M>(h: Html.H<M>, claim: ClaimDetail, now: number) => {
     .class("card", "timeline-card")
     .attr("aria-labelledby", "timeline-title")
     .children(
-      h.div
-        .class("card-head")
-        .children(
-          h.h2.id("timeline-title").children("Timeline"),
-          h.div
-            .class("card-head-meta")
-            .children(
-              h.span.class("cost").attr("title", "Total AI cost for this claim").children(
-                Icon(h, "sparkle"),
-                `AI cost $${claim.totalCostUsd.toFixed(4)}`
-              ),
-              claim.traceUrl !== null &&
-                h.a
-                  .class("trace-link")
-                  .attrs({ href: claim.traceUrl, target: "_blank", rel: "noreferrer" })
-                  .children("Langfuse trace", Icon(h, "external"))
-            )
-        ),
+      h.div.class("card-head").children(
+        h.h2.id("timeline-title").children("Timeline"),
+        h.div.class("card-head-meta").children(
+          h.span
+            .class("cost")
+            .attr("title", "Total AI cost for this claim")
+            .children(Icon(h, "sparkle"), `AI cost $${claim.totalCostUsd.toFixed(4)}`),
+          claim.traceUrl !== null &&
+            h.a
+              .class("trace-link")
+              .attrs({ href: claim.traceUrl, target: "_blank", rel: "noreferrer" })
+              .children("Langfuse trace", Icon(h, "external"))
+        )
+      ),
       h.ol.class("timeline").children(
         upcoming &&
           h.li
@@ -80,15 +76,13 @@ export const Timeline = <M>(h: Html.H<M>, claim: ClaimDetail, now: number) => {
             .class("event", "event-upcoming")
             .children(
               h.span.class("event-icon").children(Icon(h, "clock")),
-              h.div
-                .class("event-body")
-                .children(
-                  h.div.class("event-title").children("Next scheduled step"),
-                  Countdown(h, {
-                    key: `timeline-${s.nextDeadlineKind}-${s.nextDeadline}`,
-                    props: { deadline: s.nextDeadline!, kind: s.nextDeadlineKind!, since: s.waitingSince, variant: "bar" }
-                  })
-                ),
+              h.div.class("event-body").children(
+                h.div.class("event-title").children("Next scheduled step"),
+                Countdown(h, {
+                  key: `timeline-${s.nextDeadlineKind}-${s.nextDeadline}`,
+                  props: { deadline: s.nextDeadline!, kind: s.nextDeadlineKind!, since: s.waitingSince, variant: "bar" }
+                })
+              ),
               h.span.class("event-time").children("scheduled")
             ),
         [...claim.timeline].reverse().map((e) =>

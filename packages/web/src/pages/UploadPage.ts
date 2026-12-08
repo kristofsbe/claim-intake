@@ -139,13 +139,16 @@ const outcomeText = (claim: ClaimDetail): string => {
 /** The decision step's marker: waiting, approved, rejected or not a claim. */
 const outcomeIcon = (claim: ClaimDetail) => {
   const s = claim.summary
-  if (s.state === "closed") return s.finalOutcome === "rejected" ? "x" : s.finalOutcome === "not_a_claim" ? "minus" : "check"
+  if (s.state === "closed")
+    return s.finalOutcome === "rejected" ? "x" : s.finalOutcome === "not_a_claim" ? "minus" : "check"
   return s.state === "failed" ? "x" : isProcessing(s.state) ? "check" : "hourglass"
 }
 
 const elapsed = (from: string, to: number) => {
   const ms = Math.max(0, to - Date.parse(from))
-  return ms < 60_000 ? `${(ms / 1000).toFixed(0)} s` : `${Math.floor(ms / 60_000)} min ${Math.round((ms % 60_000) / 1000)} s`
+  return ms < 60_000
+    ? `${(ms / 1000).toFixed(0)} s`
+    : `${Math.floor(ms / 60_000)} min ${Math.round((ms % 60_000) / 1000)} s`
 }
 
 // ---------------------------------------------------------------------------
@@ -218,7 +221,13 @@ const stepper = UploadPageDef.fragment((h, claim: ClaimDetail) => {
             h.span
               .class("visually-hidden")
               .children(
-                status === "done" ? " (done)" : status === "active" ? " (in progress)" : status === "skipped" ? " (skipped)" : ""
+                status === "done"
+                  ? " (done)"
+                  : status === "active"
+                    ? " (in progress)"
+                    : status === "skipped"
+                      ? " (skipped)"
+                      : ""
               )
           )
       })
@@ -251,38 +260,40 @@ const claimProgress = UploadPageDef.fragment((h, upload: Upload, claim: ClaimDet
         .attr("aria-live", "polite")
         .children(
           latest !== undefined &&
-            h.span.class("activity-latest").children(
-              done ? Icon(h, "check") : h.span.class("spinner", "spinner-small"),
-              h.span.class("strong").children(latest.title),
-              latest.detail !== "" && h.span.class("muted").children(latest.detail)
-            ),
+            h.span
+              .class("activity-latest")
+              .children(
+                done ? Icon(h, "check") : h.span.class("spinner", "spinner-small"),
+                h.span.class("strong").children(latest.title),
+                latest.detail !== "" && h.span.class("muted").children(latest.detail)
+              ),
           h.span
             .class("muted", "nowrap")
             .children(
-              model.now === 0 ? "" : done && latest !== undefined ? `done in ${elapsed(s.receivedAt, Date.parse(latest.at))}` : `${elapsed(s.receivedAt, model.now)} elapsed`
+              model.now === 0
+                ? ""
+                : done && latest !== undefined
+                  ? `done in ${elapsed(s.receivedAt, Date.parse(latest.at))}`
+                  : `${elapsed(s.receivedAt, model.now)} elapsed`
             )
         ),
     done &&
-      h.div
-        .class("upload-result")
-        .children(
-          h.div
-            .class("upload-facts")
-            .children(
-              s.submitterName !== null && h.span.class("strong").children(s.submitterName),
-              s.model !== null && h.span(s.model),
-              s.totalAmount !== null && h.span(money(s.totalAmount)),
-              s.decision !== null && h.span.class("badge", `decision-${s.decision}`).children(decisionLabels[s.decision]),
-              claim.decision?.requiresSecondApproval === true &&
-                h.span.class("chip", "chip-muted").children("four-eyes")
-            ),
-          h.a
-            .class("button", "button-primary", "button-small")
-            .attrs({ href, "data-testid": "open-claim" })
-            .children(upload.duplicate ? "Open existing claim" : "Open review screen", Icon(h, "arrowRight"))
-        ),
-    !done &&
-      h.a.class("text-link").attr("href", href).children("Watch on the review screen", Icon(h, "arrowRight"))
+      h.div.class("upload-result").children(
+        h.div
+          .class("upload-facts")
+          .children(
+            s.submitterName !== null && h.span.class("strong").children(s.submitterName),
+            s.model !== null && h.span(s.model),
+            s.totalAmount !== null && h.span(money(s.totalAmount)),
+            s.decision !== null && h.span.class("badge", `decision-${s.decision}`).children(decisionLabels[s.decision]),
+            claim.decision?.requiresSecondApproval === true && h.span.class("chip", "chip-muted").children("four-eyes")
+          ),
+        h.a
+          .class("button", "button-primary", "button-small")
+          .attrs({ href, "data-testid": "open-claim" })
+          .children(upload.duplicate ? "Open existing claim" : "Open review screen", Icon(h, "arrowRight"))
+      ),
+    !done && h.a.class("text-link").attr("href", href).children("Watch on the review screen", Icon(h, "arrowRight"))
   )
 })
 
@@ -302,21 +313,17 @@ const uploadCard = UploadPageDef.fragment(
               h.span.class("strong").children(upload.fileName),
               h.span
                 .class("muted")
-                .children(
-                  `${fileSize(upload.size)}${upload.claimId === null ? "" : ` · ${upload.claimId}`}`
-                )
+                .children(`${fileSize(upload.size)}${upload.claimId === null ? "" : ` · ${upload.claimId}`}`)
             ),
           upload.status === "uploading"
-            ? h.div
-                .class("upload-status")
-                .children(
-                  h.span.class("muted").children(`Uploading ${percent}%`),
-                  h.button
-                    .class("button", "button-small", "button-quiet")
-                    .attr("type", "button")
-                    .on("click", UploadPageMessage.ClickedCancelUpload({ key: upload.key }))
-                    .children("Cancel")
-                )
+            ? h.div.class("upload-status").children(
+                h.span.class("muted").children(`Uploading ${percent}%`),
+                h.button
+                  .class("button", "button-small", "button-quiet")
+                  .attr("type", "button")
+                  .on("click", UploadPageMessage.ClickedCancelUpload({ key: upload.key }))
+                  .children("Cancel")
+              )
             : upload.status === "failed"
               ? h.span.class("chip", "chip-bad").children("Upload failed")
               : upload.duplicate
@@ -334,10 +341,16 @@ const uploadCard = UploadPageDef.fragment(
               "aria-valuenow": String(percent)
             })
             .children(h.span.class("progress-fill").style({ width: `${percent}%` })),
-        upload.status === "failed" && h.p.class("upload-error").attr("role", "alert").children(upload.error ?? "Failed."),
+        upload.status === "failed" &&
+          h.p
+            .class("upload-error")
+            .attr("role", "alert")
+            .children(upload.error ?? "Failed."),
         upload.status === "uploaded" &&
           (claim === undefined || !AsyncResult.isSuccess(claim)
-            ? h.div.class("upload-activity").children(h.span.class("spinner", "spinner-small"), "Starting the workflow…")
+            ? h.div
+                .class("upload-activity")
+                .children(h.span.class("spinner", "spinner-small"), "Starting the workflow…")
             : claimProgress(h, upload, claim.value, model))
       )
   }
@@ -349,10 +362,11 @@ export const UploadPageNoDeps = UploadPageDef.make({
     PickedFiles: ($, { files }) => {
       const added = files.map((file, i) => ({ file, key: `u${$.model.nextKey + i}` }))
       return $.evolve({
-          rejection: null,
-          nextKey: (n) => n + files.length,
-          uploads: (uploads) => [
-            ...added.map(
+        rejection: null,
+        nextKey: (n) => n + files.length,
+        uploads: (uploads) => [
+          ...added
+            .map(
               ({ file, key }): Upload => ({
                 key,
                 fileName: file.name,
@@ -364,10 +378,11 @@ export const UploadPageNoDeps = UploadPageDef.make({
                 duplicate: false,
                 error: null
               })
-            ).reverse(),
-            ...uploads
-          ]
-        }).run(...added.map(({ file, key }) => UploadClaim.make({ key, file })))
+            )
+            .reverse(),
+          ...uploads
+        ]
+      }).run(...added.map(({ file, key }) => UploadClaim.make({ key, file })))
     },
     RejectedFiles: ($, { names, reason }) => $.evolve({ rejection: rejectionText(names, reason) }),
     ProgressedUpload: ($, { key, loaded, total }) =>
@@ -401,36 +416,39 @@ export const UploadPageNoDeps = UploadPageDef.make({
     const results = new Map(h.queries.claims.map(({ args, result }) => [args.params.id as string, result]))
     const finished = model.uploads.filter((u) => u.status !== "uploading").length
     return h.section.class("page", "upload-page").children(
-      h.div.class("page-head").children(
-        h.div(
-          h.h1("Upload a claim"),
-          h.p
-            .class("muted")
-            .children(
-              "Claim forms, letters, invoices or photos. Each file goes through the same workflow as an emailed claim."
-            )
-        )
-      ),
+      h.div
+        .class("page-head")
+        .children(
+          h.div(
+            h.h1("Upload a claim"),
+            h.p
+              .class("muted")
+              .children(
+                "Claim forms, letters, invoices or photos. Each file goes through the same workflow as an emailed claim."
+              )
+          )
+        ),
       FileDrop(h, {
         props: { accept, multiple: true, maxSize: ByteSize.bytes(MAX_BYTES) },
         onEmit: {
           Picked: ({ files }) => UploadPageMessage.PickedFiles({ files }),
-          Rejected: ({ files, reason }) =>
-            UploadPageMessage.RejectedFiles({ names: files.map((f) => f.name), reason })
+          Rejected: ({ files, reason }) => UploadPageMessage.RejectedFiles({ names: files.map((f) => f.name), reason })
         },
         view: (drop) =>
-          drop.root(h.div.class("dropzone").attr("data-testid", "dropzone")).children(
-            h.span.class("dropzone-icon").children(Icon(h, "upload")),
-            h.p.class("dropzone-title").children("Drop files here"),
-            h.p.class("muted").children("PDF, JPG or PNG · up to 10 MB each · several at once"),
-            drop
-              .trigger(h.button.class("button", "button-primary").attr("aria-describedby", "upload-help"))
-              .children("Choose files"),
-            h.p
-              .class("dropzone-help")
-              .id("upload-help")
-              .children("Try the generated documents in data/documents/: they come with ground truth.")
-          )
+          drop
+            .root(h.div.class("dropzone").attr("data-testid", "dropzone"))
+            .children(
+              h.span.class("dropzone-icon").children(Icon(h, "upload")),
+              h.p.class("dropzone-title").children("Drop files here"),
+              h.p.class("muted").children("PDF, JPG or PNG · up to 10 MB each · several at once"),
+              drop
+                .trigger(h.button.class("button", "button-primary").attr("aria-describedby", "upload-help"))
+                .children("Choose files"),
+              h.p
+                .class("dropzone-help")
+                .id("upload-help")
+                .children("Try the generated documents in data/documents/: they come with ground truth.")
+            )
       }),
       model.rejection !== null &&
         h.div
@@ -460,9 +478,7 @@ export const UploadPageNoDeps = UploadPageDef.make({
       h.ul
         .class("uploads")
         .children(
-          model.uploads.map((u) =>
-            uploadCard(h, u, u.claimId === null ? undefined : results.get(u.claimId), model)
-          )
+          model.uploads.map((u) => uploadCard(h, u, u.claimId === null ? undefined : results.get(u.claimId), model))
         )
     )
   }

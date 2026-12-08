@@ -181,11 +181,13 @@ const actionHint = (claim: ClaimDetail, user: UserId): string => {
   const s = claim.summary
   const you = `Acting as ${userNames[user]} (${roleOf(user)})`
   if (s.state === "waiting_second_approval") {
-    if (claim.firstApprovalBy === user) return `${you}. You gave the first approval: a different manager must give the second.`
+    if (claim.firstApprovalBy === user)
+      return `${you}. You gave the first approval: a different manager must give the second.`
     if (roleOf(user) !== "manager") return `${you}. Only a manager can give the second approval.`
     return `${you}. Your approval closes the claim.`
   }
-  if (claim.decision?.requiresSecondApproval === true) return `${you}. Approving starts four-eyes: a manager approves second.`
+  if (claim.decision?.requiresSecondApproval === true)
+    return `${you}. Approving starts four-eyes: a manager approves second.`
   return `${you}.`
 }
 
@@ -197,8 +199,7 @@ const formatValue = (path: string, value: string | number | null): string => {
   return value
 }
 
-const isNumeric = (path: string) =>
-  numericFields.has(path as ScalarField) || path.endsWith(".amount")
+const isNumeric = (path: string) => numericFields.has(path as ScalarField) || path.endsWith(".amount")
 const isDate = (path: string) => path === "installDate" || path === "failureDate"
 
 /** The draft as the API value: numbers for amounts and hours, null when empty. */
@@ -233,28 +234,26 @@ const pageViewer = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) =
 
   return h.div.class("viewer").children(
     h.div.class("viewer-toolbar").children(
-      h.div
-        .class("pager")
-        .children(
-          pageCount > 1 &&
-            h.button
-              .class("icon-button")
-              .attrs({ type: "button", "aria-label": "Previous page" })
-              .disabled(page <= 1)
-              .on("click", ClaimPageMessage.ClickedPage({ page: page - 1 }))
-              .children(Icon(h, "chevronLeft")),
-          h.span
-            .class("muted")
-            .attr("aria-live", "polite")
-            .children(pageCount === 0 ? "Preparing pages…" : `Page ${page} of ${pageCount}`),
-          pageCount > 1 &&
-            h.button
-              .class("icon-button")
-              .attrs({ type: "button", "aria-label": "Next page" })
-              .disabled(page >= pageCount)
-              .on("click", ClaimPageMessage.ClickedPage({ page: page + 1 }))
-              .children(Icon(h, "chevronRight"))
-        ),
+      h.div.class("pager").children(
+        pageCount > 1 &&
+          h.button
+            .class("icon-button")
+            .attrs({ type: "button", "aria-label": "Previous page" })
+            .disabled(page <= 1)
+            .on("click", ClaimPageMessage.ClickedPage({ page: page - 1 }))
+            .children(Icon(h, "chevronLeft")),
+        h.span
+          .class("muted")
+          .attr("aria-live", "polite")
+          .children(pageCount === 0 ? "Preparing pages…" : `Page ${page} of ${pageCount}`),
+        pageCount > 1 &&
+          h.button
+            .class("icon-button")
+            .attrs({ type: "button", "aria-label": "Next page" })
+            .disabled(page >= pageCount)
+            .on("click", ClaimPageMessage.ClickedPage({ page: page + 1 }))
+            .children(Icon(h, "chevronRight"))
+      ),
       h.div.class("zoom").children(
         zoomButton("minus", model.zoom - 0.25, "Zoom out"),
         h.span
@@ -359,8 +358,7 @@ const fieldEditor = ClaimPageDef.fragment((h, path: string, model: Model, busy: 
           .disabled(busy)
           .children(busy ? "Saving…" : "Save")
       ),
-      error !== null &&
-        h.p.class("field-error").attrs({ id: "field-edit-error", role: "alert" }).children(error),
+      error !== null && h.p.class("field-error").attrs({ id: "field-edit-error", role: "alert" }).children(error),
       h.p.class("field-edit-hint").children("Enter saves · Esc cancels · the rules run again after saving")
     )
 })
@@ -375,7 +373,8 @@ const fieldRow = ClaimPageDef.fragment(
     model: Model,
     editable: boolean
   ) => {
-    if (model.editing?.path === path) return h.li.key(path).children(fieldEditor(h, path, model, h.isRunning(CorrectField)))
+    if (model.editing?.path === path)
+      return h.li.key(path).children(fieldEditor(h, path, model, h.isRunning(CorrectField)))
     const value = getFieldValue(extraction.values, path)
     const evidence = extraction.evidence[path]
     const related = rules.filter((r) => r.fields.includes(path))
@@ -430,10 +429,7 @@ const fieldRow = ClaimPageDef.fragment(
           (model.returnFocus === path ? h.button.ref(EditButton) : h.button)
             .class("edit-button")
             .attrs({ type: "button", "aria-label": `Edit ${label}`, title: `Edit ${label}` })
-            .on(
-              "click",
-              ClaimPageMessage.ClickedEditField({ path, draft: value === null ? "" : String(value) })
-            )
+            .on("click", ClaimPageMessage.ClickedEditField({ path, draft: value === null ? "" : String(value) }))
             .children(Icon(h, "pencil"))
       )
   }
@@ -482,9 +478,7 @@ const fieldsPanel = ClaimPageDef.fragment((h, claim: ClaimDetail, extraction: Ex
             h.ul
               .class("fields")
               .children(
-                g.paths.map((path) =>
-                  fieldRow(h, extraction, claim.rules, claim.corrections, path, model, editable)
-                )
+                g.paths.map((path) => fieldRow(h, extraction, claim.rules, claim.corrections, path, model, editable))
               )
           )
       )
@@ -501,23 +495,19 @@ const rulesPanel = ClaimPageDef.fragment((h, claim: ClaimDetail) => {
     .class("card")
     .attr("aria-labelledby", "rules-title")
     .children(
-      h.div
-        .class("card-head")
-        .children(
-          h.h2.id("rules-title").children("Rules"),
-          h.div
-            .class("card-head-meta")
-            .children(
-              h.span.class("muted").children(`${rules.filter((r) => r.status === "pass").length} of ${rules.length} pass`),
-              canRevalidate &&
-                h.button
-                  .class("button", "button-small")
-                  .attrs({ type: "button", title: "Run R1–R7 and the decision again" })
-                  .disabled(busy)
-                  .on("click", ClaimPageMessage.ClickedRevalidate())
-                  .children(Icon(h, "refresh"), busy ? "Running…" : "Re-run validation")
-            )
-        ),
+      h.div.class("card-head").children(
+        h.h2.id("rules-title").children("Rules"),
+        h.div.class("card-head-meta").children(
+          h.span.class("muted").children(`${rules.filter((r) => r.status === "pass").length} of ${rules.length} pass`),
+          canRevalidate &&
+            h.button
+              .class("button", "button-small")
+              .attrs({ type: "button", title: "Run R1–R7 and the decision again" })
+              .disabled(busy)
+              .on("click", ClaimPageMessage.ClickedRevalidate())
+              .children(Icon(h, "refresh"), busy ? "Running…" : "Re-run validation")
+        )
+      ),
       h.ul.class("rules").children(
         rules.map((r) =>
           h.li
@@ -606,7 +596,9 @@ const reasonDialog = ClaimPageDef.fragment((h, model: Model) =>
     .on("cancel", ClaimPageMessage.CancelledDialog())
     .children(
       h.form.on("submit", ClaimPageMessage.SubmittedReasonForm()).children(
-        h.h2.id("reason-dialog-title").children(model.dialog === "reject" ? "Reject this claim?" : "Request information"),
+        h.h2
+          .id("reason-dialog-title")
+          .children(model.dialog === "reject" ? "Reject this claim?" : "Request information"),
         h.p
           .class("muted")
           .children(
@@ -615,7 +607,9 @@ const reasonDialog = ClaimPageDef.fragment((h, model: Model) =>
               : "The claimant gets an email in their language; the claim waits for their reply."
           ),
         h.label.class("stack").children(
-          h.span.class("label").children(model.dialog === "reject" ? "Reason (required)" : "What do you need? (required)"),
+          h.span
+            .class("label")
+            .children(model.dialog === "reject" ? "Reason (required)" : "What do you need? (required)"),
           h.textarea
             .attrs({ rows: "4", required: "", "data-testid": "reason" })
             .value(model.reason)
@@ -649,69 +643,67 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
       .disabled(busy)
       .on("click", ClaimPageMessage.ClickedAction({ action: a }))
       .children(actionLabels[a])
-  return h.header
-    .class("claim-head")
-    .children(
-      h.div.class("claim-head-main").children(
-        h.a.class("back").attr("href", AppRoute.Claims.href()).children(Icon(h, "chevronLeft"), "All claims"),
-        h.h1(s.submitterName ?? s.fileName),
-        h.div
-          .class("claim-meta")
-          .children(
-            h.span.class("mono").children(s.id),
-            h.span(s.fileName),
-            h.span(`received ${when(s.receivedAt)}`),
-            s.brand !== null && h.span(`${s.model ?? s.brand}`),
-            s.totalAmount !== null && h.span.class("strong").children(money(s.totalAmount))
-          ),
-        h.div
-          .class("claim-status")
-          .children(
-            h.span
-              .class("state-pill", `tone-pill-${stateTone(s)}`, isProcessing(s.state) && "is-processing")
-              .attr("data-testid", "state")
-              .children(workflowLabel(s, model.now)),
-            s.flags.reminded && h.span.class("chip", "chip-warn").children("reminded"),
-            s.flags.escalated && h.span.class("chip", "chip-bad").children("escalated"),
-            s.flags.stale && h.span.class("chip", "chip-muted").children("stale"),
-            waiting &&
-              s.nextDeadline !== null &&
-              s.nextDeadlineKind !== null &&
-              Countdown(h, {
-                key: `head-${s.nextDeadlineKind}-${s.nextDeadline}`,
-                props: { deadline: s.nextDeadline, kind: s.nextDeadlineKind }
-              }),
-            s.assignee !== null && s.state !== "closed" && h.span.class("sub").children(`assigned to ${userNames[s.assignee]}`)
-          )
-      ),
-      waiting &&
-        h.div
-          .class("actions")
-          .attr("aria-label", "Review actions")
-          .children(
+  return h.header.class("claim-head").children(
+    h.div.class("claim-head-main").children(
+      h.a.class("back").attr("href", AppRoute.Claims.href()).children(Icon(h, "chevronLeft"), "All claims"),
+      h.h1(s.submitterName ?? s.fileName),
+      h.div
+        .class("claim-meta")
+        .children(
+          h.span.class("mono").children(s.id),
+          h.span(s.fileName),
+          h.span(`received ${when(s.receivedAt)}`),
+          s.brand !== null && h.span(`${s.model ?? s.brand}`),
+          s.totalAmount !== null && h.span.class("strong").children(money(s.totalAmount))
+        ),
+      h.div.class("claim-status").children(
+        h.span
+          .class("state-pill", `tone-pill-${stateTone(s)}`, isProcessing(s.state) && "is-processing")
+          .attr("data-testid", "state")
+          .children(workflowLabel(s, model.now)),
+        s.flags.reminded && h.span.class("chip", "chip-warn").children("reminded"),
+        s.flags.escalated && h.span.class("chip", "chip-bad").children("escalated"),
+        s.flags.stale && h.span.class("chip", "chip-muted").children("stale"),
+        waiting &&
+          s.nextDeadline !== null &&
+          s.nextDeadlineKind !== null &&
+          Countdown(h, {
+            key: `head-${s.nextDeadlineKind}-${s.nextDeadline}`,
+            props: { deadline: s.nextDeadline, kind: s.nextDeadlineKind }
+          }),
+        s.assignee !== null &&
+          s.state !== "closed" &&
+          h.span.class("sub").children(`assigned to ${userNames[s.assignee]}`)
+      )
+    ),
+    waiting &&
+      h.div
+        .class("actions")
+        .attr("aria-label", "Review actions")
+        .children(
+          h.div
+            .class("action-buttons")
+            .children(
+              action("request_info", "button-quiet"),
+              action("reject", "button-danger"),
+              action("approve", "button-primary")
+            ),
+          h.span.class("sub", "action-hint").children(actionHint(claim, user)),
+          model.actionError !== null &&
             h.div
-              .class("action-buttons")
+              .class("action-error")
+              .attrs({ role: "alert", "data-testid": "action-error" })
               .children(
-                action("request_info", "button-quiet"),
-                action("reject", "button-danger"),
-                action("approve", "button-primary")
-              ),
-            h.span.class("sub", "action-hint").children(actionHint(claim, user)),
-            model.actionError !== null &&
-              h.div
-                .class("action-error")
-                .attrs({ role: "alert", "data-testid": "action-error" })
-                .children(
-                  Icon(h, "alert"),
-                  h.span(model.actionError),
-                  h.button
-                    .class("icon-button", "icon-button-ghost")
-                    .attrs({ type: "button", "aria-label": "Dismiss" })
-                    .on("click", ClaimPageMessage.ClickedDismissActionError())
-                    .children(Icon(h, "x"))
-                )
-          )
-    )
+                Icon(h, "alert"),
+                h.span(model.actionError),
+                h.button
+                  .class("icon-button", "icon-button-ghost")
+                  .attrs({ type: "button", "aria-label": "Dismiss" })
+                  .on("click", ClaimPageMessage.ClickedDismissActionError())
+                  .children(Icon(h, "x"))
+              )
+        )
+  )
 })
 
 /** "Approved by Hanne, waiting for a manager's second approval." */
@@ -728,7 +720,9 @@ const fourEyesBanner = ClaimPageDef.fragment((h, claim: ClaimDetail) =>
             ),
             h.div
               .class("sub")
-              .children("Four-eyes: above €1,500 a second approval by a different user with the manager role closes the claim.")
+              .children(
+                "Four-eyes: above €1,500 a second approval by a different user with the manager role closes the claim."
+              )
           )
         )
     : claim.summary.state === "waiting_review" && claim.decision?.requiresSecondApproval === true

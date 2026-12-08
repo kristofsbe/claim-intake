@@ -1,4 +1,4 @@
-import { ClaimsApi, type ClaimState } from "@claim-intake/domain"
+import { type ClaimState, ClaimsApi } from "@claim-intake/domain"
 import { AsyncResult } from "effect/reactivity"
 import { UiHttpApi } from "effect/ui"
 import { ClaimsClient } from "../services/ClaimsClient.ts"

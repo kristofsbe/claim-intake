@@ -191,23 +191,27 @@ const rulesFor = (id: string, values: WarrantyClaim, fallback: ReadonlyArray<Rul
 const revalidated = (claim: ClaimDetail): ClaimDetail => {
   if (claim.extraction === null) return claim
   const rules = rulesFor(claim.summary.id, claim.extraction.values, claim.rules)
-  const decision: Decision = decideFor(
-    claim.extraction,
-    rules,
-    meta.get(claim.summary.id)?.documentConfidence ?? 0.98
-  )
+  const decision: Decision = decideFor(claim.extraction, rules, meta.get(claim.summary.id)?.documentConfidence ?? 0.98)
   return syncSummary({ ...claim, rules, decision })
 }
 
 const ruleSummary = (rules: ReadonlyArray<RuleResult>) => {
   const count = (s: RuleStatus) => rules.filter((r) => r.status === s).length
-  return [`${count("pass")} pass`, count("fail") > 0 && `${count("fail")} fail`, count("unknown") > 0 && `${count("unknown")} unknown`]
+  return [
+    `${count("pass")} pass`,
+    count("fail") > 0 && `${count("fail")} fail`,
+    count("unknown") > 0 && `${count("unknown")} unknown`
+  ]
     .filter(Boolean)
     .join(", ")
 }
 
 const decisionTitle = (d: Decision) =>
-  d.outcome === "auto_approve" ? "Auto-approved" : d.outcome === "suggest_reject" ? "Suggested reject" : "Sent to review"
+  d.outcome === "auto_approve"
+    ? "Auto-approved"
+    : d.outcome === "suggest_reject"
+      ? "Suggested reject"
+      : "Sent to review"
 
 // ---------------------------------------------------------------------------
 // Upload and the simulated pipeline
@@ -229,12 +233,11 @@ export interface Upload {
 
 export const ingest = (upload: Upload): { readonly id: string; readonly duplicate: boolean } | InvalidUpload => {
   const ext = upload.fileName.split(".").pop()?.toLowerCase() ?? ""
-  const mediaType = Object.values(allowedTypes).includes(upload.contentType)
-    ? upload.contentType
-    : allowedTypes[ext]
+  const mediaType = Object.values(allowedTypes).includes(upload.contentType) ? upload.contentType : allowedTypes[ext]
   if (mediaType === undefined) return new InvalidUpload({ message: "Only PDF, JPG and PNG files are accepted." })
   if (upload.bytes.byteLength === 0) return new InvalidUpload({ message: "The file is empty." })
-  if (upload.bytes.byteLength > 10 * 1024 * 1024) return new InvalidUpload({ message: "The file is larger than 10 MB." })
+  if (upload.bytes.byteLength > 10 * 1024 * 1024)
+    return new InvalidUpload({ message: "The file is larger than 10 MB." })
 
   const hash = sha256(upload.bytes)
   if (upload.demo !== true) {
@@ -296,11 +299,14 @@ export const ingest = (upload: Upload): { readonly id: string; readonly duplicat
 const simulate = (id: string, known: KnownDocument | undefined, prepared: Promise<ReadonlyArray<Page>>) => {
   const gen = generation
   const at = (seconds: number, f: (claim: ClaimDetail) => ClaimDetail | Promise<ClaimDetail>) =>
-    setTimeout(async () => {
-      const claim = store.get(id)
-      if (gen !== generation || claim === undefined) return
-      save(await f(claim))
-    }, seconds * 1000 * speed)
+    setTimeout(
+      async () => {
+        const claim = store.get(id)
+        if (gen !== generation || claim === undefined) return
+        save(await f(claim))
+      },
+      seconds * 1000 * speed
+    )
 
   const truth = known?.truth
   const documentType: DocumentType = truth?.documentType ?? "other"
@@ -619,12 +625,15 @@ export const revalidate = Effect.fn("revalidate")(function* (id: string) {
 export const playDemo = (documents: ReadonlyArray<KnownDocument>) => {
   const gen = generation
   documents.forEach((doc, i) => {
-    setTimeout(async () => {
-      if (gen !== generation) return
-      const bytes = new Uint8Array(await readFile(doc.path))
-      if (gen !== generation) return
-      ingest({ fileName: doc.truth.file, contentType: doc.truth.mediaType, bytes, demo: true })
-    }, i * 1500 * speed)
+    setTimeout(
+      async () => {
+        if (gen !== generation) return
+        const bytes = new Uint8Array(await readFile(doc.path))
+        if (gen !== generation) return
+        ingest({ fileName: doc.truth.file, contentType: doc.truth.mediaType, bytes, demo: true })
+      },
+      i * 1500 * speed
+    )
   })
   return documents.length
 }

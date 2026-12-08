@@ -37,17 +37,20 @@ export const Countdown = Html.component({
     const left = end - now
     const overdue = now !== 0 && left <= 0
     const start = since == null ? null : Date.parse(since)
-    const progress = start === null || now === 0 || end <= start ? null : Math.min(1, Math.max(0, (now - start) / (end - start)))
+    const progress =
+      start === null || now === 0 || end <= start ? null : Math.min(1, Math.max(0, (now - start) / (end - start)))
     return h.span
       .class("countdown", `countdown-${variant ?? "chip"}`, `deadline-${kind}`, overdue && "is-overdue")
       .attrs({ "data-testid": "countdown", title: `${kind} at ${new Date(end).toLocaleString("en-GB")}` })
       .children(
         Icon(h, kind === "reminder" ? "bell" : kind === "escalation" ? "escalate" : "snooze"),
-        h.span.class("countdown-text").children(
-          deadlineLead(kind, overdue),
-          !overdue && " ",
-          !overdue && h.strong.class("countdown-value").children(now === 0 ? "…" : countdown(left))
-        ),
+        h.span
+          .class("countdown-text")
+          .children(
+            deadlineLead(kind, overdue),
+            !overdue && " ",
+            !overdue && h.strong.class("countdown-value").children(now === 0 ? "…" : countdown(left))
+          ),
         variant === "bar" &&
           progress !== null &&
           h.span

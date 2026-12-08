@@ -46,7 +46,11 @@ for (const theme of ["light", "dark"] as const) {
 
     await page.goto("/upload")
     await shot("07-upload-empty")
-    await chooseFiles(page, [documentFile("doc-003.pdf"), documentFile("doc-001.pdf", false), documentFile("doc-035.pdf")])
+    await chooseFiles(page, [
+      documentFile("doc-003.pdf"),
+      documentFile("doc-001.pdf", false),
+      documentFile("doc-035.pdf")
+    ])
     await page.waitForTimeout(2600)
     await shot("08-upload-progress")
     const cards = page.getByTestId("upload")

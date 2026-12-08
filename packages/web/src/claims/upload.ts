@@ -51,10 +51,16 @@ export const uploadWithProgress = (file: File, url = "/v1/claims"): Stream.Strea
           Queue.endUnsafe(queue)
         }
         xhr.upload.addEventListener("progress", (e) =>
-          Queue.offerUnsafe(queue, { _tag: "Progress", loaded: e.loaded, total: e.lengthComputable ? e.total : file.size })
+          Queue.offerUnsafe(queue, {
+            _tag: "Progress",
+            loaded: e.loaded,
+            total: e.lengthComputable ? e.total : file.size
+          })
         )
         xhr.addEventListener("load", () => finish(outcome(xhr)))
-        xhr.addEventListener("error", () => finish({ _tag: "Failed", reason: "The upload failed: the API is unreachable." }))
+        xhr.addEventListener("error", () =>
+          finish({ _tag: "Failed", reason: "The upload failed: the API is unreachable." })
+        )
         xhr.addEventListener("abort", () => finish({ _tag: "Failed", reason: "The upload was cancelled." }))
         const body = new FormData()
         body.append("file", file, file.name)

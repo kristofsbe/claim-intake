@@ -186,7 +186,10 @@ const AppNoProviders = Html.component({
                 )
                 .children(
                   users.map((u) =>
-                    h.option.key(u.id).attr("value", u.id).children(`${u.name} · ${roleLabel(u.role)}`)
+                    h.option
+                      .key(u.id)
+                      .attr("value", u.id)
+                      .children(`${u.name} · ${roleLabel(u.role)}`)
                   )
                 )
             )
@@ -238,7 +241,10 @@ const AppNoProviders = Html.component({
 /** The root, hosting the app-wide `Preferences` provider and the shell's queries. */
 export const App = AppNoProviders.pipe(
   Component.provide([
-    { provider: Preferences, props: (props: { readonly preferences: StoredPreferences }) => ({ initial: props.preferences }) },
+    {
+      provider: Preferences,
+      props: (props: { readonly preferences: StoredPreferences }) => ({ initial: props.preferences })
+    },
     Layer.mergeAll(GetHealth.layer, ListUsers.layer, PlayDemo.layer, ListClaims.layer).pipe(
       Layer.provide(ClaimsClient.layer)
     )

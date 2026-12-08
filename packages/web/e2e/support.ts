@@ -19,7 +19,9 @@ const documentsDir = join(import.meta.dirname, "..", "..", "..", "data", "docume
  */
 export const documentFile = (name: string, unique = false) => {
   const bytes = readFileSync(join(documentsDir, name))
-  const trailer = unique ? Buffer.from(`\n%e2e-${Date.now()}-${Math.random().toString(36).slice(2)}\n`) : Buffer.alloc(0)
+  const trailer = unique
+    ? Buffer.from(`\n%e2e-${Date.now()}-${Math.random().toString(36).slice(2)}\n`)
+    : Buffer.alloc(0)
   const mimeType = name.endsWith(".pdf") ? "application/pdf" : name.endsWith(".png") ? "image/png" : "image/jpeg"
   return { name, mimeType, buffer: Buffer.concat([bytes, trailer]) }
 }
