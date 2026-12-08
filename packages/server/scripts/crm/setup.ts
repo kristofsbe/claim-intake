@@ -6,8 +6,9 @@
  * Salesforce (metadata as the admin alias `demo`, already connected with `sf`):
  *   1. deploy the Case fields and the permission set `Claim Intake API`
  *      (packages/server/crm/salesforce);
- *   2. assign it to the shared integration user (the one active user with the
- *      "Minimum Access - API Only Integrations" profile, or --integration-user);
+ *   2. assign it to the shared integration user (--integration-user, else
+ *      SALESFORCE_INTEGRATION_USERNAME, else the one active user with the
+ *      "Minimum Access - API Only Integrations" profile);
  *   3. check with the External Client App's token that the fields are visible.
  *
  * Dataverse (Web API as the `ai-demos-crm` application user, while it still
@@ -31,6 +32,8 @@ import { checkVars, parseArgs, run, SF_ALIAS, sf, step } from "./common.ts"
 const sfProject = fileURLToPath(new URL("../../crm/salesforce/", import.meta.url))
 export const PERMISSION_SET = "Claim_Intake_API"
 const SF_FIELDS = ["Calora_Claim_Id__c", "Calora_Outcome__c", "Calora_Amount__c", "Calora_Serial__c"]
+/** Standard Case fields the adapter writes; the integration profile grants none, the permission set does. */
+const SF_STANDARD_FIELDS = ["Subject", "Description", "Origin", "Status", "SuppliedEmail"]
 
 export const PUBLISHER = { uniquename: "calora", friendlyname: "Calora (demo)", prefix: "cal", optionPrefix: 10000 }
 export const SOLUTION = "ClaimIntake"
@@ -125,7 +128,7 @@ const setupSalesforce = (integrationUser: string | undefined) =>
           )
         return users[0]!.Username
       })()
-    yield* Console.log(`  ${username}`)
+    yield* Console.log(`  found (${username.replace(/^(.{3}).*@/, "$1…@")})`)
 
     const assigned = (
       sf([
@@ -148,7 +151,7 @@ const setupSalesforce = (integrationUser: string | undefined) =>
     const describe = (yield* (yield* http.get("/sobjects/Case/describe")).json) as {
       fields: ReadonlyArray<{ name: string }>
     }
-    const missing = SF_FIELDS.filter((f) => !describe.fields.some((x) => x.name === f))
+    const missing = [...SF_FIELDS, ...SF_STANDARD_FIELDS].filter((f) => !describe.fields.some((x) => x.name === f))
     if (missing.length)
       return yield* Effect.die(new Error(`Not visible to the integration user: ${missing.join(", ")}`))
     yield* Console.log("  ✔ all fields visible. Next: pnpm crm:verify salesforce --live")
@@ -374,7 +377,10 @@ if (import.meta.main) {
   if (!args.live) {
     console.log("\nAdd --live to run it.")
   } else {
-    const program = args.target === "salesforce" ? setupSalesforce(args.value("integration-user")) : setupDataverse
+    const program =
+      args.target === "salesforce"
+        ? setupSalesforce(args.value("integration-user") ?? process.env.SALESFORCE_INTEGRATION_USERNAME)
+        : setupDataverse
     run(program.pipe(Effect.provide(FetchHttpClient.layer)) as Effect.Effect<void, unknown, never>)
   }
 }

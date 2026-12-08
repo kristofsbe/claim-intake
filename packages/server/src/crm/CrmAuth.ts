@@ -129,7 +129,7 @@ export const dataverseClient = Effect.gen(function* () {
             ? Effect.void
             : Effect.fail(
                 new WrongEnvironment({
-                  message: `Connected to "${Detail.FriendlyName}" (${Detail.UniqueName}), but DATAVERSE_ENV_NAME is "${c.envName}". Refusing to write.`
+                  message: `Connected to "${Detail.FriendlyName}", but DATAVERSE_ENV_NAME is "${c.envName}". Refusing to write.`
                 })
               )
         )

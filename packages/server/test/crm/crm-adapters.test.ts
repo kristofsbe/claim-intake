@@ -166,6 +166,7 @@ describe("Dataverse adapter", () => {
       }).pipe(Effect.provide(layer), Effect.flip)
       assert.strictEqual(error._tag, "CrmUnavailable")
       assert.strictEqual(error._tag === "CrmUnavailable" ? error.adapter : null, "dataverse")
+      assert.include(error.message, "Service unavailable", "the API's explanation is in the message")
     })
   )
 })

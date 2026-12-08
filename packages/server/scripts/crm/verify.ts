@@ -132,7 +132,7 @@ export const program = (target: Target, cleanup: boolean) =>
     yield* step(`Claim id ${id}`)
 
     const first = yield* crm.createCase(input)
-    yield* check(first.created, `first createCase creates a case (${first.caseId})`)
+    yield* check(first.created, "first createCase creates a case")
     const second = yield* crm.createCase(input)
     yield* check(
       !second.created && second.caseId === first.caseId,

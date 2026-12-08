@@ -15,6 +15,7 @@
  */
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
+import { isHttpClientError } from "effect/http/HttpClientError"
 import { SqlClient } from "effect/sql"
 import { dataverseClient, salesforceClient } from "./CrmAuth.ts"
 
@@ -25,6 +26,26 @@ export class CrmUnavailable extends Schema.TaggedError<CrmUnavailable>()("CrmUna
   adapter: Schema.String,
   message: Schema.String
 }) {}
+
+/**
+ * A failed CRM call as `CrmUnavailable`. For an HTTP error the message
+ * includes the response body, where Salesforce and Dataverse say what was
+ * wrong (a missing field, a privilege, a bad value).
+ */
+const unavailable =
+  (adapter: string) =>
+  <A, E extends { readonly message: string }, R>(self: Effect.Effect<A, E, R>) =>
+    self.pipe(
+      Effect.catch((e) =>
+        (isHttpClientError(e) && e.response
+          ? e.response.text.pipe(
+              Effect.orElseSucceed(() => ""),
+              Effect.map((body) => (body ? `${e.message}: ${body.slice(0, 1000)}` : e.message))
+            )
+          : Effect.succeed(e.message)
+        ).pipe(Effect.flatMap((message) => Effect.fail(new CrmUnavailable({ adapter, message }))))
+      )
+    )
 
 export interface CaseInput {
   readonly claimId: string
@@ -119,51 +140,48 @@ export class Crm extends Context.Service<
             })
           )
       )
-      const createCase = Effect.fn("Crm.dataverse.createCase")(
-        function* (input: CaseInput) {
-          yield* assertEnvironment
-          const accountId = yield* intakeAccount
-          const key = `incidents(cal_claimid='${encodeURIComponent(input.claimId.replace(/'/g, "''"))}')`
-          // PATCH on an alternate key is an upsert: 201 when created, 200 when it existed.
-          const response = yield* HttpClientRequest.patch(`/${key}`).pipe(
-            HttpClientRequest.setHeader("Prefer", "return=representation"),
+      const createCase = Effect.fn("Crm.dataverse.createCase")(function* (input: CaseInput) {
+        yield* assertEnvironment
+        const accountId = yield* intakeAccount
+        const key = `incidents(cal_claimid='${encodeURIComponent(input.claimId.replace(/'/g, "''"))}')`
+        // PATCH on an alternate key is an upsert: 201 when created, 200 when it existed.
+        const response = yield* HttpClientRequest.patch(`/${key}`).pipe(
+          HttpClientRequest.setHeader("Prefer", "return=representation"),
+          HttpClientRequest.bodyJsonUnsafe({
+            title: input.title,
+            description: input.description,
+            caseorigincode: 3, // Web
+            "customerid_account@odata.bind": `/accounts(${accountId})`,
+            cal_outcome: input.outcome,
+            cal_amount: input.amount,
+            cal_serialnumber: input.serialNumber
+          }),
+          http.execute
+        )
+        const created = response.status === 201
+        const row = (yield* response.json) as { incidentid: string; ticketnumber?: string }
+        // Attach the document unless it's already there (a retry after a crash
+        // between the upsert and the attachment must still attach it).
+        const existing = created
+          ? { value: [] }
+          : ((yield* (yield* http.get(
+              `/annotations?$select=annotationid&$top=1&$filter=_objectid_value eq ${row.incidentid} and filename eq '${input.attachment.fileName.replace(/'/g, "''")}'`
+            )).json) as { value: ReadonlyArray<unknown> })
+        if (existing.value.length === 0) {
+          yield* HttpClientRequest.post("/annotations").pipe(
             HttpClientRequest.bodyJsonUnsafe({
-              title: input.title,
-              description: input.description,
-              caseorigincode: 3, // Web
-              "customerid_account@odata.bind": `/accounts(${accountId})`,
-              cal_outcome: input.outcome,
-              cal_amount: input.amount,
-              cal_serialnumber: input.serialNumber
+              subject: "Claim document and extraction note",
+              notetext: input.note,
+              filename: input.attachment.fileName,
+              mimetype: input.attachment.mediaType,
+              documentbody: Buffer.from(input.attachment.bytes).toString("base64"),
+              "objectid_incident@odata.bind": `/incidents(${row.incidentid})`
             }),
             http.execute
           )
-          const created = response.status === 201
-          const row = (yield* response.json) as { incidentid: string; ticketnumber?: string }
-          // Attach the document unless it's already there (a retry after a crash
-          // between the upsert and the attachment must still attach it).
-          const existing = created
-            ? { value: [] }
-            : ((yield* (yield* http.get(
-                `/annotations?$select=annotationid&$top=1&$filter=_objectid_value eq ${row.incidentid} and filename eq '${input.attachment.fileName.replace(/'/g, "''")}'`
-              )).json) as { value: ReadonlyArray<unknown> })
-          if (existing.value.length === 0) {
-            yield* HttpClientRequest.post("/annotations").pipe(
-              HttpClientRequest.bodyJsonUnsafe({
-                subject: "Claim document and extraction note",
-                notetext: input.note,
-                filename: input.attachment.fileName,
-                mimetype: input.attachment.mediaType,
-                documentbody: Buffer.from(input.attachment.bytes).toString("base64"),
-                "objectid_incident@odata.bind": `/incidents(${row.incidentid})`
-              }),
-              http.execute
-            )
-          }
-          return { caseId: row.ticketnumber ?? row.incidentid, adapter: "dataverse", created }
-        },
-        Effect.mapError((e) => new CrmUnavailable({ adapter: "dataverse", message: e.message }))
-      )
+        }
+        return { caseId: row.ticketnumber ?? row.incidentid, adapter: "dataverse", created }
+      }, unavailable("dataverse"))
       return Crm.of({ createCase })
     })
   )
@@ -173,49 +191,46 @@ export class Crm extends Context.Service<
     Crm,
     Effect.gen(function* () {
       const http = yield* salesforceClient
-      const createCase = Effect.fn("Crm.salesforce.createCase")(
-        function* (input: CaseInput) {
-          // Upsert by external id: 201 when created, 200 when it already existed.
-          const response = yield* HttpClientRequest.patch(
-            `/sobjects/Case/Calora_Claim_Id__c/${encodeURIComponent(input.claimId)}`
-          ).pipe(
+      const createCase = Effect.fn("Crm.salesforce.createCase")(function* (input: CaseInput) {
+        // Upsert by external id: 201 when created, 200 when it already existed.
+        const response = yield* HttpClientRequest.patch(
+          `/sobjects/Case/Calora_Claim_Id__c/${encodeURIComponent(input.claimId)}`
+        ).pipe(
+          HttpClientRequest.bodyJsonUnsafe({
+            Subject: input.title,
+            Description: input.description,
+            Origin: "Web",
+            // The decision is final when the case is written; the outcome has its own field
+            // because the standard Status picklist has no approved/rejected values.
+            Status: "Closed",
+            Calora_Outcome__c: input.outcome,
+            SuppliedEmail: input.customerEmail,
+            Calora_Amount__c: input.amount,
+            Calora_Serial__c: input.serialNumber
+          }),
+          http.execute
+        )
+        const created = response.status === 201
+        const body = (yield* response.json) as { id: string }
+        const existing = created
+          ? { totalSize: 0 }
+          : ((yield* (yield* http.get(
+              `/query?q=${encodeURIComponent(`SELECT Id FROM ContentDocumentLink WHERE LinkedEntityId = '${body.id}'`)}`
+            )).json) as { totalSize: number })
+        if (existing.totalSize === 0) {
+          yield* HttpClientRequest.post("/sobjects/ContentVersion").pipe(
             HttpClientRequest.bodyJsonUnsafe({
-              Subject: input.title,
-              Description: input.description,
-              Origin: "Web",
-              // The decision is final when the case is written; the outcome has its own field
-              // because the standard Status picklist has no approved/rejected values.
-              Status: "Closed",
-              Calora_Outcome__c: input.outcome,
-              SuppliedEmail: input.customerEmail,
-              Calora_Amount__c: input.amount,
-              Calora_Serial__c: input.serialNumber
+              Title: input.attachment.fileName,
+              PathOnClient: input.attachment.fileName,
+              VersionData: Buffer.from(input.attachment.bytes).toString("base64"),
+              FirstPublishLocationId: body.id,
+              Description: input.note
             }),
             http.execute
           )
-          const created = response.status === 201
-          const body = (yield* response.json) as { id: string }
-          const existing = created
-            ? { totalSize: 0 }
-            : ((yield* (yield* http.get(
-                `/query?q=${encodeURIComponent(`SELECT Id FROM ContentDocumentLink WHERE LinkedEntityId = '${body.id}'`)}`
-              )).json) as { totalSize: number })
-          if (existing.totalSize === 0) {
-            yield* HttpClientRequest.post("/sobjects/ContentVersion").pipe(
-              HttpClientRequest.bodyJsonUnsafe({
-                Title: input.attachment.fileName,
-                PathOnClient: input.attachment.fileName,
-                VersionData: Buffer.from(input.attachment.bytes).toString("base64"),
-                FirstPublishLocationId: body.id,
-                Description: input.note
-              }),
-              http.execute
-            )
-          }
-          return { caseId: body.id, adapter: "salesforce", created }
-        },
-        Effect.mapError((e) => new CrmUnavailable({ adapter: "salesforce", message: e.message }))
-      )
+        }
+        return { caseId: body.id, adapter: "salesforce", created }
+      }, unavailable("salesforce"))
       return Crm.of({ createCase })
     })
   )
