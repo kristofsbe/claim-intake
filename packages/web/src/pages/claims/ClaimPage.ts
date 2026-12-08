@@ -850,7 +850,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
     FailedCorrect: ($, { path, text }) => $.evolve({ fieldError: { path, text } }),
     ClickedRevalidate: ($) =>
       $.evolve({ notice: null }).run(
-        RevalidateClaim.make({ params: { id: $.props.id } }).pipe(
+        RevalidateClaim.make({ params: { id: $.props.id }, payload: { actor: $.reads.preferences.user } }).pipe(
           Command.match({
             onSuccess: (claim) =>
               ClaimPageMessage.SucceededRevalidate({

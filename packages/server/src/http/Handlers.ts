@@ -34,7 +34,7 @@ export const ClaimsHandlers = HttpApiBuilder.group(ClaimsApi, "claims", (handler
         })
       )
       .handle("correct", ({ params, payload }) => claims.correct(params.id, payload))
-      .handle("revalidate", ({ params }) => claims.revalidate(params.id))
+      .handle("revalidate", ({ params, payload }) => claims.revalidate(params.id, payload.actor))
       .handle("decide", ({ params, payload }) => claims.decide(params.id, payload))
   })
 )

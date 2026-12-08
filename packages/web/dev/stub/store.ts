@@ -106,7 +106,7 @@ export const pageImage = async (id: string, page: number) => {
 
 const nowIso = () => new Date().toISOString()
 const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString()
-const names: Record<UserId, string> = { hanne: "Hanne", mathieu: "Mathieu", system: "System" }
+const names: Record<UserId, string> = { hanne: "Hanne", mathieu: "Mathieu", sofie: "Sofie", system: "System" }
 
 const event = (
   kind: TimelineEvent["kind"],

@@ -18,7 +18,7 @@ layer(Layer.mergeAll(SystemHandlers.pipe(Layer.provide(AppConfig.test())), HttpS
         const users = yield* client.users()
         assert.deepStrictEqual(
           users.map((u) => u.id),
-          ["hanne", "mathieu"]
+          ["hanne", "mathieu", "sofie"]
         )
       })
     )

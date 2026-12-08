@@ -12,6 +12,7 @@ import {
   type ClaimState,
   type ClaimSummary,
   type DecideRequest,
+  displayName,
   type Extraction,
   getFieldValue,
   InvalidUpload,
@@ -56,7 +57,7 @@ export class ClaimService extends Context.Service<
       id: string,
       req: { readonly actor: UserId; readonly path: string; readonly value: string | number | null }
     ): Effect.Effect<ClaimDetail, ClaimNotFound | ActionNotAllowed>
-    revalidate(id: string): Effect.Effect<ClaimDetail, ClaimNotFound | ActionNotAllowed>
+    revalidate(id: string, actor: UserId): Effect.Effect<ClaimDetail, ClaimNotFound | ActionNotAllowed>
     /** Starts workflows for claims that were stored but never started (crash between insert and start). */
     readonly recover: Effect.Effect<number>
   }
@@ -158,7 +159,7 @@ export class ClaimService extends Context.Service<
               : "requested information"
         yield* repo.addEvent(id, {
           kind: "human_action",
-          title: `${req.actor === "hanne" ? "Hanne" : "Mathieu"} ${verb}`,
+          title: `${displayName(req.actor)} ${verb}`,
           detail: reason,
           actor: req.actor,
           dedupeKey: `${id}:decision:${wait}`
@@ -222,7 +223,7 @@ export class ClaimService extends Context.Service<
         yield* repo.addCorrection(id, { actor: req.actor, path: req.path, before, after })
         yield* repo.addEvent(id, {
           kind: "correction",
-          title: `${req.actor === "hanne" ? "Hanne" : "Mathieu"} corrected ${req.path}`,
+          title: `${displayName(req.actor)} corrected ${req.path}`,
           detail: `${before ?? "(empty)"} → ${after ?? "(empty)"}`,
           actor: req.actor
         })
@@ -230,12 +231,13 @@ export class ClaimService extends Context.Service<
         return yield* get(id)
       })
 
-      const revalidate = Effect.fn("ClaimService.revalidate")(function* (id: string) {
+      const revalidate = Effect.fn("ClaimService.revalidate")(function* (id: string, actor: UserId) {
         const row = yield* repo.find(id)
         if (!row) return yield* new ClaimNotFound({ id })
         if (!editable(row))
           return yield* new ActionNotAllowed({ message: "Only claims waiting for review can be re-validated." })
         yield* refreshRulesAndDecision(id)
+        yield* repo.addEvent(id, { kind: "human_action", title: `${displayName(actor)} re-ran validation`, actor })
         return yield* get(id)
       })
 

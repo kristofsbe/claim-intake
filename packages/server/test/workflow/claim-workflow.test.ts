@@ -16,7 +16,7 @@ afterAll(() => app.dispose())
 const state = (id: string) => claimRow(id).pipe(Effect.map((r) => r.state))
 const decide = (
   id: string,
-  actor: "hanne" | "mathieu",
+  actor: "hanne" | "mathieu" | "sofie",
   action: "approve" | "reject" | "request_info",
   reason: string | null = null
 ) => Effect.flatMap(ClaimService, (s) => s.decide(id, { actor, action, reason }))
@@ -112,6 +112,13 @@ describe("ClaimWorkflow", () => {
     expect(err._tag).toBe("ActionNotAllowed")
     // A handler can't give a second approval either.
     expect((await run(decide(id, "hanne", "approve").pipe(Effect.flip)))._tag).toBe("ActionNotAllowed")
+    // The other manager is assigned and can.
+    expect((await run(claimRow(id))).assignee).toBe("sofie")
+    await run(decide(id, "sofie", "approve"))
+    await run(waitFor(state(id), (s) => s === "closed"))
+    const row = await run(claimRow(id))
+    expect(row.final_outcome).toBe("approved")
+    expect(row.assignee).toBeNull()
   })
 
   it("request info emails the submitter and waits again", async () => {

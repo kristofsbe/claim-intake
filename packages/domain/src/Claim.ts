@@ -10,7 +10,7 @@ import { Classification, Extraction } from "./WarrantyClaim.ts"
 export const ClaimId = Schema.String.pipe(Schema.brand("ClaimId"))
 export type ClaimId = typeof ClaimId.Type
 
-export const UserId = Schema.Literals(["hanne", "mathieu", "system"])
+export const UserId = Schema.Literals(["hanne", "mathieu", "sofie", "system"])
 export type UserId = typeof UserId.Type
 
 export const Role = Schema.Literals(["handler", "manager", "system"])
@@ -19,13 +19,21 @@ export type Role = typeof Role.Type
 export const DemoUser = Schema.Struct({ id: UserId, name: Schema.String, role: Role })
 export type DemoUser = typeof DemoUser.Type
 
+/**
+ * Demo users. Two managers, so a four-eyes claim never gets stuck when a
+ * manager gave the first approval.
+ */
 export const demoUsers: ReadonlyArray<DemoUser> = [
   { id: "hanne", name: "Hanne", role: "handler" },
-  { id: "mathieu", name: "Mathieu", role: "manager" }
+  { id: "mathieu", name: "Mathieu", role: "manager" },
+  { id: "sofie", name: "Sofie", role: "manager" }
 ]
 
 export const roleOf = (user: UserId): Role =>
-  user === "system" ? "system" : user === "mathieu" ? "manager" : "handler"
+  user === "system" ? "system" : user === "mathieu" || user === "sofie" ? "manager" : "handler"
+
+export const displayName = (user: UserId | null): string =>
+  user === null ? "nobody" : user === "system" ? "System" : (demoUsers.find((u) => u.id === user)?.name ?? user)
 
 export const ClaimState = Schema.Literals([
   "received",

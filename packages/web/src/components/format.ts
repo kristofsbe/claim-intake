@@ -4,7 +4,12 @@
  */
 import type { ClaimState, ClaimSummary, DecisionOutcome, FinalOutcome, RuleStatus, UserId } from "@claim-intake/domain"
 
-export const userNames: Record<UserId, string> = { hanne: "Hanne", mathieu: "Mathieu", system: "System" }
+export const userNames: Record<UserId, string> = {
+  hanne: "Hanne",
+  mathieu: "Mathieu",
+  sofie: "Sofie",
+  system: "System"
+}
 
 export const stateLabels: Record<ClaimState, string> = {
   received: "Received",

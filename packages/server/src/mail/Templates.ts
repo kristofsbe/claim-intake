@@ -84,17 +84,18 @@ export const submitterMail = (i: SubmitterMailInput): { subject: string; text: s
 
 export const teamAddresses = {
   hanne: "Hanne Claes <hanne@calora.example>",
-  mathieu: "Mathieu Lambert <mathieu@calora.example>"
+  mathieu: "Mathieu Lambert <mathieu@calora.example>",
+  sofie: "Sofie Janssens <sofie@calora.example>"
 } as const
 
 export const fromAddress = "Calora Warranty <warranty@calora.example>"
 
-export const reminderMail = (reference: string, waited: string, url: string) => ({
+export const reminderMail = (name: string, reference: string, waited: string, url: string) => ({
   subject: `Reminder: claim ${reference} has been waiting for review for ${waited}`,
-  text: `Hi Hanne,\n\nClaim ${reference} has been waiting for your review for ${waited}.\n\nReview it here: ${url}\n\n— claim-intake\n`
+  text: `Hi ${name},\n\nClaim ${reference} has been waiting for your review for ${waited}.\n\nReview it here: ${url}\n\n— claim-intake\n`
 })
 
-export const escalationMail = (reference: string, waited: string, url: string) => ({
+export const escalationMail = (name: string, reference: string, waited: string, url: string) => ({
   subject: `Escalated: claim ${reference} waiting ${waited}`,
-  text: `Hi Mathieu,\n\nClaim ${reference} has been waiting for review for ${waited} and is now assigned to you.\n\nReview it here: ${url}\n\n— claim-intake\n`
+  text: `Hi ${name},\n\nClaim ${reference} has been waiting for review for ${waited} and is now assigned to you.\n\nReview it here: ${url}\n\n— claim-intake\n`
 })

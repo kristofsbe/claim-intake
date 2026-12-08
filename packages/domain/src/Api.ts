@@ -79,6 +79,7 @@ export class ClaimsGroup extends HttpApiGroup.make("claims")
     }),
     HttpApiEndpoint.post("revalidate", "/:id/revalidate", {
       params: { id: ClaimId },
+      payload: Schema.Struct({ actor: UserId }),
       success: ClaimDetail,
       error: [ClaimNotFound, ActionNotAllowed]
     }),

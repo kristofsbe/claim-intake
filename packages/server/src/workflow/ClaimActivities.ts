@@ -9,10 +9,12 @@ import { readFile } from "node:fs/promises"
 import {
   type Decision,
   defaultPolicy,
+  displayName,
   type Extraction,
   findAsset,
   type Language,
   requiresSecondApproval,
+  roleOf,
   type UserId
 } from "@claim-intake/domain"
 import { Context, Effect, Layer, Schema } from "effect"
@@ -118,7 +120,10 @@ export class ClaimActivities extends Context.Service<
       const startWait = (claimId: string, wait: string, kind: WaitKind) =>
         Effect.gen(function* () {
           const now = new Date()
-          const assignee: UserId = kind === "second" ? "mathieu" : "hanne"
+          const row = yield* load(claimId)
+          // The second approval goes to a manager who didn't give the first.
+          const assignee: UserId =
+            kind === "second" ? (row.first_approval_by === "mathieu" ? "sofie" : "mathieu") : "hanne"
           yield* repo.patch(claimId, {
             state: kind === "second" ? "waiting_second_approval" : kind === "info" ? "waiting_info" : "waiting_review",
             pending_wait: wait,
@@ -138,7 +143,7 @@ export class ClaimActivities extends Context.Service<
                 : kind === "info"
                   ? "Waiting for the submitter's information, then review"
                   : "Waiting for review",
-            detail: `Assigned to ${assignee === "hanne" ? "Hanne (handler)" : "Mathieu (manager)"}. Reminder after ${humanDuration(timers.reminderMs)}, escalation after ${humanDuration(timers.escalationMs)}, stale after ${humanDuration(timers.staleMs)}.`,
+            detail: `Assigned to ${displayName(assignee)} (${roleOf(assignee)}). Reminder after ${humanDuration(timers.reminderMs)}, escalation after ${humanDuration(timers.escalationMs)}, stale after ${humanDuration(timers.staleMs)}.`,
             actor: "system",
             dedupeKey: `${claimId}:wait:${wait}`
           })
@@ -150,8 +155,14 @@ export class ClaimActivities extends Context.Service<
       const remind = (claimId: string, wait: string) =>
         Effect.gen(function* () {
           const row = yield* load(claimId)
-          const to = row.assignee === "mathieu" ? teamAddresses.mathieu : teamAddresses.hanne
-          const mail = reminderMail(reference(claimId), humanDuration(timers.reminderMs), claimUrl(claimId))
+          const assignee = (row.assignee ?? "hanne") as Exclude<UserId, "system">
+          const to = teamAddresses[assignee]
+          const mail = reminderMail(
+            displayName(assignee),
+            reference(claimId),
+            humanDuration(timers.reminderMs),
+            claimUrl(claimId)
+          )
           yield* outbox
             .send({ claimId, kind: `reminder:${wait}`, to, ...mail, language: "en" })
             .pipe(Effect.mapError((e) => new ActivityFailed({ step: "remind", message: e.message })))
@@ -162,7 +173,7 @@ export class ClaimActivities extends Context.Service<
           })
           yield* repo.addEvent(claimId, {
             kind: "reminder_sent",
-            title: `Reminder sent to ${row.assignee === "mathieu" ? "Mathieu" : "Hanne"}`,
+            title: `Reminder sent to ${displayName(assignee)}`,
             detail: `Waiting ${humanDuration(timers.reminderMs)} without a decision.`,
             actor: "system",
             dedupeKey: `${claimId}:remind:${wait}`
@@ -172,19 +183,30 @@ export class ClaimActivities extends Context.Service<
       const escalate = (claimId: string, wait: string) =>
         Effect.gen(function* () {
           const row = yield* load(claimId)
-          const mail = escalationMail(reference(claimId), humanDuration(timers.escalationMs), claimUrl(claimId))
+          // A review escalates to the warranty manager. A second-approval wait
+          // is already with the one manager who may decide; it gets flagged.
+          const target = (wait.startsWith("second/") ? (row.assignee ?? "mathieu") : "mathieu") as Exclude<
+            UserId,
+            "system"
+          >
+          const mail = escalationMail(
+            displayName(target),
+            reference(claimId),
+            humanDuration(timers.escalationMs),
+            claimUrl(claimId)
+          )
           yield* outbox
-            .send({ claimId, kind: `escalation:${wait}`, to: teamAddresses.mathieu, ...mail, language: "en" })
+            .send({ claimId, kind: `escalation:${wait}`, to: teamAddresses[target], ...mail, language: "en" })
             .pipe(Effect.mapError((e) => new ActivityFailed({ step: "escalate", message: e.message })))
           yield* repo.patch(claimId, {
             escalated: true,
-            assignee: "mathieu",
+            assignee: target,
             next_deadline: sinceWaiting(row, timers.staleMs),
             next_deadline_kind: "stale"
           })
           yield* repo.addEvent(claimId, {
             kind: "escalated",
-            title: "Escalated to Mathieu (warranty manager)",
+            title: `Escalated to ${displayName(target)} (warranty manager)`,
             detail: `No decision after ${humanDuration(timers.escalationMs)}; reassigned and flagged.`,
             actor: "system",
             dedupeKey: `${claimId}:escalate:${wait}`
@@ -320,7 +342,8 @@ export class ClaimActivities extends Context.Service<
             pending_wait: null,
             next_deadline: null,
             next_deadline_kind: null,
-            waiting_since: null
+            waiting_since: null,
+            assignee: null
           })
           yield* repo.addEvent(claimId, {
             kind: "closed",

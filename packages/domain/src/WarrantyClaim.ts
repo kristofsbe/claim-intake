@@ -258,7 +258,10 @@ const partKeyLabels: Record<keyof PartLine, string> = {
 
 /** Human label for any field path, including part lines ("Part 2 amount"). */
 export const fieldLabel = (path: string): string => {
-  const m = /^parts\.(\d+)\.(partNumber|description|amount)$/.exec(path)
-  if (m) return `Part ${Number(m[1]) + 1} ${partKeyLabels[m[2] as keyof PartLine]}`
+  const m = /^parts\.(\d+|\*)\.(partNumber|description|amount)$/.exec(path)
+  if (m) {
+    const key = partKeyLabels[m[2] as keyof PartLine]
+    return m[1] === "*" ? `Part ${key} (all lines)` : `Part ${Number(m[1]) + 1} ${key}`
+  }
   return (fieldLabels as Record<string, string>)[path] ?? path
 }
