@@ -69,7 +69,9 @@ export const preparedAndOcr = (doc: DatasetDocument) =>
   Effect.gen(function* () {
     const dir = join(cacheDir, doc.sha256.slice(0, 16))
     const cacheFile = join(dir, "prepared.json")
-    if (existsSync(cacheFile)) {
+    // Recording always prepares from scratch, so the recorded inputs match
+    // exactly what the server produces with the current code.
+    if (existsSync(cacheFile) && process.env.LLM_MODE !== "record") {
       const cached = JSON.parse(yield* Effect.promise(() => readFile(cacheFile, "utf8"))) as {
         prepared: PreparedDocument
         ocr: OcrDocument

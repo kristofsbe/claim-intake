@@ -113,13 +113,33 @@ export const SyntheticFile = Schema.Struct({
 })
 export type SyntheticFile = typeof SyntheticFile.Type
 
+/**
+ * Hash of an image's content. For PNGs only the header and pixel data count
+ * (IHDR, PLTE, IDAT), so metadata such as ImageMagick's tIME/tEXt timestamps
+ * doesn't change the cassette key between runs.
+ */
+export const imageContentHash = (data: Uint8Array): string => {
+  const h = createHash("sha256")
+  const isPng = data.length > 8 && data[0] === 0x89 && data[1] === 0x50 && data[2] === 0x4e && data[3] === 0x47
+  if (!isPng) return h.update(data).digest("hex")
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength)
+  let i = 8
+  while (i + 8 <= data.length) {
+    const length = view.getUint32(i)
+    const type = String.fromCharCode(data[i + 4]!, data[i + 5]!, data[i + 6]!, data[i + 7]!)
+    if (type === "IHDR" || type === "PLTE" || type === "IDAT") h.update(data.subarray(i + 4, i + 8 + length))
+    i += 12 + length
+  }
+  return h.digest("hex")
+}
+
 export const inputHash = (req: Pick<LlmRequest<Schema.Top>, "system" | "content" | "maxTokens" | "effort">) => {
   const h = createHash("sha256")
   h.update(req.system)
   h.update(`|max=${req.maxTokens}|effort=${req.effort ?? ""}`)
   for (const part of req.content) {
     if (part.type === "text") h.update(`|t:${part.text}`)
-    else h.update(`|i:${part.mediaType}:${createHash("sha256").update(part.data).digest("hex")}`)
+    else h.update(`|i:${part.mediaType}:${imageContentHash(part.data)}`)
   }
   return h.digest("hex")
 }
