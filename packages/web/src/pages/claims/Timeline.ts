@@ -1,7 +1,7 @@
-import type { ClaimDetail, TimelineEvent } from "@claim-intake/domain"
+import { type ClaimDetail, displayName, isDecisionState, type TimelineEvent } from "@claim-intake/domain"
 import type { Html } from "effect/ui/html"
 import { Countdown } from "../../components/Countdown.ts"
-import { clock, isWaiting, relative, userNames, when } from "../../components/format.ts"
+import { clock, relative, when } from "../../components/format.ts"
 import { Icon, type IconName } from "../../components/Icon.ts"
 
 const icons: Record<TimelineEvent["kind"], IconName> = {
@@ -50,24 +50,17 @@ const tokens = new Intl.NumberFormat("en-GB")
  */
 export const Timeline = <M>(h: Html.H<M>, claim: ClaimDetail, now: number) => {
   const s = claim.summary
-  const upcoming = isWaiting(s.state) && s.nextDeadline !== null && s.nextDeadlineKind !== null
+  const upcoming = isDecisionState(s.state) && s.nextDeadline !== null && s.nextDeadlineKind !== null
   return h.section
     .class("card", "timeline-card")
     .attr("aria-labelledby", "timeline-title")
     .children(
       h.div.class("card-head").children(
         h.h2.id("timeline-title").children("Timeline"),
-        h.div.class("card-head-meta").children(
-          h.span
-            .class("cost")
-            .attr("title", "Total AI cost for this claim")
-            .children(Icon(h, "sparkle"), `AI cost $${claim.totalCostUsd.toFixed(4)}`),
-          claim.traceUrl !== null &&
-            h.a
-              .class("trace-link")
-              .attrs({ href: claim.traceUrl, target: "_blank", rel: "noreferrer" })
-              .children("Langfuse trace", Icon(h, "external"))
-        )
+        h.span
+          .class("cost")
+          .attr("title", "Total AI cost for this claim")
+          .children(Icon(h, "sparkle"), `AI cost $${claim.totalCostUsd.toFixed(4)}`)
       ),
       h.ol.class("timeline").children(
         upcoming &&
@@ -100,7 +93,7 @@ export const Timeline = <M>(h: Html.H<M>, claim: ClaimDetail, now: number) => {
                       e.title,
                       e.actor !== null &&
                         e.actor !== "system" &&
-                        h.span.class("event-actor").children(userNames[e.actor])
+                        h.span.class("event-actor").children(displayName(e.actor))
                     ),
                   e.detail !== "" && h.div.class("event-detail").children(e.detail),
                   e.ai !== null &&

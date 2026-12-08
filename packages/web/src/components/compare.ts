@@ -11,7 +11,7 @@
 import type { BBox, Comparison, LocatedBox, TruthBox, WarrantyClaim } from "@claim-intake/domain"
 import { getFieldValue, numericFields, type ScalarField } from "@claim-intake/domain"
 
-export const BOX_HIT_IOU = 0.5
+const BOX_HIT_IOU = 0.5
 
 const idFields: ReadonlySet<string> = new Set([
   "serialNumber",
@@ -22,7 +22,7 @@ const idFields: ReadonlySet<string> = new Set([
   "submitterEmail"
 ])
 
-export const isIdField = (path: string) => idFields.has(path) || path.endsWith(".partNumber")
+const isIdField = (path: string) => idFields.has(path) || path.endsWith(".partNumber")
 export const isNumericField = (path: string) => numericFields.has(path as ScalarField) || path.endsWith(".amount")
 
 const normalise = (s: string) =>
@@ -41,7 +41,7 @@ const toNumber = (v: string | number): number | null => {
 }
 
 /** Whether two values of the field at `path` mean the same. */
-export const sameValue = (path: string, a: string | number | null, b: string | number | null): boolean => {
+const sameValue = (path: string, a: string | number | null, b: string | number | null): boolean => {
   const empty = (v: string | number | null) => v === null || (typeof v === "string" && v.trim() === "")
   if (empty(a) || empty(b)) return empty(a) && empty(b)
   if (isNumericField(path)) {
@@ -54,7 +54,7 @@ export const sameValue = (path: string, a: string | number | null, b: string | n
 }
 
 /** Intersection over union of two boxes on the same page. */
-export const iou = (a: BBox, b: BBox): number => {
+const iou = (a: BBox, b: BBox): number => {
   const w = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
   const hgt = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y))
   const inter = w * hgt
@@ -68,7 +68,7 @@ export type BoxStatus =
   | { readonly _tag: "hit"; readonly iou: number }
   | { readonly _tag: "miss"; readonly iou: number | null; readonly reason: "missing" | "other_page" | "low_iou" }
 
-export const boxStatus = (truth: TruthBox | undefined, located: LocatedBox | null | undefined): BoxStatus => {
+const boxStatus = (truth: TruthBox | undefined, located: LocatedBox | null | undefined): BoxStatus => {
   if (truth === undefined) return { _tag: "none" }
   if (located == null) return { _tag: "miss", iou: null, reason: "missing" }
   if (located.page !== truth.page) return { _tag: "miss", iou: 0, reason: "other_page" }
@@ -84,7 +84,7 @@ export interface FieldComparison {
   readonly box: BoxStatus
 }
 
-/** Compares one field of the (possibly edited) truth with a run. */
+/** Compares one field of the truth with a run. */
 export const compareField = (
   path: string,
   truthValues: WarrantyClaim | null,

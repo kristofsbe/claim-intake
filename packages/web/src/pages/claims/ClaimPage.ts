@@ -3,42 +3,45 @@ import {
   type ClaimDetail,
   ClaimId,
   type Correction,
+  canDecide,
+  canEdit,
   type DecisionReason,
+  defaultPolicy,
+  displayName,
   type Extraction,
   fieldGroups,
   fieldLabel,
   getFieldValue,
   isClaimDocument,
-  numericFields,
+  isDecisionState,
   pageImagePath,
-  type ReviewAction,
+  ReviewAction,
   type RuleResult,
   roleOf,
   ruleTitles,
-  type ScalarField,
   UserId
 } from "@claim-intake/domain"
 import { Layer, Option, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, UiSchema } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
-import { CorrectField, DecideClaim, RevalidateClaim } from "../../claims/commands/ClaimCommands.ts"
-import { GetClaim } from "../../claims/queries/GetClaim.ts"
-import { ListClaims } from "../../claims/queries/ListClaims.ts"
-import { ClaimsClient } from "../../claims/services/ClaimsClient.ts"
+import { ClaimsClient } from "../../ClaimsClient.ts"
+import { CorrectField, DecideClaim, RevalidateClaim } from "../../claims/ClaimCommands.ts"
+import { GetClaim } from "../../claims/GetClaim.ts"
+import { ListClaims } from "../../claims/ListClaims.ts"
 import { clockSubscription } from "../../components/Clock.ts"
 import { Countdown } from "../../components/Countdown.ts"
+import { isNumericField } from "../../components/compare.ts"
 import {
   confidenceLevel,
   decisionLabels,
-  isEditable,
+  documentTypeLabels,
+  euros,
+  fieldValueText,
   isProcessing,
-  isWaiting,
-  longDate,
   money,
   ruleStatusLabels,
   stateTone,
-  userNames,
   when,
   workflowLabel
 } from "../../components/format.ts"
@@ -67,7 +70,6 @@ const EditButton = Html.ref("ClaimPage.editButton", "button")
 const Dialog = Schema.NullOr(Schema.Literals(["reject", "request_info"]))
 const Notice = Schema.NullOr(Schema.Struct({ tone: Schema.Literals(["ok", "bad"]), text: Schema.String }))
 const Editing = Schema.NullOr(Schema.Struct({ path: Schema.String, draft: Schema.String }))
-const Action = Schema.Literals(["approve", "reject", "request_info"])
 
 export const ClaimPageMessage = UiSchema.TaggedEnum({
   Ticked: { now: Schema.Number },
@@ -76,7 +78,7 @@ export const ClaimPageMessage = UiSchema.TaggedEnum({
   ClickedBox: { path: Schema.String },
   ClickedZoom: { zoom: Schema.Number },
   ClickedPage: { page: Schema.Number },
-  ClickedAction: { action: Action },
+  ClickedAction: { action: ReviewAction },
   UpdatedReason: { reason: Schema.String },
   SubmittedReasonForm: {},
   CancelledDialog: {},
@@ -92,8 +94,7 @@ export const ClaimPageMessage = UiSchema.TaggedEnum({
   SucceededRevalidate: { text: Schema.String },
   FailedRevalidate: { text: Schema.String },
   ClickedDismissNotice: {},
-  ClickedDismissActionError: {},
-  Ignored: {}
+  ClickedDismissActionError: {}
 })
 
 const ClaimPageDef = Html.component({
@@ -142,43 +143,51 @@ const evidenceOf = (extraction: Extraction | null, path: string | null) =>
 const boxOf = (extraction: Extraction | null, path: string | null): BBox | null =>
   evidenceOf(extraction, path)?.source?.box ?? null
 
-const actionLabels: Record<ReviewAction, string> = {
-  approve: "Approve",
-  reject: "Reject",
-  request_info: "Request info"
-}
+/** The action buttons, in display order. */
+const actionButtons: ReadonlyArray<{ readonly action: ReviewAction; readonly label: string; readonly style: string }> =
+  [
+    { action: "request_info", label: "Request info", style: "button-quiet" },
+    { action: "reject", label: "Reject", style: "button-danger" },
+    { action: "approve", label: "Approve", style: "button-primary" },
+    { action: "process_as_claim", label: "Process as claim", style: "button-quiet" },
+    { action: "not_a_claim", label: "Not a claim", style: "button-primary" }
+  ]
 
-/** What the acting user should know before deciding, given four-eyes. */
-const actionHint = (claim: ClaimDetail, user: UserId): string => {
-  const s = claim.summary
-  const you = `Acting as ${userNames[user]} (${roleOf(user)})`
-  if (s.state === "waiting_second_approval") {
-    if (claim.firstApprovalBy === user)
-      return `${you}. You gave the first approval: a different manager must give the second.`
-    if (roleOf(user) !== "manager") return `${you}. Only a manager can give the second approval.`
-    return `${you}. Your approval closes the claim.`
-  }
-  if (claim.decision?.requiresSecondApproval === true)
+/**
+ * Whether the acting user may take this action now (the domain's rule, which
+ * the API enforces too). Reasons are typed in the dialog afterwards, so the
+ * check assumes one is given.
+ */
+const permission = (claim: ClaimDetail, user: UserId, action: ReviewAction) =>
+  canDecide({
+    state: claim.summary.state,
+    action,
+    actor: user,
+    reason: "given in the dialog",
+    firstApprovalBy: claim.firstApprovalBy
+  })
+
+const offeredActions = (claim: ClaimDetail, user: UserId) =>
+  actionButtons.filter((b) => permission(claim, user, b.action)._tag === "Allowed")
+
+/** What the acting user should know before deciding: why they can't, or what their approval does. */
+const actionHint = (claim: ClaimDetail, user: UserId, offered: ReadonlyArray<unknown>): string => {
+  const you = `Acting as ${displayName(user)} (${roleOf(user)})`
+  const approve = permission(claim, user, "approve")
+  if (offered.length === 0 && approve._tag === "Denied") return `${you}. ${approve.message}`
+  if (claim.summary.state === "waiting_second_approval") return `${you}. Your approval closes the claim.`
+  if (approve._tag === "Allowed" && claim.decision?.requiresSecondApproval === true)
     return `${you}. Approving starts four-eyes: a manager approves second.`
   return `${you}.`
 }
 
-const formatValue = (path: string, value: string | number | null): string => {
-  if (value === null) return "—"
-  if (typeof value === "number") return path === "labourHours" ? `${value} h` : money(value)
-  if (path === "submitterLanguage") return value.toUpperCase()
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return longDate(value)
-  return value
-}
-
-const isNumeric = (path: string) => numericFields.has(path as ScalarField) || path.endsWith(".amount")
 const isDate = (path: string) => path === "installDate" || path === "failureDate"
 
 /** The draft as the API value: numbers for amounts and hours, null when empty. */
 const draftValue = (path: string, draft: string): string | number | null => {
   const text = draft.trim()
   if (text === "") return null
-  if (isNumeric(path)) {
+  if (isNumericField(path)) {
     const n = Number(text.replace(/\s/g, "").replace(",", "."))
     return Number.isFinite(n) ? n : text
   }
@@ -256,7 +265,7 @@ const fieldEditor = ClaimPageDef.fragment((h, path: string, model: Model, busy: 
             .attrs({
               id: "field-edit-input",
               type: isDate(path) ? "date" : "text",
-              inputmode: isNumeric(path) ? "decimal" : undefined,
+              inputmode: isNumericField(path) ? "decimal" : undefined,
               autocomplete: "off",
               "aria-invalid": error === null ? undefined : "true",
               "aria-describedby": error === null ? undefined : "field-edit-error"
@@ -328,7 +337,7 @@ const fieldRow = ClaimPageDef.fragment(
           .on("click", ClaimPageMessage.ClickedField({ path }))
           .children(
             h.span.class("field-label").children(label),
-            h.span.class("field-value", value === null && "muted").children(formatValue(path, value)),
+            h.span.class("field-value", value === null && "muted").children(fieldValueText(path, value)),
             h.span.class("field-meta").children(
               correction !== undefined &&
                 h.span
@@ -336,7 +345,7 @@ const fieldRow = ClaimPageDef.fragment(
                   .attr("aria-hidden", "true")
                   .attr(
                     "title",
-                    `Corrected by ${userNames[correction.actor]} ${when(correction.at)}: was ${correction.before ?? "empty"}`
+                    `Corrected by ${displayName(correction.actor)} ${when(correction.at)}: was ${correction.before ?? "empty"}`
                   )
                   .children("corrected"),
               related.map((r) =>
@@ -368,7 +377,8 @@ const fieldRow = ClaimPageDef.fragment(
 const ruleSpoken = { pass: "passed", fail: "failed", unknown: "unknown" } as const
 
 const fieldsPanel = ClaimPageDef.fragment((h, claim: ClaimDetail, extraction: Extraction, model: Model) => {
-  const editable = isEditable(claim.summary.state)
+  const editable = canEdit(claim.summary.state)
+  const threshold = defaultPolicy.fieldConfidenceThreshold.toFixed(2)
   const partPaths = extraction.values.parts.flatMap((line, i) =>
     line.partNumber === null && line.description === null && line.amount === null
       ? []
@@ -392,9 +402,9 @@ const fieldsPanel = ClaimPageDef.fragment((h, claim: ClaimDetail, extraction: Ex
               h.span.class("conf-dot", "conf-high"),
               "≥ 0.90",
               h.span.class("conf-dot", "conf-medium"),
-              "≥ 0.80",
+              `≥ ${threshold}`,
               h.span.class("conf-dot", "conf-low"),
-              "< 0.80"
+              `< ${threshold}`
             )
         ),
       editable &&
@@ -421,7 +431,7 @@ const ruleIcon = { pass: "check", fail: "x", unknown: "info" } as const
 
 const rulesPanel = ClaimPageDef.fragment((h, claim: ClaimDetail) => {
   const rules = claim.rules
-  const canRevalidate = isEditable(claim.summary.state) && claim.extraction !== null
+  const canRevalidate = canEdit(claim.summary.state) && claim.extraction !== null
   const busy = h.isRunning(RevalidateClaim)
   return h.section
     .class("card")
@@ -498,7 +508,11 @@ const decisionPanel = ClaimPageDef.fragment((h, claim: ClaimDetail) =>
                 .children(decisionLabels[claim.decision.outcome])
             ),
           claim.decision.reasons.length === 0
-            ? h.p.class("muted").children("All rules pass and the amount is within the auto-approve limit.")
+            ? h.p
+                .class("muted")
+                .children(
+                  `All rules pass and the amount is within the ${euros(defaultPolicy.autoApproveMaxAmount)} auto-approve limit.`
+                )
             : h.ul.class("reasons").children(
                 claim.decision.reasons.map((r, i) =>
                   h.li.key(String(i)).children(
@@ -567,14 +581,8 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
   const s = claim.summary
   const user = h.reads.preferences.user
   const busy = h.isRunning(DecideClaim)
-  const waiting = isWaiting(s.state)
-  const action = (a: ReviewAction, cls: string) =>
-    h.button
-      .class("button", cls)
-      .attr("type", "button")
-      .disabled(busy)
-      .on("click", ClaimPageMessage.ClickedAction({ action: a }))
-      .children(actionLabels[a])
+  const waiting = isDecisionState(s.state)
+  const offered = offeredActions(claim, user)
   return h.header.class("claim-head").children(
     h.div.class("claim-head-main").children(
       h.a.class("back").attr("href", AppRoute.Claims.href()).children(Icon(h, "chevronLeft"), "All claims"),
@@ -605,7 +613,7 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
           }),
         s.assignee !== null &&
           s.state !== "closed" &&
-          h.span.class("sub").children(`assigned to ${userNames[s.assignee]}`)
+          h.span.class("sub").children(`assigned to ${displayName(s.assignee)}`)
       )
     ),
     waiting &&
@@ -613,14 +621,19 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
         .class("actions")
         .attrs({ role: "group", "aria-label": "Review actions" })
         .children(
-          h.div
-            .class("action-buttons")
-            .children(
-              action("request_info", "button-quiet"),
-              action("reject", "button-danger"),
-              action("approve", "button-primary")
+          offered.length > 0 &&
+            h.div.class("action-buttons").children(
+              offered.map((b) =>
+                h.button
+                  .key(b.action)
+                  .class("button", b.style)
+                  .attr("type", "button")
+                  .disabled(busy)
+                  .on("click", ClaimPageMessage.ClickedAction({ action: b.action }))
+                  .children(b.label)
+              )
             ),
-          h.span.class("sub", "action-hint").children(actionHint(claim, user)),
+          h.span.class("sub", "action-hint").children(actionHint(claim, user, offered)),
           model.actionError !== null &&
             model.actionError.user === user &&
             h.div
@@ -639,33 +652,54 @@ const header = ClaimPageDef.fragment((h, claim: ClaimDetail, model: Model) => {
   )
 })
 
-/** "Approved by Hanne, waiting for a manager's second approval." */
-const fourEyesBanner = ClaimPageDef.fragment((h, claim: ClaimDetail) =>
-  claim.summary.state === "waiting_second_approval"
+/**
+ * Why the claim waits for a person: triage ("classified as an invoice"), or
+ * four-eyes ("approved by Hanne, waiting for a manager's second approval").
+ */
+const waitBanner = ClaimPageDef.fragment((h, claim: ClaimDetail) =>
+  claim.summary.state === "waiting_triage"
     ? h.div
         .class("banner", "banner-info")
-        .attr("data-testid", "four-eyes")
+        .attr("data-testid", "triage")
         .children(
-          Icon(h, "shield"),
+          Icon(h, "info"),
           h.div(
             h.strong(
-              `Approved by ${userNames[claim.firstApprovalBy ?? "system"]}, waiting for a manager's second approval.`
+              claim.classification === null
+                ? "Probably not a claim."
+                : `Classified as ${documentTypeLabels[claim.classification.documentType].toLowerCase()} (${Math.round(claim.classification.confidence * 100)}%): probably not a claim.`
             ),
             h.div
               .class("sub")
               .children(
-                "Four-eyes: above €1,500 a second approval by a different user with the manager role closes the claim."
+                claim.classification?.reason,
+                " Close it as not a claim, or process it as a claim: extraction, rules and the decision follow."
               )
           )
         )
-    : claim.summary.state === "waiting_review" && claim.decision?.requiresSecondApproval === true
+    : claim.summary.state === "waiting_second_approval"
       ? h.div
-          .class("banner", "banner-quiet")
+          .class("banner", "banner-info")
+          .attr("data-testid", "four-eyes")
           .children(
             Icon(h, "shield"),
-            h.span("Four-eyes applies: after the first approval a manager must approve as well.")
+            h.div(
+              h.strong(`Approved by ${displayName(claim.firstApprovalBy)}, waiting for a manager's second approval.`),
+              h.div
+                .class("sub")
+                .children(
+                  `Four-eyes: above ${euros(defaultPolicy.fourEyesAboveAmount)} a second approval by a different user with the manager role closes the claim.`
+                )
+            )
           )
-      : null
+      : claim.summary.state === "waiting_review" && claim.decision?.requiresSecondApproval === true
+        ? h.div
+            .class("banner", "banner-quiet")
+            .children(
+              Icon(h, "shield"),
+              h.span("Four-eyes applies: after the first approval a manager must approve as well.")
+            )
+        : null
 )
 
 // ---------------------------------------------------------------------------
@@ -679,11 +713,14 @@ const decideError = (error: { readonly _tag: string; readonly message?: string }
 
 /**
  * What a decision did, from the request and the returned claim. The server
- * answers with the claim `finalising` for every action; the workflow then opens
- * the second-approval or info wait, or closes it.
+ * answers with the claim `finalising` for every action; the workflow then
+ * continues (extraction after triage, the second-approval or info wait), or
+ * closes it.
  */
 const decidedText = (claim: ClaimDetail, actor: UserId, action: ReviewAction, secondApproval: boolean): string => {
-  const who = userNames[actor]
+  const who = displayName(actor)
+  if (action === "not_a_claim") return `Closed as not a claim by ${who}.`
+  if (action === "process_as_claim") return `Processed as a claim by ${who}: extraction, rules and the decision follow.`
   if (action === "request_info") return `Information requested from the claimant by ${who}.`
   if (action === "approve" && !secondApproval && claim.decision?.requiresSecondApproval === true)
     return `Approved by ${who}. Waiting for a manager's second approval.`
@@ -741,12 +778,13 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
     ClickedBox: ($, { path }) => $.evolve({ focused: path, revealSeq: (n) => n + 1 }),
     ClickedZoom: ($, { zoom }) => $.evolve({ zoom: clampZoom(zoom) }),
     ClickedPage: ($, { page }) => $.evolve({ page, focused: null }),
+    // Reject and request info ask for a reason first; the others decide at once.
     ClickedAction: ($, { action }) =>
-      action === "approve"
-        ? $.evolve({ notice: null, actionError: null }).run(
-            runDecide($.props.id, $.reads.preferences.user, "approve", null, inSecondApproval($.queries.claim))
-          )
-        : $.evolve({ dialog: action, reason: "", notice: null, actionError: null }),
+      action === "reject" || action === "request_info"
+        ? $.evolve({ dialog: action, reason: "", notice: null, actionError: null })
+        : $.evolve({ notice: null, actionError: null }).run(
+            runDecide($.props.id, $.reads.preferences.user, action, null, inSecondApproval($.queries.claim))
+          ),
     UpdatedReason: ($, { reason }) => $.evolve({ reason }),
     SubmittedReasonForm: ($) =>
       $.model.dialog === null || $.model.reason.trim() === ""
@@ -823,8 +861,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
     SucceededRevalidate: ($, { text }) => $.evolve({ notice: { tone: "ok", text } }),
     FailedRevalidate: ($, { text }) => $.evolve({ notice: { tone: "bad", text } }),
     ClickedDismissNotice: ($) => $.evolve({ notice: null }),
-    ClickedDismissActionError: ($) => $.evolve({ actionError: null }),
-    Ignored: ($) => $.model
+    ClickedDismissActionError: ($) => $.evolve({ actionError: null })
   },
   subscriptions: () => [clockSubscription((now) => ClaimPageMessage.Ticked({ now }))],
   head: ({ props, queries }) => [
@@ -872,7 +909,7 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
         h.section.class("page", "claim-page").children(
           stale && ConnectionLost(h),
           header(h, claim, model),
-          fourEyesBanner(h, claim),
+          waitBanner(h, claim),
           // Live regions that stay in the page, so a notice put into them is announced.
           h.div.class("live-region").attr("role", "status").children(notice("ok")),
           h.div.class("live-region").attr("role", "alert").children(notice("bad")),
@@ -891,9 +928,11 @@ export const ClaimPageNoDeps = ClaimPageDef.make({
                               h.span.class("spinner"),
                               "Reading the document… fields appear here when extraction finishes."
                             ]
-                          : claim.classification !== null && !isClaimDocument(claim.classification.documentType)
-                            ? `Not a claim: classified as ${claim.classification.documentType.replaceAll("_", " ")} (${claim.classification.reason}).`
-                            : "Nothing was extracted from this document."
+                          : claim.summary.state === "waiting_triage"
+                            ? "No fields yet: they are extracted if the document is processed as a claim."
+                            : claim.classification !== null && !isClaimDocument(claim.classification.documentType)
+                              ? `Not a claim: classified as ${documentTypeLabels[claim.classification.documentType].toLowerCase()} (${claim.classification.reason}).`
+                              : "Nothing was extracted from this document."
                       )
                   : fieldsPanel(h, claim, claim.extraction, model),
                 claim.rules.length > 0 && rulesPanel(h, claim),

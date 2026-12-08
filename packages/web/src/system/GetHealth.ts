@@ -1,6 +1,6 @@
 import { ClaimsApi } from "@claim-intake/domain"
 import { UiHttpApi } from "effect/ui"
-import { ClaimsClient } from "../services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
 
 /** `GET /health`: version, LLM mode and whether demo mode ("Play demo") is on. */
 export class GetHealth extends UiHttpApi.QueryService<GetHealth>()("system/GetHealth", {

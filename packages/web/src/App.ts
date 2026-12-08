@@ -1,17 +1,16 @@
-import { type DemoUser, demoUsers, UserId } from "@claim-intake/domain"
+import { demoUsers, UserId } from "@claim-intake/domain"
 import { Effect, Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { ToggleGroup } from "effect/ui/kit"
-import { PlayDemo } from "./claims/commands/ClaimCommands.ts"
-import { GetHealth } from "./claims/queries/GetHealth.ts"
-import { ListClaims } from "./claims/queries/ListClaims.ts"
-import { ListUsers } from "./claims/queries/ListUsers.ts"
-import { ClaimsClient } from "./claims/services/ClaimsClient.ts"
+import { ClaimsClient } from "./ClaimsClient.ts"
+import { PlayDemo } from "./claims/ClaimCommands.ts"
+import { ListClaims } from "./claims/ListClaims.ts"
 import { roleLabel } from "./components/format.ts"
 import { Icon } from "./components/Icon.ts"
 import { Preferences, PreferencesMessage, StoredPreferences, Theme } from "./components/Preferences.ts"
+import { ListGroundTruth } from "./groundTruth/ListGroundTruth.ts"
 import { ClaimsIndex } from "./pages/ClaimsIndex.ts"
 import { ClaimPage } from "./pages/claims/ClaimPage.ts"
 import { EvalsPage } from "./pages/EvalsPage.ts"
@@ -19,6 +18,7 @@ import { GroundTruthIndex } from "./pages/groundTruth/GroundTruthIndex.ts"
 import { GroundTruthPage } from "./pages/groundTruth/GroundTruthPage.ts"
 import { UploadPage } from "./pages/UploadPage.ts"
 import { AppRoute } from "./routes.ts"
+import { GetHealth } from "./system/GetHealth.ts"
 
 const AppNavigation = Router.navigable(AppRoute)
 
@@ -56,6 +56,17 @@ const navItems = [
   { tag: "GroundTruth", label: "Ground truth", href: AppRoute.GroundTruth.href() }
 ] as const
 
+/** How the server answers model calls (`LLM_MODE`), shown so nobody mistakes fake output for a model's. */
+const llmModes: Record<string, { readonly text: string; readonly title: string }> = {
+  live: { text: "live LLM", title: "Model calls go to the providers" },
+  replay: { text: "replay", title: "Model calls are answered from recorded outputs" },
+  record: { text: "record", title: "Model calls go to the providers and are recorded" },
+  fake: {
+    text: "fake LLM · synthetic outputs",
+    title: "No model is called: outputs are generated from the ground truth"
+  }
+}
+
 const isActive = (route: AppRoute, tag: (typeof navItems)[number]["tag"]) =>
   route._tag === tag ||
   (tag === "Claims" && route._tag === "Claim") ||
@@ -69,7 +80,8 @@ const AppNoProviders = Html.component({
   reads: { preferences: Preferences },
   queries: {
     health: { query: GetHealth, args: () => ({}) },
-    users: { query: ListUsers, args: () => ({}) }
+    // The ground-truth screen is listed only once there are eval results to compare.
+    groundTruth: { query: ListGroundTruth, args: () => ({}) }
   },
   restore: (model) => ({ ...model, toast: null })
 }).make({
@@ -121,8 +133,12 @@ const AppNoProviders = Html.component({
     const { theme, user } = h.reads.preferences
     const health = h.queries.health
     const demoMode = AsyncResult.isSuccess(health) && health.value.demoMode
-    const users: ReadonlyArray<DemoUser> = AsyncResult.isSuccess(h.queries.users) ? h.queries.users.value : demoUsers
-    const current = users.find((u) => u.id === user)
+    const llmMode = AsyncResult.isSuccess(health) ? health.value.llmMode : null
+    const mode = llmMode === null ? null : (llmModes[llmMode] ?? { text: llmMode, title: "LLM mode" })
+    const groundTruth = h.queries.groundTruth
+    const hasEvalResults = AsyncResult.isSuccess(groundTruth) && groundTruth.value.sources.length > 0
+    const nav = navItems.filter((item) => item.tag !== "GroundTruth" || hasEvalResults || route._tag === item.tag)
+    const current = demoUsers.find((u) => u.id === user)
     return h.div
       .class("app")
       .attr("data-theme", theme)
@@ -141,7 +157,7 @@ const AppNoProviders = Html.component({
             .class("nav")
             .attr("aria-label", "Main")
             .children(
-              navItems.map((item) =>
+              nav.map((item) =>
                 h.a
                   .key(item.tag)
                   .class("nav-link", isActive(route, item.tag) && "is-active")
@@ -150,6 +166,11 @@ const AppNoProviders = Html.component({
               )
             ),
           h.div.class("topbar-right").children(
+            mode !== null &&
+              h.span
+                .class("chip", llmMode === "fake" ? "chip-warn" : "chip-muted", "llm-mode")
+                .attrs({ title: mode.title, "data-testid": "llm-mode" })
+                .children(mode.text),
             demoMode &&
               h.button
                 .class("button", "button-demo")
@@ -190,7 +211,7 @@ const AppNoProviders = Html.component({
                   AppMessage.SelectedUser({ user: Schema.is(UserId)(value) ? value : "hanne" })
                 )
                 .children(
-                  users.map((u) =>
+                  demoUsers.map((u) =>
                     h.option
                       .key(u.id)
                       .attr("value", u.id)
@@ -252,7 +273,7 @@ export const App = AppNoProviders.pipe(
       provider: Preferences,
       props: (props: { readonly preferences: StoredPreferences }) => ({ initial: props.preferences })
     },
-    Layer.mergeAll(GetHealth.layer, ListUsers.layer, PlayDemo.layer, ListClaims.layer).pipe(
+    Layer.mergeAll(GetHealth.layer, ListGroundTruth.layer, PlayDemo.layer, ListClaims.layer).pipe(
       Layer.provide(ClaimsClient.layer)
     )
   ])

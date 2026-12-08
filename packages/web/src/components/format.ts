@@ -2,14 +2,16 @@
  * Pure formatting helpers shared by the pages. Times are passed in (`now`), so
  * views stay pure: the current time comes from a clock Subscription.
  */
-import type { ClaimState, ClaimSummary, DecisionOutcome, FinalOutcome, RuleStatus, UserId } from "@claim-intake/domain"
-
-export const userNames: Record<UserId, string> = {
-  hanne: "Hanne",
-  mathieu: "Mathieu",
-  sofie: "Sofie",
-  system: "System"
-}
+import {
+  type ClaimState,
+  type ClaimSummary,
+  type DecisionOutcome,
+  type DocumentType,
+  defaultPolicy,
+  type FinalOutcome,
+  type Layout,
+  type RuleStatus
+} from "@claim-intake/domain"
 
 export const stateLabels: Record<ClaimState, string> = {
   received: "Received",
@@ -17,6 +19,7 @@ export const stateLabels: Record<ClaimState, string> = {
   classifying: "Classifying",
   extracting: "Extracting",
   validating: "Validating",
+  waiting_triage: "Waiting for triage",
   waiting_review: "Waiting for review",
   waiting_second_approval: "Waiting for second approval",
   waiting_info: "Waiting for info",
@@ -46,16 +49,6 @@ export const isProcessing = (state: ClaimState) =>
   state === "extracting" ||
   state === "validating" ||
   state === "finalising"
-
-export const isWaiting = (state: ClaimState) =>
-  state === "waiting_review" || state === "waiting_second_approval" || state === "waiting_info"
-
-/**
- * Fields can be corrected and the rules re-run only while a handler reviews the
- * claim or it waits for the claimant: not during the second approval, where both
- * approvers must see the same data.
- */
-export const isEditable = (state: ClaimState) => state === "waiting_review" || state === "waiting_info"
 
 /** "3h12m", "4m", "2d 3h". */
 export const duration = (ms: number): string => {
@@ -146,6 +139,9 @@ export const fileSize = (bytes: number) =>
 
 const eur = new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR" })
 export const money = (amount: number | null) => (amount === null ? "—" : eur.format(amount))
+const wholeEur = new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })
+/** "€1,500": policy limits. */
+export const euros = (amount: number) => wholeEur.format(amount)
 
 const dateTime = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -159,8 +155,9 @@ const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digi
 export const clock = (iso: string) => time.format(new Date(iso))
 
 export type ConfidenceLevel = "high" | "medium" | "low"
-/** Green from 0.9, amber from the 0.8 policy threshold, red below. */
-export const confidenceLevel = (c: number): ConfidenceLevel => (c >= 0.9 ? "high" : c >= 0.8 ? "medium" : "low")
+/** Green from 0.9, amber from the policy's field-confidence threshold, red below. */
+export const confidenceLevel = (c: number): ConfidenceLevel =>
+  c >= 0.9 ? "high" : c >= defaultPolicy.fieldConfidenceThreshold ? "medium" : "low"
 
 export const roleLabel = (role: "handler" | "manager" | "system") =>
   role === "handler" ? "claims handler" : role === "manager" ? "manager" : "system"
@@ -168,3 +165,34 @@ export const roleLabel = (role: "handler" | "manager" | "system") =>
 const dateOnly = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 /** "17 May 2021" for an ISO `YYYY-MM-DD`. */
 export const longDate = (iso: string) => dateOnly.format(new Date(`${iso}T00:00:00Z`))
+
+export const documentTypeLabels: Record<DocumentType, string> = {
+  claim_form: "Claim form",
+  letter_claim: "Letter claim",
+  invoice: "Invoice",
+  appliance_photo: "Appliance photo",
+  other: "Other"
+}
+
+export const layoutLabels: Record<Layout, string> = {
+  noordwind_form: "Noordwind form",
+  ardenne_form: "Ardenne form",
+  generic_installer_form: "Installer form",
+  letter: "Letter",
+  invoice: "Invoice",
+  appliance_photo: "Photo",
+  unrelated_letter: "Unrelated letter"
+}
+
+/** "NL" or "FR form, NL fill". */
+export const languageLabel = (template: string, fill: string) =>
+  template === fill ? template.toUpperCase() : `${template.toUpperCase()} form, ${fill.toUpperCase()} fill`
+
+/** A claim field's value for display: amounts in euros, hours, long dates, "—" when empty. */
+export const fieldValueText = (path: string, value: string | number | null): string => {
+  if (value === null) return "—"
+  if (typeof value === "number") return path === "labourHours" ? `${value} h` : money(value)
+  if (path === "submitterLanguage") return value.toUpperCase()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return longDate(value)
+  return value
+}

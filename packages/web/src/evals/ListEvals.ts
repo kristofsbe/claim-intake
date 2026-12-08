@@ -1,6 +1,6 @@
 import { ClaimsApi } from "@claim-intake/domain"
 import { UiHttpApi } from "effect/ui"
-import { ClaimsClient } from "../services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
 
 /** `GET /v1/evals`: the latest report per strategy plus the OCR box report. */
 export class ListEvals extends UiHttpApi.QueryService<ListEvals>()("evals/ListEvals", {

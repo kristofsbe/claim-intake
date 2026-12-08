@@ -18,11 +18,11 @@ import { fileURLToPath } from "node:url"
 import type { EvalReport, FieldScore } from "@claim-intake/domain/EvalReport"
 import { DocumentsMeta, GroundTruth } from "@claim-intake/domain/GroundTruth"
 import { getFieldValue, isClaimDocument } from "@claim-intake/domain/WarrantyClaim"
-import { Effect, Layer, Schema } from "effect"
 import { iou, mapBoxToOriginal } from "@claim-intake/server/document/Geometry"
 import { Ocr } from "@claim-intake/server/document/Ocr"
 import { Prepare } from "@claim-intake/server/document/Prepare"
 import { locateFields } from "@claim-intake/server/document/SourceLocator"
+import { Effect, Layer, Schema } from "effect"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
 const cliArgs = process.argv.slice(2)

@@ -1,20 +1,24 @@
-import { type ClaimState, ClaimState as ClaimStateSchema, type ClaimSummary } from "@claim-intake/domain"
+import {
+  type ClaimState,
+  ClaimState as ClaimStateSchema,
+  type ClaimSummary,
+  displayName,
+  isDecisionState
+} from "@claim-intake/domain"
 import { Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, Router, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { ListClaims } from "../claims/queries/ListClaims.ts"
-import { ClaimsClient } from "../claims/services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
+import { ListClaims } from "../claims/ListClaims.ts"
 import { clockSubscription } from "../components/Clock.ts"
 import {
   deadlineLabel,
   decisionLabels,
   isProcessing,
-  isWaiting,
   money,
   stateLabels,
   stateTone,
-  userNames,
   when,
   workflowLabel
 } from "../components/format.ts"
@@ -26,6 +30,7 @@ const ClaimsRoute = AppRoute.subset(["Claims"])
 
 const filters: ReadonlyArray<ClaimState | "all"> = [
   "all",
+  "waiting_triage",
   "waiting_review",
   "waiting_second_approval",
   "waiting_info",
@@ -68,10 +73,10 @@ export const ClaimsIndexNoDeps = Html.component({
     const options: ReadonlyArray<ClaimState | "all"> = filters.includes(selected) ? filters : [...filters, selected]
     const { result, stale } = withPrevious(h.queries.claims)
     const row = (s: ClaimSummary) => {
-      const deadline = isWaiting(s.state) ? deadlineLabel(s, model.now) : null
+      const deadline = isDecisionState(s.state) ? deadlineLabel(s, model.now) : null
       return h.tr
         .key(s.id)
-        .class("row", isWaiting(s.state) && "row-actionable", s.state === "closed" && "row-closed")
+        .class("row", isDecisionState(s.state) && "row-actionable", s.state === "closed" && "row-closed")
         .attr("data-state", s.state)
         .children(
           h.td.class("muted", "nowrap").children(when(s.receivedAt)),
@@ -116,8 +121,8 @@ export const ClaimsIndexNoDeps = Html.component({
               : h.span
                   .class("assignee")
                   .children(
-                    h.span.class("avatar", `avatar-${s.assignee}`).children(userNames[s.assignee].slice(0, 1)),
-                    userNames[s.assignee]
+                    h.span.class("avatar", `avatar-${s.assignee}`).children(displayName(s.assignee).slice(0, 1)),
+                    displayName(s.assignee)
                   )
           )
         )
@@ -164,7 +169,7 @@ export const ClaimsIndexNoDeps = Html.component({
             .attr("role", "alert")
             .children("The claims couldn't be loaded. Is the API running?"),
         onSuccess: ({ value, waiting }) => {
-          const needsAction = value.filter((s) => isWaiting(s.state)).length
+          const needsAction = value.filter((s) => isDecisionState(s.state)).length
           const running = value.filter((s) => isProcessing(s.state)).length
           return h.div
             .class("card", "table-card")

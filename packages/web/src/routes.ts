@@ -14,7 +14,6 @@ export const AppRoute = Route.union({
   Claim: Route.make("/claims/:id", { params: { id: ClaimId } }),
   GroundTruth: Route.make("/ground-truth", {
     search: {
-      status: Schema.optional(Schema.Literals(["unreviewed", "reviewed"])),
       type: Schema.optional(DocumentType),
       degraded: Schema.optional(Schema.Literals(["yes", "no"]))
     }

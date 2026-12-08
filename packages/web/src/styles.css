@@ -1638,17 +1638,6 @@ a.button:hover {
   height: 13px;
   color: var(--info);
 }
-.trace-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12.5px;
-  font-weight: 500;
-}
-.trace-link .icon {
-  width: 12px;
-  height: 12px;
-}
 
 /* =====================================================================
    Upload
@@ -2205,12 +2194,6 @@ a.button:hover {
   outline: 2px solid var(--bad);
   outline-offset: -2px;
 }
-/* A claim closed as "not a claim": dropped without a human ever seeing it. */
-.confusion .cell-dropped {
-  --tone: var(--bad);
-  outline: 2px dashed var(--bad);
-  outline-offset: -2px;
-}
 .confusion .cell-error {
   --tone: var(--info);
   outline: 2px dotted var(--info);
@@ -2238,10 +2221,6 @@ a.button:hover {
 }
 .swatch-danger {
   background: var(--bad);
-}
-.swatch-dropped {
-  background: transparent;
-  border: 2px dashed var(--bad);
 }
 .swatch-error {
   background: transparent;
@@ -2363,60 +2342,6 @@ a.button:hover {
   }
 }
 
-.filter-check {
-  gap: 6px;
-  cursor: pointer;
-}
-.filter-check input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: var(--accent);
-}
-.gt-progress {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.gt-progress-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.gt-progress-text strong {
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
-.gt-bar {
-  height: 8px;
-}
-.gt-bar .bar-fill {
-  background: var(--ok);
-}
-.gt-progress + .table-card,
-.banner + .gt-progress {
-  margin-top: 0;
-}
-.review-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  color: var(--muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-.review-mark .icon {
-  width: 13px;
-  height: 13px;
-}
-.review-mark.is-reviewed {
-  color: var(--ok);
-  background: var(--ok-soft);
-  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
-}
 .gt-table td .chip + .chip {
   margin-left: 4px;
 }
@@ -2546,12 +2471,6 @@ a.button:hover {
   padding: 6px 8px;
   border-radius: 8px;
 }
-.gt-doc-field select {
-  width: 100%;
-}
-.gt-static {
-  padding: 6px 0;
-}
 .gt-facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -2612,35 +2531,6 @@ a.button:hover {
 .gt-field-name.no-source:hover .field-label {
   color: var(--muted);
   text-decoration: none;
-}
-.gt-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 4px 8px;
-  min-height: 30px;
-}
-input.gt-input[readonly],
-select.gt-input:disabled {
-  background: transparent;
-  border-color: transparent;
-  opacity: 1;
-  color: var(--text);
-  padding-left: 0;
-}
-select.gt-input:disabled {
-  appearance: none;
-}
-.gt-field.is-edited .gt-input {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
-}
-.gt-input.is-invalid {
-  border-color: var(--bad);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 20%, transparent);
-}
-.gt-extra {
-  font-size: 12px;
-  font-style: italic;
 }
 .box-dot {
   flex: none;
@@ -2730,36 +2620,25 @@ select.gt-input:disabled {
 .gt-rule .gt-compared-value {
   grid-column: 1 / -1;
 }
-.gt-rule-select.rule-pass {
+.gt-rule-status.rule-pass {
   color: var(--ok);
 }
-.gt-rule-select.rule-fail {
+.gt-rule-status.rule-fail {
   color: var(--bad);
 }
-.gt-rule-select.rule-unknown {
+.gt-rule-status.rule-unknown {
   color: var(--warn);
 }
-
-/* History */
-.gt-history {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
+.gt-rule-status {
+  font-weight: 500;
 }
-.gt-history-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.gt-value {
+  padding: 4px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.gt-changes {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  font-size: 13px;
-}
-.gt-changes li + li {
-  margin-top: 2px;
+.llm-mode {
+  white-space: nowrap;
 }
 
 .button.is-disabled {

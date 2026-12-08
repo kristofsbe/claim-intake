@@ -1,8 +1,8 @@
 import { ClaimsApi } from "@claim-intake/domain"
 import { UiHttpApi } from "effect/ui"
-import { ClaimsClient } from "../services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
 
-/** `GET /v1/ground-truth/:id`: the truth, its review history, pages and what each eval run produced. */
+/** `GET /v1/ground-truth/:id`: the truth, its pages and what each eval run produced for it. */
 export class GetGroundTruth extends UiHttpApi.QueryService<GetGroundTruth>()("groundTruth/GetGroundTruth", {
   api: ClaimsApi,
   client: ClaimsClient,

@@ -2,7 +2,7 @@ import { type ClaimState, ClaimsApi } from "@claim-intake/domain"
 import { Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { UiHttpApi } from "effect/ui"
-import { ClaimsClient } from "../services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
 
 const processing: ReadonlySet<ClaimState> = new Set([
   "received",

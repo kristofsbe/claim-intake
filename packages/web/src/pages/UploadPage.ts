@@ -4,9 +4,9 @@ import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { FileDrop, FileDropRejectReason } from "effect/ui/kit"
-import { GetClaim } from "../claims/queries/GetClaim.ts"
-import { ListClaims } from "../claims/queries/ListClaims.ts"
-import { ClaimsClient } from "../claims/services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
+import { GetClaim } from "../claims/GetClaim.ts"
+import { ListClaims } from "../claims/ListClaims.ts"
 import { uploadWithProgress } from "../claims/upload.ts"
 import { clockSubscription } from "../components/Clock.ts"
 import {
@@ -101,6 +101,7 @@ const stepIndex: Record<ClaimState, number> = {
   extracting: 3,
   validating: 4,
   finalising: 5,
+  waiting_triage: 5,
   waiting_review: 5,
   waiting_second_approval: 5,
   waiting_info: 5,
@@ -135,7 +136,10 @@ const stepStatuses = (claim: ClaimDetail): ReadonlyArray<StepStatus> => {
   const current = failed ? failedAt(claim) : stepIndex[s.state]
   const notAClaim = s.finalOutcome === "not_a_claim"
   return steps.map((_, i) => {
+    // Extraction and validation run only for claims: skipped once a person
+    // closed it as not a claim, not started while they triage it.
     if (notAClaim && (i === 3 || i === 4)) return "skipped"
+    if (s.state === "waiting_triage" && (i === 3 || i === 4)) return "pending"
     if (i < current) return "done"
     if (i > current) return failed ? "skipped" : "pending"
     if (failed) return "failed"

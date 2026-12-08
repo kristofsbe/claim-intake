@@ -3,10 +3,10 @@ import { Layer, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, Component, Head, Router, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { ListEvals } from "../claims/queries/ListEvals.ts"
-import { ClaimsClient } from "../claims/services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
 import { pct, seconds, usd, when } from "../components/format.ts"
 import { Icon } from "../components/Icon.ts"
+import { ListEvals } from "../evals/ListEvals.ts"
 import { AppRoute } from "../routes.ts"
 
 const EvalsRoute = AppRoute.subset(["Evals"])
@@ -15,13 +15,14 @@ export const EvalsPageMessage = UiSchema.TaggedEnum({
   SelectedStrategy: { strategy: Schema.String }
 })
 
-const expectedOutcomes = ["auto_approve", "review", "suggest_reject", "closed"] as const
-const actualOutcomes = ["auto_approve", "review", "suggest_reject", "closed", "error"] as const
+/** `triage`: the system thinks it isn't a claim and routes it to a person. */
+const expectedOutcomes = ["auto_approve", "review", "suggest_reject", "triage"] as const
+const actualOutcomes = ["auto_approve", "review", "suggest_reject", "triage", "error"] as const
 const outcomeNames: Record<string, string> = {
   auto_approve: "Auto-approve",
   review: "Review",
   suggest_reject: "Suggest reject",
-  closed: "Not a claim",
+  triage: "Triage (not a claim)",
   error: "Error"
 }
 
@@ -57,12 +58,10 @@ const shouldNotAutoApprove = (r: EvalReport) =>
     .filter(([expected]) => expected !== "auto_approve")
     .reduce((sum, [, row]) => sum + Object.values(row).reduce((a, b) => a + b, 0), 0)
 
-const isClaimOutcome = (o: string) => o === "auto_approve" || o === "review" || o === "suggest_reject"
-
 /**
- * A confusion cell's kind: agrees; wrong auto-approve; a claim closed as not a
- * claim (dropped with no human involved); a pipeline error; or a miss that a
- * human sees anyway.
+ * A confusion cell's kind: agrees; wrong auto-approve; a pipeline error; or a
+ * miss that a person sees anyway (a claim sent to triage is safe, but costs a
+ * person's time).
  */
 const cellKind = (expected: string, actual: string, n: number) =>
   n === 0
@@ -73,13 +72,11 @@ const cellKind = (expected: string, actual: string, n: number) =>
         ? "danger"
         : actual === "error"
           ? "error"
-          : actual === "closed" && isClaimOutcome(expected)
-            ? "dropped"
-            : "miss"
+          : "miss"
 
 const cellTitle: Record<string, (n: number) => string> = {
   danger: (n) => `${n} wrong auto-approval${n === 1 ? "" : "s"}`,
-  dropped: (n) => `${n} claim${n === 1 ? "" : "s"} closed as not a claim, with no human involved`,
+  miss: (n) => `${n} document${n === 1 ? "" : "s"} a person looks at anyway`,
   error: (n) => `${n} document${n === 1 ? "" : "s"} failed in the pipeline`
 }
 
@@ -138,9 +135,7 @@ export const EvalsPageNoDeps = Html.component({
                   "wrong auto-approve rate",
                   h.span
                     .class("muted")
-                    .children(
-                      ` · ${m.wrongAutoApproveCount} of ${shouldNotAutoApprove(r)} that needed a human or closing`
-                    )
+                    .children(` · ${m.wrongAutoApproveCount} of ${shouldNotAutoApprove(r)} that needed a person`)
                 ),
               h.dl
                 .class("kpi-facts")
@@ -202,7 +197,7 @@ export const EvalsPageNoDeps = Html.component({
                       h.strong.class("emph-value").children(pct(m.wrongAutoApproveRate)),
                       h.div
                         .class("sub")
-                        .attr("title", "Documents that needed a human or closing")
+                        .attr("title", "Documents that needed a person")
                         .children(`${m.wrongAutoApproveCount} of ${shouldNotAutoApprove(r)}`)
                     ),
                     h.td.class("num").children(pct(m.decisionAccuracy)),
@@ -493,11 +488,9 @@ export const EvalsPageNoDeps = Html.component({
                                   h.span.class("swatch", "swatch-hit"),
                                   "agrees",
                                   h.span.class("swatch", "swatch-miss"),
-                                  "needs a human anyway",
+                                  "a person looks anyway (safe, costs time)",
                                   h.span.class("swatch", "swatch-danger"),
                                   "wrong auto-approve",
-                                  h.span.class("swatch", "swatch-dropped"),
-                                  "claim dropped, no human",
                                   h.span.class("swatch", "swatch-error"),
                                   "pipeline error"
                                 )

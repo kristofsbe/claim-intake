@@ -5,9 +5,9 @@
  */
 import { ClaimsApi } from "@claim-intake/domain"
 import { UiHttpApi } from "effect/ui"
-import { GetClaim } from "../queries/GetClaim.ts"
-import { ListClaims } from "../queries/ListClaims.ts"
-import { ClaimsClient } from "../services/ClaimsClient.ts"
+import { ClaimsClient } from "../ClaimsClient.ts"
+import { GetClaim } from "./GetClaim.ts"
+import { ListClaims } from "./ListClaims.ts"
 
 /** `POST /v1/claims/:id/decision`: approve, reject or request information. */
 export class DecideClaim extends UiHttpApi.CommandService<DecideClaim>()("claims/DecideClaim", {
