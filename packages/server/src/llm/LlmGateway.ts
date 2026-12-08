@@ -288,12 +288,31 @@ export class LlmGateway extends Context.Service<
             model = entry.value.model
           }
           const value = yield* decode(req, output)
+          const cost = costUsd(model, usage.inputTokens, usage.outputTokens)
+          // Langfuse reads these to show the call as a generation with input,
+          // output, usage and cost (otherwise it shows empty inputs).
+          yield* Effect.annotateCurrentSpan({
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.input": preview(req),
+            "langfuse.observation.output": JSON.stringify(output),
+            "langfuse.observation.model.name": model,
+            "langfuse.observation.usage_details": JSON.stringify({
+              input: usage.inputTokens,
+              output: usage.outputTokens
+            }),
+            "langfuse.observation.cost_details": JSON.stringify({ total: cost }),
+            "langfuse.observation.metadata.prompt_version": req.promptVersion,
+            "langfuse.observation.metadata.llm_mode": mode,
+            "gen_ai.response.model": model,
+            "gen_ai.usage.input_tokens": usage.inputTokens,
+            "gen_ai.usage.output_tokens": usage.outputTokens
+          })
           return {
             value,
             model,
             promptVersion: req.promptVersion,
             usage,
-            costUsd: costUsd(model, usage.inputTokens, usage.outputTokens),
+            costUsd: cost,
             latencyMs,
             mode,
             inputPreview: preview(req),

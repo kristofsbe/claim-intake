@@ -208,10 +208,6 @@ export class Pipeline extends Context.Service<
           ai,
           dedupeKey: `${claimId}:classify`
         })
-        yield* Effect.annotateCurrentSpan({
-          "langfuse.observation.input": result.inputPreview,
-          "langfuse.observation.output": result.outputJson
-        })
         return {
           isClaim: isClaimDocument(classification.documentType),
           documentType: classification.documentType,
@@ -250,10 +246,6 @@ export class Pipeline extends Context.Service<
           }`,
           ai,
           dedupeKey: `${claimId}:extract`
-        })
-        yield* Effect.annotateCurrentSpan({
-          "langfuse.observation.input": result.inputPreview,
-          "langfuse.observation.output": result.outputJson
         })
       })
 

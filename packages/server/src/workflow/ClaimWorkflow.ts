@@ -20,7 +20,7 @@
  * database is therefore inside an activity.
  */
 import { Decision, ReviewDecision, type UserId } from "@claim-intake/domain"
-import { Context, Effect, type Layer, Schema } from "effect"
+import { Context, Effect, type Layer, Schema, Tracer } from "effect"
 import { ClusterSchema } from "effect/cluster"
 import { Activity, DurableClock, DurableDeferred, Workflow } from "effect/workflow"
 import { ClassifyStepResult, Pipeline, StepFailed } from "../claims/Pipeline.ts"
@@ -48,10 +48,25 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
     const acts = yield* ClaimActivities
     const { timers } = yield* AppConfig
 
+    // Join the upload request's trace (stored with the claim), so Langfuse
+    // shows one trace per claim even though steps run on engine fibers.
+    const trace = yield* Activity.make({
+      name: "trace-context",
+      execute: acts.traceContext(claimId),
+      success: Schema.NullOr(Schema.Struct({ traceId: Schema.String, spanId: Schema.String }))
+    })
+    const traced = <A, E, R>(name: string, effect: Effect.Effect<A, E, R>) =>
+      trace === null
+        ? effect.pipe(Effect.withSpan(`claim.${name}`, { attributes: { "claim.id": claimId } }))
+        : effect.pipe(
+            Effect.withSpan(`claim.${name}`, { attributes: { "claim.id": claimId } }),
+            Effect.withParentSpan(Tracer.externalSpan(trace))
+          )
+
     const step = <A, E, R>(name: string, execute: Effect.Effect<A, E, R>, success?: Schema.Top) =>
       Activity.make({
         name,
-        execute: execute as unknown as Effect.Effect<unknown, StepFailed | ActivityFailed, R>,
+        execute: traced(name, execute) as unknown as Effect.Effect<unknown, StepFailed | ActivityFailed, R>,
         success: (success ?? Schema.Void) as Schema.Top,
         error: Schema.Union([StepFailed, ActivityFailed])
       }) as unknown as Effect.Effect<A, E, R>
@@ -91,7 +106,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
       // of this activity, so a crash can never produce a second case.
       yield* Activity.make({
         name: "crm",
-        execute: acts.createCrmCase(claimId, outcome, reason),
+        execute: traced("crm", acts.createCrmCase(claimId, outcome, reason)),
         success: Schema.String,
         error: ActivityFailed,
         annotations: transactional

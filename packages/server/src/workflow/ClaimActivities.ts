@@ -46,6 +46,8 @@ const humanDuration = (ms: number) => {
 export class ClaimActivities extends Context.Service<
   ClaimActivities,
   {
+    /** The upload request's trace, so every step's spans join one Langfuse trace. */
+    traceContext(claimId: string): Effect.Effect<{ readonly traceId: string; readonly spanId: string } | null>
     recordDecision(claimId: string, decision: Decision): Effect.Effect<void>
     startWait(claimId: string, wait: string, kind: WaitKind): Effect.Effect<void>
     remind(claimId: string, wait: string): Effect.Effect<void, ActivityFailed>
@@ -351,7 +353,13 @@ export class ClaimActivities extends Context.Service<
           })
         })
 
+      const traceContext = (claimId: string) =>
+        load(claimId).pipe(
+          Effect.map((row) => (row.trace_id && row.span_id ? { traceId: row.trace_id, spanId: row.span_id } : null))
+        )
+
       return ClaimActivities.of({
+        traceContext,
         recordDecision,
         startWait,
         remind,
