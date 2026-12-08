@@ -17,7 +17,7 @@ const state = (id: string) => claimRow(id).pipe(Effect.map((r) => r.state))
 const decide = (
   id: string,
   actor: "hanne" | "mathieu" | "sofie",
-  action: "approve" | "reject" | "request_info",
+  action: "approve" | "reject" | "request_info" | "not_a_claim" | "process_as_claim",
   reason: string | null = null
 ) => Effect.flatMap(ClaimService, (s) => s.decide(id, { actor, action, reason }))
 
@@ -45,11 +45,30 @@ describe("ClaimWorkflow", () => {
     expect(app.sent.filter((m) => m.messageId.startsWith(id)).length).toBe(1)
   })
 
-  it("closes a non-claim without CRM case or email", async () => {
+  it("never closes a non-claim on its own: a person confirms it in triage", async () => {
     const id = await run(uploadScenario("notaclaim", 0))
+    await run(waitFor(claimRow(id), (r) => r.state === "waiting_triage" && r.pending_wait === "triage/1"))
+    // Review actions don't apply in triage.
+    expect((await run(decide(id, "hanne", "approve").pipe(Effect.flip)))._tag).toBe("ActionNotAllowed")
+    await run(decide(id, "hanne", "not_a_claim"))
     await run(waitFor(state(id), (s) => s === "closed"))
-    expect((await run(claimRow(id))).final_outcome).toBe("not_a_claim")
+    const row = await run(claimRow(id))
+    expect(row.final_outcome).toBe("not_a_claim")
     expect(await run(counts(id))).toEqual({ crm: 0, emails: [] })
+  })
+
+  it("triage can send the document on as a claim", async () => {
+    const id = await run(uploadScenario("notaclaim", 200))
+    await run(waitFor(state(id), (s) => s === "waiting_triage"))
+    await run(decide(id, "hanne", "process_as_claim"))
+    await run(waitFor(claimRow(id), (r) => r.state === "waiting_review" && r.pending_wait === "review/1"))
+    expect((await run(claimRow(id))).extraction).not.toBeNull()
+  })
+
+  it("triage waits are reminded and escalated like reviews, never decided by a timer", async () => {
+    const id = await run(uploadScenario("notaclaim", 0))
+    await run(waitFor(claimRow(id), (r) => r.escalated && r.state === "waiting_triage"))
+    expect((await run(claimRow(id))).final_outcome).toBeNull()
   })
 
   it("marks a failing step as failed", async () => {

@@ -4,7 +4,7 @@ const pct = (n: number | null) => (n === null ? "n/a" : `${(n * 100).toFixed(1)}
 const usd = (n: number | null) => (n === null ? "n/a" : `$${n.toFixed(4)}`)
 const ms = (n: number | null) => (n === null ? "n/a" : `${Math.round(n)} ms`)
 
-const outcomeColumns = ["auto_approve", "review", "suggest_reject", "closed", "error"]
+const outcomeColumns = ["auto_approve", "review", "suggest_reject", "triage", "error"]
 
 export interface OutcomeRow {
   readonly id: string

@@ -13,6 +13,8 @@ import {
   ClaimNotFound,
   type ClaimState,
   type ClaimSummary,
+  canDecide,
+  canEdit,
   type DecideRequest,
   displayName,
   type Extraction,
@@ -20,7 +22,6 @@ import {
   getFieldValue,
   InvalidUpload,
   type ReviewAction,
-  roleOf,
   setFieldValue,
   type UploadResult,
   type UserId
@@ -34,8 +35,6 @@ import { Storage } from "../storage/Storage.ts"
 import { ClaimWorkflow, decisionDeferred } from "../workflow/ClaimWorkflow.ts"
 import { ClaimRepo, pgTime } from "./ClaimRepo.ts"
 import { Pipeline } from "./Pipeline.ts"
-
-const waitingStates: ReadonlyArray<ClaimState> = ["waiting_review", "waiting_second_approval", "waiting_info"]
 
 /** The media type from the file's magic bytes; the declared type is never trusted. */
 export const sniffMediaType = (bytes: Uint8Array): string | undefined => {
@@ -104,9 +103,7 @@ export class ClaimService extends Context.Service<
         )
 
       const get = (id: string) =>
-        repo
-          .detail(id, config.langfuseHost)
-          .pipe(Effect.flatMap((d) => (d ? Effect.succeed(d) : Effect.fail(new ClaimNotFound({ id })))))
+        repo.detail(id).pipe(Effect.flatMap((d) => (d ? Effect.succeed(d) : Effect.fail(new ClaimNotFound({ id })))))
 
       const upload = Effect.fn("ClaimService.upload")(function* (file: {
         readonly name: string
@@ -138,10 +135,6 @@ export class ClaimService extends Context.Service<
           storagePath: stored.path
         })
         if (!result.duplicate) {
-          const span = yield* Effect.option(Effect.currentSpan)
-          if (Option.isSome(span)) {
-            yield* repo.patch(result.id, { trace_id: span.value.traceId, span_id: span.value.spanId })
-          }
           yield* repo.addEvent(result.id, {
             kind: "received",
             title: `Received ${file.name}`,
@@ -189,28 +182,16 @@ export class ClaimService extends Context.Service<
         const row = yield* repo.find(id)
         if (!row) return yield* new ClaimNotFound({ id })
         const wait = row.pending_wait
-        if (wait === null || !waitingStates.includes(row.state as ClaimState)) {
-          return yield* new ActionNotAllowed({ message: "This claim is not waiting for a decision." })
-        }
-        if (req.actor === "system") return yield* new ActionNotAllowed({ message: "Decisions need a person." })
+        const permission = canDecide({
+          state: row.state as ClaimState,
+          action: req.action,
+          actor: req.actor,
+          reason: req.reason,
+          firstApprovalBy: row.first_approval_by as UserId | null
+        })
+        if (permission._tag === "Denied") return yield* new ActionNotAllowed({ message: permission.message })
+        if (wait === null) return yield* new ActionNotAllowed({ message: "This claim is not waiting for a decision." })
         const reason = req.reason?.trim() ?? ""
-        if (req.action !== "approve" && reason === "") {
-          return yield* new ActionNotAllowed({
-            message: req.action === "reject" ? "A rejection needs a reason." : "Say what information is needed."
-          })
-        }
-        // Four-eyes: every decision in the second step (approve, reject or
-        // request info) belongs to a manager other than the first approver.
-        if (row.state === "waiting_second_approval") {
-          if (roleOf(req.actor) !== "manager") {
-            return yield* new ActionNotAllowed({ message: "The second approval step needs a warranty manager." })
-          }
-          if (req.actor === row.first_approval_by) {
-            return yield* new ActionNotAllowed({
-              message: "Four-eyes: the second step must be decided by a different person than the first approver."
-            })
-          }
-        }
         const inserted = yield* sql<{ id: string }>`
           INSERT INTO review_decisions (claim_id, wait, action, actor, reason)
           VALUES (${id}, ${wait}, ${req.action}, ${req.actor}, ${reason || null})
@@ -228,7 +209,11 @@ export class ClaimService extends Context.Service<
               : "approved"
             : req.action === "reject"
               ? "rejected"
-              : "requested information"
+              : req.action === "request_info"
+                ? "requested information"
+                : req.action === "not_a_claim"
+                  ? "confirmed it is not a claim"
+                  : "sent it on as a claim"
         yield* repo.addEvent(id, {
           kind: "human_action",
           title: `${displayName(req.actor)} ${verb}`,
@@ -253,7 +238,7 @@ export class ClaimService extends Context.Service<
       // Not while waiting for the second approval: both approvers must see
       // the same data (four-eyes). Request information to change it.
       const editable = (row: { state: string; extraction: unknown }) =>
-        row.extraction !== null && (row.state === "waiting_review" || row.state === "waiting_info")
+        row.extraction !== null && canEdit(row.state as ClaimState)
 
       const refreshRulesAndDecision = (id: string) =>
         Effect.gen(function* () {

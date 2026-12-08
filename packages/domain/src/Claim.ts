@@ -41,6 +41,8 @@ export const ClaimState = Schema.Literals([
   "classifying",
   "extracting",
   "validating",
+  /** Classified as not a claim: a person confirms that or processes it as a claim. */
+  "waiting_triage",
   "waiting_review",
   "waiting_second_approval",
   "waiting_info",
@@ -152,12 +154,16 @@ export const ClaimDetail = Schema.Struct({
   crmCaseId: Schema.NullOr(Schema.String),
   corrections: Schema.Array(Correction),
   timeline: Schema.Array(TimelineEvent),
-  traceUrl: Schema.NullOr(Schema.String),
   totalCostUsd: Schema.Number
 })
 export type ClaimDetail = typeof ClaimDetail.Type
 
-export const ReviewAction = Schema.Literals(["approve", "reject", "request_info"])
+/**
+ * What a person can decide. `not_a_claim` / `process_as_claim` answer a
+ * triage wait (the model thought the document isn't a claim); the others
+ * answer a review or second-approval wait.
+ */
+export const ReviewAction = Schema.Literals(["approve", "reject", "request_info", "not_a_claim", "process_as_claim"])
 export type ReviewAction = typeof ReviewAction.Type
 
 /** What a reviewer decided, as stored in the workflow's durable deferred. */

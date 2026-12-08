@@ -19,7 +19,8 @@ import { ClaimService } from "../../src/claims/ClaimService.ts"
 import { claimRow, makeTestApp, testTimers, uploadScenario, waitFor } from "../support/TestApp.ts"
 
 type Actor = "hanne" | "mathieu"
-type ModelState = "waiting_review" | "waiting_info" | "waiting_second_approval" | "closed"
+type ModelState = "waiting_triage" | "waiting_review" | "waiting_info" | "waiting_second_approval" | "closed"
+type Action = "approve" | "reject" | "request_info" | "not_a_claim" | "process_as_claim"
 interface ModelClaim {
   id: string
   total: number
@@ -83,10 +84,10 @@ const checkInvariants = async (m: Model) => {
   }
 }
 
-const decide = (id: string, actor: Actor, action: "approve" | "reject" | "request_info") =>
+const decide = (id: string, actor: Actor, action: Action) =>
   run(
     Effect.flatMap(ClaimService, (s) =>
-      s.decide(id, { actor, action, reason: action === "approve" ? null : "model test" })
+      s.decide(id, { actor, action, reason: action === "reject" || action === "request_info" ? "model test" : null })
     ).pipe(Effect.match({ onSuccess: () => "ok" as const, onFailure: (e) => e._tag })) as never
   ) as Promise<"ok" | string>
 
@@ -103,8 +104,9 @@ class Submit implements fc.AsyncCommand<Model, object> {
     const c: ModelClaim = {
       id,
       total: this.total,
-      state: this.scenario === "auto" || this.scenario === "notaclaim" ? "closed" : "waiting_review",
-      outcome: this.scenario === "auto" ? "approved" : this.scenario === "notaclaim" ? "not_a_claim" : null,
+      // A non-claim is never closed automatically: it waits in triage.
+      state: this.scenario === "auto" ? "closed" : this.scenario === "notaclaim" ? "waiting_triage" : "waiting_review",
+      outcome: this.scenario === "auto" ? "approved" : null,
       firstApprover: null
     }
     m.claims.push(c)
@@ -117,8 +119,8 @@ class Submit implements fc.AsyncCommand<Model, object> {
 class Act implements fc.AsyncCommand<Model, object> {
   readonly pick: number
   readonly actor: Actor
-  readonly action: "approve" | "reject" | "request_info"
-  constructor(pick: number, actor: Actor, action: "approve" | "reject" | "request_info") {
+  readonly action: Action
+  constructor(pick: number, actor: Actor, action: Action) {
     this.pick = pick
     this.actor = actor
     this.action = action
@@ -129,13 +131,20 @@ class Act implements fc.AsyncCommand<Model, object> {
     await settle(c)
     const result = await decide(c.id, this.actor, this.action)
     // Model transition.
-    let allowed = c.state !== "closed"
-    if (allowed && c.state === "waiting_second_approval" && this.action === "approve") {
+    const triageAction = this.action === "not_a_claim" || this.action === "process_as_claim"
+    let allowed = c.state !== "closed" && (c.state === "waiting_triage") === triageAction
+    // Four-eyes: every decision in the second step needs a manager other than the first approver.
+    if (allowed && c.state === "waiting_second_approval") {
       allowed = this.actor === "mathieu" && c.firstApprover !== "mathieu"
     }
     expect(result, `${this.toString()} on ${c.state}`).toBe(allowed ? "ok" : "ActionNotAllowed")
     if (allowed) {
-      if (this.action === "reject") {
+      if (this.action === "not_a_claim") {
+        c.state = "closed"
+        c.outcome = "not_a_claim"
+      } else if (this.action === "process_as_claim") {
+        c.state = "waiting_review"
+      } else if (this.action === "reject") {
         c.state = "closed"
         c.outcome = "rejected"
       } else if (this.action === "request_info") {
@@ -194,7 +203,7 @@ const commands = [
     .tuple(
       fc.nat(),
       fc.constantFrom<Actor>("hanne", "mathieu"),
-      fc.constantFrom("approve" as const, "approve" as const, "reject" as const, "request_info" as const)
+      fc.constantFrom<Action>("approve", "approve", "reject", "request_info", "not_a_claim", "process_as_claim")
     )
     .map(([p, a, x]) => new Act(p, a, x)),
   fc.integer({ min: 300, max: testTimers.staleMs }).map((ms) => new PassTime(ms)),

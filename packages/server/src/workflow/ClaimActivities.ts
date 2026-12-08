@@ -32,7 +32,7 @@ export class ActivityFailed extends Schema.TaggedError<ActivityFailed>()("Activi
   message: Schema.String
 }) {}
 
-export type WaitKind = "review" | "second" | "info"
+export type WaitKind = "triage" | "review" | "second" | "info"
 export type FinalOutcome = "approved" | "rejected"
 
 /** Short outages (SMTP, CRM) are retried in place: 5 attempts over about half a minute. */
@@ -52,8 +52,6 @@ const humanDuration = (ms: number) => {
 export class ClaimActivities extends Context.Service<
   ClaimActivities,
   {
-    /** The upload request's trace, so every step's spans join one Langfuse trace. */
-    traceContext(claimId: string): Effect.Effect<{ readonly traceId: string; readonly spanId: string } | null>
     recordDecision(claimId: string, decision: Decision): Effect.Effect<void>
     startWait(claimId: string, wait: string, kind: WaitKind): Effect.Effect<void>
     remind(claimId: string, wait: string): Effect.Effect<void, ActivityFailed>
@@ -138,7 +136,14 @@ export class ClaimActivities extends Context.Service<
           const assignee: UserId =
             kind === "second" ? (row.first_approval_by === "mathieu" ? "sofie" : "mathieu") : "hanne"
           yield* repo.patch(claimId, {
-            state: kind === "second" ? "waiting_second_approval" : kind === "info" ? "waiting_info" : "waiting_review",
+            state:
+              kind === "second"
+                ? "waiting_second_approval"
+                : kind === "info"
+                  ? "waiting_info"
+                  : kind === "triage"
+                    ? "waiting_triage"
+                    : "waiting_review",
             pending_wait: wait,
             waiting_since: now.toISOString(),
             next_deadline: new Date(now.getTime() + timers.reminderMs).toISOString(),
@@ -151,11 +156,13 @@ export class ClaimActivities extends Context.Service<
           yield* repo.addEvent(claimId, {
             kind: "wait_started",
             title:
-              kind === "second"
-                ? "Waiting for a manager's second approval"
-                : kind === "info"
-                  ? "Waiting for the submitter's information, then review"
-                  : "Waiting for review",
+              kind === "triage"
+                ? "Is this a claim? Waiting for a person"
+                : kind === "second"
+                  ? "Waiting for a manager's second approval"
+                  : kind === "info"
+                    ? "Waiting for the submitter's information, then review"
+                    : "Waiting for review",
             detail: `Assigned to ${displayName(assignee)} (${roleOf(assignee)}). Reminder after ${humanDuration(timers.reminderMs)}, escalation after ${humanDuration(timers.escalationMs)}, stale after ${humanDuration(timers.staleMs)}.`,
             actor: "system",
             dedupeKey: `${claimId}:wait:${wait}`
@@ -418,13 +425,7 @@ export class ClaimActivities extends Context.Service<
           })
         })
 
-      const traceContext = (claimId: string) =>
-        load(claimId).pipe(
-          Effect.map((row) => (row.trace_id && row.span_id ? { traceId: row.trace_id, spanId: row.span_id } : null))
-        )
-
       return ClaimActivities.of({
-        traceContext,
         recordDecision,
         startWait,
         remind,

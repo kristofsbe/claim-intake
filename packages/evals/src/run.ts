@@ -2,7 +2,7 @@
  * Eval runner.
  *
  *   pnpm eval --strategy A|B|C|D [--subset smoke|all] [--mode fake|replay|live|record] [--max-cost 8]
- *   pnpm eval:all            (A, B, C, and D when OPENROUTER_API_KEY is set)
+ *   pnpm eval:all            (every strategy with recordings)
  *
  * Runs the production pipeline in-process on the generated dataset: real
  * prepare + OCR (cached per document), the classifier and extractor through
@@ -162,13 +162,14 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
         const predictedType = cls.value.documentType
         if (predictedType === t.documentType) typeCorrect++
         if (!isClaimDocument(predictedType)) {
-          // A claim closed as "not a claim" loses all its fields and rules.
+          // A claim sent to triage has no extracted fields or rules yet (missed until a person sends it on).
           if (t.values) compareFields(t.values, null, fieldCounts)
           if (t.expectedRules) rulesTotal += 7
-          return { predictedType, decision: "closed", cost: spent, latency }
+          // Never closed by the model: a person confirms in triage.
+          return { predictedType, decision: "triage", cost: spent, latency }
         }
         const images =
-          strategy === "A" || strategy === "D"
+          strategy === "A"
             ? yield* Effect.promise(() =>
                 Promise.all(prepared.pages.map((p) => readFile(p.path).then((b) => new Uint8Array(b))))
               )
@@ -249,7 +250,8 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
           })
         })
       )
-      const expectedDecision = t.expectedDecision ?? "closed"
+      // True non-claims are expected in triage (a person confirms "not a claim").
+      const expectedDecision = t.expectedDecision ?? "triage"
       addConfusion(confusion, expectedDecision, result.decision)
       totalCost += result.cost
       outcomes.push({
@@ -273,7 +275,7 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
       (o) => o.actualDecision === "auto_approve" && o.expectedDecision !== "auto_approve"
     )
     // Denominator: every document that should have reached a human (review,
-    // suggest_reject) or been closed (not a claim). Numerator: those that were
+    // suggest_reject, or triage for non-claims). Numerator: those that were
     // auto-approved anyway.
     const shouldNotAuto = outcomes.filter((o) => o.expectedDecision !== "auto_approve")
     const metrics = {
@@ -307,7 +309,7 @@ export const runStrategy = (strategy: ExtractionStrategy, subset: "all" | "smoke
       )
     }
     notes.push(
-      `Wrong auto-approve rate = auto-approved documents that should have gone to a human or been closed, divided by all ${shouldNotAuto.length} such documents.`,
+      `Wrong auto-approve rate = auto-approved documents that should have gone to a person (review, suggest-reject or triage), divided by all ${shouldNotAuto.length} such documents.`,
       "Latency = model time per document (classification + extraction); prepare + OCR are cached across strategies and excluded (see the OCR report).",
       "Box hit rate counts the ground-truth boxes of fields whose value was extracted correctly."
     )

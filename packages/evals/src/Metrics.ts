@@ -180,7 +180,7 @@ export const percentile = (values: ReadonlyArray<number>, p: number): number | n
 
 export type Confusion = Record<string, Record<string, number>>
 
-export const addConfusion = (m: Confusion, expected: DecisionOutcome | "closed", actual: string) => {
+export const addConfusion = (m: Confusion, expected: DecisionOutcome | "triage", actual: string) => {
   const row = m[expected] ?? {}
   row[actual] = (row[actual] ?? 0) + 1
   m[expected] = row

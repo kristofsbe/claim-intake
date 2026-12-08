@@ -20,7 +20,7 @@
  * database is therefore inside an activity.
  */
 import { Decision, ReviewDecision, type UserId } from "@claim-intake/domain"
-import { Context, Effect, type Layer, Schema, Tracer } from "effect"
+import { Context, Effect, type Layer, Schema } from "effect"
 import { ClusterSchema } from "effect/cluster"
 import { Activity, DurableClock, DurableDeferred, Workflow } from "effect/workflow"
 import { ClassifyStepResult, Pipeline, StepFailed } from "../claims/Pipeline.ts"
@@ -48,25 +48,10 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
     const acts = yield* ClaimActivities
     const { timers, crmAdapter } = yield* AppConfig
 
-    // Join the upload request's trace (stored with the claim), so Langfuse
-    // shows one trace per claim even though steps run on engine fibers.
-    const trace = yield* Activity.make({
-      name: "trace-context",
-      execute: acts.traceContext(claimId),
-      success: Schema.NullOr(Schema.Struct({ traceId: Schema.String, spanId: Schema.String }))
-    })
-    const traced = <A, E, R>(name: string, effect: Effect.Effect<A, E, R>) =>
-      trace === null
-        ? effect.pipe(Effect.withSpan(`claim.${name}`, { attributes: { "claim.id": claimId } }))
-        : effect.pipe(
-            Effect.withSpan(`claim.${name}`, { attributes: { "claim.id": claimId } }),
-            Effect.withParentSpan(Tracer.externalSpan(trace))
-          )
-
     const step = <A, E, R>(name: string, execute: Effect.Effect<A, E, R>, success?: Schema.Top) =>
       Activity.make({
         name,
-        execute: traced(name, execute) as unknown as Effect.Effect<unknown, StepFailed | ActivityFailed, R>,
+        execute: execute as unknown as Effect.Effect<unknown, StepFailed | ActivityFailed, R>,
         success: (success ?? Schema.Void) as Schema.Top,
         error: Schema.Union([StepFailed, ActivityFailed])
       }) as unknown as Effect.Effect<A, E, R>
@@ -106,7 +91,7 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
       // of this activity, so a crash can never produce a second case.
       yield* Activity.make({
         name: "crm",
-        execute: traced("crm", acts.createCrmCase(claimId, outcome, reason)),
+        execute: acts.createCrmCase(claimId, outcome, reason),
         success: Schema.String,
         error: ActivityFailed,
         // Only the Postgres adapter can share the engine's transaction; the
@@ -122,16 +107,22 @@ export const ClaimWorkflowLive = ClaimWorkflow.toLayer(
       yield* step("prepare", pipeline.prepare(claimId))
       const cls = (yield* step("classify", pipeline.classify(claimId), ClassifyStepResult)) as ClassifyStepResult
       if (!cls.isClaim) {
-        yield* step(
-          "close-not-a-claim",
-          acts.close(
-            claimId,
-            "not_a_claim",
-            `Classified as ${cls.documentType.replace("_", " ")} (${Math.round(cls.confidence * 100)}%), not a warranty claim.`,
-            "system"
+        // Never close on the model's word: a person confirms "not a claim" or
+        // sends it on as a claim (same reminder and escalation timers).
+        const t = yield* awaitDecision("triage/1", "triage")
+        if (t.action === "not_a_claim") {
+          yield* step(
+            "close-not-a-claim",
+            acts.close(
+              claimId,
+              "not_a_claim",
+              t.reason ??
+                `Confirmed not a claim (classified as ${cls.documentType.replace("_", " ")}, ${Math.round(cls.confidence * 100)}%).`,
+              t.actor
+            )
           )
-        )
-        return "not_a_claim" as const
+          return "not_a_claim" as const
+        }
       }
       yield* step("extract", pipeline.extract(claimId))
       yield* step("validate", pipeline.validate(claimId), Schema.Array(Schema.Unknown))
