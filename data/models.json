@@ -1,0 +1,128 @@
+{
+  "$comment": "Flat model list derived from brands.json, with the parts each model accepts (R6).",
+  "models": [
+    {
+      "code": "NW-AQ6",
+      "brand": "noordwind",
+      "name": "Noordwind Aqua 6",
+      "kind": "air-to-water heat pump",
+      "launched": 2019,
+      "parts": [
+        "NW-P-COMP6",
+        "NW-P-PCB-IU",
+        "NW-P-PCB-OU",
+        "NW-P-FLOW",
+        "NW-P-PUMP",
+        "NW-P-OATS",
+        "NW-P-EEV",
+        "NW-P-FAN"
+      ]
+    },
+    {
+      "code": "NW-AQ9",
+      "brand": "noordwind",
+      "name": "Noordwind Aqua 9",
+      "kind": "air-to-water heat pump",
+      "launched": 2019,
+      "parts": [
+        "NW-P-COMP6",
+        "NW-P-PCB-IU",
+        "NW-P-PCB-OU",
+        "NW-P-FLOW",
+        "NW-P-PUMP",
+        "NW-P-OATS",
+        "NW-P-EEV",
+        "NW-P-FAN"
+      ]
+    },
+    {
+      "code": "NW-AQ12",
+      "brand": "noordwind",
+      "name": "Noordwind Aqua 12",
+      "kind": "air-to-water heat pump",
+      "launched": 2021,
+      "parts": [
+        "NW-P-COMP12",
+        "NW-P-PCB-IU",
+        "NW-P-PCB-OU",
+        "NW-P-FLOW",
+        "NW-P-PUMP",
+        "NW-P-OATS",
+        "NW-P-EEV",
+        "NW-P-FAN"
+      ]
+    },
+    {
+      "code": "NW-GEO10",
+      "brand": "noordwind",
+      "name": "Noordwind Geo 10",
+      "kind": "ground-source heat pump",
+      "launched": 2020,
+      "parts": ["NW-P-COMPGEO", "NW-P-PCB-IU", "NW-P-FLOW", "NW-P-PUMP", "NW-P-EEV"]
+    },
+    {
+      "code": "NW-HY5",
+      "brand": "noordwind",
+      "name": "Noordwind Hybrid 5",
+      "kind": "hybrid heat pump (works alongside an existing gas boiler)",
+      "launched": 2022,
+      "parts": ["NW-P-PCB-IU", "NW-P-PCB-OU", "NW-P-FLOW", "NW-P-PUMP", "NW-P-OATS", "NW-P-EEV", "NW-P-FAN"]
+    },
+    {
+      "code": "AT-CONDENSA-24",
+      "brand": "ardenne_thermique",
+      "name": "Ardenne Thermique Condensa 24",
+      "kind": "condensing gas boiler, heating only",
+      "launched": 2016,
+      "parts": ["AT-P-HEX24", "AT-P-GASV", "AT-P-FAN", "AT-P-PCB", "AT-P-IGN", "AT-P-PUMP"]
+    },
+    {
+      "code": "AT-CONDENSA-30",
+      "brand": "ardenne_thermique",
+      "name": "Ardenne Thermique Condensa 30",
+      "kind": "condensing gas boiler, heating only",
+      "launched": 2016,
+      "parts": ["AT-P-HEX24", "AT-P-GASV", "AT-P-FAN", "AT-P-PCB", "AT-P-IGN", "AT-P-PUMP"]
+    },
+    {
+      "code": "AT-COMBI-28",
+      "brand": "ardenne_thermique",
+      "name": "Ardenne Thermique Combi 28",
+      "kind": "condensing gas combi boiler (heating and hot water)",
+      "launched": 2018,
+      "parts": ["AT-P-HEXC", "AT-P-GASV", "AT-P-FAN", "AT-P-PCB", "AT-P-IGN", "AT-P-DHWS", "AT-P-PUMP"]
+    },
+    {
+      "code": "AT-COMBI-35",
+      "brand": "ardenne_thermique",
+      "name": "Ardenne Thermique Combi 35",
+      "kind": "condensing gas combi boiler (heating and hot water)",
+      "launched": 2020,
+      "parts": ["AT-P-HEXC", "AT-P-GASV", "AT-P-FAN", "AT-P-PCB", "AT-P-IGN", "AT-P-DHWS", "AT-P-PUMP"]
+    },
+    {
+      "code": "PL-D300",
+      "brand": "polderlucht",
+      "name": "Polderlucht D300",
+      "kind": "balanced ventilation with heat recovery (system D)",
+      "launched": 2018,
+      "parts": ["PL-P-ECFAN", "PL-P-PCB", "PL-P-BYPASS", "PL-P-HRX", "PL-P-SENS"]
+    },
+    {
+      "code": "PL-D450",
+      "brand": "polderlucht",
+      "name": "Polderlucht D450",
+      "kind": "balanced ventilation with heat recovery (system D)",
+      "launched": 2020,
+      "parts": ["PL-P-ECFAN", "PL-P-PCB", "PL-P-BYPASS", "PL-P-HRX", "PL-P-SENS"]
+    },
+    {
+      "code": "PL-C200",
+      "brand": "polderlucht",
+      "name": "Polderlucht C200",
+      "kind": "demand-controlled exhaust ventilation (system C)",
+      "launched": 2017,
+      "parts": ["PL-P-ECFAN", "PL-P-PCB", "PL-P-SENS"]
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "$comment": "Fictional brands for the Calora Services demo. All brands, models, error codes and serial rules are invented. Copied from the support-triage demo (version 1) and extended for claim-intake with claim_policy (warranty maths used by rule R4/R6), max_labour_hours per error code (R6) and a parts list per model (see parts.json). Keep the shared fields in sync with support-triage.",
+  "version": 1,
+  "brands": [
+    {
+      "id": "noordwind",
+      "name": "Noordwind",
+      "product_type": "heat_pump",
+      "country_of_origin": "BE",
+      "serial": {
+        "format": "NW-YYWW-NNNNN-C",
+        "regex": "^NW-(\\d{2})(\\d{2})-(\\d{5})-([0-9X])$",
+        "fields": {
+          "YY": "production year, last two digits",
+          "WW": "production week 01-53",
+          "NNNNN": "sequence number within the week",
+          "C": "check character"
+        },
+        "check_rule": "mod11",
+        "check_rule_doc": "Take the 9 digits YYWWNNNNN. Multiply them left to right by the weights 10,9,8,7,6,5,4,3,2 and add the products (S). C = (11 - S mod 11) mod 11. If C is 10, write X.",
+        "example": "NW-2114-00387-6"
+      },
+      "warranty": {
+        "parts_years": 5,
+        "labour_years": 2,
+        "extended": [
+          {
+            "component": "compressor",
+            "years": 10,
+            "condition": "annual maintenance by a certified installer, documented every year"
+          }
+        ],
+        "exclusions": [
+          "frost damage caused by switching off the unit in winter",
+          "damage from incorrect water quality or missing filter",
+          "installation work not done by a certified installer"
+        ]
+      },
+      "models": [
+        {
+          "code": "NW-AQ6",
+          "name": "Noordwind Aqua 6",
+          "kind": "air-to-water heat pump",
+          "capacity_kw": 6,
+          "refrigerant": "R290",
+          "launched": 2019
+        },
+        {
+          "code": "NW-AQ9",
+          "name": "Noordwind Aqua 9",
+          "kind": "air-to-water heat pump",
+          "capacity_kw": 9,
+          "refrigerant": "R290",
+          "launched": 2019
+        },
+        {
+          "code": "NW-AQ12",
+          "name": "Noordwind Aqua 12",
+          "kind": "air-to-water heat pump",
+          "capacity_kw": 12,
+          "refrigerant": "R290",
+          "launched": 2021
+        },
+        {
+          "code": "NW-GEO10",
+          "name": "Noordwind Geo 10",
+          "kind": "ground-source heat pump",
+          "capacity_kw": 10,
+          "refrigerant": "R454C",
+          "launched": 2020
+        },
+        {
+          "code": "NW-HY5",
+          "name": "Noordwind Hybrid 5",
+          "kind": "hybrid heat pump (works alongside an existing gas boiler)",
+          "capacity_kw": 5,
+          "refrigerant": "R32",
+          "launched": 2022
+        }
+      ],
+      "error_codes": [
+        {
+          "code": "E05",
+          "title": "Communication error indoor/outdoor unit",
+          "severity": "breakdown",
+          "customer_action": "Switch the unit off at the isolator for 1 minute and back on. If E05 returns, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E12",
+          "title": "High pressure protection",
+          "severity": "breakdown",
+          "customer_action": "Check that radiator or floor-heating valves are open and the system pressure is between 1.0 and 2.0 bar. Reset once; if it returns, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E21",
+          "title": "Low refrigerant pressure",
+          "severity": "breakdown",
+          "customer_action": "Do not reset repeatedly. Requires a certified technician (refrigerant circuit).",
+          "max_labour_hours": 6
+        },
+        {
+          "code": "E33",
+          "title": "Outdoor temperature sensor fault",
+          "severity": "degraded",
+          "customer_action": "Unit keeps running on a fixed curve. Book a service visit.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E47",
+          "title": "Flow sensor fault (no or too little water flow)",
+          "severity": "breakdown",
+          "customer_action": "Check system water pressure (1.0-2.0 bar) and that the filter/strainer is not blocked. If pressure is fine, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E52",
+          "title": "Circulation pump blocked",
+          "severity": "breakdown",
+          "customer_action": "Call support. Do not open the unit.",
+          "max_labour_hours": 5
+        },
+        {
+          "code": "E61",
+          "title": "Defrost cycle failed",
+          "severity": "degraded",
+          "customer_action": "Check that snow or leaves are not blocking the outdoor unit. Clear them gently and reset.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E80",
+          "title": "Legionella cycle could not reach target temperature",
+          "severity": "info",
+          "customer_action": "Usually harmless once. If it repeats for a week, book a service visit.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "E91",
+          "title": "Electrical supply phase or voltage fault",
+          "severity": "safety_check",
+          "customer_action": "Do not touch the unit if you see burn marks, smell burning or hear crackling: switch off at the fuse box and call support.",
+          "max_labour_hours": 4
+        }
+      ],
+      "claim_policy": {
+        "base_years": 5,
+        "extended_years": 10,
+        "extension_condition": "service contract with annual maintenance; no gap over 15 months between visits",
+        "max_service_gap_months": 15,
+        "default_max_labour_hours": 4
+      }
+    },
+    {
+      "id": "ardenne_thermique",
+      "name": "Ardenne Thermique",
+      "product_type": "gas_boiler",
+      "country_of_origin": "BE",
+      "serial": {
+        "format": "AT-PP-YYNNNNNN-L",
+        "regex": "^AT-(LG|NM)-(\\d{2})(\\d{6})-([A-HJ-NPR-Z])$",
+        "fields": {
+          "PP": "plant code: LG (Liège) or NM (Namur)",
+          "YY": "production year, last two digits",
+          "NNNNNN": "sequence number",
+          "L": "check letter"
+        },
+        "check_rule": "weighted_letter23",
+        "check_rule_doc": "Take the 8 digits YYNNNNNN. Multiply each digit by its position (1 to 8, left to right) and add the products (S). L is the letter at index S mod 23 in the alphabet ABCDEFGHJKLMNPRSTUVWXYZ (I, O and Q are skipped).",
+        "example": "AT-LG-19004211-X"
+      },
+      "warranty": {
+        "parts_years": 2,
+        "labour_years": 2,
+        "extended": [
+          {
+            "component": "heat exchanger",
+            "years": 5,
+            "condition": "annual maintenance with a combustion analysis report"
+          }
+        ],
+        "exclusions": [
+          "damage from limescale when no water softener is installed in hard-water areas",
+          "flue installations not compliant with NBN D 51-003",
+          "wear parts: ignition electrode, gaskets"
+        ]
+      },
+      "models": [
+        {
+          "code": "AT-CONDENSA-24",
+          "name": "Ardenne Thermique Condensa 24",
+          "kind": "condensing gas boiler, heating only",
+          "capacity_kw": 24,
+          "launched": 2016
+        },
+        {
+          "code": "AT-CONDENSA-30",
+          "name": "Ardenne Thermique Condensa 30",
+          "kind": "condensing gas boiler, heating only",
+          "capacity_kw": 30,
+          "launched": 2016
+        },
+        {
+          "code": "AT-COMBI-28",
+          "name": "Ardenne Thermique Combi 28",
+          "kind": "condensing gas combi boiler (heating and hot water)",
+          "capacity_kw": 28,
+          "launched": 2018
+        },
+        {
+          "code": "AT-COMBI-35",
+          "name": "Ardenne Thermique Combi 35",
+          "kind": "condensing gas combi boiler (heating and hot water)",
+          "capacity_kw": 35,
+          "launched": 2020
+        }
+      ],
+      "error_codes": [
+        {
+          "code": "F22",
+          "title": "Water pressure too low",
+          "severity": "breakdown",
+          "customer_action": "Top up the system to 1.5 bar using the filling loop, then press reset. If pressure keeps dropping, call support (possible leak).",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "F28",
+          "title": "Ignition failure (no flame detected)",
+          "severity": "breakdown",
+          "customer_action": "Check that the gas tap is open and other gas appliances work. Reset once. If F28 returns, call support. If you smell gas, leave the building and call 112.",
+          "max_labour_hours": 5
+        },
+        {
+          "code": "F29",
+          "title": "Flame lost during operation",
+          "severity": "breakdown",
+          "customer_action": "Reset once. If it returns, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "F33",
+          "title": "Air pressure switch / flue blocked",
+          "severity": "breakdown",
+          "customer_action": "Check that the flue outlet outside is not blocked (bird nest, snow). Do not use the boiler if the flue is damaged.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "F61",
+          "title": "Gas valve control fault",
+          "severity": "breakdown",
+          "customer_action": "Call support. Do not attempt repairs.",
+          "max_labour_hours": 6
+        },
+        {
+          "code": "F75",
+          "title": "Pressure sensor fault",
+          "severity": "breakdown",
+          "customer_action": "Call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "A01",
+          "title": "CO sensor alarm (optional CO module)",
+          "severity": "safety",
+          "customer_action": "Switch the boiler off, open windows, leave the room and call 112 if anyone feels unwell (headache, nausea, dizziness).",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "H07",
+          "title": "Annual service reminder",
+          "severity": "info",
+          "customer_action": "Book your annual maintenance. The boiler keeps working.",
+          "max_labour_hours": 4
+        }
+      ],
+      "claim_policy": {
+        "base_years": 2,
+        "extended_years": 5,
+        "extension_condition": "service contract with annual maintenance incl. combustion analysis; no gap over 15 months",
+        "max_service_gap_months": 15,
+        "default_max_labour_hours": 4
+      }
+    },
+    {
+      "id": "polderlucht",
+      "name": "Polderlucht",
+      "product_type": "ventilation",
+      "country_of_origin": "BE",
+      "serial": {
+        "format": "PL-YYYY-NNNNNN-L",
+        "regex": "^PL-(\\d{4})-(\\d{6})-(\\d)$",
+        "fields": {
+          "YYYY": "production year",
+          "NNNNNN": "sequence number",
+          "L": "Luhn check digit"
+        },
+        "check_rule": "luhn",
+        "check_rule_doc": "Take the 10 digits YYYYNNNNNN. Compute the standard Luhn (mod 10) check digit over them: from the rightmost digit, double every other digit starting with the rightmost, subtract 9 from results above 9, add everything (S). L = (10 - S mod 10) mod 10.",
+        "example": "PL-2022-004417-4"
+      },
+      "warranty": {
+        "parts_years": 3,
+        "labour_years": 1,
+        "extended": [
+          {
+            "component": "EC fans",
+            "years": 6,
+            "condition": "filters replaced at least every 6 months with original Polderlucht filters"
+          }
+        ],
+        "exclusions": [
+          "filters (consumable)",
+          "damage caused by running the unit without filters",
+          "condensate drain blockages"
+        ]
+      },
+      "models": [
+        {
+          "code": "PL-D300",
+          "name": "Polderlucht D300",
+          "kind": "balanced ventilation with heat recovery (system D)",
+          "airflow_m3h": 300,
+          "launched": 2018
+        },
+        {
+          "code": "PL-D450",
+          "name": "Polderlucht D450",
+          "kind": "balanced ventilation with heat recovery (system D)",
+          "airflow_m3h": 450,
+          "launched": 2020
+        },
+        {
+          "code": "PL-C200",
+          "name": "Polderlucht C200",
+          "kind": "demand-controlled exhaust ventilation (system C)",
+          "airflow_m3h": 200,
+          "launched": 2017
+        }
+      ],
+      "error_codes": [
+        {
+          "code": "P1",
+          "title": "Filter change due",
+          "severity": "info",
+          "customer_action": "Replace both filters (supply and exhaust) and reset the filter counter by holding the button for 5 seconds.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "P4",
+          "title": "Supply fan fault",
+          "severity": "breakdown",
+          "customer_action": "Switch off at the plug for 30 seconds. If P4 returns, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "P5",
+          "title": "Exhaust fan fault",
+          "severity": "breakdown",
+          "customer_action": "Switch off at the plug for 30 seconds. If P5 returns, call support.",
+          "max_labour_hours": 4
+        },
+        {
+          "code": "P8",
+          "title": "Summer bypass valve fault",
+          "severity": "degraded",
+          "customer_action": "Unit keeps ventilating without bypass. Book a service visit.",
+          "max_labour_hours": 5
+        },
+        {
+          "code": "P9",
+          "title": "Frost protection active",
+          "severity": "info",
+          "customer_action": "Normal in very cold weather; airflow is reduced temporarily.",
+          "max_labour_hours": 4
+        }
+      ],
+      "claim_policy": {
+        "base_years": 3,
+        "extended_years": 6,
+        "extension_condition": "service contract with filter service; no gap over 15 months between visits",
+        "max_service_gap_months": 15,
+        "default_max_labour_hours": 4
+      }
+    }
+  ],
+  "company": {
+    "name": "Calora Services",
+    "description": "Fictional heat-pump and boiler installation and maintenance company in Flanders and Brussels.",
+    "support_email": "support@calora.example",
+    "emergency_line": "078 15 99 99 (fictional, 24/7)",
+    "office_hours": "Mon-Fri 08:00-17:30",
+    "regions": ["Flanders", "Brussels"],
+    "certified_brands": ["noordwind", "ardenne_thermique", "polderlucht"]
+  },
+  "extended_by": "claim-intake"
+}

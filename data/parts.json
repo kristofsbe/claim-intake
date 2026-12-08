@@ -1,0 +1,166 @@
+{
+  "$comment": "Fictional parts catalogue. max_amount is the policy cap per part line in EUR excl. VAT (R6).",
+  "parts": [
+    {
+      "part_number": "NW-P-COMP6",
+      "description": "Compressor (6-9 kW, R290)",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9"],
+      "max_amount": 1450
+    },
+    {
+      "part_number": "NW-P-COMP12",
+      "description": "Compressor (12 kW, R290)",
+      "brand": "noordwind",
+      "models": ["NW-AQ12"],
+      "max_amount": 1890
+    },
+    {
+      "part_number": "NW-P-COMPGEO",
+      "description": "Compressor (ground source, R454C)",
+      "brand": "noordwind",
+      "models": ["NW-GEO10"],
+      "max_amount": 1750
+    },
+    {
+      "part_number": "NW-P-PCB-IU",
+      "description": "Indoor unit control board",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-GEO10", "NW-HY5"],
+      "max_amount": 420
+    },
+    {
+      "part_number": "NW-P-PCB-OU",
+      "description": "Outdoor unit inverter board",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-HY5"],
+      "max_amount": 560
+    },
+    {
+      "part_number": "NW-P-FLOW",
+      "description": "Flow sensor",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-GEO10", "NW-HY5"],
+      "max_amount": 95
+    },
+    {
+      "part_number": "NW-P-PUMP",
+      "description": "Circulation pump",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-GEO10", "NW-HY5"],
+      "max_amount": 310
+    },
+    {
+      "part_number": "NW-P-OATS",
+      "description": "Outdoor temperature sensor",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-HY5"],
+      "max_amount": 45
+    },
+    {
+      "part_number": "NW-P-EEV",
+      "description": "Electronic expansion valve",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-GEO10", "NW-HY5"],
+      "max_amount": 230
+    },
+    {
+      "part_number": "NW-P-FAN",
+      "description": "Outdoor fan motor",
+      "brand": "noordwind",
+      "models": ["NW-AQ6", "NW-AQ9", "NW-AQ12", "NW-HY5"],
+      "max_amount": 280
+    },
+    {
+      "part_number": "AT-P-HEX24",
+      "description": "Heat exchanger 24-30 kW",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30"],
+      "max_amount": 690
+    },
+    {
+      "part_number": "AT-P-HEXC",
+      "description": "Heat exchanger combi",
+      "brand": "ardenne_thermique",
+      "models": ["AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 760
+    },
+    {
+      "part_number": "AT-P-GASV",
+      "description": "Gas valve",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30", "AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 240
+    },
+    {
+      "part_number": "AT-P-FAN",
+      "description": "Combustion fan",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30", "AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 210
+    },
+    {
+      "part_number": "AT-P-PCB",
+      "description": "Main control board",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30", "AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 380
+    },
+    {
+      "part_number": "AT-P-IGN",
+      "description": "Ignition electrode",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30", "AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 35
+    },
+    {
+      "part_number": "AT-P-DHWS",
+      "description": "Hot water flow sensor",
+      "brand": "ardenne_thermique",
+      "models": ["AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 70
+    },
+    {
+      "part_number": "AT-P-PUMP",
+      "description": "Boiler pump",
+      "brand": "ardenne_thermique",
+      "models": ["AT-CONDENSA-24", "AT-CONDENSA-30", "AT-COMBI-28", "AT-COMBI-35"],
+      "max_amount": 260
+    },
+    {
+      "part_number": "PL-P-ECFAN",
+      "description": "EC fan",
+      "brand": "polderlucht",
+      "models": ["PL-D300", "PL-D450", "PL-C200"],
+      "max_amount": 240
+    },
+    {
+      "part_number": "PL-P-PCB",
+      "description": "Control board",
+      "brand": "polderlucht",
+      "models": ["PL-D300", "PL-D450", "PL-C200"],
+      "max_amount": 190
+    },
+    {
+      "part_number": "PL-P-BYPASS",
+      "description": "Bypass motor",
+      "brand": "polderlucht",
+      "models": ["PL-D300", "PL-D450"],
+      "max_amount": 120
+    },
+    {
+      "part_number": "PL-P-HRX",
+      "description": "Heat recovery cell",
+      "brand": "polderlucht",
+      "models": ["PL-D300", "PL-D450"],
+      "max_amount": 410
+    },
+    {
+      "part_number": "PL-P-SENS",
+      "description": "Humidity/CO2 sensor",
+      "brand": "polderlucht",
+      "models": ["PL-D300", "PL-D450", "PL-C200"],
+      "max_amount": 85
+    }
+  ]
+}
