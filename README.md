@@ -31,7 +31,7 @@ A claims handler retypes the fields, then checks four things by hand: is the ser
 | | |
 |---|---|
 | **Classify** | is it a claim form, a claim letter, an invoice, an appliance photo or something else? Non-claims are closed with a reason and never reach extraction |
-| **Extract** | 19 fields plus part lines into a typed `WarrantyClaim`, each with **the page and box where the value was found** and a confidence |
+| **Extract** | 18 fields plus part lines into a typed `WarrantyClaim`, each with **the page and box where the value was found** and a confidence |
 | **Validate** | seven pure rules: serial format and check digit per brand (R1), plausible dates (R2), registered at the claimant's site (R3), in warranty incl. extended warranty only without service gaps (R4), no duplicate (R5), parts valid and amounts within policy (R6), installer VAT number (R7) |
 | **Decide** | a pure function: `auto_approve` only if every rule passes, every required field is confident, the document type is certain and the total ≤ €500. It **never auto-rejects**: out of warranty becomes `suggest_reject` for a human |
 | **Wait** | a durable workflow waits for the reviewer for up to 5 days: reminder after 24 h, escalation to the warranty manager after 72 h, `stale` after 5 days (never decided automatically). Above €1,500 an approval needs a second approval by a different manager |
@@ -197,7 +197,7 @@ cassettes/    recorded/ (real model outputs) and synthetic/ (generated, not resu
 | `pnpm dev` / `pnpm dev:web` | API on :8200 / Vite on :3200 (development) |
 | `pnpm seed` · `pnpm db:reset` | load the registry · drop everything and reseed (server stopped) |
 | `pnpm doctor` | check keys, tools, dataset, cassettes and services; estimate the recording cost |
-| `pnpm record` | run strategies A–C on the dataset with the real API and record cassettes (~$2) |
+| `pnpm record` | run strategies A–C on the dataset with the real API and record cassettes (about $1; resumable) |
 | `pnpm eval --strategy B [--subset smoke]` · `pnpm eval:all` | evals, replayed from cassettes (free) |
 | `pnpm eval:ocr` | the key-free OCR + SourceLocator box report |
 | `pnpm generate` | regenerate the 40 documents and the registry |
