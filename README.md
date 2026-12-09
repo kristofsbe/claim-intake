@@ -122,4 +122,6 @@ data/               brands, models, parts, registry, documents + ground truth
 | `pnpm eval:ocr` · `pnpm media` | Key-free OCR box report · re-record screenshots and the GIF |
 | `pnpm crm:setup` · `pnpm crm:verify` | Fields and roles in a Salesforce or Dataverse trial org · check the adapter there ([docs/crm.md](docs/crm.md)) |
 
+Two other demos use the same fictional company, Calora Services: [support-triage](https://github.com/kristofsbe/support-triage) (inbound email triage, CRM-linked tickets, and grounded draft replies) and [crm-mcp-gateway](https://github.com/kristofsbe/crm-mcp-gateway) (guarded MCP server for Dynamics 365 and Salesforce cases with human-approved writes).
+
 Ports: app/API 8200, web dev 3200, Postgres 5442, Mailpit 8225 (SMTP 1225). Everything in the data is fictional. MIT licence.
