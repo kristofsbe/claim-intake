@@ -249,7 +249,7 @@ describe("live CRM auth", () => {
   it.effect("Dataverse: refuses to write when the organisation isn't DATAVERSE_ENV_NAME", () =>
     Effect.gen(function* () {
       const recorded: Array<Recorded> = []
-      orgName = "MCRH Production"
+      orgName = "Contoso Production"
       const layer = Crm.layerDataverse.pipe(Layer.provide(fakeHttp(recorded, ok)), Layer.provide(dataverseEnv()))
       const error = yield* Effect.gen(function* () {
         return yield* (yield* Crm).createCase(input)

@@ -169,7 +169,7 @@ describe("crm:verify", () => {
 
   it.effect("Dataverse: a different environment stops it before any write", () =>
     Effect.gen(function* () {
-      const org = dataverse("MCRH Production")
+      const org = dataverse("Contoso Production")
       const exit = yield* program("dataverse", false).pipe(
         Effect.provide(withCrm(Crm.layerDataverse, org.handle)),
         Effect.exit
