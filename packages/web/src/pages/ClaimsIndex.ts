@@ -130,10 +130,7 @@ export const ClaimsIndexNoDeps = Html.component({
 
     return h.section.class("page").children(
       h.div.class("page-head").children(
-        h.div(
-          h.h1("Claims"),
-          h.p.class("muted").children("Warranty claims received by email and upload, newest first.")
-        ),
+        h.div(h.h1("Claims"), h.p.class("muted").children("Uploaded warranty documents, newest first.")),
         h.div.class("page-actions").children(
           h.label.class("filter").children(
             h.span.class("filter-label").children("State"),

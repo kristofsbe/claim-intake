@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" role="img" aria-labelledby="title desc">
+  <title id="title">Claim intake in replay mode</title>
+  <desc id="desc">The web app uses a typed HTTP API to upload documents and submit decisions. Each claim has a workflow backed by Postgres. It runs local document processing with recorded model responses and deterministic rules. For approved and rejected claims it writes a local case, then sends a notification via the outbox to Mailpit.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 7 3.5 0 7Z" fill="#326b78"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; font-size: 17px; fill: #344f5c; text-anchor: middle; }
+      .name { font-size: 21px; font-weight: bold; fill: #123849; }
+      .line { fill: none; stroke: #326b78; stroke-width: 2; marker-end: url(#arrow); }
+      .both { marker-start: url(#arrow); }
+      .box { fill: white; stroke: #b7cfd5; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="960" height="438" rx="16" fill="#eff5f6"/>
+  <rect class="box" x="22" y="22" width="268" height="115" rx="12"/>
+  <text class="name" x="156" y="56">Effect UI + HTTP API</text>
+  <text x="156" y="86">Upload files, check evidence</text>
+  <text x="156" y="110">and submit decisions</text>
+  <path class="line both" d="M294 79H340"/>
+  <rect x="344" y="22" width="272" height="115" rx="12" fill="#103846"/>
+  <text x="480" y="56" class="name" style="fill:#fff">ClaimWorkflow</text>
+  <text x="480" y="86" style="fill:#b8f5e6">One run per claim</text>
+  <text x="480" y="110" style="fill:#b8f5e6">Wait, remind, escalate</text>
+  <path class="line both" d="M620 79H666"/>
+  <rect class="box" x="670" y="22" width="268" height="115" rx="12"/>
+  <text class="name" x="804" y="56">Document processing</text>
+  <text x="804" y="86">Read text or run OCR</text>
+  <text x="804" y="110">Locate fields and run rules</text>
+  <path class="line both" d="M156 141V184"/>
+  <path class="line both" d="M379 141V165H254V184"/>
+  <rect class="box" x="22" y="188" width="268" height="103" rx="12"/>
+  <text class="name" x="156" y="220">Postgres</text>
+  <text x="156" y="247">Registry, claims, audit log</text>
+  <text x="156" y="271">Workflow state and timers</text>
+  <path class="line both" d="M804 141V184"/>
+  <rect class="box" x="670" y="188" width="268" height="103" rx="12"/>
+  <text class="name" x="804" y="220">Model replay</text>
+  <text x="804" y="247">Recorded classification</text>
+  <text x="804" y="271">and extracted values</text>
+  <path class="line" d="M480 137V204"/>
+  <text class="name" x="480" y="235">Approved or rejected</text>
+  <path class="line" d="M480 250V286H345V322"/>
+  <rect x="76" y="326" width="358" height="90" rx="12" fill="#d2f3eb" stroke="#81c6b8"/>
+  <text class="name" x="255" y="362">1. Write CRM case</text>
+  <text x="255" y="391">Local Postgres adapter</text>
+  <path class="line" d="M434 371H522"/>
+  <rect x="526" y="326" width="358" height="90" rx="12" fill="#d2f3eb" stroke="#81c6b8"/>
+  <text class="name" x="705" y="362">2. Notify the submitter</text>
+  <text x="705" y="391">Email outbox to local Mailpit</text>
+</svg>

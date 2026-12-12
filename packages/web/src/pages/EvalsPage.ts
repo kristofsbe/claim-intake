@@ -44,7 +44,7 @@ const scoreTone = (n: number | null) => (n === null ? "muted" : n >= 0.9 ? "ok" 
  * The strategy to recommend: fewest wrong auto-approvals, then best decision
  * accuracy. Only reports with a rate count; otherwise none.
  */
-const safest = (reports: ReadonlyArray<EvalReport>): string | undefined =>
+const topRanked = (reports: ReadonlyArray<EvalReport>): string | undefined =>
   reports
     .flatMap((r) => (r.metrics.wrongAutoApproveRate === null ? [] : [{ r, rate: r.metrics.wrongAutoApproveRate }]))
     .sort((a, b) => a.rate - b.rate || (b.r.metrics.decisionAccuracy ?? 0) - (a.r.metrics.decisionAccuracy ?? 0))[0]?.r
@@ -99,7 +99,7 @@ export const EvalsPageNoDeps = Html.component({
         .children(h.span.class("bar-fill").style({ width: `${((value ?? 0) * 100).toFixed(1)}%` }))
 
     const strategyTiles = (reports: ReadonlyArray<EvalReport>) => {
-      const best = safest(reports)
+      const best = topRanked(reports)
       return h.div.class("kpi-row").children(
         reports.map((r) => {
           const m = r.metrics
@@ -113,7 +113,11 @@ export const EvalsPageNoDeps = Html.component({
                 .children(
                   h.span.class("strategy-letter").children(r.strategy),
                   h.span.class("kpi-label").children(r.label),
-                  r.strategy === best && h.span.class("chip", "chip-ok").children("safest")
+                  r.strategy === best &&
+                    h.span
+                      .class("chip", "chip-ok")
+                      .attr("title", "Lowest wrong auto-approval rate, then highest decision accuracy on this set")
+                      .children("Top ranked")
                 ),
               h.div
                 .class("kpi-value", `tone-text-${rateTone(m.wrongAutoApproveRate)}`)

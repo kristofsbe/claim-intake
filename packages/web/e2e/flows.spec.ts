@@ -174,6 +174,16 @@ test("correct a field inline, re-run validation; a lost connection keeps the cla
   await expect(serial).toHaveCount(0)
   await expect(page.getByRole("button", { name: "Edit Serial number" })).toBeFocused()
 
+  // Text corrections must survive the round trip through the audit history.
+  await page.getByRole("button", { name: "Edit Invoice number" }).click()
+  const invoice = page.getByRole("textbox", { name: "Invoice number" })
+  await invoice.fill("INV-0042")
+  await invoice.press("Enter")
+  await expect(page.getByTestId("notice")).toContainText("Invoice number corrected")
+  await page.reload()
+  await expect(page.locator('.field[data-path="invoiceNumber"]')).toContainText("INV-0042")
+  await expect(page.locator(".timeline .event-correction")).toContainText("INV-0042")
+
   // The language is a picker.
   await page.getByRole("button", { name: "Edit Language" }).click()
   await expect(page.getByRole("combobox", { name: "Language" })).toBeFocused()

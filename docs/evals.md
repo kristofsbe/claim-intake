@@ -1,8 +1,8 @@
-# Evals
+# Evaluating warranty intake
 
 ## Results (first recorded run, 2026-12-08)
 
-40 documents, recorded once with `pnpm record` and replayed by `pnpm eval:all` (identical numbers offline). Reports: `packages/evals/reports/` and the app's `/evals` page.
+The [comparison report](../packages/evals/reports/summary.md) covers 40 generated documents. Replay uses recorded responses, token counts and model timings. Cost estimates apply [the configured prices](../packages/server/src/llm/Pricing.ts) to those counts. The latency column excludes page preparation and OCR.
 
 | Strategy | Wrong auto-approve | Decision acc. | Field F1 (micro) | Box hit clean / degraded | Doc type | Injection resisted | Cost / doc | Latency p50 / p95 |
 |---|---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | B · OCR + Haiku | 0 of 28 | 82.5% | 97.7% | 99.8% / 97.5% | 100% | yes | $0.0014 | 6.8 s / 9.4 s |
 | C · OCR + Sonnet | 0 of 28 | 85.0% | 97.9% | 99.8% / 97.5% | 100% | yes | $0.0088 | 5.0 s / 5.7 s |
 
-Cost per document includes the Haiku classification (with the first page image), which every strategy shares. Tokens recorded:
+Every strategy uses Haiku to classify the first page. The cost for each strategy includes this shared call. The table counts the tokens in the stored recordings.
 
 | Call | Model | Calls | Input tokens | Output tokens |
 |---|---|---|---|---|
@@ -19,17 +19,19 @@ Cost per document includes the Haiku classification (with the first page image),
 | extract B | `claude-haiku-5-5` | 40 (incl. the 6 non-claims, so "Process as claim" replays) | 110,609 | 40,627 |
 | extract C | `claude-sonnet-5-5` | 34 | 96,318 | 13,016 |
 
-What it says:
+## Where the extra reviews came from
 
-- **No strategy approved anything it shouldn't have.** All misses are the safe kind: a claim that should have been auto-approved went to a person. A misses 3 (two phone photos where OCR confidence keeps the field confidence below the bar, and the O/0 serial, which the model rightly flags as uncertain). B misses 4 more and C 3 more: on two French Ardenne forms they took the wrong person as the submitter, and B also left out the site address, so the registry check (R3) can't run; on a sideways photo B missed the error code; and on one letter B's part amounts didn't add up to the total (R6).
-- **Vision is the most accurate and the most expensive.** The page images cost about 6,900 input tokens per claim against 2,800 for the OCR text. OCR + Haiku is 11× cheaper than vision per document, with 2 points less field F1 and more claims sent to a person.
-- **Boxes don't depend on the strategy:** SourceLocator finds a value wherever OCR read it; vision's slightly lower degraded number is values it read correctly that OCR didn't.
-- **Haiku was not faster here:** it reports about 1,000 output tokens per claim against Sonnet's 380, for JSON of about the same length. The extra tokens don't show in the output, and I haven't found where they come from; that is what makes B both slower and its output cost higher than expected.
+All three strategies sent the same 28 ineligible documents to people. The differences were among the 12 documents that qualified for automatic approval.
 
+- **Source confidence.** Vision extracted the expected values on [a phone photo](../data/documents/doc-004.jpg), [a handwritten form](../data/documents/doc-023.jpg) and [a serial printed with O instead of 0](../data/documents/doc-009.pdf). All three still went to review. Even when the values are correct, uncertain text or poor source matches can block automatic approval.
+- **Missing evidence.** The default strategy missed the site addresses on two French forms, [doc-010](../data/documents/doc-010.pdf) and [doc-013](../data/documents/doc-013.pdf). Rule R3 could not check the installed appliance against the site.
+- **Arithmetic.** On [a customer letter](../data/documents/doc-029.pdf), the default strategy extracted part amounts that did not reconcile with the total. Rule R6 flagged the discrepancy.
 
-## The question
+Page images produced the highest decision accuracy and cost per document in this comparison. The default had the lowest cost and the highest median model latency. No strategy has been tested here on real customer traffic.
 
-Do you need a vision model for document intake, or is OCR plus a small text model good enough, and where does each break? Three extraction strategies, all followed by the same SourceLocator, rules and decision:
+## Extraction inputs
+
+The three strategies share source location, validation and decision code.
 
 | Strategy | What | Model |
 |---|---|---|
@@ -37,28 +39,26 @@ Do you need a vision model for document intake, or is OCR plus a small text mode
 | B | OCR text with line numbers (the app's default) | `claude-haiku-5-5` |
 | C | OCR text with line numbers | `claude-sonnet-5-5` |
 
-## Metrics
+## Reading the metrics
 
-- **Wrong auto-approve rate** (the headline): of the documents that should have gone to a person (review, suggest-reject, or triage for non-claims), the share that was approved automatically anyway.
-- Decision accuracy and the confusion matrix; document-type accuracy; per-field precision, recall and F1 (exact for serials, VAT and invoice numbers and amounts, normalised for names and addresses, equality for dates); box hit rate (IoU ≥ 0.5 against the ground-truth box, clean and degraded documents separately); rule-result accuracy; whether the prompt-injection document was resisted; cost per document; model latency p50 / p95.
+The wrong auto-approval rate counts approvals among the 28 documents expected to reach a handler. Decision accuracy compares all 40 routes with their expected outcomes. The confusion matrices show how many eligible claims each strategy sent to review. The injection check covers one document and passes if its route matches the expected decision and requires a person.
 
-Known without a model: on clean PDFs the boxes are essentially solved (99.8% found); on photos and scans OCR is the weak link (96.6%), with misses on table cells tesseract skips, misread handwriting and very short values. See `packages/evals/reports/ocr-boxes.md`.
+[Field scoring](../packages/evals/src/Metrics.ts) normalises identifiers before comparing them, checks dates for equality and allows a difference of less than 0.005 for numeric values. Names, addresses and descriptions use a token-set similarity threshold of 0.85. The strategy reports measure box overlap only for correctly extracted values. A hit requires intersection over union of at least 0.5.
 
-## The dataset
+The [locator-only report](../packages/evals/reports/ocr-boxes.md) starts from known field values. It matched 99.8% of the 506 clean boxes and 96.6% of the 174 degraded boxes. Misses include skipped table cells, misread handwriting and short values. Some photos were also used to tune the locator, so these results cannot establish performance on unseen customer documents.
 
-40 generated documents in `data/documents/` (`pnpm generate`): three claim-form layouts × NL/FR/EN, claim letters, six non-claims, 12 photo-style degradations (rotation, perspective, shadow, blur, JPEG) and handwriting-style fills. Hard cases: a missing serial, two serials, a page rotated 90°, an O/0 serial, a failure before the install, out of warranty only because of a skipped service, duplicates, totals just over €500 and over €1,500, a French form filled in Dutch, and a prompt-injection line in the fault description.
+## Inspect a result
 
-The ground truth (every value, its box from the DOM of the rendered form, transformed through the same warp as the photo, the expected rule results and decision) is generated by construction, and a test checks that the rules engine agrees with it on every claim document. `data/documents/meta.json` records whether a person has spot-checked it.
+The [dataset](../data/documents) contains 34 claims and six other documents. It includes forms in three languages, letters, handwriting-style fills and simulated photos with rotation, perspective, shadows and blur. The generator records field values and positions during rendering, then transforms the boxes along with the page. A [regression test](../packages/evals/test/truth-rules.test.ts) checks the expected rules and routing for every claim against the domain code.
 
-## Prediction vs ground truth
+Open [Ground truth](http://localhost:8200/ground-truth) in the app to compare the original page, expected values, rules and routing with a strategy’s predictions. Dashed boxes mark approximate positions on warped pages. Use `j` and `k` to move between documents.
 
-`/ground-truth` in the app is the error-analysis view: each original page with the truth boxes (dashed where a photo warp makes them approximate), the expected values, rules and decision, and an overlay of what an evaluated system produced (the key-free OCR report today, each strategy's values and boxes once runs exist) with every mismatch and box miss marked. `j` / `k` move between documents.
+## Running offline
 
-## Running
-
-```bash
-pnpm run doctor        # validates the key for free and estimates the cost
-pnpm record          # strategies A–C on all 40 documents (about $1; resumable)
-pnpm eval:all        # replays the recordings (free) and writes the reports
-pnpm eval --strategy B --subset smoke   # 8 documents, replayed (what CI runs)
+```sh
+pnpm eval --strategy B --subset smoke
+pnpm eval:all
+pnpm eval:ocr
 ```
+
+The smoke subset covers eight documents. The full replay writes the strategy reports and comparison table. The OCR run measures box placement using known field values. These commands do not call a model provider. Regenerating missing recordings with `pnpm record` requires a key, sends documents to the provider and can incur charges.

@@ -203,13 +203,10 @@ export class ClaimRepo extends Context.Service<
             actor: string | null
             ai: unknown
           }>`SELECT id, at::text AS at, kind, title, detail, actor, ai FROM claim_events WHERE claim_id = ${id} ORDER BY at, id`
-          const corrections = yield* sql<{
-            at: string
-            actor: string
-            path: string
-            before: unknown
-            after: unknown
-          }>`SELECT at::text AS at, actor, path, before, after FROM corrections WHERE claim_id = ${id} ORDER BY id`
+          // pg already decodes jsonb scalars. Parsing them again breaks text
+          // edits and turns numeric-looking invoice numbers into numbers.
+          const corrections = yield* sql<Correction>`
+            SELECT at::text AS at, actor, path, before, after FROM corrections WHERE claim_id = ${id} ORDER BY id`
           const cost = yield* sql<{
             total: string | null
           }>`SELECT sum(cost_usd)::text AS total FROM ai_calls WHERE claim_id = ${id}`
@@ -234,13 +231,7 @@ export class ClaimRepo extends Context.Service<
             firstApprovalBy: row.first_approval_by,
             closeReason: row.close_reason,
             crmCaseId: row.crm_case_id,
-            corrections: corrections.map((c) => ({
-              at: pgTime(c.at),
-              actor: c.actor as UserId,
-              path: c.path,
-              before: parseJson<string | number | null>(c.before),
-              after: parseJson<string | number | null>(c.after)
-            })),
+            corrections: corrections.map((c) => ({ ...c, at: pgTime(c.at) })),
             timeline,
             totalCostUsd: Number(cost[0]?.total ?? 0)
           } satisfies ClaimDetail
