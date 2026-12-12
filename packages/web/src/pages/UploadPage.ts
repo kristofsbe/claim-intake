@@ -480,7 +480,7 @@ export const UploadPageNoDeps = UploadPageDef.make({
             h.p
               .class("muted")
               .children(
-                "Claim forms, letters, invoices or photos. Each file goes through the same workflow as an emailed claim."
+                "Upload a warranty form, letter or photo. A reviewer checks anything that looks like a different document."
               )
           )
         ),
@@ -503,7 +503,7 @@ export const UploadPageNoDeps = UploadPageDef.make({
               h.p
                 .class("dropzone-help")
                 .id("upload-help")
-                .children("Try the generated documents in data/documents/: they come with ground truth.")
+                .children("For replay mode, choose a sample from data/documents/.")
             )
       }),
       model.rejections.length > 0 &&

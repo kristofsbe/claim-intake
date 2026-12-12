@@ -335,7 +335,10 @@ export class ClaimActivities extends Context.Service<
           yield* repo.addEvent(claimId, {
             kind: "crm_case",
             title: `CRM case ${ref.caseId} ${ref.created ? "created" : "already existed"}`,
-            detail: `Adapter: ${ref.adapter}. Document and extraction note attached.`,
+            detail:
+              ref.adapter === "postgres"
+                ? "Local demo case saved in Postgres with the decision and document details."
+                : `Adapter: ${ref.adapter}. Document and extraction note attached.`,
             actor: "system",
             dedupeKey: `${claimId}:crm`
           })

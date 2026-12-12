@@ -9,3 +9,6 @@ var
 test-results
 playwright-report
 packages/evals/reports/synthetic
+
+# README media is not served by the app.
+media/

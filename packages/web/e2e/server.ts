@@ -20,7 +20,6 @@ export interface ServerOptions {
   readonly port: number
   readonly database: string
   readonly storageDir: string
-  readonly llmMode: string
 }
 
 export const sh = (cmd: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv = process.env) => {
@@ -65,7 +64,13 @@ export const startServer = async (o: ServerOptions): Promise<() => Promise<void>
     env: {
       ...env,
       PORT: String(o.port),
-      LLM_MODE: o.llmMode,
+      // Browser tests and media capture must not inherit live integrations.
+      LLM_MODE: "replay",
+      CRM_ADAPTER: "postgres",
+      EXTRACTION_STRATEGY: "B",
+      SMTP_HOST: "localhost",
+      SMTP_PORT: "1225",
+      MAILPIT_API_URL: "http://localhost:8225",
       DEMO_MODE: "true",
       STATIC_DIR: join(repoRoot, "packages/web/dist"),
       STORAGE_DIR: o.storageDir,
@@ -87,7 +92,7 @@ export const startServer = async (o: ServerOptions): Promise<() => Promise<void>
     await stop()
     throw e
   }
-  console.log(`Server on ${base} (LLM_MODE=${o.llmMode})`)
+  console.log(`Server on ${base} (LLM_MODE=replay)`)
   return stop
 }
 
@@ -98,6 +103,5 @@ export default () =>
   startServer({
     port: E2E_PORT,
     database: "claims_e2e",
-    storageDir: join(repoRoot, "var", "e2e-storage"),
-    llmMode: "replay"
+    storageDir: join(repoRoot, "var", "e2e-storage")
   })
