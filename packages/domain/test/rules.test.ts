@@ -206,6 +206,12 @@ describe("R6 parts and amounts", () => {
       rulePolicy({ ...cleanClaim, parts: [{ partNumber: "NW-P-FLOW", description: "", amount: -5 }] }, ctx()).status
     ).toBe("fail")
   })
+  it("checks labour-only totals and flags a missing breakdown", () => {
+    const labourOnly = { ...cleanClaim, parts: [], labourHours: 1.5 }
+    expect(rulePolicy({ ...labourOnly, totalAmount: 102 }, ctx()).status).toBe("pass")
+    expect(rulePolicy({ ...labourOnly, totalAmount: 197 }, ctx()).status).toBe("fail")
+    expect(rulePolicy({ ...labourOnly, labourHours: null }, ctx()).status).toBe("unknown")
+  })
   it("is unknown when a part amount is missing", () => {
     expect(
       rulePolicy({ ...cleanClaim, parts: [{ partNumber: "NW-P-FLOW", description: "", amount: null }] }, ctx()).status

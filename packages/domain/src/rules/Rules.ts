@@ -242,8 +242,9 @@ export const rulePolicy = (claim: WarrantyClaim, ctx: RuleContext): RuleResult =
     }
   }
   if (claim.totalAmount !== null && claim.totalAmount <= 0) problems.push("the total is not positive")
-  // The total must add up: parts plus labour at the reimbursed hourly rate.
-  if (claim.totalAmount !== null && claim.totalAmount > 0 && unknowns.length === 0 && claim.parts.length > 0) {
+  // An empty parts list may mean labour only, or an incomplete extraction.
+  if (claim.parts.length === 0 && !claim.labourHours) unknowns.push("no parts or labour to verify the total")
+  if (claim.totalAmount !== null && claim.totalAmount > 0 && unknowns.length === 0) {
     const rate = brand?.claim_policy.labour_rate_eur ?? 0
     const expected = claim.parts.reduce((n, l) => n + (l.amount ?? 0), 0) + (claim.labourHours ?? 0) * rate
     if (Math.abs(expected - claim.totalAmount) > 1) {
